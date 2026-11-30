@@ -7,13 +7,11 @@ order: 1
 import Grid from '@/components/article/Grid.astro'
 import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
-RBACの独自権限パターンにおける一覧画面の設計をまとめています。カスタム操作権限や独自設定の有無によって画面の構成が異なります。
+RBACの独自権限パターンにおける一覧画面の設計をまとめています。ロール、カスタム操作権限、独自設定の有無によって画面の構成が異なります。
 
 アカウントの追加や編集のダイアログについては、[詳細画面](/products/design-patterns/permissions-settings/rbac-standalone/single/)を参照してください。
 
 ## 画面構成
-
-カスタム操作権限と独自設定がない構成の画面です。
 
 一覧画面では、アカウントのコレクションを[よくあるテーブル](/products/design-patterns/smarthr-table/)で表示します。テーブルにはインスタンスの「アカウント名」「操作の権限」などを表示し、操作列を設けます。
 
@@ -24,14 +22,9 @@ RBACの独自権限パターンにおける一覧画面の設計をまとめて�
 - [3. テーブルタイトルとアクション](#h3-2)
 - [4. テーブル](#h3-3)
 
-<Grid size="calc((100% - 24px * 1) / 2)">
-  <ImgWithDesc description="ロールがない場合">
-  ![スクリーンショット:1〜3とグルーピングされた赤枠がスクリーンショット上に表示されている。タイトルが1、リード文が2、テーブルが3でグルーピングされている。](./images/without-role-collection.png)
-  </ImgWithDesc>
-  <ImgWithDesc description="ロールがある場合">
-  ![スクリーンショット:1,2,3,4とグルーピングされた赤枠がスクリーンショット上に表示されている。タイトルが1、リード文が2、テーブルタイトルとアクションが3、テーブルが4ででグルーピングされている。](./images/with-role-collection.png)
-  </ImgWithDesc>
-</Grid>
+要素の有無によって画面のレイアウトが変わりますが、「ロールなし」「カスタム操作権限なし」「独自設定なし」がもっとも基本的な構成です。
+
+MEMO: ここでは一般的な一覧画面の画像を表示する。
 
 ### 1. 画面タイトル
 
@@ -49,7 +42,7 @@ RBACの独自権限パターンにおける一覧画面の設計をまとめて�
 
 アカウントを「[管理アカウント](/products/design-patterns/permissions-settings/rbac-standalone/#h3-0)」と呼び替えるプロダクトでは、テーブルのタイトルを`管理アカウント`とします。
 
-CSVを用いた一括操作がある場合は追加の[DropdownMenuButton](/products/components/dropdown/dropdown-menu-button/)を配置しても構いません。
+MEMO: ロールなしで、通常「アカウント」、と「管理アカウント」のヘッダーの画像を並べて表示する。
 
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="ロールがない場合">
@@ -60,6 +53,10 @@ CSVを用いた一括操作がある場合は追加の[DropdownMenuButton](/prod
   </ImgWithDesc>
 </Grid>
 
+CSVを用いた一括操作がある場合は追加の[DropdownMenuButton](/products/components/dropdown/dropdown-menu-button/)を配置しても構いません。
+
+MEMO: 画像を出す
+
 ### 4. テーブル
 
 基本的なレイアウトは[よくあるテーブル](/products/design-patterns/smarthr-table/)に従います。テーブルには以下の情報を必ず表示し、必要に応じて列を追加してください。
@@ -67,7 +64,7 @@ CSVを用いた一括操作がある場合は追加の[DropdownMenuButton](/prod
 |列の項目|表示する内容|
 |:---|:---|
 | <span style={{ whiteSpace: 'nowrap' }}>アカウント名</span> | 権限を付与するアカウントです。形式は[アカウントの表記方法ガイドライン](/products/contents/ui-text/crew-account/#account-display-format)を参照してください。 |
-| <span style={{ whiteSpace: 'nowrap' }}>ロール</span> | ロール名を表示します。<br/><br/>ロールがない構成では、この列を表示しません。 |
+| <span style={{ whiteSpace: 'nowrap' }}>ロール</span> | ロール名を表示します。ロールがない構成では、この列を表示しません。 |
 | <span style={{ whiteSpace: 'nowrap' }}>操作の権限</span> | 操作の権限名を表示します。 |
 | <span style={{ whiteSpace: 'nowrap' }}>操作</span> | アカウントの権限を操作するボタンを置きます。必要に応じて、[編集]と[削除]以外のボタンを置いても問題ありません。コンポーネントは[Secondaryボタン](/products/components/button/#h3-2)のサイズ小を使います。 |
 
@@ -83,6 +80,8 @@ CSVを用いた一括操作がある場合は追加の[DropdownMenuButton](/prod
   ![スクリーンショット:権限の一覧でよくあるテーブルを使った初期表示。メッセージ部分が強調されている](./images/with-role-collection_empty.png)
   </ImgWithDesc>
 </Grid>
+
+MEMO: ↑同じ画像なので1つにする
 
 ## カスタム操作権限と独自設定
 
