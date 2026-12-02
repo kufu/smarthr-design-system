@@ -286,7 +286,7 @@ relatedComponents:
 - **置き場所**: `design-patterns/<slug>/checklist.yaml`（`index.mdx`と同じディレクトリ）
 - **反映先**: マージ後にCIが`plugins/smarthr-design-system/skills/design-pattern-guidelines/checklists/<slug>.md`を生成し、`design-pattern-guidelines`スキルがパターンのmdxと併せて読みます。コンポーネントのLayer 1・Layer 2に当たる情報はありません
 - **CIでのチェック**: `validate`の対象です。`checklist-sync`の対象外のため、パターンの`index.mdx`を変更したときは自主的に`update-checklist` SKILLを実行してください
-- **本文にない基準の候補**: `checklist.yaml`は本文だけを出典にするため、実装例のコードにしか書かれていない構成や配置（例：2カラムで、副情報を左カラム、主情報を右カラムに置く）は入りません。コンポーネントのLayer 1・Layer 2のような受け皿もないため、SKILLはこうした内容を「本文にない基準の候補」として報告します。使っているコンポーネントのページや、本文がリンクしているパターンのページにすでに書かれている内容は、候補から外したものとして別に報告します。実装例が既存の基準と食い違っている場合は、「実装例の修正候補」として報告します。報告はPRの説明欄に転記し、基準として採用するかをレビューで判断してください。採用する場合は`index.mdx`の本文に書き足し、`update-checklist` SKILLで`checklist.yaml`に反映します
+- **本文にない基準の候補**: `checklist.yaml`は本文だけを出典にするため、実装例のコードにしか書かれていない構成や配置（例：2カラムで、副情報を左カラム、主情報を右カラムに置く）は入りません。コンポーネントのLayer 1・Layer 2のような受け皿もないため、SKILLはこうした内容を「本文にない基準の候補」として報告します。使っているコンポーネントのページや、本文がリンクしているパターンのページにすでに書かれている内容は、候補から外します。実装例が既存の基準と食い違っている場合は、「実装例の修正候補」として報告します。報告はPRの説明欄に転記し、基準として採用するかをレビューで判断してください。採用する場合は`index.mdx`の本文に書き足し、`update-checklist` SKILLで`checklist.yaml`に反映します
 - **サイトでの表示**: コンポーネントページと同様に、`index.mdx`の末尾に`## 使い方チェックリスト`節を置き、`<Checklist name="PageLayout" title="ページレイアウト" />`のように書くとページに表示されます（`name`はディレクトリ名のPascalCase、`title`はページのタイトル）
 
 ### 関連ファイル（参考）

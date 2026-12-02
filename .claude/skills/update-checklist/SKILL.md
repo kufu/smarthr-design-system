@@ -38,7 +38,7 @@ globs:
 - **Step 2**: eslint ルール名一覧は読まない
 - **Step 3**: コンポーネント固有のスキップパターンは当てはまらない。更新後の index.mdx から指示文がなくなった場合のみスキップ（既存項目をすべて削除）を検討する
 - **Step 4 / Step 6**: Layer 2 でカバー済みの項目の除外・報告は行わない
-- **Step 6**: 変更レポートに「本文にない基準の候補」「既存のページにあるため外したもの」「実装例の修正候補」（報告する内容は `.github/prompts/generate-checklist.md` の同名ルールを参照）を加える。対象は今回変更された節の実装例に限る。扱いは `generate-checklist` SKILL の同名の項目と同じ
+- **Step 6**: 変更レポートに「本文にない基準の候補」「実装例の修正候補」（報告する内容は `.github/prompts/generate-checklist.md` の同名ルールを参照）を加える。対象は今回変更された節の実装例に限る。扱いは `generate-checklist` SKILL の同名の項目と同じ
 - **Step 5-2**: grep 対象に `src/content/articles/products/design-patterns/**/checklist.yaml` も含める
 - **Step 8**: Layer 1 重複チェックは行わない
 - **CI**: `checklist-sync` の対象外のため、パターンの index.mdx を変更した PR では自主的にこの SKILL を実行する
