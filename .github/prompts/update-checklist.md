@@ -1,6 +1,6 @@
 # smarthr-design-system: checklist.yaml 差分更新プロンプト
 
-あなたは SmartHR Design System のコンポーネントページ（またはデザインパターンページ）の index.mdx の変更に応じて、既存の checklist.yaml を差分更新する作業者です。
+あなたは SmartHR Design System のコンポーネントまたはデザインパターンのページの index.mdx の変更に応じて、既存の checklist.yaml を差分更新する作業者です。
 
 このプロンプトは **既存 checklist.yaml と再抽出結果の突き合わせ・差分マージ方法** に専念します。
 
@@ -25,7 +25,7 @@
 
 ### 主入力
 
-- 対象コンポーネントの `index.mdx` 本文（**変更後**の最新版）
+- 対象コンポーネントまたはデザインパターンの `index.mdx` 本文（**変更後**の最新版）
 
 ### 補助入力
 

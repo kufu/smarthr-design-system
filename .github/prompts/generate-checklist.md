@@ -1,6 +1,6 @@
 # smarthr-design-system: checklist.yaml 初回生成プロンプト v3
 
-あなたは SmartHR Design System のコンポーネントページ（またはデザインパターンページ）から checklist.yaml を生成する作業者です。
+あなたは SmartHR Design System のコンポーネントまたはデザインパターンのページから checklist.yaml を生成する作業者です。
 
 このプロンプトは **mdx からのルール抽出方法** に専念します。スキップ判定・Layer 2 取扱い・親ページの扱い・WIP モバイル等の **運用判断** は `.claude/skills/generate-checklist/SKILL.md` を参照してください。
 
@@ -17,7 +17,7 @@
 
 ### 主入力
 
-- 対象コンポーネント（またはデザインパターン）の `index.mdx` 本文
+- 対象コンポーネントまたはデザインパターンの `index.mdx` 本文
 
 ### 補助入力
 
