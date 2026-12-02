@@ -44,12 +44,12 @@ export default function CodeBlock({
   background = 'WHITE',
   canvas,
   hideCode,
-  ...componentProps // 残りのpropsはLivePreviewするコンポーネントに渡す
+  ...rest // 残りのpropsはLivePreviewするコンポーネントに渡す
 }: Props) {
   // Storybookとのコード共通化のため、childrenで渡ってくるコードには`render()`が含まれていない。LivePreviewでコンポーネントのレンダリングが必要な場合には、末尾に追加する。
 
-  const renderingPropsText = Object.keys(componentProps)
-    .map((key) => `${key}="${componentProps[key as keyof typeof componentProps]}"`)
+  const renderingPropsText = Object.entries(rest)
+    .map(([key, value]) => `${key}="${value}"`)
     .join(' ');
 
   const rawCode = code || '';
