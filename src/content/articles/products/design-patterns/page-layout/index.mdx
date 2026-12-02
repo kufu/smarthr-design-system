@@ -145,15 +145,27 @@ TabBarやSideNavを使った例は、[視覚的グルーピング](/products/des
 
 ナビゲーションを表示する場合のレイアウトは、[サイドナビゲーションとコンテンツの2カラム](#h3-12)や、[コレクションとシングルの2カラム](#h3-13)、また、[視覚的グルーピング](/products/design-patterns/visual-grouping/#h3-7)を参照してください。
 
+ナビゲーションとその内容を2カラムで並べる場合は、支配する側（サイドナビゲーションやコレクション）を左カラムに、支配される側（選ばれたコンテンツやシングル）を右カラムに置きます。左カラムで選んだ項目によって右カラムの内容が決まるため、左から右へ視線を動かす順序と、ユーザーが操作する順序が揃います。
+
+[視覚誘導](/products/design-patterns/visual-guidance/)では重要な情報を左側に配置するとしていますが、ここで左カラムに置く理由は情報の重要度ではなく、どちらがどちらの内容を決めるかという支配関係です。そのため、右カラムの情報のほうが重要な場合でも、支配関係に合わせて配置します。
+
 #### 見出し領域
 
 見出し領域には画面タイトル（[PageHeading](/products/components/heading/page-heading/)）とリード文、それに関連する情報や操作を表示します。
 
 基本的な考え方「[リード文を適切に設定する](#h3-0)」も参照してください。
 
+オブジェクトの詳細を表示するシングルのページでは、見出し領域の先頭に[UpwardLink](/products/components/text-link/upward-link/)を置き、「一覧に戻る」のように一覧のページへ戻れるようにします。
+
+処理中であることなど、ページ全体の状態を伝える[InformationPanel](/products/components/information-panel/)は、リード文の下に置きます。
+
+見出しのサイズは、ページ内の見出しの階層に合わせて選びます。[FormControl](/products/components/form-control/)や[Fieldset](/products/components/fieldset/)の見出しは、基本的に[Heading](/products/components/heading/)の`blockTitle`以下の階層にします。セクションの上に見出しの段が足りないときは、PageHeadingのサイズを`XXL`にして、見出しの段を確保します。例えば、[コレクションとシングルの2カラム](#h3-13)では、PageHeadingを`XXL`、シングル領域の見出しを`XL`にしています。
+
 #### コンテンツ領域
 
 コンテンツ領域には、ページの内容となる伝えたい情報や操作を表示します。主に[セクション](/products/design-patterns/visual-grouping/#h3-5)を表示します。
+
+セクションに対する操作（項目の追加や編集など）は、セクションタイトルと同じ行の右端に置きます。
 
 ## レイアウト
 
@@ -889,6 +901,8 @@ Panelのある見出し領域でコンテンツ領域との境界を明確に示
 
 オブジェクトの見出し領域とコレクション領域、シングル領域で構成されます。コレクション領域には[SideNav](/products/components/side-nav/)を使います。シングル領域はシングルのレイアウトを取ります。
 
+コレクション領域が左カラム、シングル領域が右カラムになるのは、コレクション領域で選んだ項目がシングル領域の内容を決めるという支配関係によるものです（[ナビゲーション](#h4-4)）。見出しもこの支配関係に合わせ、シングル領域の見出しには、コレクション領域で選んでいる項目の名前を表示します。
+
 ![イメージ画像：ヘッダーと見出し領域が垂直方向に積み重なっている。その下に、左側にコレクション、右側にシングルが並んでいる。](./images/single-with-collection.png)
 
 実装例：
@@ -946,7 +960,7 @@ Panelのある見出し領域でコンテンツ領域との境界を明確に示
             </Groupbox>
             <Section className="shr-p-1.5">
               <Stack gap={2}>
-                <Heading size="XL">見出し</Heading>
+                <Heading size="XL">項目1</Heading>
                 <Section>
                   <Stack>
                     <Cluster grow="start" gap={1} align="center">
