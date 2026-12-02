@@ -57,6 +57,8 @@
 
 `.github/prompts/generate-checklist.md` のステップ 1〜6 に従って、変更後の `index.mdx` 全体からルール候補を抽出する。抽出対象・除外パターン・見出し処理・sub_items 判別・severity 推測・Do/Don't 変換は **すべて generate-checklist.md と同じロジック** を用いる。重複定義は本プロンプトには持たない。
 
+デザインパターンページの場合、generate-checklist.md の「本文にない基準の候補」は、今回変更された節の実装例に限って報告する（変更のない節の候補は、過去のレビューで判断済みとみなす）。
+
 ### ステップ 2: Layer 2 対応候補を判定する
 
 eslint-plugin-smarthr のルール名一覧を参照し、各ルール候補に対応する ESLint ルール名がある場合は **出力から除外する**（Layer 2 で自動取り込みされるため、checklist.yaml には含めない）。除外した項目はコミットメッセージに「Layer 2 でカバー済み」として列挙する。
