@@ -190,7 +190,8 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
 ![ページの一部を使ったモード](./images/modal-ui_partialpage.png)
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ width: '100%' }}>
+<div className="shr-overflow-auto shr-bg-background" style={{ width: '100%', height: '640px' }} tabIndex={0}>
+  {/* FloatArea が画面下部に固定される挙動を見せるため、高さを決めてスクロールさせている */}
   <div className="shr-relative shr-z-1">
     <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
   </div>
@@ -198,53 +199,66 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
     <Cluster grow="end" gap={2}>
       <div className="shr-grow shr-basis-[15em]">
         <SideMenu>
-          <SideMenuGroup heading="個人設定">
-            <SideMenuItem href="#" prefix={<FaGearIcon />}>アカウント</SideMenuItem>
-            <SideMenuItem href="#" prefix={<FaLockIcon />}>2段階認証の設定</SideMenuItem>
-          </SideMenuGroup>
-          <SideMenuGroup heading="共通設定">
-            <SideMenuItem href="#" prefix={<FaBuildingIcon />} current>
-              会社情報
+          <SideMenuGroup heading="グループ1">
+            <SideMenuItem href="#" current>
+              項目1
             </SideMenuItem>
-            <SideMenuItem href="#" prefix={<FaAsteriskIcon />}>全般設定</SideMenuItem>
-            <SideMenuItem href="#" prefix={<FaBookIcon />}>手続き関連設定</SideMenuItem>
-            <SideMenuItem href="#" prefix={<FaBullhornIcon />}>お知らせ掲示板</SideMenuItem>
+            <SideMenuItem href="#">項目2</SideMenuItem>
+            <SideMenuItem href="#">項目3</SideMenuItem>
+          </SideMenuGroup>
+          <SideMenuGroup heading="グループ2">
+            <SideMenuItem href="#">項目4</SideMenuItem>
+            <SideMenuItem href="#">項目5</SideMenuItem>
+            <SideMenuItem href="#">項目6</SideMenuItem>
           </SideMenuGroup>
         </SideMenu>
       </div>
       <Stack gap={2}>
         <Stack>
           {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
-          <PageHeading autoPageTitle={false}>会社情報</PageHeading>
-          <p>会社の基本情報や連絡先を管理できます。</p>
+          <PageHeading autoPageTitle={false}>ページタイトル</PageHeading>
+          <p>ページの説明。</p>
         </Stack>
         {/* 現在モードのなかにいることと、モードから抜ける方法を伝える */}
-        <InformationPanel heading="基本情報を編集中">
+        <InformationPanel heading="セクション1を編集中">
           <p>内容を変更したら［保存］を押してください。</p>
         </InformationPanel>
         {/* モードの対象になる部分だけをフォームにし、ほかの部分は元のページのまま表示する */}
-        <Fieldset legend={{ text: '基本情報', styleType: 'sectionTitle' }} innerMargin={1}>
+        <Fieldset legend={{ text: 'セクション1', styleType: 'sectionTitle' }} innerMargin={1}>
           <Panel padding={1.5}>
             <Stack gap={1.5}>
-              <FormControl label="会社名" statusLabels={<RequiredLabel />}>
-                <Input name="company_name" defaultValue="株式会社SmartHR" />
+              <FormControl label="項目1" statusLabels={<RequiredLabel />}>
+                <Input name="item1" defaultValue="内容" />
               </FormControl>
-              <FormControl label="郵便番号" supplementaryMessage="ハイフンなしで入力してください。">
-                <Input name="postal_code" defaultValue="1000000" />
+              <FormControl label="項目2">
+                <Input name="item2" defaultValue="内容" />
               </FormControl>
-              <FormControl label="住所">
-                <Input name="address" defaultValue="東京都港区六本木1-2-3" width="100%" />
+              <FormControl label="項目3">
+                <Input name="item3" defaultValue="内容" />
+              </FormControl>
+              <FormControl label="項目4">
+                <Input name="item4" defaultValue="内容" />
+              </FormControl>
+              <FormControl label="項目5">
+                <Input name="item5" defaultValue="内容" />
+              </FormControl>
+              <FormControl label="項目6">
+                <Input name="item6" defaultValue="内容" />
               </FormControl>
             </Stack>
           </Panel>
         </Fieldset>
         <Section>
           <Stack>
-            <Heading>連絡先</Heading>
+            <Heading>セクション2</Heading>
             <Panel padding={1.5}>
               <DefinitionList>
-                <DefinitionListItem maxColumns={2} term="電話番号">03-0000-0000</DefinitionListItem>
-                <DefinitionListItem maxColumns={2} term="メールアドレス">info@example.com</DefinitionListItem>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
               </DefinitionList>
             </Panel>
           </Stack>
