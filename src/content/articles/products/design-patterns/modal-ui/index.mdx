@@ -219,12 +219,8 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
           <PageHeading autoPageTitle={false}>ページタイトル</PageHeading>
           <p>ページの説明。</p>
         </Stack>
-        {/* 現在モードのなかにいることと、モードから抜ける方法を伝える */}
-        <InformationPanel heading="セクション1を編集中">
-          <p>内容を変更したら［保存］を押してください。</p>
-        </InformationPanel>
-        {/* モードの対象になる部分だけをフォームにし、ほかの部分は元のページのまま表示する */}
-        <Fieldset legend={{ text: 'セクション1', styleType: 'sectionTitle' }} innerMargin={1}>
+        {/* モードの対象になるフォーム。ページのレイアウトはモードに入る前と同じまま */}
+        <Fieldset legend={{ text: 'セクション', styleType: 'sectionTitle' }} innerMargin={1}>
           <Panel padding={1.5}>
             <Stack gap={1.5}>
               <FormControl label="項目1" statusLabels={<RequiredLabel />}>
@@ -245,24 +241,21 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
               <FormControl label="項目6">
                 <Input name="item6" defaultValue="内容" />
               </FormControl>
+              <FormControl label="項目7">
+                <Input name="item7" defaultValue="内容" />
+              </FormControl>
+              <FormControl label="項目8">
+                <Input name="item8" defaultValue="内容" />
+              </FormControl>
+              <FormControl label="項目9">
+                <Input name="item9" defaultValue="内容" />
+              </FormControl>
+              <FormControl label="項目10">
+                <Input name="item10" defaultValue="内容" />
+              </FormControl>
             </Stack>
           </Panel>
         </Fieldset>
-        <Section>
-          <Stack>
-            <Heading>セクション2</Heading>
-            <Panel padding={1.5}>
-              <DefinitionList>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-              </DefinitionList>
-            </Panel>
-          </Stack>
-        </Section>
         <FloatArea
           secondaryButton={<Button>キャンセル</Button>}
           primaryButton={<Button variant="primary">保存</Button>}
