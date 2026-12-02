@@ -99,26 +99,29 @@ HTMLのアウトライン構造に対して順に見出しを設定すること�
         <Stack>
           <Heading>セクションタイトル</Heading>
           <Panel padding={1.5}>
-            <Stack gap={1.5}>
-              <Section>
+            {/* 見出しのレベルが下がるにつれ、Sectionを入れ子にしてアウトラインを表現する */}
+            <Section>
+              <Stack gap={1.5}>
                 <Stack gap={0.5}>
                   <Heading type="blockTitle">ブロックタイトル</Heading>
                   <p>段落テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
                 </Stack>
-              </Section>
-              <Section>
-                <Stack gap={0.5}>
-                  <Heading type="subBlockTitle">サブ・ブロックタイトル</Heading>
-                  <Text as="p" size="S">サイズ小の段落テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</Text>
-                </Stack>
-              </Section>
-              <Section>
-                <Stack gap={0.5}>
-                  <Heading type="subSubBlockTitle">サブ・サブ・ブロックタイトル</Heading>
-                  <Text as="p" size="S">サイズ小の段落テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</Text>
-                </Stack>
-              </Section>
-            </Stack>
+                <Section>
+                  <Stack gap={1.5}>
+                    <Stack gap={0.5}>
+                      <Heading type="subBlockTitle">サブ・ブロックタイトル</Heading>
+                      <Text as="p" size="S">サイズ小の段落テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</Text>
+                    </Stack>
+                    <Section>
+                      <Stack gap={0.5}>
+                        <Heading type="subSubBlockTitle">サブ・サブ・ブロックタイトル</Heading>
+                        <Text as="p" size="S">サイズ小の段落テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</Text>
+                      </Stack>
+                    </Section>
+                  </Stack>
+                </Section>
+              </Stack>
+            </Section>
           </Panel>
         </Stack>
       </Section>
