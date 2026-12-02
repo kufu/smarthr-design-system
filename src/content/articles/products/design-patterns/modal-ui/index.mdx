@@ -203,74 +203,55 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
             <SideMenuItem href="#" prefix={<FaLockIcon />}>2段階認証の設定</SideMenuItem>
           </SideMenuGroup>
           <SideMenuGroup heading="共通設定">
-            <SideMenuItem href="#" prefix={<FaBuildingIcon />}>会社情報</SideMenuItem>
+            <SideMenuItem href="#" prefix={<FaBuildingIcon />} current>
+              会社情報
+            </SideMenuItem>
             <SideMenuItem href="#" prefix={<FaAsteriskIcon />}>全般設定</SideMenuItem>
             <SideMenuItem href="#" prefix={<FaBookIcon />}>手続き関連設定</SideMenuItem>
             <SideMenuItem href="#" prefix={<FaBullhornIcon />}>お知らせ掲示板</SideMenuItem>
-            <SideMenuItem href="#" prefix={<FaDatabaseIcon />} current>
-              情報管理
-            </SideMenuItem>
           </SideMenuGroup>
         </SideMenu>
       </div>
       <Stack gap={2}>
         <Stack>
           {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
-          <PageHeading autoPageTitle={false}>情報管理</PageHeading>
-          <p>情報を登録・管理できます。</p>
+          <PageHeading autoPageTitle={false}>会社情報</PageHeading>
+          <p>会社の基本情報や連絡先を管理できます。</p>
         </Stack>
         {/* 現在モードのなかにいることと、モードから抜ける方法を伝える */}
-        <InformationPanel heading="情報を並べ替え中">
-          <p>情報の順序を変更できます。終わったら［完了］を押してください。</p>
+        <InformationPanel heading="基本情報を編集中">
+          <p>内容を変更したら［保存］を押してください。</p>
         </InformationPanel>
+        {/* モードの対象になる部分だけをフォームにし、ほかの部分は元のページのまま表示する */}
+        <Fieldset legend={{ text: '基本情報', styleType: 'sectionTitle' }} innerMargin={1}>
+          <Panel padding={1.5}>
+            <Stack gap={1.5}>
+              <FormControl label="会社名" statusLabels={<RequiredLabel />}>
+                <Input name="company_name" defaultValue="株式会社SmartHR" />
+              </FormControl>
+              <FormControl label="郵便番号" supplementaryMessage="ハイフンなしで入力してください。">
+                <Input name="postal_code" defaultValue="1000000" />
+              </FormControl>
+              <FormControl label="住所">
+                <Input name="address" defaultValue="東京都港区六本木1-2-3" width="100%" />
+              </FormControl>
+            </Stack>
+          </Panel>
+        </Fieldset>
         <Section>
           <Stack>
-            <Cluster justify="space-between" align="center">
-              <Heading>情報一覧</Heading>
-              {/* モードのなかで使えない操作は無効にする */}
-              <Cluster>
-                <Button prefix={<FaSortIcon />} disabled>
-                  並べ替え
-                </Button>
-                <Button suffix={<FaCaretDownIcon />} disabled>
-                  一括操作
-                </Button>
-                <Button prefix={<FaCirclePlusIcon />} disabled>
-                  情報を追加
-                </Button>
-              </Cluster>
-            </Cluster>
-            {/* モードの対象になる部分。元のページと同じレイアウトのまま並べ替えられるようにする */}
-            <Panel padding={1}>
-              <Stack>
-                <Cluster align="center">
-                  <FaGripVerticalIcon alt="ドラッグして並べ替え" />
-                  <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
-                  <span>大枠情報</span>
-                </Cluster>
-                <Stack className="shr-ps-2">
-                  <Panel padding={1} layer={0} className="shr-border-shorthand">
-                    <Cluster align="center">
-                      <FaGripVerticalIcon alt="ドラッグして並べ替え" />
-                      <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
-                      <span>詳細情報1</span>
-                    </Cluster>
-                  </Panel>
-                  <Panel padding={1} layer={0} className="shr-border-shorthand">
-                    <Cluster align="center">
-                      <FaGripVerticalIcon alt="ドラッグして並べ替え" />
-                      <Button size="S"><FaArrowUpIcon alt="上に移動" /></Button>
-                      <span>詳細情報2</span>
-                    </Cluster>
-                  </Panel>
-                </Stack>
-              </Stack>
+            <Heading>連絡先</Heading>
+            <Panel padding={1.5}>
+              <DefinitionList>
+                <DefinitionListItem maxColumns={2} term="電話番号">03-0000-0000</DefinitionListItem>
+                <DefinitionListItem maxColumns={2} term="メールアドレス">info@example.com</DefinitionListItem>
+              </DefinitionList>
             </Panel>
           </Stack>
         </Section>
         <FloatArea
           secondaryButton={<Button>キャンセル</Button>}
-          primaryButton={<Button variant="primary">完了</Button>}
+          primaryButton={<Button variant="primary">保存</Button>}
         />
       </Stack>
     </Cluster>
