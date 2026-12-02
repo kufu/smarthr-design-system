@@ -9,8 +9,6 @@ import { Text } from 'smarthr-ui'
 import DoAndDont from '@/components/article/DoAndDont.astro'
 
 import imageUrlUpwardDont from './images/modal-ui_upward-navigation.png'
-import imageUrlAccessibilityDo from './images/modal-ui_actiondialog_accessibility_error.png'
-import imageUrlAccessibilityDont from './images/modal-ui_actiondialog_accessibility_disabled.png'
 
 モード、モーダル、モードレスの概念と、SmartHRプロダクトにおけるモーダルなUIのパターンを定義しています。
 
@@ -62,6 +60,44 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
 
 ![ActionDialogの例](./images/modal-ui_actiondialog.png)
 
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="download-dialog">
+    <Button prefix={<FaCloudArrowDownIcon />}>ダウンロード</Button>
+  </RemoteDialogTrigger>
+  {/* 1. 現在のモードのタイトル：heading ／ 4. モードの操作ボタン：actionButton と［キャンセル］（closeButton の既定値） */}
+  <FormDialog
+    id="download-dialog"
+    heading="情報のダウンロード"
+    actionButton="ダウンロード"
+    onSubmit={(_, { close }) => {
+      close()
+    }}
+  >
+    <Stack gap={1.5}>
+      {/* 2. 説明 */}
+      <p>範囲と項目を指定し、必要な情報をダウンロードできます。</p>
+      {/* 3. 入力要素 */}
+      <Fieldset legend="ダウンロード対象範囲">
+        <Cluster gap={1.5}>
+          <RadioButton name="download_target" value="all" defaultChecked>すべて</RadioButton>
+          <RadioButton name="download_target" value="selected">選択したオブジェクトのみ</RadioButton>
+        </Cluster>
+      </Fieldset>
+      <FormControl label="ダウンロードフォーマット">
+        <Select
+          name="download_format"
+          options={[
+            { value: 'standard', label: '標準フォーマット' },
+            { value: 'custom', label: 'カスタムフォーマット' },
+          ]}
+        />
+      </FormControl>
+    </Stack>
+  </FormDialog>
+</>
+```
+
 - モーダルダイアログの表示中、ダイアログの裏側の領域はスクリム（幕）で隠されています。ダイアログを閉じるか、このモードの目的であるタスクを完了するまで、ダイアログ外の操作はできません。
 - モバイルでモーダルダイアログを提供する場合、拡大したダイアログが使用可能です。（例：[拡大したActionDialog](/products/components/dialog/action-dialog/#h3-5)）
 
@@ -75,7 +111,76 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
 - ダイアログのファーストビュー以外にも重要な情報が存在し、気づきづらい場合
 - ダイアログにするとスクロール（特に横スクロール）が多く発生する場合
 
-![ページ全体を使ったモード](./images/modal-ui_fullpage.png)
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-bg-background" style={{ width: '100%' }}>
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      appName="情報管理"
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      navigations={[
+        { children: 'ホーム', href: '#' },
+        { children: 'バックグラウンド処理', href: '#' },
+        { children: '設定', childNavigations: [{ children: 'マスター設定', href: '#' }] },
+      ]}
+    />
+  </div>
+  <Container>
+    <form onSubmit={(e) => e.preventDefault()}>
+      <Stack gap={2}>
+        <Stack>
+          {/* 1. 現在のモードのタイトル */}
+          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+          <PageHeading autoPageTitle={false}>情報のダウンロード</PageHeading>
+          {/* 2. 説明 */}
+          <p>範囲と項目を指定し、必要な情報をダウンロードできます。</p>
+        </Stack>
+        {/* 3. 入力要素 */}
+        <Fieldset legend={{ text: '対象の選択', styleType: 'sectionTitle' }} innerMargin={1}>
+          <Panel padding={1.5}>
+            <Stack gap={1.5}>
+              <Fieldset legend="ダウンロード対象範囲">
+                <Cluster gap={1.5}>
+                  <RadioButton name="download_target" value="all" defaultChecked>すべて</RadioButton>
+                  <RadioButton name="download_target" value="selected">選択したオブジェクトのみ</RadioButton>
+                </Cluster>
+              </Fieldset>
+              <FormControl label="ダウンロードフォーマット">
+                <Select
+                  name="download_format"
+                  options={[
+                    { value: 'standard', label: '標準フォーマット' },
+                    { value: 'custom', label: 'カスタムフォーマット' },
+                  ]}
+                />
+              </FormControl>
+            </Stack>
+          </Panel>
+        </Fieldset>
+        <Fieldset legend={{ text: 'ファイルの設定', styleType: 'sectionTitle' }} innerMargin={1}>
+          <Panel padding={1.5}>
+            <Fieldset legend="ファイル形式">
+              <Cluster gap={1.5}>
+                <RadioButton name="file_type" value="csv" defaultChecked>CSV</RadioButton>
+                <RadioButton name="file_type" value="excel">Microsoft Excel</RadioButton>
+              </Cluster>
+            </Fieldset>
+          </Panel>
+        </Fieldset>
+        {/* 4. モードの操作ボタン */}
+        <FloatArea
+          secondaryButton={<Button>キャンセル</Button>}
+          primaryButton={
+            <Button type="submit" variant="primary">
+              ダウンロード
+            </Button>
+          }
+        />
+      </Stack>
+    </form>
+  </Container>
+</div>
+```
 
 ### ページの一部を使ったモード
 
@@ -91,7 +196,55 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
 
 詳しくは[ウィザード](/products/design-patterns/wizard/)を参照してください。
 
-![ステップを複数に分けたモード](./images/modal-ui_wizard.png)
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="download-step-dialog">
+    <Button prefix={<FaCloudArrowDownIcon />}>ダウンロード</Button>
+  </RemoteDialogTrigger>
+  <StepFormDialog
+    id="download-step-dialog"
+    heading="情報のダウンロード"
+    stepLength={3}
+    firstStep={{ id: 'target', stepNumber: 1 }}
+    submitButton={(currentStep) => (currentStep.stepNumber === 3 ? 'ダウンロード' : '次へ')}
+    onSubmit={(_, { goto, close, currentStep }) => {
+      if (currentStep.stepNumber === 1) {
+        goto({ id: 'file_type', stepNumber: 2 })
+      } else if (currentStep.stepNumber === 2) {
+        goto({ id: 'confirm', stepNumber: 3 })
+      } else {
+        close()
+      }
+    }}
+  >
+    <StepFormDialogItem id="target" stepNumber={1}>
+      <Stack gap={1.5}>
+        <p>ダウンロードする範囲を選択し、［次へ］を押してください。</p>
+        <Fieldset legend="ダウンロード対象範囲">
+          <Cluster gap={1.5}>
+            <RadioButton name="download_target" value="all" defaultChecked>すべて</RadioButton>
+            <RadioButton name="download_target" value="selected">選択したオブジェクトのみ</RadioButton>
+          </Cluster>
+        </Fieldset>
+      </Stack>
+    </StepFormDialogItem>
+    <StepFormDialogItem id="file_type" stepNumber={2}>
+      <Stack gap={1.5}>
+        <p>ファイル形式を選択し、［次へ］を押してください。</p>
+        <Fieldset legend="ファイル形式">
+          <Cluster gap={1.5}>
+            <RadioButton name="file_type" value="csv" defaultChecked>CSV</RadioButton>
+            <RadioButton name="file_type" value="excel">Microsoft Excel</RadioButton>
+          </Cluster>
+        </Fieldset>
+      </Stack>
+    </StepFormDialogItem>
+    <StepFormDialogItem id="confirm" stepNumber={3}>
+      <p>内容を確認し、［ダウンロード］を押してください。</p>
+    </StepFormDialogItem>
+  </StepFormDialog>
+</>
+```
 
 
 ## 構成
@@ -108,6 +261,8 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
 ![ActionDialogの構成](./images/modal-ui_actiondialog_structure.png)
 
 ![ページ全体を使ったモードの構成](./images/modal-ui_fullpage_structure.png)
+
+各要素の実装は、[モーダルダイアログ](#h3-2)と[ページ全体を使ったモード](#h3-3)の実装例を参照してください。コード内のコメントに、上の1〜4の番号をつけています。
 
 ### 1. 現在のモードのタイトル
 
@@ -148,7 +303,78 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
 また、タスクを中断して元のページに戻る操作は［キャンセル］ボタンが担います。そのため、基本的に[UpwardLink](/products/components/text-link/upward-link/)は配置しません。
 
 <DoAndDont type="dont">
-  <Image slot="img" src={imageUrlUpwardDont} alt="Dont" />
+  <div slot="img">
+    <Image src={imageUrlUpwardDont} alt="Dont" />
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-bg-background" style={{ width: '100%' }}>
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      appName="情報管理"
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      navigations={[
+        { children: 'ホーム', href: '#' },
+        { children: 'バックグラウンド処理', href: '#' },
+        { children: '設定', childNavigations: [{ children: 'マスター設定', href: '#' }] },
+      ]}
+    />
+  </div>
+  <Container>
+    <form onSubmit={(e) => e.preventDefault()}>
+      <Stack gap={2}>
+        <Stack>
+          {/* 上に戻るリンクと［キャンセル］ボタンの役割が重なっている */}
+          <UpwardLink href="#">ホームに戻る</UpwardLink>
+          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+          <PageHeading autoPageTitle={false}>情報のダウンロード</PageHeading>
+          <p>範囲と項目を指定し、必要な情報をダウンロードできます。</p>
+        </Stack>
+        <Fieldset legend={{ text: '対象の選択', styleType: 'sectionTitle' }} innerMargin={1}>
+          <Panel padding={1.5}>
+            <Stack gap={1.5}>
+              <Fieldset legend="ダウンロード対象範囲">
+                <Cluster gap={1.5}>
+                  <RadioButton name="download_target" value="all" defaultChecked>すべて</RadioButton>
+                  <RadioButton name="download_target" value="selected">選択したオブジェクトのみ</RadioButton>
+                </Cluster>
+              </Fieldset>
+              <FormControl label="ダウンロードフォーマット">
+                <Select
+                  name="download_format"
+                  options={[
+                    { value: 'standard', label: '標準フォーマット' },
+                    { value: 'custom', label: 'カスタムフォーマット' },
+                  ]}
+                />
+              </FormControl>
+            </Stack>
+          </Panel>
+        </Fieldset>
+        <Fieldset legend={{ text: 'ファイルの設定', styleType: 'sectionTitle' }} innerMargin={1}>
+          <Panel padding={1.5}>
+            <Fieldset legend="ファイル形式">
+              <Cluster gap={1.5}>
+                <RadioButton name="file_type" value="csv" defaultChecked>CSV</RadioButton>
+                <RadioButton name="file_type" value="excel">Microsoft Excel</RadioButton>
+              </Cluster>
+            </Fieldset>
+          </Panel>
+        </Fieldset>
+        <FloatArea
+          secondaryButton={<Button>キャンセル</Button>}
+          primaryButton={
+            <Button type="submit" variant="primary">
+              ダウンロード
+            </Button>
+          }
+        />
+      </Stack>
+    </form>
+  </Container>
+</div>
+```
+  </div>
   <Text slot="label">「上に戻るリンク」と［キャンセル］ボタンが両方配置されている。</Text>
 </DoAndDont>
 
@@ -163,12 +389,68 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
 
 
 <DoAndDont type="do">
-  <Image slot="img" src={imageUrlAccessibilityDo} alt="必須項目が空欄のまま完了ボタンを押すとエラーが返り、どの項目にどんな問題があるかが示される。" />
+  <div slot="img">
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="add-employee-error-dialog">
+    <Button prefix={<FaCirclePlusIcon />}>従業員を追加</Button>
+  </RemoteDialogTrigger>
+  {/* 必須項目が空欄のまま［追加］を押したあとの状態 */}
+  <FormDialog
+    id="add-employee-error-dialog"
+    heading="従業員の追加"
+    actionButton="追加"
+    responseStatus={{ status: 'error', text: '入力内容に不備があります。' }}
+    onSubmit={(_, { close }) => {
+      close()
+    }}
+  >
+    <Fieldset legend="名前">
+      <Cluster gap={1}>
+        <FormControl label="姓" statusLabels={<RequiredLabel />} errorMessages="姓を入力してください。">
+          <Input name="last_name" />
+        </FormControl>
+        <FormControl label="名" statusLabels={<RequiredLabel />} errorMessages="名を入力してください。">
+          <Input name="first_name" />
+        </FormControl>
+      </Cluster>
+    </Fieldset>
+  </FormDialog>
+</>
+```
+  </div>
   <Text slot="label">必須項目が空欄のまま完了ボタンを押すとエラーが返り、どの項目にどんな問題があるかが示される。</Text>
 </DoAndDont>
 
 <DoAndDont type="dont">
-  <Image slot="img" src={imageUrlAccessibilityDont} alt="必須条件を満たさない限り完了ボタンが無効化され押せない。" />
+  <div slot="img">
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="add-employee-disabled-dialog">
+    <Button prefix={<FaCirclePlusIcon />}>従業員を追加</Button>
+  </RemoteDialogTrigger>
+  <FormDialog
+    id="add-employee-disabled-dialog"
+    heading="従業員の追加"
+    actionButton={{ text: '追加', disabled: true }}
+    onSubmit={(_, { close }) => {
+      close()
+    }}
+  >
+    <Fieldset legend="名前">
+      <Cluster gap={1}>
+        <FormControl label="姓" statusLabels={<RequiredLabel />}>
+          <Input name="last_name" />
+        </FormControl>
+        <FormControl label="名" statusLabels={<RequiredLabel />}>
+          <Input name="first_name" />
+        </FormControl>
+      </Cluster>
+    </Fieldset>
+  </FormDialog>
+</>
+```
+  </div>
   <Text slot="label">必須条件を満たさない限り完了ボタンが無効化され押せない。</Text>
 </DoAndDont>
 
