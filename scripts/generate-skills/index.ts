@@ -3,7 +3,15 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { parseMetadata, loadPublicExports, type ComponentGroup } from './lib/parse-metadata.js';
+import {
+  parseMetadata,
+  loadPublicExports,
+  loadPublicExportAliases,
+  addAliasGroups,
+  assertSmarthrUiVersionMatchesRoot,
+} from './lib/parse-metadata.js';
+import { collectPropsTablePages, regroupByPropsTable } from './lib/props-table-groups.js';
+import { autoSplitGroups } from './lib/auto-split-groups.js';
 import { fetchEslintRules, buildComponentRuleMap, type EslintRuleWithContent } from './lib/fetch-eslint-rules.js';
 import { parseChecklist } from './lib/parse-checklist.js';
 import { parseIndexMdx, type IndexMdxInfo } from './lib/parse-index-mdx.js';
@@ -11,6 +19,7 @@ import { collectRelatedComponents } from './lib/related-components.js';
 import { buildDirMapping, loadManualMappings, toDocFileName } from './lib/name-mapping.js';
 import { renderSkill } from './lib/render-skill.js';
 import { renderRouterSkill, type RouterEntry } from './lib/render-router-skill.js';
+import { articlePathToUrl, collectPatternDocUrls, renderDocUrls, type DocUrlEntry } from './lib/render-doc-urls.js';
 import { validateCoverage, printCoverageReport, loadCoverageBaseline, applyCoverageBaseline } from './lib/validate-coverage.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -20,68 +29,30 @@ const SMARTHR_UI_VERSION: string = JSON.parse(
   fs.readFileSync(createRequire(import.meta.url).resolve('smarthr-ui/package.json'), 'utf-8'),
 ).version;
 
-const DESIGN_SYSTEM_DIR = process.env.DESIGN_SYSTEM_DIR ?? path.join(REPO_ROOT, 'src/content/articles/products/components');
+const ARTICLES_DIR = path.join(REPO_ROOT, 'src/content/articles');
+const DESIGN_SYSTEM_DIR = process.env.DESIGN_SYSTEM_DIR ?? path.join(ARTICLES_DIR, 'products/components');
 const OUTPUT_DIR = process.env.OUTPUT_DIR ?? path.join(REPO_ROOT, 'plugins/smarthr-design-system/skills');
+// パターンのガイドは記事へのシンボリックリンクで、生成物ではないので、OUTPUT_DIR ではなくリポジトリ側から読む
+const PATTERNS_DIR = path.join(REPO_ROOT, 'plugins/smarthr-design-system/skills/design-pattern-guidelines/patterns');
 const MANUAL_MAPPING_PATH = path.join(__dirname, 'mapping/component-dir-map.json');
 const COVERAGE_BASELINE_PATH = path.join(__dirname, 'coverage-baseline.json');
 const ESLINT_SNAPSHOT_PATH = path.join(__dirname, 'eslint-rules-snapshot.json');
 const ESLINT_RULE_NAMES_PATH = path.join(REPO_ROOT, '.github/data/eslint-rule-names.txt');
 
-/**
- * smarthr-ui の親ディレクトリ単位グループから、design-system 側の `relatedComponents` 宣言に
- * 含まれる displayName を個別グループとして分離する。残った displayName は元の親グループ名
- * で保持する。
- *
- * 例: smarthr-ui `Dialog/RemoteDialogTrigger/` 配下に `ActionDialog/FormDialog/MessageDialog/
- * StepFormDialog/RemoteDialogTrigger` がまとめられている場合、design-system `dialog/index.mdx`
- * の `relatedComponents` 宣言を起点に各 displayName を独立グループへ分離する。
- */
-function autoSplitGroups(groups: Map<string, ComponentGroup>, relatedNames: Set<string>): Map<string, ComponentGroup> {
-  const result = new Map<string, ComponentGroup>();
-  for (const [dirName, group] of groups) {
-    const splitTargets = group.components.filter((c) => relatedNames.has(c.displayName));
-    // 分離トリガは「relatedComponents 宣言が 2 件以上 group 内に存在する」ときに発動する。
-    // これにより、smarthr-ui の親ディレクトリに複数の displayName が同居しているグループ
-    // (例: `Dialog/RemoteDialogTrigger/` 配下に 5 つの Dialog) のみが分離対象となる。
-    // 1 件以下の場合は元グループをそのまま保持し、`ControlledStepFormDialog` グループの
-    // `StepFormDialogItem` のような同居 named export を取りこぼさない。
-    if (splitTargets.length < 2) {
-      result.set(dirName, group);
-      continue;
-    }
-    for (const target of splitTargets) {
-      result.set(target.displayName, {
-        dirName: target.displayName,
-        displayNames: [target.displayName],
-        components: [target],
-      });
-    }
-    // 親グループ自体は、group 名と同名の displayName のみを含める。
-    // group 名と一致しない displayName(例: smarthr-ui の Table 配下にある WakuWakuButton や
-    // TableScrollContext 等の内部部品で `relatedComponents` 宣言もないもの) は SKILL 生成対象外とする。
-    const primary = group.components.filter((c) => c.displayName === dirName);
-    if (primary.length > 0) {
-      result.set(dirName, {
-        dirName,
-        displayNames: primary.map((c) => c.displayName),
-        components: primary,
-      });
-    }
-  }
-  return result;
-}
-
 async function main() {
   console.log('📂 metadata.json を読み込み中…');
+  assertSmarthrUiVersionMatchesRoot(REPO_ROOT);
   const publicExports = loadPublicExports();
   console.log(`   ${publicExports.size} 個の public named exports を取得`);
-  const rawGroups = parseMetadata(publicExports);
+  const rawGroups = addAliasGroups(parseMetadata(publicExports), loadPublicExportAliases(), DESIGN_SYSTEM_DIR);
 
   console.log('🧬 relatedComponents 宣言を集約中…');
   const relatedSkills = collectRelatedComponents(DESIGN_SYSTEM_DIR);
   console.log(`   ${relatedSkills.size} 件の relatedComponents 宣言を検出`);
 
-  const groups = autoSplitGroups(rawGroups, new Set(relatedSkills.keys()));
+  const relatedNames = new Set(relatedSkills.keys());
+  const pageGroups = regroupByPropsTable(rawGroups, collectPropsTablePages(DESIGN_SYSTEM_DIR), relatedNames);
+  const groups = autoSplitGroups(pageGroups, relatedNames, DESIGN_SYSTEM_DIR);
   console.log(`   ${groups.size} コンポーネントグループを検出`);
 
   console.log('🌐 eslint-plugin-smarthr ルール README を読み込み中…（コミット済みスナップショット優先）');
@@ -129,6 +100,7 @@ async function main() {
   }
 
   const routerEntries: RouterEntry[] = [];
+  const docUrls: DocUrlEntry[] = [];
   let generated = 0;
   let withLayer3 = 0;
 
@@ -173,6 +145,12 @@ async function main() {
     generated++;
 
     routerEntries.push({ group, indexInfo, designSystemDir: designSystemDirName });
+
+    // 専用のページが無いもの（Th など）は relatedComponents を宣言した親のページを指す
+    const pageDir = designSystemDirName ?? relatedSkills.get(dirName)?.parentDir;
+    if (pageDir) {
+      docUrls.push({ guide: `components/${docFileName}`, url: articlePathToUrl(`products/components/${pageDir}`) });
+    }
   }
 
   console.log(`✅ ${generated} 個のコンポーネントドキュメントを生成（うち Layer 3 あり: ${withLayer3}）`);
@@ -181,6 +159,15 @@ async function main() {
   const routerPath = path.join(COMPONENT_GUIDELINES_DIR, 'component-selector.md');
   fs.writeFileSync(routerPath, renderRouterSkill(routerEntries, SMARTHR_UI_VERSION), 'utf-8');
   console.log(`   → ${path.relative(REPO_ROOT, routerPath)}`);
+
+  console.log('🔗 design-review の公式ドキュメント URL 対応表を生成中…');
+  const patternDocUrls = collectPatternDocUrls(PATTERNS_DIR, ARTICLES_DIR);
+  const docUrlsPath = path.join(OUTPUT_DIR, 'design-review/references/doc-urls.md');
+  fs.mkdirSync(path.dirname(docUrlsPath), { recursive: true });
+  fs.writeFileSync(docUrlsPath, renderDocUrls([...docUrls, ...patternDocUrls]), 'utf-8');
+  console.log(
+    `   ${docUrls.length} コンポーネント・${patternDocUrls.length} パターン → ${path.relative(REPO_ROOT, docUrlsPath)}`,
+  );
 
   console.log('🎉 完了');
 }

@@ -49,7 +49,7 @@ globs:
 
 スキップになりやすいパターン:
 
-- **Every Layout 外部委譲**: Stack / Cluster / Center / Sidebar / Reel 等。機能説明のみで指示文がない
+- **Every Layout 外部委譲**: Stack / Cluster / Center / Reel 等。機能説明のみで指示文がない
 - **索引のみの親ページ**: Combobox 親、Dropdown 親。子コンポーネントへのリンク集のみ
 - **機能説明のみ**: SectioningContent 等。「〜できます」の記述はあるが Do/Don't がない
 - **自動挙動・props 規約のみ**: AppHeader 等。「props を渡すと自動で〜になる」「props に入れる内容のフォーマット規約」のみ
@@ -144,12 +144,13 @@ Layer 3 に入れようとしている項目が Layer 1（mdx 冒頭の説明文
 - リンク先（外部 URL や別 mdx）を辿って情報を取り込む
 - フィールド順を変える（`severity → text → source_section → sub_items → note` を維持）
 - Layer 2 でカバーされる項目を `note` 付きで出力に残す（generate-checklist と方針統一）
+- mdx 差分と無関係に `note` の内容だけを理由に既存項目を削除・変更する（`note` 付き項目の扱いに疑問があれば、削除せず人間に報告して確認を取る）
 
 ## よくある判断パターン
 
 | パターン | 判断 |
 |---------|------|
-| Every Layout 委譲（Stack/Cluster/Center/Sidebar/Reel） | スキップ |
+| Every Layout 委譲（Stack/Cluster/Center/Reel） | スキップ |
 | 索引のみの親ページ（Combobox/Dropdown） | スキップ |
 | 自動挙動・props 規約のみ（AppHeader 等） | スキップ |
 | deprecated 指定のコンポーネント（AppLauncher 等） | スキップ |
@@ -161,6 +162,7 @@ Layer 3 に入れようとしている項目が Layer 1（mdx 冒頭の説明文
 | WIP モバイルルール | note 付きで残す |
 | 同見出し下の avoid + 代替 | 1 項に統合 |
 | sub-mdx import がある | 読み込んで source_section に via 表記 |
+| `## 使い方チェックリスト` 節 / `<Checklist ... />` | 抽出対象外（自己参照・循環防止） |
 | text にパターン名が含まれる | source_section と重複するため除去 |
 | 「適していません」「不適切」等の否定的事実 | severity avoid 推奨 |
 | 同じ表現の severity | 他コンポーネントと整合性を取る |

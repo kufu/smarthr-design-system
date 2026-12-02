@@ -12,15 +12,15 @@ import { Td } from 'smarthr-ui'
 
 ## Props
 
-> ℹ️ この Props 情報は **smarthr-ui v96.0.1** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
+> ℹ️ この Props 情報は **smarthr-ui v103.1.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
 
 | Props 名 | 型 | デフォルト値 | 必須 | 説明 |
 |---|---|---|---|---|
-| align | "left" \| "right" | - | - | - |
-| vAlign | "middle" \| "baseline" | - | - | - |
-| nullable | boolean | - | - | - |
-| fixed | "left" \| "right" | - | - | 横スクロール時、カラムを左右いずれかに固定 |
-| contentWidth | CellContentWidth \| { base?: CellContentWidth; min?: CellContentWidth; max?: CellContentWidth; } | - | - | - |
+| fixed | "right" \| "left" | - | - | 横スクロール時、カラムを左右いずれかに固定 |
+| contentWidth | string \| number \| { base?: string \| number; min?: string \| number; max?: string \| number; } | - | - | - |
+| align | "right" \| "left" | - | - | テキストの水平方向の配置 |
+| vAlign | "middle" \| "baseline" | - | - | テキストの垂直方向の配置 |
+| nullable | boolean | - | - | 値が空の場合にハイフンを表示するかどうか |
 
 ## 実装ルール
 
@@ -59,9 +59,11 @@ import { Td } from 'smarthr-ui'
 
 ## 使い方チェックリスト
 
-### アクセシビリティ > セル内にチェックボックスやラジオボタンをそのまま配置しない
+> ℹ️ 各項目は SmartHR Design System の基準であり、守らなければならない規則ではありません。`[must]` は基本的に合わせる基準、`[should]` は状況に応じて判断する推奨、`[avoid]` は避けることを推奨する使い方です。`[must]` に合わせない場合や `[avoid]` の使い方を採用する場合は、理由を明示してください。
+
+### アクセシビリティ > 開発時の考慮点 > セル内にチェックボックスやラジオボタンをそのまま配置しない
 - [avoid] セルの内部に Checkbox や RadioButton をそのまま配置せず、TdCheckbox / ThCheckbox / TdRadioButton を利用する
 
-### アクセシビリティ > TdCheckboxおよびTdRadioButtonでは行を特定できる要素をIDで参照する
+### アクセシビリティ > 開発時の考慮点 > TdCheckboxおよびTdRadioButtonでは行を特定できる要素をIDで参照する
 - [must] TdCheckbox および TdRadioButton を利用する場合は `aria-labelledby` 属性を必ず指定し、それだけで行を一意に判別できる要素への ID 参照を指定する
 - [must] オブジェクト名だけで一意に判別できないオブジェクトでは、複数の要素の ID 参照をスペース区切りで指定する

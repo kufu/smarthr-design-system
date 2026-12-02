@@ -39,7 +39,7 @@ sub-mdx がある場合（index.mdx 内で import されている .mdx）はそ�
 index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yaml を作らずスキップ**する。1 件以上あれば生成する（1 件でも使い方ガイドとして意味があれば出力する）。
 
 スキップになりやすいパターン:
-- **Every Layout 外部委譲**: Stack / Cluster / Center / Sidebar / Reel 等。機能説明のみで指示文がない
+- **Every Layout 外部委譲**: Stack / Cluster / Center / Reel 等。機能説明のみで指示文がない
 - **索引のみの親ページ**: Combobox 親、Dropdown 親。子コンポーネントへのリンク集のみ
 - **機能説明のみ**: SectioningContent 等。「〜できます」の記述はあるが Do/Don't がない
 - **自動挙動・props 規約のみのコンポーネント**: AppHeader 等。「props を渡すと自動で〜になる」「props に入れる内容のフォーマット規約」のみで利用者の判断材料が少ない → スキップ
@@ -78,6 +78,7 @@ index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yam
 11. **同見出し下の関連ルール群は sub_items で階層化**: 親ルール + sub_items の構造にすると読みやすい
 12. **sub-mdx は source_section に `via xxx.mdx` 表記**: index.mdx から import される sub-mdx 由来の項目は出典を明示
 13. **WIP モバイルルール**: smarthr-ui 未実装だが mdx に記載されているルールは `note: "smarthr-ui未実装（モバイル対応時に有効化）"` 付きで残す
+14. **チェックリスト自己参照を除外**: `## 使い方チェックリスト` 節と、その中の `<Checklist ... />`（checklist.yaml を表示するコンポーネント）は抽出対象外。生成物を表示するための節でありルールの出典ではない（自己参照・循環を防ぐ。詳細は generate-checklist.md の除外ルール）
 
 #### 親ページの扱い
 
@@ -182,7 +183,7 @@ items:
   - severity: should
     text: "Secondary ボタンが多い場合は情報設計・画面構成の見直しや DropdownMenuButton の利用を検討する"
     source_section: "種類 > Secondary"
-    note: "多すぎる の定義不在。除外検討"
+    note: "多すぎる の定義不在。要人間判断"
   
   # 種類 > Tertiary
   - severity: should
@@ -248,12 +249,12 @@ items:
   - severity: should
     text: "SmartHR 上で頻出する操作に関してはアイコンをつけるのを推奨する"
     source_section: "レイアウト > アイコンの有無 > アイコン付きボタン > `アイコン付き（左）`（プレフィックス）の判断基準"
-    note: "頻出する の定義不在。除外検討"
+    note: "頻出する の定義不在。要人間判断"
   
   - severity: avoid
     text: "明確な必要性や理由がなければ、アイコンをつけることは極力避ける"
     source_section: "レイアウト > アイコンの有無 > アイコン付きボタン > `アイコン付き（左）`（プレフィックス）の判断基準"
-    note: "明確な必要性 の定義不在。除外検討"
+    note: "明確な必要性 の定義不在。要人間判断"
   
   # レイアウト > アイコンの有無 > アイコンボタン
   - severity: should
@@ -310,7 +311,7 @@ items:
 
 | パターン | 判断 |
 |---------|------|
-| Every Layout 委譲（Stack/Cluster/Center/Sidebar/Reel） | スキップ |
+| Every Layout 委譲（Stack/Cluster/Center/Reel） | スキップ |
 | 索引のみの親ページ（Combobox/Dropdown） | スキップ |
 | 自動挙動・props 規約のみ（AppHeader 等） | スキップ |
 | deprecated 指定のコンポーネント（AppLauncher 等） | スキップ |
