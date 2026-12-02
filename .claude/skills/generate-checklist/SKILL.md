@@ -33,7 +33,7 @@ smarthr-design-system のコンポーネントページ（index.mdx）から、A
 - **パス**: `src/content/articles/products/design-patterns/<slug>/index.mdx` を読み、同じディレクトリに `checklist.yaml` を置く。`<slug>` はパターンのディレクトリ名（例: `page-layout`）
 - **参考例**: `src/content/articles/products/design-patterns/page-layout/checklist.yaml`
 - **抽出時の追加ルール**: `.github/prompts/generate-checklist.md` の「デザインパターンページの追加ルール」に従う（実装例のコードブロック・利用例・DoAndDont・パターン間の参照の扱い）
-- **本文にない基準の候補を報告する**: 実装例のコードにしか書かれていない構成・配置・コンポーネントの選び方を、checklist.yaml には入れずに「本文にない基準の候補」として報告する（洗い出し方と候補にしないものは `.github/prompts/generate-checklist.md` の同名ルールを参照）。報告は PR の説明欄に転記してもらい、基準として採用するかはレビューで判断する。採用した候補は mdx の本文に書き足してから、`update-checklist` SKILL で checklist.yaml に反映する（同じ PR でも別の PR でもよい）
+- **本文にない基準の候補を報告する**: 実装例のコードにしか書かれていない構成・配置・コンポーネントの選び方を、checklist.yaml には入れずに「本文にない基準の候補」として報告する（洗い出し方と候補にしないものは `.github/prompts/generate-checklist.md` の同名ルールを参照）。報告は PR の説明欄に転記してもらい、基準として採用するかはレビューで判断する。採用した候補は mdx の本文に書き足してから、`update-checklist` SKILL で checklist.yaml に反映する（同じ PR でも別の PR でもよい）。あわせて、既存のページにあるため外したものと、実装例の修正候補（実装例が既存の基準と食い違っているもの）も報告する
 - **スキップ判定**: コンポーネント固有のパターン（Every Layout 委譲・自動挙動・props 規約・deprecated）は当てはまらない。概念説明や索引のみで指示文がないパターンはスキップする
 - **Layer 1 / Layer 2 は対象外**: smarthr-ui の metadata・eslint ルールとは紐付かないため、eslint ルールによる除外（絶対ルール 3）と Step 6 の Layer 1 重複チェックは行わない。「冒頭」見出しの記述を含めない（絶対ルール 2）は同じで、frontmatter の description はチェックリストの冒頭に表示される
 - **コンポーネント名は text に残す**: 「ヘッダーには AppHeader を使う」のように、パターン内でどのコンポーネントを使うかはパターン固有のルールのため省略しない
