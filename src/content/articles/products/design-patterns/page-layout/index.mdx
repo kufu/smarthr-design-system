@@ -372,7 +372,7 @@ render(<CollectionTableLayout />)
 
 オブジェクトの情報を「任意のまとまり（セクション）」に分類し、1カラムで表示するパターンです。
 
-オブジェクトを詳細表示するページで利用します。オブジェクトの情報がすべて並列な関係にある場合に利用してください。
+オブジェクトを詳細表示するページで利用します。オブジェクトの情報がすべて並列な関係にある場合に有効です。
 
 見出し領域と複数のセクションで構成されます。
 
@@ -450,7 +450,7 @@ const SingleOneColumnLayout = () => {
           <Stack>
             <UpwardLink href="#">一覧に戻る</UpwardLink>
             <Cluster inline align="center" justify="space-between">
-              <div className="shr-inline-black">
+              <div className="shr-inline-block">
                 <StatusLabel style={{ verticalAlign: 'text-bottom', marginInlineEnd: '0.5rem' }}>ステータス</StatusLabel>
                 { /* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */ }
                 <PageHeading autoPageTitle={false} className="shr-inline">ページタイトル</PageHeading>
