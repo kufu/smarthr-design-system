@@ -220,7 +220,7 @@ const CollectionTableLayout = () => {
           ]}
         />
       </div>
-      <NotificationBar type="success" bold onClose={() => {}} className="shr-sticky shr-top-0 shr-z-1">
+      <NotificationBar type="success" bold animate onClose={() => {}} className="shr-sticky shr-top-0 shr-z-1">
         オブジェクトの作成に成功しました。
       </NotificationBar>
       <Container>
@@ -231,7 +231,8 @@ const CollectionTableLayout = () => {
                 { /* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */ }
                 <PageHeading autoPageTitle={false}>ページタイトル</PageHeading>
                 <DropdownMenuButton trigger="操作">
-                  <Button>オブジェクトの削除</Button>
+                  <Button>操作1</Button>
+                  <Button>操作2</Button>
                 </DropdownMenuButton>
               </Cluster>
               <p>ページの説明。詳しくは<HelpLink href="/" target="_blank">ヘルプページ</HelpLink>を参照してください。</p>
@@ -243,7 +244,7 @@ const CollectionTableLayout = () => {
           <Section>
             <Stack>
               <Cluster inline align="center" justify="space-between">
-                <Heading>オブジェクト一覧</Heading>
+                <Heading>オブジェクト</Heading>
                 <Button prefix={<FaCirclePlusIcon />}>オブジェクトを追加</Button>
               </Cluster>
 
@@ -442,7 +443,7 @@ const SingleOneColumnLayout = () => {
           }}
         />
       </div>
-      <NotificationBar type="success" bold onClose={() => {}} className="shr-sticky shr-top-0 shr-z-1">
+      <NotificationBar type="success" bold animate onClose={() => {}} className="shr-sticky shr-top-0 shr-z-1">
         オブジェクトの作成に成功しました。
       </NotificationBar>
       <Container>
@@ -463,121 +464,125 @@ const SingleOneColumnLayout = () => {
             </Cluster>
             <p>ページの説明。詳しくは<HelpLink href="/" target="_blank">ヘルプページ</HelpLink>を参照してください。</p>
           </Stack>
-          <Stack className="shr-mt-1.5">
-            <Cluster inline align="center" justify="space-between">
-              <Heading>セクションタイトル</Heading>
-              <Button>ボタン</Button>
-            </Cluster>
-            <Panel padding={1.5}>
-              <Stack gap={1.5}>
-                <Stack>
-                  <Heading type="blockTitle">ブロックタイトル</Heading>
-                  <DefinitionList>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                  </DefinitionList>
+          <Section>
+            <Stack>
+              <Cluster inline align="center" justify="space-between">
+                <Heading>セクションタイトル</Heading>
+                <Button>ボタン</Button>
+              </Cluster>
+              <Panel padding={1.5}>
+                <Stack gap={1.5}>
+                  <Stack>
+                    <Heading type="blockTitle">ブロックタイトル</Heading>
+                    <DefinitionList>
+                      <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                      <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                      <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                      <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                      <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                      <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                    </DefinitionList>
+                  </Stack>
+                  <Stack>
+                    <Heading type="blockTitle">ブロックタイトル</Heading>
+                    <DefinitionList>
+                      <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                      <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                      <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                    </DefinitionList>
+                  </Stack>
                 </Stack>
-                <Stack>
-                  <Heading type="blockTitle">ブロックタイトル</Heading>
-                  <DefinitionList>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                  </DefinitionList>
-                </Stack>
-              </Stack>
-            </Panel>
-          </Stack>
-          <Stack>
-            <Cluster inline align="center" justify="space-between">
-              <Heading>セクションタイトル</Heading>
-              <Button prefix={<FaCirclePlusIcon />}>追加</Button>
-            </Cluster>
-            
-            <Stack gap={1.5}>
-              <Panel>
-                {!isInitialState && (
-                  <Cluster justify="space-between" align="center" className="shr-p-1">
-                    <form onSubmit={(e) => e.preventDefault()}>
-                      <Cluster align="center" gap={1}>
-                        <Cluster inline>
-                          <SearchInput tooltipMessage="社員番号、氏名で検索できます。" name="search" />
-                          <Button type="submit">検索</Button>
-                        </Cluster>
-                        <FilterDropdown onApply={() => null}>絞り込みの中身</FilterDropdown>
-                        <Button type="submit" prefix={<FaCloudArrowDownIcon />}>ダウンロード</Button>
-                      </Cluster>
-                    </form>
-                    {totalCount > 0 && (
-                      <Cluster inline gap={1} align="center">
-                        <PageCounter start={1 + (currentPage - 1) * limitValue} end={currentPage * limitValue} total={totalCount} />
-                        <Pagination current={currentPage} total={totalPages} withoutNumbers onClick={() => null} />
-                      </Cluster>
-                    )}
-                  </Cluster>
-                )}
-
-                <Table rounded="bottom">
-                  <thead>
-                    <tr>
-                      <ThCheckbox name="allRowCheckbox" disabled={isInitialState || hasNoSearchResult} />
-                      <Th>ステータス</Th>
-                      <Th>社員番号</Th>
-                      <Th>氏名</Th>
-                      <Th>部署</Th>
-                      <Th>役職</Th>
-                      <Th>雇用形態</Th>
-                      <Th>入社日</Th>
-                    </tr>
-                  </thead>
-                  {isInitialState ? (
-                    <EmptyTableBody>
-                      <Stack align="center">
-                        <span>社員はまだ登録されていません。</span>
-                        <Button size="S" prefix={<FaCirclePlusIcon />}>項目を追加</Button>
-                      </Stack>
-                    </EmptyTableBody>
-                  ) : hasNoSearchResult ? (
-                    <EmptyTableBody>
-                      <p>
-                        <span>条件に該当する従業員はいません。</span>
-                        <br />
-                        <span>別の条件をお探し下さい。</span>
-                      </p>
-                    </EmptyTableBody>
-                  ) : (
-                    <tbody>
-                      {sampleObjects.map(({ id, status, href, empCode, name, department, position, employmentType, hireDate }) => {
-                        const ariaLabelledBy = `name-${id}`
-                        return (
-                          <tr key={id}>
-                            <TdCheckbox name="tableCheckbox" aria-labelledby={ariaLabelledBy} />
-                            <Td contentWidth="1px">
-                              <StatusLabel>{status}</StatusLabel>
-                            </Td>
-                            <Td>{empCode}</Td>
-                            <Td id={ariaLabelledBy}><TextLink href={href}>{name}</TextLink></Td>
-                            <Td>{department}</Td>
-                            <Td>{position}</Td>
-                            <Td>{employmentType}</Td>
-                            <Td>{hireDate}</Td>
-                          </tr>
-                        )})}
-                    </tbody>
-                  )}
-                </Table>
               </Panel>
-              {totalPages > 1 && !isInitialState && !hasNoSearchResult && (
-                <Center>
-                  <Pagination current={currentPage} total={totalPages} onClick={() => null} />
-                </Center>
-              )}
             </Stack>
-          </Stack>
+          </Section>
+          <Section>
+            <Stack>
+              <Cluster inline align="center" justify="space-between">
+                <Heading>セクションタイトル</Heading>
+                <Button prefix={<FaCirclePlusIcon />}>追加</Button>
+              </Cluster>
+            
+              <Stack gap={1.5}>
+                <Panel>
+                  {!isInitialState && (
+                    <Cluster justify="space-between" align="center" className="shr-p-1">
+                      <form onSubmit={(e) => e.preventDefault()}>
+                        <Cluster align="center" gap={1}>
+                          <Cluster inline>
+                            <SearchInput tooltipMessage="社員番号、氏名で検索できます。" name="search" />
+                            <Button type="submit">検索</Button>
+                          </Cluster>
+                          <FilterDropdown onApply={() => null}>絞り込みの中身</FilterDropdown>
+                          <Button type="submit" prefix={<FaCloudArrowDownIcon />}>ダウンロード</Button>
+                        </Cluster>
+                      </form>
+                      {totalCount > 0 && (
+                        <Cluster inline gap={1} align="center">
+                          <PageCounter start={1 + (currentPage - 1) * limitValue} end={currentPage * limitValue} total={totalCount} />
+                          <Pagination current={currentPage} total={totalPages} withoutNumbers onClick={() => null} />
+                        </Cluster>
+                      )}
+                    </Cluster>
+                  )}
+
+                  <Table rounded="bottom">
+                    <thead>
+                      <tr>
+                        <ThCheckbox name="allRowCheckbox" disabled={isInitialState || hasNoSearchResult} />
+                        <Th>ステータス</Th>
+                        <Th>社員番号</Th>
+                        <Th>氏名</Th>
+                        <Th>部署</Th>
+                        <Th>役職</Th>
+                        <Th>雇用形態</Th>
+                        <Th>入社日</Th>
+                      </tr>
+                    </thead>
+                    {isInitialState ? (
+                      <EmptyTableBody>
+                        <Stack align="center">
+                          <span>社員はまだ登録されていません。</span>
+                          <Button size="S" prefix={<FaCirclePlusIcon />}>項目を追加</Button>
+                        </Stack>
+                      </EmptyTableBody>
+                    ) : hasNoSearchResult ? (
+                      <EmptyTableBody>
+                        <p>
+                          <span>条件に該当する従業員はいません。</span>
+                          <br />
+                          <span>別の条件をお探し下さい。</span>
+                        </p>
+                      </EmptyTableBody>
+                    ) : (
+                      <tbody>
+                        {sampleObjects.map(({ id, status, href, empCode, name, department, position, employmentType, hireDate }) => {
+                          const ariaLabelledBy = `name-${id}`
+                          return (
+                            <tr key={id}>
+                              <TdCheckbox name="tableCheckbox" aria-labelledby={ariaLabelledBy} />
+                              <Td contentWidth="1px">
+                                <StatusLabel>{status}</StatusLabel>
+                              </Td>
+                              <Td>{empCode}</Td>
+                              <Td id={ariaLabelledBy}><TextLink href={href}>{name}</TextLink></Td>
+                              <Td>{department}</Td>
+                              <Td>{position}</Td>
+                              <Td>{employmentType}</Td>
+                              <Td>{hireDate}</Td>
+                            </tr>
+                          )})}
+                      </tbody>
+                    )}
+                  </Table>
+                </Panel>
+                {totalPages > 1 && !isInitialState && !hasNoSearchResult && (
+                  <Center>
+                    <Pagination current={currentPage} total={totalPages} onClick={() => null} />
+                  </Center>
+                )}
+              </Stack>
+            </Stack>
+          </Section>
         </Stack>
       </Container>
     </div>
@@ -633,7 +638,7 @@ render(<SingleOneColumnLayout />)
       ]}
     />
   </div>
-  <NotificationBar type="success" bold onClose={() => {}} className="shr-sticky shr-top-0 shr-z-1">
+  <NotificationBar type="success" bold animate onClose={() => {}} className="shr-sticky shr-top-0 shr-z-1">
     オブジェクトの作成に成功しました。
   </NotificationBar>
   <Container>
