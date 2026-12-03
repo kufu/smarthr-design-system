@@ -4,8 +4,8 @@ import { describe, it } from 'node:test';
 import {
   type ArticlePage,
   buildNameRules,
+  collectPageBlocks,
   collectTokenReferences,
-  collectValueTableBlocks,
   extractLinkedPages,
   extractTokenNames,
   matchesRules,
@@ -122,11 +122,11 @@ title: 'よくあるテーブル'
 モバイルの説明。
 `;
 
-describe('collectValueTableBlocks', () => {
+describe('collectPageBlocks', () => {
   const rules = buildNameRules(['1.5'], new Set());
 
   it('値を書いた表を、祖先の節の説明文と一緒に集める', () => {
-    const blocks = collectValueTableBlocks(spacingMdx, rules);
+    const blocks = collectPageBlocks(spacingMdx, rules);
     const layout = blocks.find((b) => b.path.join(' > ') === 'レイアウト > デフォルトのレイアウト');
     assert.ok(layout);
     assert.deepEqual(layout.tables[0].prose, ['要素間の余白は以下のとおりです。']);
@@ -134,7 +134,7 @@ describe('collectValueTableBlocks', () => {
   });
 
   it('表に出てくる用語の節（最初の1つ）を、説明と表ごと集める', () => {
-    const paths = collectValueTableBlocks(spacingMdx, rules).map((b) => b.path.join(' > '));
+    const paths = collectPageBlocks(spacingMdx, rules).map((b) => b.path.join(' > '));
     assert.deepEqual(paths, [
       '構成 > 4. 一時操作エリア',
       '構成 > 4. 一時操作エリア > Panel外の下部に配置する操作の例',
@@ -143,7 +143,49 @@ describe('collectValueTableBlocks', () => {
   });
 
   it('数字のトークンがなければ何も集めない', () => {
-    assert.deepEqual(collectValueTableBlocks(spacingMdx, buildNameRules(['LAYER2'], new Set())), []);
+    assert.deepEqual(collectPageBlocks(spacingMdx, buildNameRules(['LAYER2'], new Set())), []);
+  });
+});
+
+describe('collectPageBlocks（トークン名の節）', () => {
+  const containerMdx = `---
+title: 'Container'
+---
+## レイアウト
+
+### コンテナの大きさ
+
+\`size\` props を使ってコンテナの大きさを指定できます。
+
+大きさ | 幅トークン
+:--- | :---
+\`WIDE\` | \`col9\`
+
+#### \`WIDE\`
+
+複数カラムのレイアウトに使います。
+
+主に以下のページレイアウトが対象です。
+- [サイドナビゲーションとコンテンツの2カラム](/products/design-patterns/page-layout/#h3-12)
+
+### コンテナのパディング
+
+関係のない節。
+`;
+  const rules = buildNameRules(['WIDE', 'col9'], new Set());
+
+  it('リンク先のページでは、見出しがトークン名の節を祖先の説明文ごと集める', () => {
+    const blocks = collectPageBlocks(containerMdx, rules, true);
+    assert.deepEqual(
+      blocks.map((b) => b.path.join(' > ')),
+      ['レイアウト > コンテナの大きさ', 'レイアウト > コンテナの大きさ > `WIDE`'],
+    );
+    assert.deepEqual(blocks[0].prose, ['`size` props を使ってコンテナの大きさを指定できます。']);
+    assert.match(blocks[1].prose.join('\n'), /主に以下のページレイアウトが対象です。\n- \[サイドナビゲーション/);
+  });
+
+  it('リンクしていないページでは集めない', () => {
+    assert.deepEqual(collectPageBlocks(containerMdx, rules, false), []);
   });
 });
 

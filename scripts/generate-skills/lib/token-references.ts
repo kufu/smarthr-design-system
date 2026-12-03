@@ -18,6 +18,7 @@ import { absolutizeLinks, splitByCodeFence, stripImports } from './token-docs.js
  * 1. checklist.yaml の項目のうち、トークン名を含むもの
  * 2. 余白のように値が数字のトークンは、`1.5（24px）` の形で値を書いている Markdown の表（とその節の説明文）
  * 3. 2 の表の「場所」の列に出てくる用語が、同じページの見出しになっている場合は、その節（用語の説明と表）
+ * 4. トークンページからリンクしているページで、見出しがトークン名そのものの節（Container の `WIDE` の説明など）
  */
 
 export type MdTable = { header: string[]; rows: string[][]; lines: string[] };
@@ -263,23 +264,38 @@ export type ValueTableBlock = {
 };
 
 /**
- * 値を数字で書くトークン（余白）について、値を書いている表を、節の説明文ごと集める。
- * あわせて、表の1列目に出てくる用語が同じページの見出しになっていれば、その節の説明と表も集める（例: smarthr-table の「一時操作エリア」）。
+ * ページから、トークンにかかわる節を集める。
+ * - 値を数字で書くトークン（余白）について、値を書いている表を、節の説明文ごと集める
+ * - その表の1列目に出てくる用語が同じページの見出しになっていれば、その節の説明と表も集める（例: smarthr-table の「一時操作エリア」）
+ * - トークンページからリンクしているページ（linked）では、見出しがトークン名そのものの節（例: Container の「#### `WIDE`」）を集める
  */
-export function collectValueTableBlocks(mdxSource: string, rules: TokenNameRule[]): ValueTableBlock[] {
+export function collectPageBlocks(mdxSource: string, rules: TokenNameRule[], linked = false): ValueTableBlock[] {
   const numericRules = rules.filter((r) => r.kind === 'numeric');
-  if (numericRules.length === 0) return [];
+  if (numericRules.length === 0 && !linked) return [];
   const sections = parseSections(mdxSource);
   const selected = new Map<number, 'full' | 'prose'>();
   const terms: string[] = [];
-
-  sections.forEach((section, idx) => {
-    const hit = section.tables.some((t) => t.rows.some((row) => row.some((cell) => matchesRules(cell, numericRules, true))));
-    if (!hit) return;
+  const select = (idx: number) => {
     selected.set(idx, 'full');
-    for (const a of section.ancestors) if (!selected.has(a)) selected.set(a, 'prose');
-    for (const t of section.tables) for (const row of t.rows) terms.push(row[0] ?? '');
-  });
+    for (const a of sections[idx].ancestors) if (!selected.has(a)) selected.set(a, 'prose');
+  };
+
+  if (numericRules.length > 0) {
+    sections.forEach((section, idx) => {
+      const hit = section.tables.some((t) => t.rows.some((row) => row.some((cell) => matchesRules(cell, numericRules, true))));
+      if (!hit) return;
+      select(idx);
+      for (const t of section.tables) for (const row of t.rows) terms.push(row[0] ?? '');
+    });
+  }
+
+  // トークン名の節：リンク先のページで、見出しがトークン名そのもの
+  if (linked) {
+    const names = new Set(rules.map((r) => r.name));
+    sections.forEach((section, idx) => {
+      if (names.has(section.title.replace(/`/g, '').trim())) select(idx);
+    });
+  }
   if (selected.size === 0) return [];
 
   // 用語の節：見出し（番号を除いて5文字以上）が、値の表の1列目に出てくるもの。同じ見出しが複数あるときは最初の節だけ
@@ -289,9 +305,8 @@ export function collectValueTableBlocks(mdxSource: string, rules: TokenNameRule[
     const term = stripHeadingNumber(section.title);
     if (term.length < 5 || seenTerms.has(term) || !terms.some((t) => t.includes(term))) return;
     seenTerms.add(term);
-    selected.set(idx, 'full');
+    select(idx);
     for (const d of section.descendants) if (sections[d].tables.length > 0) selected.set(d, 'full');
-    for (const a of section.ancestors) if (!selected.has(a)) selected.set(a, 'prose');
   });
 
   const blocks: ValueTableBlock[] = [];
@@ -339,7 +354,7 @@ export function collectTokenReferences(options: {
   });
 
   for (const page of ordered) {
-    const blocks = page.mdxFiles.flatMap(({ source }) => collectValueTableBlocks(source, rules));
+    const blocks = page.mdxFiles.flatMap(({ source }) => collectPageBlocks(source, rules, linked.has(page.dir)));
     if (blocks.length > 0) refOf(page).valueBlocks.push(...blocks);
 
     for (const section of page.checklist ?? []) {
