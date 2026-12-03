@@ -74,14 +74,37 @@ items:
     text: 'ページ内で複数のビューを切り替えるナビゲーションには、TabBar・SideNav・SideMenu を使う'
     source_section: '構成 > コンテナ領域 > ナビゲーション'
 
+  - severity: must
+    text: 'ナビゲーションとその内容を2カラムで並べる場合は、コレクションを左カラム、シングルを右カラムに置く'
+    source_section: '構成 > コンテナ領域 > ナビゲーション'
+
   # 構成 > コンテナ領域 > 見出し領域
   - severity: must
     text: '見出し領域には、画面タイトル（PageHeading）とリード文、それに関連する情報や操作を表示する'
     source_section: '構成 > コンテナ領域 > 見出し領域'
 
+  - severity: must
+    text: 'オブジェクトの詳細を表示するシングルのページでは、見出し領域の先頭に UpwardLink を置き、一覧のページへ戻れるようにする'
+    source_section: '構成 > コンテナ領域 > 見出し領域'
+
+  - severity: must
+    text: 'ページ全体の状態を伝える InformationPanel は、リード文の下に置く'
+    source_section: '構成 > コンテナ領域 > 見出し領域'
+
+  - severity: must
+    text: '見出しのサイズは、ページ内の情報の階層に合わせて選ぶ'
+    source_section: '構成 > コンテナ領域 > 見出し領域'
+    sub_items:
+      - 'FormControl・Fieldset のタイトル（label・legend）は、基本的に Heading の blockTitle 以下の階層として扱い、それより上の階層の見出しがタイトルより大きく表示されるようにする'
+      - 'セクションの上に見出しの段が足りないときは、PageHeading のサイズを XXL にして見出しの段を確保する'
+
   # 構成 > コンテナ領域 > コンテンツ領域
   - severity: should
     text: 'コンテンツ領域には主にセクションを表示する'
+    source_section: '構成 > コンテナ領域 > コンテンツ領域'
+
+  - severity: must
+    text: 'セクションに対する操作は、セクションタイトルと同じ行の右端に置く'
     source_section: '構成 > コンテナ領域 > コンテンツ領域'
 
   # レイアウト > 余白の取り方
@@ -202,6 +225,7 @@ items:
     source_section: '種類 > コレクションとシングルの2カラム'
     sub_items:
       - 'シングル領域はシングルのレイアウトを取る'
+      - 'シングル領域の見出しには、コレクション領域で選んでいる項目の名前を表示する'
 
   # 種類 > コレクションとシングルの2カラム > モバイル
   - severity: avoid
