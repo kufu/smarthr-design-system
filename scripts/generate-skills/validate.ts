@@ -7,12 +7,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const COMPONENTS_DIR = path.join(REPO_ROOT, 'src/content/articles/products/components');
 const DESIGN_PATTERNS_DIR = path.join(REPO_ROOT, 'src/content/articles/products/design-patterns');
+const DESIGN_TOKENS_DIR = path.join(REPO_ROOT, 'src/content/articles/products/design-tokens');
 
 // checklist.yaml を置けるルート。レポートの表示名はルートからの相対パスで、
-// デザインパターンはコンポーネントと区別できるよう `design-patterns/` を前置する。
+// デザインパターン・デザイントークンはコンポーネントと区別できるよう `design-patterns/`・`design-tokens/` を前置する。
 const CHECKLIST_ROOTS = [
   { dir: COMPONENTS_DIR, labelPrefix: '' },
   { dir: DESIGN_PATTERNS_DIR, labelPrefix: 'design-patterns/' },
+  { dir: DESIGN_TOKENS_DIR, labelPrefix: 'design-tokens/' },
 ];
 
 type Severity = 'must' | 'should' | 'avoid';
@@ -55,6 +57,11 @@ const NON_RULE_HEADING_PATTERNS: RegExp[] = [
   /^実装例$/,
   // デザインパターンで実例画像のみを載せる節
   /^利用例$/,
+  // デザイントークンで値の定義や smarthr-ui 内部の使用例のみを載せる節（値の表はスキル側で別に生成する）
+  /^基準値$/,
+  /^計算式$/,
+  /^トークンの新旧対応$/,
+  /^コンポーネント内部での使用例$/,
   /との違い$/,
   // checklist.yaml 自体を表示する節。抽出対象外（自己参照・循環防止）のため原理的にカバーできない
   /^使い方チェックリスト$/,
@@ -321,7 +328,7 @@ function main() {
   const jsonMode = process.argv.includes('--json');
   const explicit = parseFilesArg();
   const files = explicit
-    ? // 明示指定: REPO_ROOT 起点で解決し、components / design-patterns 配下かつ checklist.yaml のみに正規化
+    ? // 明示指定: REPO_ROOT 起点で解決し、components / design-patterns / design-tokens 配下かつ checklist.yaml のみに正規化
       explicit
         .map((f) => (path.isAbsolute(f) ? f : path.resolve(REPO_ROOT, f)))
         .filter((f) => f.endsWith('/checklist.yaml') && findChecklistRoot(f) !== undefined)

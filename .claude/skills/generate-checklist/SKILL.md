@@ -3,24 +3,28 @@ description: >-
   smarthr-design-system のコンポーネント mdx から checklist.yaml を生成・更新する。
   「checklist を作って」「checklist.yaml を生成して」「Layer 3 を整備して」等の
   依頼に対応する。対象コンポーネントの index.mdx を読み、使い分けガイドを
-  YAML 形式で抽出する。デザインパターン（ページレイアウト等）の index.mdx にも対応する。
+  YAML 形式で抽出する。デザインパターン（ページレイアウト等）と
+  デザイントークン（色・余白等）の index.mdx にも対応する。
 globs:
   - "src/content/articles/products/components/**/index.mdx"
   - "src/content/articles/products/components/**/checklist.yaml"
   - "src/content/articles/products/design-patterns/**/index.mdx"
   - "src/content/articles/products/design-patterns/**/checklist.yaml"
+  - "src/content/articles/products/design-tokens/**/index.mdx"
+  - "src/content/articles/products/design-tokens/**/checklist.yaml"
 ---
 
 # checklist.yaml 生成 SKILL
 
 ## このスキルについて
 
-smarthr-design-system のコンポーネントページまたはデザインパターンページ（index.mdx）から、AI エージェント向けの使い分けガイド（checklist.yaml）を生成する手順書。
+smarthr-design-system のコンポーネントページ、デザインパターンページ、デザイントークンページ（index.mdx）から、AI エージェント向けの使い分けガイド（checklist.yaml）を生成する手順書。
 
-手順は共通で、コンポーネントとデザインパターンで違いがある箇所だけ、**コンポーネントの場合** ／ **デザインパターンの場合** に分けて書いている。
+手順は共通で、種類ごとに違いがある箇所だけ、**コンポーネントの場合** ／ **デザインパターンの場合** ／ **デザイントークンの場合** に分けて書いている。
 
 - **コンポーネントの場合**: 生成した checklist.yaml は、マージ後に CI が再生成する SKILL ドキュメントへ Layer 3 として取り込まれ、エンジニアが smarthr-ui コンポーネントを正しく使うためのガイドになる
 - **デザインパターンの場合**: 生成した checklist.yaml は、マージ後に CI が `plugins/smarthr-design-system/skills/design-pattern-guidelines/checklists/<slug>.md` として配布し、`design-pattern-guidelines` スキルが元の mdx（`patterns/<slug>.mdx`）と併せて読む。コンポーネントの Layer 1（smarthr-ui の metadata）・Layer 2（eslint ルール）に当たる情報はない
+- **デザイントークンの場合**: 生成した checklist.yaml は、デザイントークンのスキル（準備中）の元データになる。スキルへの配布の仕組みは準備中のため、現時点ではリポジトリに置くだけで、配布もページへの表示もしない。デザインパターンと同じく、Layer 1・Layer 2 に当たる情報はない
 
 ## 前提条件
 
@@ -35,6 +39,12 @@ smarthr-design-system のコンポーネントページまたはデザインパ�
 
 - ディレクトリ名: `src/content/articles/products/design-patterns/<slug>/`。`<slug>` はパターンのディレクトリ名（例: `page-layout`）
 - 参考例: `src/content/articles/products/design-patterns/page-layout/checklist.yaml`
+
+**デザイントークンの場合**
+
+- ディレクトリ名: `src/content/articles/products/design-tokens/<slug>/`。`<slug>` はトークンのディレクトリ名（例: `color`・`spacing`）
+- `design-tokens/index.mdx` はカテゴリのトップページなので対象外
+- 参考例: まだない。最初の 1 件は、Button とページレイアウトの checklist.yaml を参考にする
 
 ## 生成フロー
 
@@ -52,6 +62,10 @@ sub-mdx がある場合（index.mdx 内で import されている .mdx）はそ�
 **デザインパターンの場合**
 
 `src/content/articles/products/design-patterns/<slug>/index.mdx` を読む。
+
+**デザイントークンの場合**
+
+`src/content/articles/products/design-tokens/<slug>/index.mdx` を読む。`_components/` にあるのは見た目のサンプル（`ShadowSample`・`SampleText` など）で、sub-mdx ではないため読まなくてよい。
 
 ### Step 2: スキップ判定
 
@@ -78,6 +92,10 @@ index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yam
 
 コンポーネントのスキップパターンは当てはまらない。概念説明や索引のみで指示文がないパターンはスキップする。
 
+**デザイントークンの場合**
+
+コンポーネントのスキップパターンは当てはまらない。トークンの用途や使い分けの記述がなく、値の定義（トークン名と値の表）だけのページはスキップする。
+
 ### Step 3: checklist.yaml をドラフト生成
 
 `.github/prompts/generate-checklist.md` のルールに従い生成する。以下は運用で確立した追加ルール:
@@ -97,6 +115,12 @@ index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yam
 - Layer 2 に当たる情報はないため、eslint ルールによる除外は行わない
 - **絶対ルール 1 の例外**: 「本文にない基準の候補」を外すため、または近い記述の場所を添えるために、`.github/prompts/generate-checklist.md` のステップ 7 に書かれた既存のページを読んでよい。読んだ内容は checklist.yaml には入れない
 
+**デザイントークンの場合**
+
+- **抽出時の追加ルール**: `.github/prompts/generate-checklist.md` のステップ 1 にある「デザイントークンの場合」に従う（トークンの用途・使用上の注意・非推奨のトークン・値の表の扱い）
+- Layer 2 に当たる情報はないため、eslint ルールによる除外は行わない
+- 絶対ルール 1 の例外はない。リンク先のページは読まない
+
 #### 文体・表現ルール
 
 3. **severity は提案**: must / should / avoid は元資料の語気から推測。人間レビューで確定
@@ -114,6 +138,11 @@ index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yam
 - **コンポーネント名は text に残す**: 「ヘッダーには AppHeader を使う」のように、パターン内でどのコンポーネントを使うかはパターン固有のルールのため省略しない
 - **ルール 5 で外すのは、その項目の見出しになる種類名だけ**: 「コレクション（テーブル）」の節の項目なら、text の主語の「コレクション（テーブル）は」を外す。「代わりにコレクション（リスト）を検討する」のように、代わりに使う種類や参照先のパターン名は基準の中身なので残す
 
+**デザイントークンの場合**
+
+- **トークン名は text に残す（ルール 5 の例外）**: text の主語にトークン名を書く（例: 「`TIGHT` は〜の場合に使う」）。トークン名が見出しになっているページ（leading・radius・shadow など）でも省略しない。color ページでは `<ColorToken name="...">` の中の見出し（`利用用途`・`使用上の注意`）にトークン名が出ないため、text にないとどのトークンの基準かわからない
+- **代わりのトークン名も text か sub_items に残す**: 「テキストには `TEXT_WHITE` を使ってください」の `TEXT_WHITE` のように、代わりに使うトークンは基準の中身なので省略しない
+
 #### 構造ルール
 
 8. **同見出し下の avoid + 代替ペアは 1 項に統合**: 「使わない」と「代わりに〜を使う」が同じ見出し下にある場合、1 つの項目にまとめる
@@ -129,7 +158,7 @@ index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yam
 - **索引のみの親ページ → スキップ**: Combobox 親、Dropdown 親
 - **子への使い分けガイドがある親ページ → 生成する**: Dialog 親（Action/Form/Message/Modeless/StepForm の使い分け）、ErrorScreen 親（子5種の使い分け）
 
-**デザインパターンの場合**
+**デザインパターンの場合** ／ **デザイントークンの場合**
 
 親子関係のあるページはないため、当てはまらない。
 
@@ -154,16 +183,16 @@ index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yam
 - AppHeader「企業アカウント切り替え機能を提供しない場合はアカウント名のみ表示」→ tenants props の自動挙動 → 削除候補
 - Disclosure「AccordionPanel で実現できない独自の開閉 UI に使う」→ description と重複 → 削除候補
 
-**デザインパターンの場合**
+**デザインパターンの場合** ／ **デザイントークンの場合**
 
 description の確認のみ。
 
 #### 4-2. severity 横串確認
 
-各項目の text に含まれる特徴的な表現（「モーダルに表示します」「を使わない」等）を、既存の checklist.yaml で検索する。コンポーネントとデザインパターンのどちらを生成する場合も、両方を検索対象にする。
+各項目の text に含まれる特徴的な表現（「モーダルに表示します」「を使わない」等）を、既存の checklist.yaml で検索する。どの種類を生成する場合も、コンポーネント・デザインパターン・デザイントークンのすべてを検索対象にする。
 
 ```bash
-grep -r --include=checklist.yaml "<特徴的な表現>" src/content/articles/products/components src/content/articles/products/design-patterns
+grep -r --include=checklist.yaml "<特徴的な表現>" src/content/articles/products/components src/content/articles/products/design-patterns src/content/articles/products/design-tokens
 ```
 
 同じ表現に異なる severity が当たっていれば整合性を取る（例: 「モーダルに表示します」は FilterDropdown も SortDropdown も must）。
@@ -193,6 +222,10 @@ ruby -ryaml -e "puts (YAML.load_file('path/to/checklist.yaml')['items'] || []).s
 
 パターンページは長く節が多いため、1〜40 項目（validate の warn 上限）を目安にする。超える場合は sub_items への統合を検討する。
 
+**デザイントークンの場合**
+
+トークンの数に応じて、1〜40 項目（validate の warn 上限）を目安にする。color のようにトークンが多いページで超える場合は、同じトークンの項目を sub_items にまとめることを検討する。
+
 ### Step 6: Layer 1 重複チェック・候補の報告
 
 **コンポーネントの場合**
@@ -204,6 +237,10 @@ Layer 3 に入れようとしている項目が Layer 1（mdx 冒頭の説明文
 **デザインパターンの場合**
 
 Layer 1 に当たる情報はないため、重複チェックは行わない。代わりに、`.github/prompts/generate-checklist.md` のステップ 7 に従って「本文にない基準の候補」と「実装例の修正候補」を報告する。報告は PR の説明欄に転記してもらい、採用するかはレビューで判断する。採用した候補は mdx の本文に書き足してから、`update-checklist` SKILL で checklist.yaml に反映する。
+
+**デザイントークンの場合**
+
+Layer 1 に当たる情報はなく、「本文にない基準の候補」の報告も行わない。このステップは行わない。
 
 ## 成果物とコミット
 
@@ -217,6 +254,11 @@ CI の `validate` と `checklist-sync`（index.mdx を変更した PR で checkl
 
 - checklist.yaml を新しく作ったパターンは、index.mdx の末尾に `## 使い方チェックリスト` 節を置き、`<Checklist name="<slug の PascalCase>" title="<frontmatter の title>" />` を追加する（例: page-layout の `<Checklist name="PageLayout" title="ページレイアウト" />`。`Checklist` の import も必要）。コミット対象は checklist.yaml とこの index.mdx の変更
 - CI の `validate` の対象だが、`checklist-sync` の対象外。パターンの index.mdx を変更したときは、自主的に `update-checklist` SKILL を実行する
+
+**デザイントークンの場合**
+
+- コミット対象は checklist.yaml だけ。index.mdx に `## 使い方チェックリスト` 節は置かない（ページへの表示は準備中）
+- 現時点では CI の `validate`・`checklist-sync` の対象外。リポジトリルートで `pnpm --filter ./scripts/generate-skills validate` を実行し、エラーがないことを確かめる。トークンの index.mdx を変更したときは、自主的に `update-checklist` SKILL を実行する
 
 ## checklist.yaml のフォーマット
 
@@ -405,3 +447,7 @@ items:
 | text にパターン名が含まれる | source_section と重複するため除去 |
 | 「適していません」「不適切」等の否定的事実 | severity avoid 推奨 |
 | 同じ表現の severity | 他コンポーネントと整合性を取る |
+| （デザイントークン）「以下の場合に使います」「利用用途」 | should。text にトークン名を入れる |
+| （デザイントークン）「使用上の注意」の「〜には使わない」「〜には X を使ってください」 | avoid。代わりのトークンは sub_items |
+| （デザイントークン）非推奨のトークン | avoid。代わりのトークンがあれば sub_items |
+| （デザイントークン）トークン名と値の表・基準値・計算式・コンポーネント内部での使用例 | 含めない |

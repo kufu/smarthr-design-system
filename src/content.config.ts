@@ -29,8 +29,8 @@ export const checklistItemSchema = z.object({
 
 const checklistCollection = defineCollection({
   loader: yamlGlob({
-    // コンポーネントとデザインパターン（<slug>/index.mdx と同じ階層）の checklist.yaml
-    pattern: ['components/**/checklist.yaml', 'design-patterns/*/checklist.yaml'],
+    // コンポーネント・デザインパターン・デザイントークン（<slug>/index.mdx と同じ階層）の checklist.yaml
+    pattern: ['components/**/checklist.yaml', 'design-patterns/*/checklist.yaml', 'design-tokens/*/checklist.yaml'],
     base: './src/content/articles/products',
   }),
   schema: z.object({

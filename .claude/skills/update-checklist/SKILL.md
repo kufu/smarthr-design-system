@@ -4,12 +4,15 @@ description: >-
   checklist.yaml を差分更新する。「checklist を更新して」「checklist.yaml を
   更新して」「index.mdx の変更を checklist に反映して」等の依頼に対応する。
   対象の index.mdx と既存 checklist.yaml を読み、差分のみを既存 items に
-  マージする。デザインパターン（ページレイアウト等）の checklist.yaml にも対応する。
+  マージする。デザインパターン（ページレイアウト等）とデザイントークン（色・余白等）の
+  checklist.yaml にも対応する。
 globs:
   - "src/content/articles/products/components/**/index.mdx"
   - "src/content/articles/products/components/**/checklist.yaml"
   - "src/content/articles/products/design-patterns/**/index.mdx"
   - "src/content/articles/products/design-patterns/**/checklist.yaml"
+  - "src/content/articles/products/design-tokens/**/index.mdx"
+  - "src/content/articles/products/design-tokens/**/checklist.yaml"
 ---
 
 # checklist.yaml 差分更新 SKILL
@@ -18,7 +21,7 @@ globs:
 
 `index.mdx` の変更に応じて、既存の `checklist.yaml` を差分更新する手順書。新規生成（`generate-checklist` SKILL）と異なり、人間レビューで確定済みの項目（severity・text・sub_items・note）を保護しつつ、変更が必要な項目のみを更新する。
 
-手順は共通で、コンポーネントとデザインパターンで違いがある箇所だけ、**コンポーネントの場合** ／ **デザインパターンの場合** に分けて書いている。
+手順は共通で、種類ごとに違いがある箇所だけ、**コンポーネントの場合** ／ **デザインパターンの場合** ／ **デザイントークンの場合** に分けて書いている。
 
 ## 関連プロンプト・SKILL の役割分担
 
@@ -40,6 +43,11 @@ globs:
 - 参考例: `src/content/articles/products/design-patterns/page-layout/checklist.yaml`
 - `generate-checklist` SKILL の各 Step にある「デザインパターンの場合」（抽出時の追加ルール・コンポーネント名の扱い・項目数の目安）も同様に適用する
 
+**デザイントークンの場合**
+
+- 既存 `checklist.yaml` の確認: `src/content/articles/products/design-tokens/<slug>/checklist.yaml`
+- `generate-checklist` SKILL の各 Step にある「デザイントークンの場合」（抽出時の追加ルール・トークン名の扱い・項目数の目安）も同様に適用する
+
 ## 更新フロー
 
 ### Step 1: 対象を特定
@@ -54,6 +62,10 @@ globs:
 
 パターンのディレクトリ名（`<slug>`、例: `page-layout`）を `src/content/articles/products/design-patterns/` 配下から特定する。
 
+**デザイントークンの場合**
+
+トークンのディレクトリ名（`<slug>`、例: `color`）を `src/content/articles/products/design-tokens/` 配下から特定する。
+
 ### Step 2: 入力を読み込む
 
 各対象について以下を読む。
@@ -66,7 +78,7 @@ globs:
 
 - eslint ルール名一覧: `.github/data/eslint-rule-names.txt`
 
-**デザインパターンの場合**
+**デザインパターンの場合** ／ **デザイントークンの場合**
 
 eslint ルール名一覧は読まない。
 
@@ -97,6 +109,10 @@ eslint ルール名一覧は読まない。
 
 コンポーネントのスキップパターンは当てはまらない。更新後の index.mdx から指示文がなくなった場合のみスキップ（既存項目をすべて削除）を検討する。
 
+**デザイントークンの場合**
+
+コンポーネントのスキップパターンは当てはまらない。更新後の index.mdx からトークンの用途や使い分けの記述がなくなり、値の定義だけになった場合のみスキップ（既存項目をすべて削除）を検討する。
+
 ### Step 4: 差分マージ案を作成
 
 `.github/prompts/update-checklist.md` のステップ 0〜4 に従う。要点:
@@ -111,7 +127,7 @@ eslint ルール名一覧は読まない。
 
 - **Layer 2 でカバー済みの項目は除外**: eslint ルール名と意味的に一致するものは出力に含めない
 
-**デザインパターンの場合**
+**デザインパターンの場合** ／ **デザイントークンの場合**
 
 Layer 2 に当たる情報はないため、eslint ルールによる除外は行わない。
 
@@ -132,16 +148,16 @@ Layer 2 に当たる情報はないため、eslint ルールによる除外は�
 - これは smarthr-ui の自動挙動の説明か？（props を渡すと自動で〜になる、等）
 - これは props 規約のフォーマット指定のみか？（実装者の判断材料を含まないか）
 
-**デザインパターンの場合**
+**デザインパターンの場合** ／ **デザイントークンの場合**
 
 description の確認のみ。
 
 #### 5-2. severity 横串確認
 
-新規項目および severity 提案を含む項目について、特徴的な表現（「モーダルに表示します」「を使わない」等）を、既存の checklist.yaml で検索する。コンポーネントとデザインパターンのどちらを更新する場合も、両方を検索対象にする。
+新規項目および severity 提案を含む項目について、特徴的な表現（「モーダルに表示します」「を使わない」等）を、既存の checklist.yaml で検索する。どの種類を更新する場合も、コンポーネント・デザインパターン・デザイントークンのすべてを検索対象にする。
 
 ```bash
-grep -r --include=checklist.yaml "<特徴的な表現>" src/content/articles/products/components src/content/articles/products/design-patterns
+grep -r --include=checklist.yaml "<特徴的な表現>" src/content/articles/products/components src/content/articles/products/design-patterns src/content/articles/products/design-tokens
 ```
 
 同じ表現に異なる severity が当たっていれば整合性を取る（例: 「モーダルに表示します」は FilterDropdown も SortDropdown も must）。
@@ -152,7 +168,7 @@ grep -r --include=checklist.yaml "<特徴的な表現>" src/content/articles/pro
 
 - 「適していません」「不適切」等の否定的事実記述に must が当たっていないか → avoid に変更検討
 - 「〜を推奨します」「〜が望ましい」を text にそのまま入れていないか → 「検討してよい」表現に変更
-- text にパターン名（「パターン A」等）が含まれていないか → source_section と重複するため除去
+- text にパターン名（「パターン A」等）が含まれていないか → source_section と重複するため除去（デザイントークンのトークン名は除去せず、text に残す）
 - 同見出し下の avoid + 代替ペアが分離していないか → 1 項に統合
 - sub-mdx 由来の項目に `via xxx.mdx` 表記があるか
 - WIP モバイルルールに `note: "smarthr-ui未実装（モバイル対応時に有効化）"` が付いているか
@@ -174,6 +190,10 @@ grep -r --include=checklist.yaml "<特徴的な表現>" src/content/articles/pro
 
 - 「本文にない基準の候補」「実装例の修正候補」（`.github/prompts/generate-checklist.md` のステップ 7 を参照）。対象は今回変更された節の実装例に限る。扱いは `generate-checklist` SKILL の Step 6 と同じ
 
+**デザイントークンの場合**
+
+追加でレポートする項目はない。
+
 ### Step 7: バリデーション
 
 ```sh
@@ -190,7 +210,7 @@ Layer 3 に入れようとしている項目が Layer 1（mdx 冒頭の説明文
 
 反映結果を手元で確認したい場合のみ、リポジトリルートから `pnpm --filter ./scripts/generate-skills generate` を実行し、生成された `plugins/smarthr-design-system/skills/component-guidelines/components/<PascalCase>.md` の Layer 1 部分と突き合わせる（生成物はコミットしない）。
 
-**デザインパターンの場合**
+**デザインパターンの場合** ／ **デザイントークンの場合**
 
 Layer 1 に当たる情報はないため、行わない。
 
@@ -205,6 +225,10 @@ CI の `checklist-sync` の対象。index.mdx を変更した PR では checklis
 **デザインパターンの場合**
 
 CI の `checklist-sync` の対象外。パターンの index.mdx を変更した PR では、自主的にこの SKILL を実行する。
+
+**デザイントークンの場合**
+
+現時点では CI の `validate`・`checklist-sync` の対象外。トークンの index.mdx を変更した PR では、自主的にこの SKILL を実行し、Step 7 の validate をローカルで通す。
 
 ## やってはいけないこと
 
