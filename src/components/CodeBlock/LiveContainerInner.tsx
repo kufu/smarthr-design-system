@@ -13,6 +13,7 @@ import ComponentPreview from '../ComponentPreview/ComponentPreview';
 
 import CopyButton from './CopyButton';
 import styles from './LiveContainer.module.scss';
+import previewUtilitiesUrl from './previewUtilities.css?url';
 import sharedStyles from './shared.module.scss';
 
 import type { LiveContainerInternalProps } from './types';
@@ -119,7 +120,13 @@ export default function LiveContainer({ code, language, scope, noIframe, withSty
                 height="600px"
                 style={{ border: 'none', overflow: 'hidden', display: 'block' }}
                 referrerPolicy="same-origin"
-                head={<link href="/smarthr-ui.css" rel="stylesheet" />}
+                head={
+                  <>
+                    <link href={previewUtilitiesUrl} rel="stylesheet" />
+                    {/* smarthr-ui のクラスの並び順を優先するため、smarthr-ui.css を後に読み込む */}
+                    <link href="/smarthr-ui.css" rel="stylesheet" />
+                  </>
+                }
               >
                 <FrameContextConsumer>
                   {({ document }) => (
