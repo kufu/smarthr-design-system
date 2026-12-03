@@ -111,31 +111,37 @@ CSVダウンロード実行の確認ダイアログでは、操作の実行に�
   <RemoteDialogTrigger targetId="delete-employee-dialog">
     <Button prefix={<FaTrashCanIcon />}>削除</Button>
   </RemoteDialogTrigger>
-  <ActionDialog
+  <FormDialog
     id="delete-employee-dialog"
     heading="従業員の削除"
     actionButton={{ text: '削除', theme: 'danger' }}
-    onClickAction={(e, { close }) => {
+    onSubmit={(e, { close }) => {
       close()
     }}
     size="S"
   >
     <Stack gap={1.5}>
-      <p>以下の従業員を削除しますか？この操作は元に戻せません。</p>
+      <p>{'以下の従業員を削除しますか？　この操作は元に戻せません。'}</p>
       <DefinitionList>
         <DefinitionListItem term={{ text: '削除する従業員', styleType: 'blockTitle' }}>草野 栄一郎</DefinitionListItem>
       </DefinitionList>
-      <Groupbox>
-        <Stack>
-          <Heading type="blockTitle" icon={<WarningIcon />}>注意事項</Heading>
-          <ul className="shr-list-disc shr-ps-1.5">
-            <li>従業員に紐づいた手続きや書類、給与明細、マイナンバーも削除されます。</li>
-            <li>草野 栄一郎さんの従業員情報に含まれる家族情報も削除されます。</li>
-          </ul>
-        </Stack>
-      </Groupbox>
+      <Stack gap={0.5}>
+        <Groupbox>
+          <Stack>
+            <Heading type="blockTitle" icon={<WarningIcon />}>注意事項</Heading>
+            <ul className="shr-list-disc shr-ps-1.5">
+              <li>従業員に紐づいた手続きや書類、給与明細、マイナンバーも削除されます。</li>
+              <li>草野 栄一郎さんの従業員情報に含まれる家族情報も削除されます。</li>
+            </ul>
+          </Stack>
+        </Groupbox>
+        {/* 削除に伴う影響が大きいため、確認のチェックボックスを設ける。チェックを入れずに［削除］を押すとエラーになる */}
+        <Groupbox>
+          <Checkbox name="delete_confirm" required>注意事項を確認しました。</Checkbox>
+        </Groupbox>
+      </Stack>
     </Stack>
-  </ActionDialog>
+  </FormDialog>
 </>
 ```
 
