@@ -29,7 +29,14 @@ globs:
 - 既存 `checklist.yaml` の確認: `src/content/articles/products/components/<dir>/checklist.yaml`
 - ディレクトリ名解決: `src/content/articles/products/components/` 配下を直接探索する（コンポーネント名を kebab-case 化したディレクトリ名。ネストする場合あり）
 - 参考例: `src/content/articles/products/components/button/checklist.yaml`
-- 対象がデザインパターンの場合: 次の「デザインパターンの場合」節の差分を適用したうえで更新フローを進める
+- 対象がコンポーネントかデザインパターンかで、次の「コンポーネントの場合」「デザインパターンの場合」のどちらかを確認してから更新フローを進める
+
+## コンポーネントの場合
+
+対象が `src/content/articles/products/components/<dir>/checklist.yaml` の場合は、更新フローをそのまま適用する（更新フローはコンポーネントを前提に書いている）。`generate-checklist` SKILL の「コンポーネントの場合」節も同様に当てはまる。
+
+- **Layer 1 / Layer 2**: Step 2 で eslint ルール名一覧を読み、Step 4 / Step 6 で Layer 2 でカバー済みの項目を除外・報告する。Step 8 で Layer 1 重複チェックを行う
+- **CI**: `checklist-sync` の対象。index.mdx を変更した PR では、この SKILL の結果を PR に含める（差分が出なかった場合の対応は CONTRIBUTING.md の「CIでの自動チェック」を参照）
 
 ## デザインパターンの場合
 

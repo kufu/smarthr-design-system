@@ -24,7 +24,15 @@ smarthr-design-system のコンポーネントページ（index.mdx）から、A
 - 抽出ルール詳細: `.github/prompts/generate-checklist.md`（severity 推測の語気手がかり、Do/Don't 変換の具体例等）
 - ディレクトリ名解決: `src/content/articles/products/components/` 配下を直接探索する（コンポーネント名を kebab-case 化したディレクトリ名。ネストする場合あり）
 - 参考例: `src/content/articles/products/components/button/checklist.yaml`
-- 対象がデザインパターンの場合: 次の「デザインパターンの場合」節の差分を適用したうえで生成フローを進める
+- 対象がコンポーネントかデザインパターンかで、次の「コンポーネントの場合」「デザインパターンの場合」のどちらかを確認してから生成フローを進める
+
+## コンポーネントの場合
+
+対象が `src/content/articles/products/components/` 配下のコンポーネントの場合は、生成フローをそのまま適用する（生成フローはコンポーネントを前提に書いている）。生成した checklist.yaml は、マージ後に CI が `plugins/smarthr-design-system/skills/component-guidelines/components/<PascalCase>.md` に Layer 3 として取り込む。
+
+- **パス・参考例**: 前提条件のとおり
+- **Layer 1 / Layer 2**: eslint ルールでカバーされる項目の除外（絶対ルール 3）と、Step 6 の Layer 1 重複チェックを行う
+- **CI**: `validate` と `checklist-sync`（index.mdx を変更した PR で checklist.yaml も更新されているかの確認）の対象
 
 ## デザインパターンの場合
 
