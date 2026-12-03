@@ -83,26 +83,34 @@ MultiComboboxに`disabled`を適用すると、テキスト入力不可になり
 
 ユーザーがその場で選択肢を追加できるようにしたい場合は、MultiComboboxに`creatable`を適用してコールバック関数`onAdd`を適切に実装してください。
 
-```tsx editable noIframe
-<FormControl label="ラベル">
-  <MultiCombobox
-    name="onAdd"
-    items={[
-      { label: 'option 1', value: 'value-1' },
-      { label: 'option 2', value: 'value-2' },
-      { label: 'option 3', value: 'value-3' }
-    ]}
-    defaultSelectedItems={[
-      { label: 'option 1', value: 'value-1' }
-    ]}
-    dropdownHelpMessage="新しいアイテムを追加できます。"
-    creatable
-    onAdd={(label) => {
-      console.log(`Added: ${label}`)
-    }}
-    data-test="multi-combobox-creatable"
-  />
-</FormControl>
+```tsx editable noIframe withStyled
+const Sample = () => {
+  const [items, setItems] = React.useState([
+    { label: 'option 1', value: 'value-1' },
+    { label: 'option 2', value: 'value-2' },
+    { label: 'option 3', value: 'value-3' },
+  ])
+  const [selectedValues, setSelectedValues] = React.useState<string[]>(['value-1'])
+
+  return (
+    <FormControl label="ラベル">
+      <MultiCombobox
+        name="onAdd"
+        items={items}
+        selectedItems={items.filter((item) => selectedValues.includes(item.value))}
+        onChangeSelected={(selected) => setSelectedValues(selected.map((item) => item.value))}
+        dropdownHelpMessage="新しいアイテムを追加できます。"
+        creatable
+        onAdd={(label) => {
+          setItems((prev) => [...prev, { label, value: label }])
+          setSelectedValues((prev) => [...prev, label])
+        }}
+        data-test="multi-combobox-creatable"
+      />
+    </FormControl>
+  )
+}
+render(<Sample />)
 ```
 
 ## アクセシビリティ
