@@ -93,7 +93,7 @@ index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yam
 
 **デザインパターンの場合**
 
-- **抽出時の追加ルール**: `.github/prompts/generate-checklist.md` の「デザインパターンページの追加ルール」に従う（実装例のコードブロック・利用例・DoAndDont・パターン間の参照の扱い）
+- **抽出時の追加ルール**: `.github/prompts/generate-checklist.md` のステップ 1 にある「デザインパターンの場合」に従う（実装例のコードブロック・利用例・DoAndDont・パターン間の参照の扱い）
 - Layer 2 に当たる情報はないため、eslint ルールによる除外は行わない
 
 #### 文体・表現ルール
