@@ -72,9 +72,7 @@ import imageUrlAccessibilityDont from './images/danger-buttons-in-smarthr-table.
   >
     {/* 対象となる件数と、操作の実行で何が起こるかを表示する */}
     <p>
-      選択した給与明細<strong>50件</strong>を一括送信しますか？
-      <br />
-      この操作は元に戻せません。
+      選択した給与明細<strong>50件</strong>を一括送信しますか？{'　'}この操作は元に戻せません。
     </p>
   </ActionDialog>
 </>
@@ -234,7 +232,7 @@ CSVダウンロード実行の確認ダイアログでは、操作の実行に�
     <Stack gap={1.5}>
       <Stack gap={0.5}>
         <UpwardLink href="#">一覧に戻る</UpwardLink>
-        <Cluster align="center" justify="space-between">
+        <Cluster align="center" grow="start">
           <Cluster align="center">
             {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
             <PageHeading autoPageTitle={false}>草野 栄一郎</PageHeading>
@@ -352,7 +350,7 @@ CSVダウンロード実行の確認ダイアログでは、操作の実行に�
               <Th>社員番号</Th>
               <Th>氏名</Th>
               <Th>部署</Th>
-              <Th>操作</Th>
+              <Th contentWidth="1px">操作</Th>
             </tr>
           </thead>
           <tbody>
@@ -371,7 +369,7 @@ CSVダウンロード実行の確認ダイアログでは、操作の実行に�
                 </Td>
                 <Td>{department}</Td>
                 <Td>
-                  <Cluster>
+                  <Cluster className="shr-flex-nowrap">
                     <Button size="S">編集</Button>
                     {/* 1. ファーストビューですぐに触れる操作列に、Dangerボタンが連続して並んでいる */}
                     <Button size="S" variant="danger">削除</Button>
