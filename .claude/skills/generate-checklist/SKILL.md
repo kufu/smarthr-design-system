@@ -15,55 +15,51 @@ globs:
 
 ## このスキルについて
 
-smarthr-design-system のコンポーネントページ（index.mdx）から、AI エージェント向けの使い分けガイド（checklist.yaml）を生成する手順書。
+smarthr-design-system のコンポーネントページまたはデザインパターンページ（index.mdx）から、AI エージェント向けの使い分けガイド（checklist.yaml）を生成する手順書。
 
-生成した checklist.yaml は、マージ後に CI が再生成する SKILL ドキュメントへ Layer 3 として取り込まれ、エンジニアが smarthr-ui コンポーネントを正しく使うためのガイドになる。
+手順は共通で、コンポーネントとデザインパターンで違いがある箇所だけ、**コンポーネントの場合** ／ **デザインパターンの場合** に分けて書いている。
+
+- **コンポーネントの場合**: 生成した checklist.yaml は、マージ後に CI が再生成する SKILL ドキュメントへ Layer 3 として取り込まれ、エンジニアが smarthr-ui コンポーネントを正しく使うためのガイドになる
+- **デザインパターンの場合**: 生成した checklist.yaml は、マージ後に CI が `plugins/smarthr-design-system/skills/design-pattern-guidelines/checklists/<slug>.md` として配布し、`design-pattern-guidelines` スキルが元の mdx（`patterns/<slug>.mdx`）と併せて読む。コンポーネントの Layer 1（smarthr-ui の metadata）・Layer 2（eslint ルール）に当たる情報はない
 
 ## 前提条件
 
 - 抽出ルール詳細: `.github/prompts/generate-checklist.md`（severity 推測の語気手がかり、Do/Don't 変換の具体例等）
+
+**コンポーネントの場合**
+
 - ディレクトリ名解決: `src/content/articles/products/components/` 配下を直接探索する（コンポーネント名を kebab-case 化したディレクトリ名。ネストする場合あり）
 - 参考例: `src/content/articles/products/components/button/checklist.yaml`
-- 対象がコンポーネントかデザインパターンかで、次の「コンポーネントの場合」「デザインパターンの場合」のどちらかを確認してから生成フローを進める
 
-## コンポーネントの場合
+**デザインパターンの場合**
 
-対象が `src/content/articles/products/components/` 配下のコンポーネントの場合は、生成フローをそのまま適用する（生成フローはコンポーネントを前提に書いている）。生成した checklist.yaml は、マージ後に CI が `plugins/smarthr-design-system/skills/component-guidelines/components/<PascalCase>.md` に Layer 3 として取り込む。
-
-- **パス・参考例**: 前提条件のとおり
-- **Layer 1 / Layer 2**: eslint ルールでカバーされる項目の除外（絶対ルール 3）と、Step 6 の Layer 1 重複チェックを行う
-- **CI**: `validate` と `checklist-sync`（index.mdx を変更した PR で checklist.yaml も更新されているかの確認）の対象
-
-## デザインパターンの場合
-
-対象が `src/content/articles/products/design-patterns/` 配下のパターン（例: ページレイアウト）の場合は、以下の差分を適用する。生成した checklist.yaml は、マージ後に CI が `plugins/smarthr-design-system/skills/design-pattern-guidelines/checklists/<slug>.md` として配布し、`design-pattern-guidelines` スキルが元の mdx（`patterns/<slug>.mdx`）と併せて読む。
-
-- **パス**: `src/content/articles/products/design-patterns/<slug>/index.mdx` を読み、同じディレクトリに `checklist.yaml` を置く。`<slug>` はパターンのディレクトリ名（例: `page-layout`）
-- **参考例**: `src/content/articles/products/design-patterns/page-layout/checklist.yaml`
-- **抽出時の追加ルール**: `.github/prompts/generate-checklist.md` の「デザインパターンページの追加ルール」に従う（実装例のコードブロック・利用例・DoAndDont・パターン間の参照の扱い）
-- **本文にない基準の候補を報告する**: 実装例のコードにしか書かれていない構成・配置・コンポーネントの選び方を、checklist.yaml には入れずに「本文にない基準の候補」として報告する（洗い出し方と候補にしないものは `.github/prompts/generate-checklist.md` の同名ルールを参照）。報告は PR の説明欄に転記してもらい、基準として採用するかはレビューで判断する。採用した候補は mdx の本文に書き足してから、`update-checklist` SKILL で checklist.yaml に反映する（同じ PR でも別の PR でもよい）。あわせて、実装例の修正候補（実装例が既存の基準と食い違っているもの）も報告する。既存のページに書かれていて候補から外したものは報告しない
-- **スキップ判定**: コンポーネント固有のパターン（Every Layout 委譲・自動挙動・props 規約・deprecated）は当てはまらない。概念説明や索引のみで指示文がないパターンはスキップする
-- **Layer 1 / Layer 2 は対象外**: smarthr-ui の metadata・eslint ルールとは紐付かないため、eslint ルールによる除外（絶対ルール 3）と Step 6 の Layer 1 重複チェックは行わない。「冒頭」見出しの記述を含めない（絶対ルール 2）は同じで、frontmatter の description はチェックリストの冒頭に表示される
-- **コンポーネント名は text に残す**: 「ヘッダーには AppHeader を使う」のように、パターン内でどのコンポーネントを使うかはパターン固有のルールのため省略しない
-- **項目数の目安**: パターンページは長く節が多いため、1〜40 項目（validate の warn 上限）を目安にする。超える場合は sub_items への統合を検討する
-- **severity 横串確認（Step 4-2）**: grep 対象に `src/content/articles/products/design-patterns/**/checklist.yaml` も含める
-- **サイトにも表示する**: checklist.yaml を新しく作ったパターンは、index.mdx の末尾に `## 使い方チェックリスト` 節を置き、`<Checklist name="<slug の PascalCase>" title="<frontmatter の title>" />` を追加する（例: page-layout の `<Checklist name="PageLayout" title="ページレイアウト" />`。`Checklist` の import も必要）。コミット対象は checklist.yaml とこの index.mdx の変更
-- **CI**: `validate` の対象になるが、`checklist-sync`（index.mdx と checklist.yaml の同期チェック）の対象外。パターンの index.mdx を変更したときは、自主的に `update-checklist` SKILL を実行する
+- ディレクトリ名: `src/content/articles/products/design-patterns/<slug>/`。`<slug>` はパターンのディレクトリ名（例: `page-layout`）
+- 参考例: `src/content/articles/products/design-patterns/page-layout/checklist.yaml`
 
 ## 生成フロー
 
-### Step 1: 対象コンポーネントの index.mdx を読む
+### Step 1: 対象の index.mdx を読む
+
+sub-mdx がある場合（index.mdx 内で import されている .mdx）はそれも読む。checklist.yaml は index.mdx と同じディレクトリに置く。
+
+**コンポーネントの場合**
 
 パスの解決:
 - `src/content/articles/products/components/` 配下を `find` / glob で探索し、コンポーネント名（kebab-case）に対応するディレクトリを特定する
 - 基本パス: `src/content/articles/products/components/<dir>/index.mdx`
 - ネストあり: `dialog/message-dialog/`, `dialog/modeless-dialog/`, `combobox/single-combobox/` 等
 
-sub-mdx がある場合（index.mdx 内で import されている .mdx）はそれも読む。
+**デザインパターンの場合**
+
+`src/content/articles/products/design-patterns/<slug>/index.mdx` を読む。
 
 ### Step 2: スキップ判定
 
 index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yaml を作らずスキップ**する。1 件以上あれば生成する（1 件でも使い方ガイドとして意味があれば出力する）。
+
+スキップ時は理由を報告して次へ進む。
+
+**コンポーネントの場合**
 
 スキップになりやすいパターン:
 - **Every Layout 外部委譲**: Stack / Cluster / Center / Reel 等。機能説明のみで指示文がない
@@ -72,13 +68,15 @@ index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yam
 - **自動挙動・props 規約のみのコンポーネント**: AppHeader 等。「props を渡すと自動で〜になる」「props に入れる内容のフォーマット規約」のみで利用者の判断材料が少ない → スキップ
 - **deprecated 指定のコンポーネント**: frontmatter に `deprecated: true` がセットされているコンポーネントは `deprecatedMessage` で代替を示しているため checklist.yaml 不要 (例: AppLauncher)
 - **description で十分カバーされる内容**: 「〜の場合に使う」「〜の場合は使わない」が description と重複している場合 (例: Header / Calendar / LanguageSwitcher / Disclosure)
-- **mdx 冒頭の見出しなし説明文に規定が含まれ Layer 1 でカバーされる場合**: mdx 本文が短く「冒頭説明文 + props」の構造のコンポーネント (例: ErrorScreen 子 5 種) では、冒頭文がそのまま Layer 1 として SKILL.md に取り込まれる。同内容を Layer 3 に入れると重複出力されるためスキップ。Step 7 の Layer 1 重複チェックで事後検出も可能だが、ドラフト前に mdx 構造で予想できる
+- **mdx 冒頭の見出しなし説明文に規定が含まれ Layer 1 でカバーされる場合**: mdx 本文が短く「冒頭説明文 + props」の構造のコンポーネント (例: ErrorScreen 子 5 種) では、冒頭文がそのまま Layer 1 として SKILL.md に取り込まれる。同内容を Layer 3 に入れると重複出力されるためスキップ。Step 6 の Layer 1 重複チェックで事後検出も可能だが、ドラフト前に mdx 構造で予想できる
 
 スキップ判定の例外（1 項目でも作成すべきケース）:
 - **a11y 必須ルール**: アクセシブルな名前付与・代替テキスト等の重要ルールは Layer 2 でカバーされないことが多く、1 項目でも残す価値あり (例: Badge のドット表示時のアクセシブル名)
 - **レイアウト判断ルール**: 他コンポーネントとの組み合わせを必要とする判断ルール (例: SpreadsheetTable の Reel 組み合わせ)
 
-スキップ時は理由を報告して次へ進む。
+**デザインパターンの場合**
+
+コンポーネントのスキップパターンは当てはまらない。概念説明や索引のみで指示文がないパターンはスキップする。
 
 ### Step 3: checklist.yaml をドラフト生成
 
@@ -87,53 +85,71 @@ index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yam
 #### 絶対ルール
 
 1. **ハルシネーション禁止**: mdx に書かれていない知識は使わない。リンク先も辿らない
-2. **「冒頭」見出しの記述は含めない**: 記事先頭の見出しなし文は description と重複する
-3. **layer2_candidate 付き項目は checklist.yaml に入れない**: `render-skill.ts` は layer2_candidate フィールドを参照せず全項目を SKILL.md に出力するため、Layer 2（eslint ルール自動取込）と重複する。eslint ルールでカバーされる項目は除外し、コミットメッセージで「Layer 2 でカバー済み」と記録するだけでよい
+2. **「冒頭」見出しの記述は含めない**: 記事先頭の見出しなし文は description と重複する（デザインパターンでも同じ。frontmatter の description はチェックリストの冒頭に表示される）
 
 #### 文体・表現ルール
 
-4. **severity は提案**: must / should / avoid は元資料の語気から推測。人間レビューで確定
-5. **「使用を推奨します」→「検討してよい」**: 原文の推奨表現をそのまま text にすると強い指示に誤読される
-6. **text からパターン名を除去**: source_section が SKILL.md の見出しになるため、text 内に「パターン A」等を含めると重複する
-7. **否定的事実記述「適していません」「不適切」等は severity avoid**: 「〜してください」のような強い指示でなくても、否定的な事実 + 暗黙の指示は禁止表現に近く、must より avoid が適切 (例: SideMenu「モバイルには適していません」)
-8. **同じ表現の severity は他コンポーネントと整合性を取る**: 別コンポーネントで同じ表現に同じ severity を当てる。レビュー時に既存 checklist.yaml を grep して確認 (例: 「モーダルに表示します」は FilterDropdown も SortDropdown も must)
-9. **eslint ルール名と mdx 記述の意味的一致を確認**: 紐付け前に eslint ルール README を読み、mdx 記述と同じ概念をカバーしているか必ず確認。名前が似ていても別概念ならば紐付けない (例: `best-practice-for-text-component` は「Text コンポーネント最適化」で、mdx「HTML validity」とは別物 → 紐付け不可)
+3. **severity は提案**: must / should / avoid は元資料の語気から推測。人間レビューで確定
+4. **「使用を推奨します」→「検討してよい」**: 原文の推奨表現をそのまま text にすると強い指示に誤読される
+5. **text からパターン名を除去**: source_section が SKILL.md の見出しになるため、text 内に「パターン A」等を含めると重複する
+6. **否定的事実記述「適していません」「不適切」等は severity avoid**: 「〜してください」のような強い指示でなくても、否定的な事実 + 暗黙の指示は禁止表現に近く、must より avoid が適切 (例: SideMenu「モバイルには適していません」)
+7. **同じ表現の severity は他の checklist.yaml と整合性を取る**: 別のコンポーネントやデザインパターンで同じ表現に同じ severity を当てる。レビュー時に既存 checklist.yaml を grep して確認 (例: 「モーダルに表示します」は FilterDropdown も SortDropdown も must)
 
 #### 構造ルール
 
-10. **同見出し下の avoid + 代替ペアは 1 項に統合**: 「使わない」と「代わりに〜を使う」が同じ見出し下にある場合、1 つの項目にまとめる
-11. **同見出し下の関連ルール群は sub_items で階層化**: 親ルール + sub_items の構造にすると読みやすい
-12. **sub-mdx は source_section に `via xxx.mdx` 表記**: index.mdx から import される sub-mdx 由来の項目は出典を明示
-13. **WIP モバイルルール**: smarthr-ui 未実装だが mdx に記載されているルールは `note: "smarthr-ui未実装（モバイル対応時に有効化）"` 付きで残す
-14. **チェックリスト自己参照を除外**: `## 使い方チェックリスト` 節と、その中の `<Checklist ... />`（checklist.yaml を表示するコンポーネント）は抽出対象外。生成物を表示するための節でありルールの出典ではない（自己参照・循環を防ぐ。詳細は generate-checklist.md の除外ルール）
+8. **同見出し下の avoid + 代替ペアは 1 項に統合**: 「使わない」と「代わりに〜を使う」が同じ見出し下にある場合、1 つの項目にまとめる
+9. **同見出し下の関連ルール群は sub_items で階層化**: 親ルール + sub_items の構造にすると読みやすい
+10. **sub-mdx は source_section に `via xxx.mdx` 表記**: index.mdx から import される sub-mdx 由来の項目は出典を明示
+11. **WIP モバイルルール**: smarthr-ui 未実装だが mdx に記載されているルールは `note: "smarthr-ui未実装（モバイル対応時に有効化）"` 付きで残す
+12. **チェックリスト自己参照を除外**: `## 使い方チェックリスト` 節と、その中の `<Checklist ... />`（checklist.yaml を表示するコンポーネント）は抽出対象外。生成物を表示するための節でありルールの出典ではない（自己参照・循環を防ぐ。詳細は generate-checklist.md の除外ルール）
 
-#### 親ページの扱い
+#### 対象ごとのルール
 
-14. **索引のみの親ページ → スキップ**: Combobox 親、Dropdown 親
-15. **子への使い分けガイドがある親ページ → 生成する**: Dialog 親（Action/Form/Message/Modeless/StepForm の使い分け）、ErrorScreen 親（子5種の使い分け）
+**コンポーネントの場合**
+
+- **eslint ルールでカバーされる項目（Layer 2）は checklist.yaml に入れない**: `render-skill.ts` は layer2_candidate フィールドを参照せず全項目を SKILL.md に出力するため、Layer 2（eslint ルール自動取込）と重複する。eslint ルールでカバーされる項目は除外し、コミットメッセージで「Layer 2 でカバー済み」と記録するだけでよい
+- **eslint ルール名と mdx 記述の意味的一致を確認**: 紐付け前に eslint ルール README を読み、mdx 記述と同じ概念をカバーしているか必ず確認。名前が似ていても別概念ならば紐付けない (例: `best-practice-for-text-component` は「Text コンポーネント最適化」で、mdx「HTML validity」とは別物 → 紐付け不可)
+- **親ページの扱い**:
+  - 索引のみの親ページ → スキップ: Combobox 親、Dropdown 親
+  - 子への使い分けガイドがある親ページ → 生成する: Dialog 親（Action/Form/Message/Modeless/StepForm の使い分け）、ErrorScreen 親（子5種の使い分け）
+
+**デザインパターンの場合**
+
+- **抽出時の追加ルール**: `.github/prompts/generate-checklist.md` の「デザインパターンページの追加ルール」に従う（実装例のコードブロック・利用例・DoAndDont・パターン間の参照の扱い）
+- **コンポーネント名は text に残す**: 「ヘッダーには AppHeader を使う」のように、パターン内でどのコンポーネントを使うかはパターン固有のルールのため省略しない
+- Layer 2 に当たる情報はないため、eslint ルールによる除外は行わない
 
 ### Step 4: 事前セルフレビュー
 
-人間レビューに渡す前に、AI が自分でドラフトを精査する。以下の 3 つの観点で各項目を再評価する。Layer 1 との重複チェックは SKILL.md 生成後に行うため Step 7 で実施。
+人間レビューに渡す前に、AI が自分でドラフトを精査する。以下の 3 つの観点で各項目を再評価する。Layer 1 との重複チェックは Step 6 で実施。
 
 #### 4-1. 各項目の精査
 
 各項目に対して以下を自問する。Yes が出たら削除候補としてマークする。
 
+- description で同等内容が既に言及されているか？
+
+**コンポーネントの場合**
+
+加えて以下も自問する。
+
 - これは smarthr-ui の自動挙動の説明か？（props を渡すと自動で〜になる、等）
 - これは props 規約のフォーマット指定のみか？（実装者の判断材料を含まないか）
-- description で同等内容が既に言及されているか？
 
 例:
 - AppHeader「企業アカウント切り替え機能を提供しない場合はアカウント名のみ表示」→ tenants props の自動挙動 → 削除候補
 - Disclosure「AccordionPanel で実現できない独自の開閉 UI に使う」→ description と重複 → 削除候補
 
+**デザインパターンの場合**
+
+description の確認のみ。
+
 #### 4-2. severity 横串確認
 
-各項目の text に含まれる特徴的な表現（「モーダルに表示します」「を使わない」等）を、既存の checklist.yaml で検索する。
+各項目の text に含まれる特徴的な表現（「モーダルに表示します」「を使わない」等）を、既存の checklist.yaml で検索する。コンポーネントとデザインパターンのどちらを生成する場合も、両方を検索対象にする。
 
 ```bash
-grep -r "<特徴的な表現>" src/content/articles/products/components/**/checklist.yaml
+grep -r "<特徴的な表現>" src/content/articles/products/components/**/checklist.yaml src/content/articles/products/design-patterns/**/checklist.yaml
 ```
 
 同じ表現に異なる severity が当たっていれば整合性を取る（例: 「モーダルに表示します」は FilterDropdown も SortDropdown も must）。
@@ -155,17 +171,38 @@ ruby -ryaml -e "YAML.load_file('path/to/checklist.yaml'); puts 'OK'"
 ruby -ryaml -e "puts (YAML.load_file('path/to/checklist.yaml')['items'] || []).size"
 ```
 
+**コンポーネントの場合**
+
 期待範囲: 1〜20 項目。極端に多い（20 超）場合は統合の余地あり。
 
-### Step 6: Layer 1 重複チェック
+**デザインパターンの場合**
+
+パターンページは長く節が多いため、1〜40 項目（validate の warn 上限）を目安にする。超える場合は sub_items への統合を検討する。
+
+### Step 6: Layer 1 重複チェック・候補の報告
+
+**コンポーネントの場合**
 
 Layer 3 に入れようとしている項目が Layer 1（mdx 冒頭の説明文）と重複していないか確認する。mdx 構造から事前に予測でき（短い「冒頭説明 + props」構造のコンポーネントで重複しやすい）、重複する項目は checklist.yaml から削除する。ErrorScreen 子のように mdx 冒頭の見出しなし説明文がそのまま Layer 1 に取り込まれるケースで起きやすい。
 
 反映結果を手元で確認したい場合のみ、リポジトリルートから `pnpm --filter ./scripts/generate-skills generate` を実行し、生成された `plugins/smarthr-design-system/skills/component-guidelines/components/<PascalCase>.md` の Layer 1 部分と突き合わせる（生成物はコミットしない）。
 
+**デザインパターンの場合**
+
+Layer 1 に当たる情報はないため、重複チェックは行わない。代わりに、`.github/prompts/generate-checklist.md` の同名ルールに従って「本文にない基準の候補」と「実装例の修正候補」を報告する。報告は PR の説明欄に転記してもらい、採用するかはレビューで判断する。採用した候補は mdx の本文に書き足してから、`update-checklist` SKILL で checklist.yaml に反映する。
+
 ## 成果物とコミット
 
 この SKILL の成果物は `checklist.yaml` のみ。**コミット対象は `checklist.yaml` だけ**で、コンポーネントガイド・パターンのチェックリスト（`plugins/...`）への反映はマージ後に CI（`generate-skills.yml`）が自動実行する。ローカルで `pnpm generate` を実行して生成物をコミットする必要はない。
+
+**コンポーネントの場合**
+
+CI の `validate` と `checklist-sync`（index.mdx を変更した PR で checklist.yaml も更新されているかの確認）の対象。
+
+**デザインパターンの場合**
+
+- checklist.yaml を新しく作ったパターンは、index.mdx の末尾に `## 使い方チェックリスト` 節を置き、`<Checklist name="<slug の PascalCase>" title="<frontmatter の title>" />` を追加する（例: page-layout の `<Checklist name="PageLayout" title="ページレイアウト" />`。`Checklist` の import も必要）。コミット対象は checklist.yaml とこの index.mdx の変更
+- CI の `validate` の対象だが、`checklist-sync` の対象外。パターンの index.mdx を変更したときは、自主的に `update-checklist` SKILL を実行する
 
 ## checklist.yaml のフォーマット
 
