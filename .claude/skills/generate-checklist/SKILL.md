@@ -95,6 +95,7 @@ index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yam
 
 - **抽出時の追加ルール**: `.github/prompts/generate-checklist.md` のステップ 1 にある「デザインパターンの場合」に従う（実装例のコードブロック・利用例・DoAndDont・パターン間の参照の扱い）
 - Layer 2 に当たる情報はないため、eslint ルールによる除外は行わない
+- **絶対ルール 1 の例外**: 「本文にない基準の候補」を外すため、または近い記述の場所を添えるために、`.github/prompts/generate-checklist.md` のステップ 7 に書かれた既存のページを読んでよい。読んだ内容は checklist.yaml には入れない
 
 #### 文体・表現ルール
 
@@ -161,7 +162,7 @@ description の確認のみ。
 各項目の text に含まれる特徴的な表現（「モーダルに表示します」「を使わない」等）を、既存の checklist.yaml で検索する。コンポーネントとデザインパターンのどちらを生成する場合も、両方を検索対象にする。
 
 ```bash
-grep -r "<特徴的な表現>" src/content/articles/products/components/**/checklist.yaml src/content/articles/products/design-patterns/**/checklist.yaml
+grep -r --include=checklist.yaml "<特徴的な表現>" src/content/articles/products/components src/content/articles/products/design-patterns
 ```
 
 同じ表現に異なる severity が当たっていれば整合性を取る（例: 「モーダルに表示します」は FilterDropdown も SortDropdown も must）。

@@ -141,7 +141,7 @@ description の確認のみ。
 新規項目および severity 提案を含む項目について、特徴的な表現（「モーダルに表示します」「を使わない」等）を、既存の checklist.yaml で検索する。コンポーネントとデザインパターンのどちらを更新する場合も、両方を検索対象にする。
 
 ```bash
-grep -r "<特徴的な表現>" src/content/articles/products/components/**/checklist.yaml src/content/articles/products/design-patterns/**/checklist.yaml
+grep -r --include=checklist.yaml "<特徴的な表現>" src/content/articles/products/components src/content/articles/products/design-patterns
 ```
 
 同じ表現に異なる severity が当たっていれば整合性を取る（例: 「モーダルに表示します」は FilterDropdown も SortDropdown も must）。

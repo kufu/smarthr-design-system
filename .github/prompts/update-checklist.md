@@ -139,7 +139,7 @@ items:
 === 出力例ここまで ===
 
 出力ルール：
-- 1 コンポーネント = 1 ファイル（拡張子 `.yaml`）
+- 1 コンポーネントまたは 1 デザインパターン = 1 ファイル（拡張子 `.yaml`）
 - トップレベルは `items:` キー、その配下に配列で項目を並べる（Astro Content Layer の collection entry として読み込むため）
 - カテゴリ区切りは YAML コメント（`# カテゴリ名`）。Markdown の `##` は使わない
 - フィールド順: `severity` → `text` → `source_section` → `sub_items` → `note`
