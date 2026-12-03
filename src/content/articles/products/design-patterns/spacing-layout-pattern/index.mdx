@@ -146,7 +146,7 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 ![スクリーンショット（モバイル）:代表的なページ内レイアウトのマージンの例。セクションや要素同士の余白の大きさが色分けされて示されている。](./images/spacing-layout-pattern1-mobile.png)
 </ImgWithDesc>
 
-実装例：
+デスクトップの実装例：
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
@@ -214,6 +214,81 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
   </Container>
 </div>
 ```
+
+モバイルの実装例：
+
+<div style="max-width: 448px">
+```tsx editable hideCode background=DOT
+<EnvironmentProvider environment={{ mobile: true }}>
+  {/* モバイルの表示を再現するため、EnvironmentProviderでmobileを指定している */}
+  <div className="shr-w-full shr-bg-background">
+    <div className="shr-relative shr-z-1">
+      <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+    </div>
+    <Container>
+      {/* 1. セクション同士の間はモバイルでも2（32px） */}
+      <Stack gap={2}>
+        {/* 2. タイトルエリア内の要素同士の間は1.5（24px） */}
+        <Stack gap={1.5}>
+          <Stack>
+            {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+            <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+            <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+          </Stack>
+          <InformationPanel heading="パネル見出し" toggleable>
+            テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト
+          </InformationPanel>
+        </Stack>
+        <Section>
+          {/* 3. セクションの見出しとコンテンツの間は1（16px） */}
+          <Stack>
+            <Heading>セクションタイトル</Heading>
+            {/* コンテンツエリアのパディングはモバイルでは1（16px） */}
+            <Panel padding={1}>
+              {/* 2. セクション内の要素同士の間は1.5（24px） */}
+              <Stack gap={1.5}>
+                <Section>
+                  {/* 3. 見出しとコンテンツの間は1（16px） */}
+                  <Stack>
+                    <Heading type="blockTitle">ブロックタイトル</Heading>
+                    <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                  </Stack>
+                </Section>
+                <Section>
+                  <Stack>
+                    <Heading type="subBlockTitle">サブ・ブロックタイトル</Heading>
+                    <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                  </Stack>
+                </Section>
+                <Section>
+                  <Stack>
+                    <Heading type="subSubBlockTitle">サブ・サブ・ブロックタイトル</Heading>
+                    <Text as="p" size="S">テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</Text>
+                  </Stack>
+                </Section>
+              </Stack>
+            </Panel>
+          </Stack>
+        </Section>
+        <Section>
+          <Stack>
+            <Heading>セクションタイトル</Heading>
+            <Panel padding={1}>
+              <Section>
+                <Stack>
+                  <Heading type="blockTitle">ブロックタイトル</Heading>
+                  <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                </Stack>
+              </Section>
+            </Panel>
+          </Stack>
+        </Section>
+      </Stack>
+    </Container>
+  </div>
+</EnvironmentProvider>
+```
+</div>
 
 #### 代表的なダイアログ内レイアウトのマージン
 
@@ -296,7 +371,7 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 ![スクリーンショット（モバイル）:見出しとコンテンツのマージン](./images/spacing-layout-pattern3-mobile.png)
 </ImgWithDesc>
 
-実装例：
+デスクトップの実装例：
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
@@ -328,6 +403,44 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
   </Container>
 </div>
 ```
+
+モバイルの実装例：
+
+<div style="max-width: 448px">
+```tsx editable hideCode background=DOT
+<EnvironmentProvider environment={{ mobile: true }}>
+  {/* モバイルの表示を再現するため、EnvironmentProviderでmobileを指定している */}
+  <div className="shr-w-full shr-bg-background">
+    <div className="shr-relative shr-z-1">
+      <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+    </div>
+    <Container>
+      <Stack gap={2}>
+        {/* 見出しとコンテンツの間はモバイルでも1（16px） */}
+        <Stack>
+          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+          <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+        </Stack>
+        <Section>
+          <Stack>
+            <Heading>セクションタイトル</Heading>
+            <Panel padding={1}>
+              <Section>
+                <Stack>
+                  <Heading type="blockTitle">ブロックタイトル</Heading>
+                  <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                </Stack>
+              </Section>
+            </Panel>
+          </Stack>
+        </Section>
+      </Stack>
+    </Container>
+  </div>
+</EnvironmentProvider>
+```
+</div>
 
 #### UpwardLinkと画面タイトルのマージン
 
@@ -596,7 +709,7 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 ![スクリーンショット（モバイルのデフォルトとPanel幅いっぱいのパターン）:代表的なページ内レイアウトのパディングの例。コンテンツ内のパディングの大きさが色分けされて示されている。](./images/spacing-layout-pattern5-mobile.png)
 </ImgWithDesc>
 
-実装例：
+デスクトップの実装例：
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
@@ -656,6 +769,138 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
   </Container>
 </div>
 ```
+
+モバイル（デフォルト）の実装例：
+
+<div style="max-width: 448px">
+```tsx editable hideCode background=DOT
+<EnvironmentProvider environment={{ mobile: true }}>
+  {/* モバイルの表示を再現するため、EnvironmentProviderでmobileを指定している */}
+  <div className="shr-w-full shr-bg-background">
+    <div className="shr-relative shr-z-1">
+      <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+    </div>
+    {/* 1. メインコンテンツのパディングはモバイルでは上下1.5（24px）・左右1（16px）。Containerで自動的に適用される */}
+    <Container>
+      <Stack gap={2}>
+        <Stack>
+          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+          <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+        </Stack>
+        <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }} innerMargin={1}>
+          {/* 2. コンテンツエリアのパディングはモバイルでは1（16px）。Panelのpadding propsで指定する */}
+          <Panel padding={1}>
+            <Stack gap={1.5}>
+              <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+                {/* 3. コンテンツエリア内のグループのパディングはモバイルでも1（16px）。Groupboxで自動的に適用される */}
+                <Groupbox>
+                  <Stack>
+                    <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                    <Stack>
+                      <Checkbox name="checkbox_1" defaultChecked>ラベルテキスト</Checkbox>
+                      <Checkbox name="checkbox_2" defaultChecked>ラベルテキスト</Checkbox>
+                      <Checkbox name="checkbox_3" defaultChecked>ラベルテキスト</Checkbox>
+                    </Stack>
+                  </Stack>
+                </Groupbox>
+              </Fieldset>
+              <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+                <Groupbox>
+                  <Stack>
+                    <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                    <FormControl label="ラベル">
+                      <Input name="label" />
+                    </FormControl>
+                  </Stack>
+                </Groupbox>
+              </Fieldset>
+              <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+                <Groupbox>
+                  <Stack>
+                    <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                    <Stack>
+                      <RadioButton name="radio" defaultChecked>ラベルテキスト</RadioButton>
+                      <RadioButton name="radio">ラベルテキスト</RadioButton>
+                    </Stack>
+                  </Stack>
+                </Groupbox>
+              </Fieldset>
+            </Stack>
+          </Panel>
+        </Fieldset>
+      </Stack>
+    </Container>
+  </div>
+</EnvironmentProvider>
+```
+</div>
+
+モバイル（Panel幅いっぱい）の実装例：
+
+<div style="max-width: 448px">
+```tsx editable hideCode background=DOT
+<EnvironmentProvider environment={{ mobile: true }}>
+  {/* モバイルの表示を再現するため、EnvironmentProviderでmobileを指定している */}
+  <div className="shr-w-full shr-bg-background">
+    <div className="shr-relative shr-z-1">
+      <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+    </div>
+    {/* 1. メインコンテンツのパディングはモバイルでは上下1.5（24px）・左右1（16px）。Containerで自動的に適用される */}
+    <Container>
+      <Stack gap={2}>
+        <Stack>
+          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+          <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+        </Stack>
+        <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }} innerMargin={1}>
+          {/* 2. Panelを画面の幅いっぱいに広げる場合は、Containerの左右のパディングを打ち消す。コンテンツエリアのパディングは1（16px） */}
+          <Panel padding={1} className="-shr-mx-1 shr-rounded-none">
+            <Stack gap={1.5}>
+              <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+                {/* 3. コンテンツエリア内のグループのパディングはモバイルでも1（16px）。Groupboxで自動的に適用される */}
+                <Groupbox>
+                  <Stack>
+                    <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                    <Stack>
+                      <Checkbox name="checkbox_1" defaultChecked>ラベルテキスト</Checkbox>
+                      <Checkbox name="checkbox_2" defaultChecked>ラベルテキスト</Checkbox>
+                      <Checkbox name="checkbox_3" defaultChecked>ラベルテキスト</Checkbox>
+                    </Stack>
+                  </Stack>
+                </Groupbox>
+              </Fieldset>
+              <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+                <Groupbox>
+                  <Stack>
+                    <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                    <FormControl label="ラベル">
+                      <Input name="label" />
+                    </FormControl>
+                  </Stack>
+                </Groupbox>
+              </Fieldset>
+              <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+                <Groupbox>
+                  <Stack>
+                    <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                    <Stack>
+                      <RadioButton name="radio" defaultChecked>ラベルテキスト</RadioButton>
+                      <RadioButton name="radio">ラベルテキスト</RadioButton>
+                    </Stack>
+                  </Stack>
+                </Groupbox>
+              </Fieldset>
+            </Stack>
+          </Panel>
+        </Fieldset>
+      </Stack>
+    </Container>
+  </div>
+</EnvironmentProvider>
+```
+</div>
 
 ### 代表的なダイアログ内レイアウトのパディング
 
