@@ -14,7 +14,7 @@
 | `Container` の `size`、Dialog の `size` の選択 | `tokens/width.md` |
 | `Panel`（`Base`）の `layer`、`shr-shadow-layer-1` などの Tailwind CSS のクラス名 | `tokens/shadow.md` |
 | `Panel`（`Base`）の `radius`、`shr-rounded-m` などの Tailwind CSS のクラス名 | `tokens/radius.md` |
-| `z-index` の指定 | `tokens/z-index.md` |
+| 固定表示の要素やポータル・外部サービスとの前後関係を決める `z-index` の指定（親の中で隣り合う要素の前後を入れ替えるだけの `shr-z-1` などは対象外。SKILL.md 参照） | `tokens/z-index.md` |
 | `@media` などで環境に応じてスタイルを切り替える | `tokens/media-query.md` |
 
 ## よくある使用箇所とトークンの対応
