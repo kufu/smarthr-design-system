@@ -1,0 +1,236 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+
+import {
+  type ArticlePage,
+  buildNameRules,
+  collectPageBlocks,
+  collectTokenReferences,
+  extractLinkedPages,
+  extractTokenNames,
+  matchesRules,
+  parseMarkdownTables,
+  renderTokenReferences,
+} from './token-references.js';
+
+const page = (
+  dir: string,
+  title: string,
+  items: Array<{ severity: 'must' | 'should' | 'avoid'; text: string }>,
+  mdx = '',
+): ArticlePage => ({
+  dir,
+  title,
+  url: `https://smarthr.design/${dir}/`,
+  mdxFiles: mdx ? [{ file: `${dir}/index.mdx`, source: mdx }] : [],
+  checklist: items.length ? [{ category: 'カテゴリ', items }] : null,
+});
+
+describe('parseMarkdownTables', () => {
+  it('先頭と末尾の | を省いた表も読む', () => {
+    const tables = parseMarkdownTables(['大きさ | 幅トークン', ':--- | :---', '`NARROW` | `col6`', '', '本文']);
+    assert.equal(tables.length, 1);
+    assert.deepEqual(tables[0].rows, [['`NARROW`', '`col6`']]);
+  });
+});
+
+describe('extractTokenNames', () => {
+  it('表の1列目のトークン名と ColorToken の名前を集める', () => {
+    const mdx = `---
+title: 't'
+---
+| トークン名 | 値 |
+| :--- | :--- |
+| \`NORMAL\`（標準） | 1.5 |
+| *chatplus* | 9999 |
+
+<ColorToken name="MAIN">
+</ColorToken>
+`;
+    assert.deepEqual(extractTokenNames(mdx).sort(), ['MAIN', 'NORMAL']);
+  });
+});
+
+describe('extractLinkedPages', () => {
+  it('コンポーネントとデザインパターンへのリンクだけを集める', () => {
+    const mdx =
+      '[Container](/products/components/layout/container/#h3-0) [色](/products/design-tokens/color/) [表](/products/design-patterns/smarthr-table/)';
+    assert.deepEqual(extractLinkedPages(mdx), ['products/components/layout/container', 'products/design-patterns/smarthr-table']);
+  });
+});
+
+describe('buildNameRules / matchesRules', () => {
+  const rules = buildNameRules(['1.5', 'LAYER2', 'S', 'DEFAULT'], new Set(['DEFAULT']));
+
+  it('名前の形で探し方を決める', () => {
+    assert.deepEqual(
+      rules.map((r) => r.kind),
+      ['numeric', 'distinctive', 'backtick', 'backtick'],
+    );
+  });
+
+  it('数字の名前は px を添えた書き方だけを拾う', () => {
+    assert.ok(matchesRules('画面の下辺から 1.5（24px）の余白', rules, false));
+    assert.ok(!matchesRules('1.5 倍', rules, false));
+    assert.ok(!matchesRules('11.5（184px）', rules, false));
+  });
+
+  it('紛らわしい名前は、リンク先のページでバッククォートつきのものだけを拾う', () => {
+    assert.ok(!matchesRules('サイズ `S` を使う', rules, false));
+    assert.ok(matchesRules('サイズ `S` を使う', rules, true));
+    assert.ok(!matchesRules('S サイズ', rules, true));
+  });
+
+  it('取り違えにくい名前は、どのページでも識別子の区切りで拾う', () => {
+    assert.ok(matchesRules('LAYER2 を使う', rules, false));
+    assert.ok(!matchesRules('LAYER20 を使う', rules, false));
+  });
+});
+
+const spacingMdx = `---
+title: 'よくあるテーブル'
+---
+## 構成
+
+### 4. 一時操作エリア
+テーブルのデータに影響しない操作をまとめたエリアです。
+
+#### Panel外の下部に配置する操作の例
+
+| 操作名 | 役割 |
+| :--- | :--- |
+| テーブルのページ送り | Pagination を配置します。 |
+
+\`\`\`tsx
+<Stack gap={0.5}>
+\`\`\`
+
+## レイアウト
+
+### デフォルトのレイアウト
+要素間の余白は以下のとおりです。
+
+| 要素 | 余白 |
+| :--- | :--- |
+| テーブルを含むPanelと、Panel外の下部の一時操作エリアの間 | \`1.5（24px）\` |
+
+実装例：
+
+## モバイル
+
+### 一時操作エリア
+モバイルの説明。
+`;
+
+describe('collectPageBlocks', () => {
+  const rules = buildNameRules(['1.5'], new Set());
+
+  it('値を書いた表を、祖先の節の説明文と一緒に集める', () => {
+    const blocks = collectPageBlocks(spacingMdx, rules);
+    const layout = blocks.find((b) => b.path.join(' > ') === 'レイアウト > デフォルトのレイアウト');
+    assert.ok(layout);
+    assert.deepEqual(layout.tables[0].prose, ['要素間の余白は以下のとおりです。']);
+    assert.match(layout.tables[0].lines.join('\n'), /1\.5（24px）/);
+  });
+
+  it('表に出てくる用語の節（最初の1つ）を、説明と表ごと集める', () => {
+    const paths = collectPageBlocks(spacingMdx, rules).map((b) => b.path.join(' > '));
+    assert.deepEqual(paths, [
+      '構成 > 4. 一時操作エリア',
+      '構成 > 4. 一時操作エリア > Panel外の下部に配置する操作の例',
+      'レイアウト > デフォルトのレイアウト',
+    ]);
+  });
+
+  it('数字のトークンがなければ何も集めない', () => {
+    assert.deepEqual(collectPageBlocks(spacingMdx, buildNameRules(['LAYER2'], new Set())), []);
+  });
+});
+
+describe('collectPageBlocks（トークン名の節）', () => {
+  const containerMdx = `---
+title: 'Container'
+---
+## レイアウト
+
+### コンテナの大きさ
+
+\`size\` props を使ってコンテナの大きさを指定できます。
+
+大きさ | 幅トークン
+:--- | :---
+\`WIDE\` | \`col9\`
+
+#### \`WIDE\`
+
+複数カラムのレイアウトに使います。
+
+主に以下のページレイアウトが対象です。
+- [サイドナビゲーションとコンテンツの2カラム](/products/design-patterns/page-layout/#h3-12)
+
+### コンテナのパディング
+
+関係のない節。
+`;
+  const rules = buildNameRules(['WIDE', 'col9'], new Set());
+
+  it('リンク先のページでは、見出しがトークン名の節を祖先の説明文ごと集める', () => {
+    const blocks = collectPageBlocks(containerMdx, rules, true);
+    assert.deepEqual(
+      blocks.map((b) => b.path.join(' > ')),
+      ['レイアウト > コンテナの大きさ', 'レイアウト > コンテナの大きさ > `WIDE`'],
+    );
+    assert.deepEqual(blocks[0].prose, ['`size` props を使ってコンテナの大きさを指定できます。']);
+    assert.match(blocks[1].prose.join('\n'), /主に以下のページレイアウトが対象です。\n- \[サイドナビゲーション/);
+  });
+
+  it('リンクしていないページでは集めない', () => {
+    assert.deepEqual(collectPageBlocks(containerMdx, rules, false), []);
+  });
+});
+
+describe('collectTokenReferences', () => {
+  it('同じ文の項目は1つにまとめ、ほかのページ名を添える', () => {
+    const rules = buildNameRules(['FULL', 'S'], new Set());
+    const refs = collectTokenReferences({
+      rules,
+      linkedPages: ['products/components/dialog/action-dialog'],
+      pages: [
+        page('products/components/dialog/action-dialog', 'ActionDialog', [
+          { severity: 'should', text: 'ダイアログには `S` を使う' },
+          { severity: 'should', text: 'ダイアログには `FULL` を使う' },
+        ]),
+        page('products/components/dialog/message-dialog', 'MessageDialog', [
+          { severity: 'should', text: 'ダイアログには `S` を使う' },
+          { severity: 'should', text: 'ダイアログには `FULL` を使う' },
+        ]),
+        page('products/components/button', 'Button', [{ severity: 'must', text: '関係のない項目' }]),
+      ],
+    });
+    assert.equal(refs.length, 1);
+    const out = renderTokenReferences(refs);
+    assert.match(out, /### ActionDialog\n\n出典：https:\/\/smarthr\.design\/products\/components\/dialog\/action-dialog\//);
+    assert.match(out, /- \[should\] ダイアログには `S` を使う\n/);
+    assert.match(out, /- \[should\] ダイアログには `FULL` を使う（MessageDialog にも同じ基準）/);
+    assert.doesNotMatch(out, /関係のない項目/);
+  });
+
+  it('値の表が多いページを先に並べる', () => {
+    const refs = collectTokenReferences({
+      rules: buildNameRules(['1.5'], new Set()),
+      linkedPages: [],
+      pages: [
+        page('products/components/float-area', 'FloatArea', [{ severity: 'must', text: '下辺から 1.5（24px）の余白を取る' }]),
+        page('products/design-patterns/smarthr-table', 'よくあるテーブル', [], spacingMdx),
+      ],
+    });
+    assert.deepEqual(
+      refs.map((r) => r.page.title),
+      ['よくあるテーブル', 'FloatArea'],
+    );
+  });
+
+  it('集めるものがなければ空文字を返す', () => {
+    assert.equal(renderTokenReferences([]), '');
+  });
+});
