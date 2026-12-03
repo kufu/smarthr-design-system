@@ -54,6 +54,8 @@ import imageUrlAccessibilityDont from './images/danger-buttons-in-smarthr-table.
 
 ![確認ダイアログ](./images/confirmation-dialog.png)
 
+実装例：
+
 ```tsx editable hideCode
 <>
   <RemoteDialogTrigger targetId="bulk-send-dialog">
@@ -82,6 +84,8 @@ CSVダウンロード実行の確認ダイアログでは、操作の実行に�
 
 ![CSVダウンロード実行の確認ダイアログ](./images/dwonload-dialog.png)
 
+実装例：
+
 ```tsx editable hideCode
 <>
   <RemoteDialogTrigger targetId="csv-download-dialog">
@@ -105,6 +109,8 @@ CSVダウンロード実行の確認ダイアログでは、操作の実行に�
 [削除ダイアログ](/products/design-patterns/delete-dialog/)の基準に従い削除する対象や注意事項を表示します。
 
 ![削除ダイアログ](./images/delete-dialog.png)
+
+実装例：
 
 ```tsx editable hideCode
 <>
@@ -217,6 +223,8 @@ CSVダウンロード実行の確認ダイアログでは、操作の実行に�
 
 ![視覚的表現のレイアウトで目立ちにくくする](./images/button-layout.png)
 
+実装例：
+
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
   <div className="shr-relative shr-z-1">
@@ -241,7 +249,7 @@ CSVダウンロード実行の確認ダイアログでは、操作の実行に�
             </DropdownMenuButton>
           </Cluster>
           {/* 1. その他の操作ボタンから距離を取って置く */}
-          <Button prefix={<FaCircleExclamationIcon />}>ワンクッション必要な操作</Button>
+          <Button variant="text" prefix={<FaCircleExclamationIcon />}>ワンクッション必要な操作</Button>
         </Cluster>
       </Stack>
       <Panel padding={1.5}>
@@ -265,6 +273,8 @@ CSVダウンロード実行の確認ダイアログでは、操作の実行に�
 ただし、装飾だけに頼らず[視線誘導](/products/design-patterns/visual-guidance/)や[視覚的グルーピング](/products/design-patterns/visual-grouping/)などから判断してください。
 
 ![視覚的表現の装飾で目立ちにくくする](./images/button-decoration.png)
+
+実装例：
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
@@ -322,6 +332,8 @@ CSVダウンロード実行の確認ダイアログでは、操作の実行に�
 <DoAndDont type="dont">
     <div slot="img">
       <Image src={imageUrlAccessibilityDont} alt="Dont" />
+
+実装例：
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
