@@ -201,7 +201,7 @@ Layer 3 に入れようとしている項目が Layer 1（mdx 冒頭の説明文
 
 **デザインパターンの場合**
 
-Layer 1 に当たる情報はないため、重複チェックは行わない。代わりに、`.github/prompts/generate-checklist.md` の同名ルールに従って「本文にない基準の候補」と「実装例の修正候補」を報告する。報告は PR の説明欄に転記してもらい、採用するかはレビューで判断する。採用した候補は mdx の本文に書き足してから、`update-checklist` SKILL で checklist.yaml に反映する。
+Layer 1 に当たる情報はないため、重複チェックは行わない。代わりに、`.github/prompts/generate-checklist.md` のステップ 7 に従って「本文にない基準の候補」と「実装例の修正候補」を報告する。報告は PR の説明欄に転記してもらい、採用するかはレビューで判断する。採用した候補は mdx の本文に書き足してから、`update-checklist` SKILL で checklist.yaml に反映する。
 
 ## 成果物とコミット
 

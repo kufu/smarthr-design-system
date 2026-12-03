@@ -172,7 +172,7 @@ grep -r "<特徴的な表現>" src/content/articles/products/components/**/check
 
 **デザインパターンの場合**
 
-- 「本文にない基準の候補」「実装例の修正候補」（`.github/prompts/generate-checklist.md` の同名ルールを参照）。対象は今回変更された節の実装例に限る。扱いは `generate-checklist` SKILL の Step 6 と同じ
+- 「本文にない基準の候補」「実装例の修正候補」（`.github/prompts/generate-checklist.md` のステップ 7 を参照）。対象は今回変更された節の実装例に限る。扱いは `generate-checklist` SKILL の Step 6 と同じ
 
 ### Step 7: バリデーション
 
