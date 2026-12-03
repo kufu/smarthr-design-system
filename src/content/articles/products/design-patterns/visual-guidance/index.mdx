@@ -77,7 +77,58 @@ HTMLのアウトライン構造に対して順に見出しを設定すること�
 
 [Headingコンポーネント](/products/components/heading/)は見出しレベルに合わせた5種類を定義しており、見出しレベルが下がるにつれ、フォントサイズ・ウェイト・色によって適度なジャンプ率を確保できるようになっています。
 
-![アウトラインに合わせた見出しの例](./images/heading-sample.png)
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-bg-background" style={{ width: '100%' }}>
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      helpPageUrl="#"
+      features={[{ id: 'app', name: 'アプリ', url: '#', favorite: true }]}
+      userInfo={{ empCode: '001', email: 'info@example.com', firstName: '須磨', lastName: '栄子' }}
+    />
+  </div>
+  <Container>
+    <Stack gap={2}>
+      <Stack>
+        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+        <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+        <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+      </Stack>
+      <Section>
+        <Stack>
+          <Heading>セクションタイトル</Heading>
+          <Panel padding={1.5}>
+            {/* 見出しのレベルが下がるにつれ、Sectionを入れ子にしてアウトラインを表現する */}
+            <Section>
+              <Stack gap={1.5}>
+                <Stack gap={0.5}>
+                  <Heading type="blockTitle">ブロックタイトル</Heading>
+                  <p>段落テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                </Stack>
+                <Section>
+                  <Stack gap={1.5}>
+                    <Stack gap={0.5}>
+                      <Heading type="subBlockTitle">サブ・ブロックタイトル</Heading>
+                      <Text as="p" size="S">サイズ小の段落テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</Text>
+                    </Stack>
+                    <Section>
+                      <Stack gap={0.5}>
+                        <Heading type="subSubBlockTitle">サブ・サブ・ブロックタイトル</Heading>
+                        <Text as="p" size="S">サイズ小の段落テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</Text>
+                      </Stack>
+                    </Section>
+                  </Stack>
+                </Section>
+              </Stack>
+            </Section>
+          </Panel>
+        </Stack>
+      </Section>
+    </Stack>
+  </Container>
+</div>
+```
 
 
 #### 余白は内側に向かうにつれ狭くする
@@ -140,27 +191,77 @@ HTMLのアウトライン構造に対して順に見出しを設定すること�
 視線誘導の法則を考慮したレイアウトの具体例を紹介します。  
 単純化した例を挙げていますが、[注意点](#h2-2)のとおり、実際のケースでは1つの画面内で複数の法則が関連することを認識しましょう。
 
-import { Image } from 'astro:assets'
 import { Cluster, Text } from 'smarthr-ui'
 import DoAndDont from '@/components/article/DoAndDont.astro'
 import List from './_components/List.astro'
-
-import Sample1Do from './images/Sample1_DO.png'
-import Sample1Dont from './images/Sample1_DONT.png'
-import Sample2Do from './images/Sample2_DO.png'
-import Sample2Dont from './images/Sample2_DONT.png'
-import Sample3Do from './images/Sample3_DO.png'
-import Sample3Dont from './images/Sample3_DONT.png'
 
 ### 例1
 
 <Cluster gap={{ row: 0, column: 1 }}>
   <DoAndDont type="do" width="calc(50% - 8px)">
-    <Image slot="img" src={Sample1Do} alt="Do" />
+    <div slot="img">
+```tsx editable hideCode background=BACKGROUND canvas=800
+<Stack gap={1.5} className="shr-w-full">
+  {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+  <PageHeading autoPageTitle={false}>画面見出し</PageHeading>
+  <Panel padding={1.5}>
+    <form onSubmit={(e) => e.preventDefault()}>
+      <Stack gap={1.5}>
+        <FormControl label={{ styleType: 'blockTitle', text: '1番はじめに入力してほしいフォーム' }} helpMessage="フォームの説明テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト">
+          <Input name="form1" />
+        </FormControl>
+        <Fieldset legend={{ styleType: 'blockTitle', text: '2番目に入力してほしいフォーム' }} helpMessage="フォームの説明テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト">
+          <Cluster gap={1.5}>
+            <RadioButton name="form2" defaultChecked>ラジオボタン</RadioButton>
+            <RadioButton name="form2">ラジオボタン</RadioButton>
+            <RadioButton name="form2">ラジオボタン</RadioButton>
+          </Cluster>
+        </Fieldset>
+        <FormControl label={{ styleType: 'blockTitle', text: '3番目に入力してほしいフォーム' }} helpMessage="フォームの説明テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト">
+          <Textarea name="form3" width="100%" />
+        </FormControl>
+        <div>
+          <Button variant="primary">この画面の目的となるボタン</Button>
+        </div>
+      </Stack>
+    </form>
+  </Panel>
+</Stack>
+```
+    </div>
     <Text slot="label"><a href="#h4-0">F型の視線移動</a>を考慮した配置になっている</Text>
   </DoAndDont>
   <DoAndDont type="dont" width="calc(50% - 8px)">
-    <Image slot="img" src={Sample1Dont} alt="Dont" />
+    <div slot="img">
+```tsx editable hideCode background=BACKGROUND canvas=800
+<Stack gap={1.5} className="shr-w-full">
+  {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+  <PageHeading autoPageTitle={false} className="shr-text-right">画面見出し</PageHeading>
+  <Panel padding={1.5}>
+    <form onSubmit={(e) => e.preventDefault()}>
+      <Stack gap={1.5}>
+        <div>
+          <Button variant="primary">この画面の目的となるボタン</Button>
+        </div>
+        <FormControl label={{ styleType: 'blockTitle', text: '3番目に入力してほしいフォーム' }} helpMessage="フォームの説明テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト">
+          <Textarea name="form3" width="100%" />
+        </FormControl>
+        <FormControl label={{ styleType: 'blockTitle', text: '1番はじめに入力してほしいフォーム' }} helpMessage="フォームの説明テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト">
+          <Input name="form1" />
+        </FormControl>
+        <Fieldset legend={{ styleType: 'blockTitle', text: '2番目に入力してほしいフォーム' }} helpMessage="フォームの説明テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト">
+          <Cluster gap={1.5}>
+            <RadioButton name="form2" defaultChecked>ラジオボタン</RadioButton>
+            <RadioButton name="form2">ラジオボタン</RadioButton>
+            <RadioButton name="form2">ラジオボタン</RadioButton>
+          </Cluster>
+        </Fieldset>
+      </Stack>
+    </form>
+  </Panel>
+</Stack>
+```
+    </div>
     <Text slot="label">
       <a href="#h4-0">F型の視線移動</a>を考慮した配置になっていない
       <List>
@@ -176,14 +277,57 @@ import Sample3Dont from './images/Sample3_DONT.png'
 
 <Cluster gap={{ row: 0, column: 1 }}>
   <DoAndDont type="do" width="calc(50% - 8px)">
-    <Image slot="img" src={Sample2Do} alt="Do" />
+    <div slot="img">
+```tsx editable hideCode background=BACKGROUND canvas=800
+<Stack gap={1.5} className="shr-w-full">
+  <Cluster grow="start" align="center">
+    {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+    <PageHeading autoPageTitle={false}>画面見出し</PageHeading>
+    <Button>操作ボタン1</Button>
+  </Cluster>
+  <Panel padding={1.5}>
+    <Stack gap={1.5}>
+      <p>読み飛ばされる可能性のあるテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+      <p>読み飛ばされる可能性のあるテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+    </Stack>
+  </Panel>
+  <FloatArea
+    tertiaryButton={<Button>操作ボタン2</Button>}
+    primaryButton={<Button variant="primary">この画面の目的となるボタン</Button>}
+  />
+</Stack>
+```
+    </div>
     <Text slot="label">
       <a href="#h4-1">Z型の視線移動</a>を考慮した配置になっており、主要な情報とアクションが見逃されにくい
     </Text>
   </DoAndDont>
 
   <DoAndDont type="dont" width="calc(50% - 8px)">
-    <Image slot="img" src={Sample2Dont} alt="Dont" />
+    <div slot="img">
+```tsx editable hideCode background=BACKGROUND canvas=800
+<Stack gap={1.5} className="shr-w-full">
+  <Stack gap={0.5} align="start">
+    {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+    <PageHeading autoPageTitle={false}>画面見出し</PageHeading>
+    <Button>操作ボタン1</Button>
+  </Stack>
+  <Panel padding={1.5}>
+    <Stack gap={1.5}>
+      <p>読み飛ばされる可能性のあるテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+      <p>読み飛ばされる可能性のあるテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+    </Stack>
+  </Panel>
+  {/* FloatAreaは目的となるボタンを右端に置くため、ここではFloatAreaに似せたPanelでボタンを左に寄せた状態を再現している */}
+  <Panel layer={3} padding={1}>
+    <Cluster>
+      <Button>操作ボタン2</Button>
+      <Button variant="primary">この画面の目的となるボタン</Button>
+    </Cluster>
+  </Panel>
+</Stack>
+```
+    </div>
     <Text slot="label">
       <a href="/products/components/float-area/">FloatArea</a>の採用から<a href="#h4-1">Z型の視線移動</a>を期待するレイアウトだが、［操作ボタン1］［目的となるボタン］が「Z」の視線上に配置されていない
     </Text>
@@ -194,14 +338,140 @@ import Sample3Dont from './images/Sample3_DONT.png'
 
 <Cluster gap={{ row: 0, column: 1 }}>
   <DoAndDont type="do" width="calc(50% - 8px)">
-    <Image slot="img" src={Sample3Do} alt="Do" />
+    <div slot="img">
+```tsx editable hideCode background=BACKGROUND canvas=800
+<Stack gap={1.5} className="shr-w-full">
+  <Cluster inline align="center" justify="space-between">
+    {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+    <PageHeading autoPageTitle={false}>一覧見出し</PageHeading>
+    <Button prefix={<FaCirclePlusIcon />}>オブジェクトを追加</Button>
+  </Cluster>
+  <Panel>
+    <Cluster grow="start" align="center" className="shr-p-1">
+      <form onSubmit={(e) => e.preventDefault()}>
+        <Cluster inline>
+          <SearchInput name="search" tooltipMessage="オブジェクト名で検索できます。" />
+          <Button type="submit">検索</Button>
+        </Cluster>
+      </form>
+      <Pagination current={50} total={99} withoutNumbers onClick={() => null} />
+    </Cluster>
+    <Table rounded="bottom">
+      <thead>
+        <tr>
+            <Th>オブジェクト名</Th>
+            <Th>項目1</Th>
+            <Th>項目2</Th>
+            <Th>操作</Th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <Td><TextLink href="#">オブジェクト名</TextLink></Td>
+            <Td>項目1</Td>
+            <Td>項目2</Td>
+            <Td contentWidth="1px"><Button size="S">操作</Button></Td>
+          </tr>
+          <tr>
+            <Td><TextLink href="#">オブジェクト名</TextLink></Td>
+            <Td>項目1</Td>
+            <Td>項目2</Td>
+            <Td contentWidth="1px"><Button size="S">操作</Button></Td>
+          </tr>
+          <tr>
+            <Td><TextLink href="#">オブジェクト名</TextLink></Td>
+            <Td>項目1</Td>
+            <Td>項目2</Td>
+            <Td contentWidth="1px"><Button size="S">操作</Button></Td>
+          </tr>
+          <tr>
+            <Td><TextLink href="#">オブジェクト名</TextLink></Td>
+            <Td>項目1</Td>
+            <Td>項目2</Td>
+            <Td contentWidth="1px"><Button size="S">操作</Button></Td>
+          </tr>
+          <tr>
+            <Td><TextLink href="#">オブジェクト名</TextLink></Td>
+            <Td>項目1</Td>
+            <Td>項目2</Td>
+            <Td contentWidth="1px"><Button size="S">操作</Button></Td>
+          </tr>
+      </tbody>
+    </Table>
+  </Panel>
+  <Center>
+    <Pagination current={50} total={99} onClick={() => null} />
+  </Center>
+</Stack>
+```
+    </div>
     <Text slot="label">
       <a href="#h4-0">F型の視線移動</a>を考慮した配置になっている
     </Text>
   </DoAndDont>
 
   <DoAndDont type="dont" width="calc(50% - 8px)">
-    <Image slot="img" src={Sample3Dont} alt="Dont" />
+    <div slot="img">
+```tsx editable hideCode background=BACKGROUND canvas=800
+<Stack gap={1.5} className="shr-w-full">
+  <Cluster inline align="center" justify="space-between">
+    {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+    <PageHeading autoPageTitle={false}>一覧見出し</PageHeading>
+    <Button variant="primary" prefix={<FaCirclePlusIcon />}>オブジェクトを追加</Button>
+  </Cluster>
+  <Panel>
+    <Cluster justify="end" className="shr-p-1">
+      <Pagination current={50} total={99} withoutNumbers onClick={() => null} />
+    </Cluster>
+    <Table rounded="bottom">
+      <thead>
+        <tr>
+            <Th>オブジェクト名</Th>
+            <Th>項目1</Th>
+            <Th>操作</Th>
+            <Th>項目2</Th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <Td><TextLink href="#">オブジェクト名</TextLink></Td>
+            <Td>項目1</Td>
+            <Td contentWidth="1px"><Button size="S">操作</Button></Td>
+            <Td>項目2</Td>
+          </tr>
+          <tr>
+            <Td><TextLink href="#">オブジェクト名</TextLink></Td>
+            <Td>項目1</Td>
+            <Td contentWidth="1px"><Button size="S">操作</Button></Td>
+            <Td>項目2</Td>
+          </tr>
+          <tr>
+            <Td><TextLink href="#">オブジェクト名</TextLink></Td>
+            <Td>項目1</Td>
+            <Td contentWidth="1px"><Button size="S">操作</Button></Td>
+            <Td>項目2</Td>
+          </tr>
+          <tr>
+            <Td><TextLink href="#">オブジェクト名</TextLink></Td>
+            <Td>項目1</Td>
+            <Td contentWidth="1px"><Button size="S">操作</Button></Td>
+            <Td>項目2</Td>
+          </tr>
+          <tr>
+            <Td><TextLink href="#">オブジェクト名</TextLink></Td>
+            <Td>項目1</Td>
+            <Td contentWidth="1px"><Button size="S">操作</Button></Td>
+            <Td>項目2</Td>
+          </tr>
+      </tbody>
+    </Table>
+  </Panel>
+  <Center>
+    <Pagination current={50} total={99} onClick={() => null} />
+  </Center>
+</Stack>
+```
+    </div>
     <Text slot="label">
       オブジェクトの一覧画面から<a href="#h4-0">F型の視線移動</a>を期待するレイアウトだが、視線の流れが途切れやすい配置になっている
       <List>
