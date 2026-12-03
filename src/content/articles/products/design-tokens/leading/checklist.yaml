@@ -1,0 +1,27 @@
+items:
+  # セマンティックトークン > `NONE`
+  - severity: should
+    text: '`NONE` はどのような状況でも改行が発生しないラベルテキストに使う'
+    source_section: 'セマンティックトークン > `NONE`'
+
+  # セマンティックトークン > `TIGHT`
+  - severity: should
+    text: '`TIGHT` は次の場合に使う'
+    source_section: 'セマンティックトークン > `TIGHT`'
+    sub_items:
+      - 'フォントサイズが L 以上の見出しテキスト'
+      - '1〜2 行程度に収まり、コンパクトに表示したい段落テキスト・ラベルテキスト'
+
+  # セマンティックトークン > `NORMAL`
+  - severity: should
+    text: '`NORMAL` は段落テキストに使う'
+    source_section: 'セマンティックトークン > `NORMAL`'
+
+  - severity: should
+    text: '特別な意図がない場合は `NORMAL` を使う'
+    source_section: 'セマンティックトークン > `NORMAL`'
+
+  # セマンティックトークン > `LOOSE`
+  - severity: should
+    text: '`LOOSE` は記事や投稿のような、長文の段落テキストに使う'
+    source_section: 'セマンティックトークン > `LOOSE`'
