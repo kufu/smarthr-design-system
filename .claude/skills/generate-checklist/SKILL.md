@@ -87,6 +87,15 @@ index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yam
 1. **ハルシネーション禁止**: mdx に書かれていない知識は使わない。リンク先も辿らない
 2. **「冒頭」見出しの記述は含めない**: 記事先頭の見出しなし文は description と重複する（デザインパターンでも同じ。frontmatter の description はチェックリストの冒頭に表示される）
 
+**コンポーネントの場合**
+
+- **layer2_candidate 付き項目は checklist.yaml に入れない**: `render-skill.ts` は layer2_candidate フィールドを参照せず全項目を SKILL.md に出力するため、Layer 2（eslint ルール自動取込）と重複する。eslint ルールでカバーされる項目は除外し、コミットメッセージで「Layer 2 でカバー済み」と記録するだけでよい
+
+**デザインパターンの場合**
+
+- **抽出時の追加ルール**: `.github/prompts/generate-checklist.md` の「デザインパターンページの追加ルール」に従う（実装例のコードブロック・利用例・DoAndDont・パターン間の参照の扱い）
+- Layer 2 に当たる情報はないため、eslint ルールによる除外は行わない
+
 #### 文体・表現ルール
 
 3. **severity は提案**: must / should / avoid は元資料の語気から推測。人間レビューで確定
@@ -94,6 +103,14 @@ index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yam
 5. **text からパターン名を除去**: source_section が SKILL.md の見出しになるため、text 内に「パターン A」等を含めると重複する
 6. **否定的事実記述「適していません」「不適切」等は severity avoid**: 「〜してください」のような強い指示でなくても、否定的な事実 + 暗黙の指示は禁止表現に近く、must より avoid が適切 (例: SideMenu「モバイルには適していません」)
 7. **同じ表現の severity は他の checklist.yaml と整合性を取る**: 別のコンポーネントやデザインパターンで同じ表現に同じ severity を当てる。レビュー時に既存 checklist.yaml を grep して確認 (例: 「モーダルに表示します」は FilterDropdown も SortDropdown も must)
+
+**コンポーネントの場合**
+
+- **eslint ルール名と mdx 記述の意味的一致を確認**: 紐付け前に eslint ルール README を読み、mdx 記述と同じ概念をカバーしているか必ず確認。名前が似ていても別概念ならば紐付けない (例: `best-practice-for-text-component` は「Text コンポーネント最適化」で、mdx「HTML validity」とは別物 → 紐付け不可)
+
+**デザインパターンの場合**
+
+- **コンポーネント名は text に残す**: 「ヘッダーには AppHeader を使う」のように、パターン内でどのコンポーネントを使うかはパターン固有のルールのため省略しない
 
 #### 構造ルール
 
@@ -103,21 +120,16 @@ index.mdx を読んだ後、**ルール候補が 0 件の場合は checklist.yam
 11. **WIP モバイルルール**: smarthr-ui 未実装だが mdx に記載されているルールは `note: "smarthr-ui未実装（モバイル対応時に有効化）"` 付きで残す
 12. **チェックリスト自己参照を除外**: `## 使い方チェックリスト` 節と、その中の `<Checklist ... />`（checklist.yaml を表示するコンポーネント）は抽出対象外。生成物を表示するための節でありルールの出典ではない（自己参照・循環を防ぐ。詳細は generate-checklist.md の除外ルール）
 
-#### 対象ごとのルール
+#### 親ページの扱い
 
 **コンポーネントの場合**
 
-- **eslint ルールでカバーされる項目（Layer 2）は checklist.yaml に入れない**: `render-skill.ts` は layer2_candidate フィールドを参照せず全項目を SKILL.md に出力するため、Layer 2（eslint ルール自動取込）と重複する。eslint ルールでカバーされる項目は除外し、コミットメッセージで「Layer 2 でカバー済み」と記録するだけでよい
-- **eslint ルール名と mdx 記述の意味的一致を確認**: 紐付け前に eslint ルール README を読み、mdx 記述と同じ概念をカバーしているか必ず確認。名前が似ていても別概念ならば紐付けない (例: `best-practice-for-text-component` は「Text コンポーネント最適化」で、mdx「HTML validity」とは別物 → 紐付け不可)
-- **親ページの扱い**:
-  - 索引のみの親ページ → スキップ: Combobox 親、Dropdown 親
-  - 子への使い分けガイドがある親ページ → 生成する: Dialog 親（Action/Form/Message/Modeless/StepForm の使い分け）、ErrorScreen 親（子5種の使い分け）
+- **索引のみの親ページ → スキップ**: Combobox 親、Dropdown 親
+- **子への使い分けガイドがある親ページ → 生成する**: Dialog 親（Action/Form/Message/Modeless/StepForm の使い分け）、ErrorScreen 親（子5種の使い分け）
 
 **デザインパターンの場合**
 
-- **抽出時の追加ルール**: `.github/prompts/generate-checklist.md` の「デザインパターンページの追加ルール」に従う（実装例のコードブロック・利用例・DoAndDont・パターン間の参照の扱い）
-- **コンポーネント名は text に残す**: 「ヘッダーには AppHeader を使う」のように、パターン内でどのコンポーネントを使うかはパターン固有のルールのため省略しない
-- Layer 2 に当たる情報はないため、eslint ルールによる除外は行わない
+親子関係のあるページはないため、当てはまらない。
 
 ### Step 4: 事前セルフレビュー
 
