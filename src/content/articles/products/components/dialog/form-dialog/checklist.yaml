@@ -6,3 +6,10 @@ items:
     sub_items:
       - '`Enter` キーの押下でアクションボタンの送信処理を実行する'
       - 'アクション系コールバックは `onSubmit` で、引数は `FormEvent<HTMLFormElement>` を受け取る'
+  # 使用上の注意 > 送信処理にform actionを使う場合は、送信後のダイアログの状態に注意する
+  - severity: must
+    text: '送信処理に form action（`action`）を使う場合は、送信後のダイアログの状態に注意する'
+    source_section: '使用上の注意 > 送信処理にform actionを使う場合は、送信後のダイアログの状態に注意する'
+    sub_items:
+      - 'action 完了後にダイアログを開いたままにする場合は、`defaultValue` などで入力値を復元する'
+      - 'action 完了後にダイアログを閉じる必要がある場合は、開閉状態を制御できる ControlledFormDialog を使う'
