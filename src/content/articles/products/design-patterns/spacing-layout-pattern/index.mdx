@@ -37,7 +37,7 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 
 実装例：
 
-```tsx editable hideCode
+```tsx editable hideCode background=BACKGROUND
 <Panel padding={1.5}>
   {/* 関連性の低い項目同士の間は大きく1.5（24px）にする */}
   <Stack gap={1.5}>
@@ -458,13 +458,11 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
     <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
   </div>
   <Container>
-    <Stack gap={1.5}>
-      {/* UpwardLinkと画面タイトルの間は1（16px） */}
-      <Stack>
-        <UpwardLink href="#">一覧に戻る</UpwardLink>
-        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
-        <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
-      </Stack>
+    {/* UpwardLinkと画面タイトルの間は1（16px）。Stackのデフォルト値 */}
+    <Stack>
+      <UpwardLink href="#">一覧に戻る</UpwardLink>
+      {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+      <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
       <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
     </Stack>
   </Container>
@@ -495,9 +493,14 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
           statusLabels={<RequiredLabel />}
           helpMessage="ヘルプメッセージ"
         >
-          <FormControl label="タイトル">
-            <Input name="title" />
-          </FormControl>
+          <Stack>
+            <FormControl label={{ text: 'サブ・ブロックタイトル', styleType: 'subBlockTitle' }}>
+              <Input name="title_1" />
+            </FormControl>
+            <FormControl label={{ text: 'サブ・ブロックタイトル', styleType: 'subBlockTitle' }}>
+              <Input name="title_2" />
+            </FormControl>
+          </Stack>
         </Fieldset>
         <FormControl
           label={{ text: 'ブロックタイトル', styleType: 'blockTitle' }}
