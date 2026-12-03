@@ -35,10 +35,69 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 
 ![スクリーンショット:ゲシュタルト原則における近接の法則をもとに配置されたラベルと入力欄の例。社員番号、氏名、部署の3つの入力欄が縦に並んでおり、ラベルと入力欄の間はの余白が小さく、入力欄と次の入力欄のラベルの間の余白は大きくレイアウトされている。](./images/spacing-layout-pattern8.png)
 
+実装例：
+
+```tsx editable hideCode
+<Panel padding={1.5}>
+  {/* 関連性の低い項目同士の間は大きく1.5（24px）にする */}
+  <Stack gap={1.5}>
+    {/* 関連性の高いラベルと入力欄の間は、FormControlで自動的に小さい余白になる */}
+    <FormControl label={{ text: '社員番号', styleType: 'blockTitle' }}>
+      <Input name="employee_code" />
+    </FormControl>
+    <FormControl label={{ text: '氏名', styleType: 'blockTitle' }}>
+      <Input name="name" />
+    </FormControl>
+    <FormControl label={{ text: '部署', styleType: 'blockTitle' }}>
+      <Input name="department" />
+    </FormControl>
+  </Stack>
+</Panel>
+```
+
 ### 視線誘導の法則
 [視線誘導の「視線は大きいものから小さいものへ移動する」法則](/products/design-patterns/visual-guidance/#h3-1)のとおり、余白は外側から内側に向かうにつれて狭くすることで、外側の要素から内側の要素に視線を誘導する効果を期待できます。
 
 ![スクリーンショット:視線誘導の法則をもとに配置された画面内の要素の例。ページタイトル、本文、セクションタイトル、ブロックタイトル、コンテンツと要素が深くなるにつれて、要素周辺の余白が小さくなっている。](./images/spacing-layout-pattern7.png)
+
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+  </div>
+  {/* ページの余白は2（32px）。Containerで自動的に適用される */}
+  <Container>
+    <Stack gap={2}>
+      <Stack>
+        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+        <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+        <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+      </Stack>
+      <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }} innerMargin={1}>
+        {/* コンテンツエリアの余白は1.5（24px） */}
+        <Panel padding={1.5}>
+          <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+            {/* グループの余白は1（16px）。Groupboxで自動的に適用される */}
+            <Groupbox>
+              <Stack>
+                <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                <Cluster gap={1.5}>
+                  <Checkbox name="checkbox_1" defaultChecked>ラベルテキスト</Checkbox>
+                  <Checkbox name="checkbox_2" defaultChecked>ラベルテキスト</Checkbox>
+                  <Checkbox name="checkbox_3" defaultChecked>ラベルテキスト</Checkbox>
+                  <Checkbox name="checkbox_4" defaultChecked>ラベルテキスト</Checkbox>
+                </Cluster>
+              </Stack>
+            </Groupbox>
+          </Fieldset>
+        </Panel>
+      </Fieldset>
+    </Stack>
+  </Container>
+</div>
+```
 
 ## 種類
 以下の余白を定義します。
@@ -87,6 +146,75 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 ![スクリーンショット（モバイル）:代表的なページ内レイアウトのマージンの例。セクションや要素同士の余白の大きさが色分けされて示されている。](./images/spacing-layout-pattern1-mobile.png)
 </ImgWithDesc>
 
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+  </div>
+  <Container>
+    {/* 1. セクション同士の間は2（32px） */}
+    <Stack gap={2}>
+      {/* 2. タイトルエリア内の要素同士の間は1.5（24px） */}
+      <Stack gap={1.5}>
+        <Stack>
+          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+          <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+        </Stack>
+        <InformationPanel heading="パネル見出し" toggleable>
+          テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト
+        </InformationPanel>
+      </Stack>
+      <Section>
+        {/* 3. セクションの見出しとコンテンツの間は1（16px） */}
+        <Stack>
+          <Heading>セクションタイトル</Heading>
+          <Panel padding={1.5}>
+            {/* 2. セクション内の要素同士の間は1.5（24px） */}
+            <Stack gap={1.5}>
+              <Section>
+                {/* 3. 見出しとコンテンツの間は1（16px） */}
+                <Stack>
+                  <Heading type="blockTitle">ブロックタイトル</Heading>
+                  <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                </Stack>
+              </Section>
+              <Section>
+                <Stack>
+                  <Heading type="subBlockTitle">サブ・ブロックタイトル</Heading>
+                  <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                </Stack>
+              </Section>
+              <Section>
+                <Stack>
+                  <Heading type="subSubBlockTitle">サブ・サブ・ブロックタイトル</Heading>
+                  <Text as="p" size="S">テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</Text>
+                </Stack>
+              </Section>
+            </Stack>
+          </Panel>
+        </Stack>
+      </Section>
+      <Section>
+        <Stack>
+          <Heading>セクションタイトル</Heading>
+          <Panel padding={1.5}>
+            <Section>
+              <Stack>
+                <Heading type="blockTitle">ブロックタイトル</Heading>
+                <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+              </Stack>
+            </Section>
+          </Panel>
+        </Stack>
+      </Section>
+    </Stack>
+  </Container>
+</div>
+```
+
 #### 代表的なダイアログ内レイアウトのマージン
 
 | 場所 | デスクトップ・モバイル |
@@ -98,6 +226,61 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 <ImgWithDesc description="デスクトップとモバイル">
 ![スクリーンショット:代表的なダイアログ内レイアウトのマージンの例。セクションや要素同士の余白の大きさが色分けされて示されている。](./images/spacing-layout-pattern2.png)
 </ImgWithDesc>
+
+実装例：
+
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="margin-dialog">
+    <Button>ダイアログを開く</Button>
+  </RemoteDialogTrigger>
+  <FormDialog
+    id="margin-dialog"
+    heading="ダイアログタイトル"
+    actionButton="登録"
+    onSubmit={(e, { close }) => {
+      close()
+    }}
+    size="S"
+  >
+    {/* 1. 説明テキストとフォーム要素のセクションの間は2（32px） */}
+    <Stack gap={2}>
+      <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+      {/* 2. フォーム要素同士の間は1.5（24px） */}
+      <Stack gap={1.5}>
+        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+          <Groupbox>
+            <Cluster gap={1.5}>
+              <Checkbox name="checkbox_1" defaultChecked>ラベルテキスト</Checkbox>
+              <Checkbox name="checkbox_2" defaultChecked>ラベルテキスト</Checkbox>
+              <Checkbox name="checkbox_3" defaultChecked>ラベルテキスト</Checkbox>
+            </Cluster>
+          </Groupbox>
+        </Fieldset>
+        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+          <Groupbox>
+            <Cluster gap={1.5}>
+              <Checkbox name="checkbox_4" defaultChecked>ラベルテキスト</Checkbox>
+              <Checkbox name="checkbox_5" defaultChecked>ラベルテキスト</Checkbox>
+            </Cluster>
+          </Groupbox>
+        </Fieldset>
+        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+          <Groupbox>
+            {/* 3. フォーム要素内の説明テキストとフォームの間は1（16px） */}
+            <Stack>
+              <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+              <FormControl label="ラベル">
+                <Select name="select" options={[{ value: '1', label: '選択肢1' }, { value: '2', label: '選択肢2' }]} hasBlank />
+              </FormControl>
+            </Stack>
+          </Groupbox>
+        </Fieldset>
+      </Stack>
+    </Stack>
+  </FormDialog>
+</>
+```
 
 #### 見出しとコンテンツのマージン
 
@@ -113,6 +296,39 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 ![スクリーンショット（モバイル）:見出しとコンテンツのマージン](./images/spacing-layout-pattern3-mobile.png)
 </ImgWithDesc>
 
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+  </div>
+  <Container>
+    <Stack gap={2}>
+      {/* 見出しとコンテンツの間は1（16px） */}
+      <Stack>
+        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+        <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+        <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+      </Stack>
+      <Section>
+        <Stack>
+          <Heading>セクションタイトル</Heading>
+          <Panel padding={1.5}>
+            <Section>
+              <Stack>
+                <Heading type="blockTitle">ブロックタイトル</Heading>
+                <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+              </Stack>
+            </Section>
+          </Panel>
+        </Stack>
+      </Section>
+    </Stack>
+  </Container>
+</div>
+```
+
 #### UpwardLinkと画面タイトルのマージン
 
 | 場所 | デスクトップ・モバイル |
@@ -120,6 +336,27 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 | [UpwardLink](/products/components/text-link/upward-link/)と画面タイトルの間 | `1（16px）` |
 
 ![スクリーンショット:UpwardLinkと画面タイトルのマージン](./images/spacing-layout-pattern11.png)
+
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+  </div>
+  <Container>
+    <Stack gap={1.5}>
+      {/* UpwardLinkと画面タイトルの間は1（16px） */}
+      <Stack>
+        <UpwardLink href="#">一覧に戻る</UpwardLink>
+        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+        <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+      </Stack>
+      <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+    </Stack>
+  </Container>
+</div>
+```
 
 #### 小さい要素間のマージン
 
@@ -131,6 +368,53 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 | 2. [Checkbox](/products/components/checkbox/)や[RadioButton](/products/components/radio-button/)のrow-gap | `1（16px）` | [Stack](/products/components/layout/stack/)を使用して余白を指定してください。 |
 
 ![スクリーンショット:小さい要素間のマージンの例。ブロックタイトルや要素同士の余白の大きさが色分けされて示されている。](./images/spacing-layout-pattern4.png)
+
+実装例：
+
+```tsx editable hideCode background=DOT
+<div className="shr-w-full">
+  <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }} innerMargin={1}>
+    <Panel padding={1.5}>
+      <Stack gap={1.5}>
+        {/* 1. 見出しとラベル・説明テキストの間の余白は、FormControlやFieldsetで自動的に適用される */}
+        <Fieldset
+          legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }}
+          statusLabels={<RequiredLabel />}
+          helpMessage="ヘルプメッセージ"
+        >
+          <FormControl label="タイトル">
+            <Input name="title" />
+          </FormControl>
+        </Fieldset>
+        <FormControl
+          label={{ text: 'ブロックタイトル', styleType: 'blockTitle' }}
+          statusLabels={<RequiredLabel />}
+          errorMessages="エラーメッセージ"
+        >
+          <Input name="text_field_1" defaultValue="テキストフィールド" />
+        </FormControl>
+        <FormControl label={{ text: 'ブロックタイトル', styleType: 'blockTitle' }}>
+          <Input name="text_field_2" defaultValue="テキストフィールド" />
+        </FormControl>
+        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }}>
+          {/* 2. RadioButtonのrow-gapは1（16px）。Stackで指定する */}
+          <Stack>
+            <RadioButton name="radio" defaultChecked>ラベルテキスト</RadioButton>
+            <RadioButton name="radio">ラベルテキスト</RadioButton>
+          </Stack>
+        </Fieldset>
+        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }}>
+          {/* 2. Checkboxのrow-gapは1（16px）。Stackで指定する */}
+          <Stack>
+            <Checkbox name="checkbox_1" defaultChecked>ラベルテキスト</Checkbox>
+            <Checkbox name="checkbox_2" defaultChecked>ラベルテキスト</Checkbox>
+          </Stack>
+        </Fieldset>
+      </Stack>
+    </Panel>
+  </Fieldset>
+</div>
+```
 
 #### 視覚的に余白が大きく見える場合のマージン
 
@@ -144,6 +428,39 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 | タイトルエリアに[InformationPanel](/products/components/information-panel/)を**配置しない**場合のタイトルエリアと最初のセクションの間 | `1.5（24px）` |
 
 ![スクリーンショット:タイトルエリアにInformationPanelを配置しない場合のタイトルエリアと最初のセクションのマージン。実際に指定している24pxよりも余白が大きく見える。](./images/spacing-layout-pattern10.png)
+
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <Container>
+    {/* タイトルエリアにInformationPanelを配置しない場合、タイトルエリアと最初のセクションの間は1.5（24px） */}
+    <Stack gap={1.5}>
+      <Stack>
+        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+        <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+        <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+      </Stack>
+      <Section>
+        <Stack>
+          <Cluster align="center" grow="start">
+            <Heading>セクションタイトル</Heading>
+            <Button prefix={<FaPenIcon />}>ボタン</Button>
+          </Cluster>
+          <Panel padding={1.5}>
+            <Section>
+              <Stack>
+                <Heading type="blockTitle">ブロックタイトル</Heading>
+                <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+              </Stack>
+            </Section>
+          </Panel>
+        </Stack>
+      </Section>
+    </Stack>
+  </Container>
+</div>
+```
 
 ### 水平方向のマージン
 
@@ -162,6 +479,96 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 | 4. [Button](/products/components/button/)同士の間 | `0.5（8px）`<br />または<br />`1（16px）` |  |
 
 ![スクリーンショット:アイコンやラベルなどの小さい要素間のマージンの例。インラインで配置される要素間の余白の大きさが色分けされて示されている。](./images/spacing-layout-pattern9.png)
+
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <Container>
+    <Stack gap={2}>
+      <Stack gap={1.5}>
+        <Stack>
+          {/* 1. StatusLabelやアイコンなどの要素とテキストの間は0.5（8px）。コンポーネントで対応していない場合はClusterで指定する */}
+          <Cluster align="center">
+            <StatusLabel>ステータス</StatusLabel>
+            {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+            <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+            <DropdownMenuButton trigger={{ text: 'その他の操作', onlyIcon: true }}>
+              <Button>操作1</Button>
+              <Button>操作2</Button>
+            </DropdownMenuButton>
+          </Cluster>
+          {/* 1. TextLinkのアイコンとテキストの間は自動的に0.25（4px）になる */}
+          <p>
+            テキストテキストテキストテキスト
+            <TextLink href="#" prefix={<FaCircleQuestionIcon />} target="_blank">
+              テキストリンク
+            </TextLink>
+            テキストテキストテキストテキスト
+          </p>
+        </Stack>
+        {/* 1. InformationPanelの見出しのアイコンとテキストの間は自動的に適用される */}
+        <InformationPanel heading="パネル見出し" toggleable>
+          テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト
+        </InformationPanel>
+      </Stack>
+      <Section>
+        <Stack>
+          <Cluster align="center" grow="start">
+            <Heading>セクションタイトル</Heading>
+            {/* 4. Button同士の間は0.5（8px） */}
+            <Cluster inline>
+              <Button prefix={<FaCirclePlusIcon />}>ボタン</Button>
+              <DropdownMenuButton trigger="ボタン">
+                <Button>操作1</Button>
+                <Button>操作2</Button>
+              </DropdownMenuButton>
+            </Cluster>
+          </Cluster>
+          <form onSubmit={(e) => e.preventDefault()}>
+            <Panel padding={1.5}>
+              <Stack gap={1.5}>
+                {/* 1. FormControlやFieldsetのStatusLabel・エラーメッセージのアイコンとテキストの間は自動的に適用される */}
+                <Fieldset
+                  legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }}
+                  statusLabels={<RequiredLabel />}
+                  errorMessages="エラーメッセージ"
+                >
+                  {/* 2. フォームを水平方向に配置する場合は1（16px） */}
+                  <Cluster gap={1}>
+                    <FormControl label="タイトル">
+                      <Input name="title_1" />
+                    </FormControl>
+                    <FormControl label="タイトル">
+                      <Input name="title_2" />
+                    </FormControl>
+                  </Cluster>
+                </Fieldset>
+                <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }}>
+                  {/* 3. RadioButtonのcolumn-gapは1.5（24px）。Clusterで指定する */}
+                  <Cluster gap={1.5}>
+                    <RadioButton name="radio" defaultChecked>ラベルテキスト</RadioButton>
+                    <RadioButton name="radio">ラベルテキスト</RadioButton>
+                    <RadioButton name="radio">ラベルテキスト</RadioButton>
+                  </Cluster>
+                </Fieldset>
+                <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }}>
+                  {/* 3. Checkboxのcolumn-gapは1.5（24px）。Clusterで指定する */}
+                  <Cluster gap={1.5}>
+                    <Checkbox name="checkbox_1" defaultChecked>ラベルテキスト</Checkbox>
+                    <Checkbox name="checkbox_2" defaultChecked>ラベルテキスト</Checkbox>
+                    <Checkbox name="checkbox_3" defaultChecked>ラベルテキスト</Checkbox>
+                  </Cluster>
+                </Fieldset>
+              </Stack>
+            </Panel>
+          </form>
+        </Stack>
+      </Section>
+    </Stack>
+  </Container>
+</div>
+```
 
 
 
@@ -189,6 +596,67 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 ![スクリーンショット（モバイルのデフォルトとPanel幅いっぱいのパターン）:代表的なページ内レイアウトのパディングの例。コンテンツ内のパディングの大きさが色分けされて示されている。](./images/spacing-layout-pattern5-mobile.png)
 </ImgWithDesc>
 
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+  </div>
+  {/* 1. メインコンテンツのパディングはデスクトップ2（32px）、モバイル上下1.5（24px）・左右1（16px）。Containerで自動的に適用される */}
+  <Container>
+    <Stack gap={2}>
+      <Stack>
+        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+        <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+        <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+      </Stack>
+      <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }} innerMargin={1}>
+        {/* 2. コンテンツエリアのパディングはデスクトップ1.5（24px）、モバイル1（16px）。Panelのpadding propsで指定する */}
+        <Panel padding={1.5}>
+          <Stack gap={1.5}>
+            <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+              {/* 3. コンテンツエリア内のグループのパディングは1（16px）。Groupboxで自動的に適用される */}
+              <Groupbox>
+                <Stack>
+                  <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                  <Cluster gap={1.5}>
+                    <Checkbox name="checkbox_1" defaultChecked>ラベルテキスト</Checkbox>
+                    <Checkbox name="checkbox_2" defaultChecked>ラベルテキスト</Checkbox>
+                    <Checkbox name="checkbox_3" defaultChecked>ラベルテキスト</Checkbox>
+                  </Cluster>
+                </Stack>
+              </Groupbox>
+            </Fieldset>
+            <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+              <Groupbox>
+                <Stack>
+                  <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                  <FormControl label="ラベル">
+                    <Input name="label" />
+                  </FormControl>
+                </Stack>
+              </Groupbox>
+            </Fieldset>
+            <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+              <Groupbox>
+                <Stack>
+                  <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                  <Cluster gap={1.5}>
+                    <RadioButton name="radio" defaultChecked>ラベルテキスト</RadioButton>
+                    <RadioButton name="radio">ラベルテキスト</RadioButton>
+                  </Cluster>
+                </Stack>
+              </Groupbox>
+            </Fieldset>
+          </Stack>
+        </Panel>
+      </Fieldset>
+    </Stack>
+  </Container>
+</div>
+```
+
 ### 代表的なダイアログ内レイアウトのパディング
 
 | 場所 | デスクトップ | モバイル | 補足 |
@@ -200,6 +668,61 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 ![スクリーンショット:代表的なダイアログ内レイアウトのパディングの例。コンテンツ内のパディングの大きさが色分けされて示されている。](./images/spacing-layout-pattern6.png)
 </ImgWithDesc>
 
+実装例：
+
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="padding-dialog">
+    <Button>ダイアログを開く</Button>
+  </RemoteDialogTrigger>
+  <FormDialog
+    id="padding-dialog"
+    heading="ダイアログタイトル"
+    actionButton="登録"
+    onSubmit={(e, { close }) => {
+      close()
+    }}
+    size="S"
+  >
+    {/* 1. コンテンツエリアのパディングはデスクトップ1.5（24px）、モバイル1（16px）。ダイアログで自動的に適用される */}
+    <Stack gap={2}>
+      <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+      {/* 2. コンテンツエリア内のグループのパディングは1（16px）。Groupboxで自動的に適用される */}
+      <Stack gap={1.5}>
+        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+          <Groupbox>
+            <Cluster gap={1.5}>
+              <Checkbox name="checkbox_1" defaultChecked>ラベルテキスト</Checkbox>
+              <Checkbox name="checkbox_2" defaultChecked>ラベルテキスト</Checkbox>
+              <Checkbox name="checkbox_3" defaultChecked>ラベルテキスト</Checkbox>
+            </Cluster>
+          </Groupbox>
+        </Fieldset>
+        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+          <Groupbox>
+            <Cluster gap={1.5}>
+              <Checkbox name="checkbox_4" defaultChecked>ラベルテキスト</Checkbox>
+              <Checkbox name="checkbox_5" defaultChecked>ラベルテキスト</Checkbox>
+            </Cluster>
+          </Groupbox>
+        </Fieldset>
+        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={1}>
+          <Groupbox>
+            {/* 3. フォーム要素内の説明テキストとフォームの間は1（16px） */}
+            <Stack>
+              <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+              <FormControl label="ラベル">
+                <Select name="select" options={[{ value: '1', label: '選択肢1' }, { value: '2', label: '選択肢2' }]} hasBlank />
+              </FormControl>
+            </Stack>
+          </Groupbox>
+        </Fieldset>
+      </Stack>
+    </Stack>
+  </FormDialog>
+</>
+```
+
 ### UpwardLinkがある場合のパディング
 
 | 場所 | デスクトップ | モバイル | 補足 |
@@ -208,3 +731,52 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 | 2. 基本機能の共通設定において[UpwardLink](/products/components/text-link/upward-link/)がある場合のpadding-top | `22px` | 同左 | 基本機能のサイドナビゲーションとヘッダーの余白と揃えるため、この値としています。 |
 
 ![スクリーンショット:基本機能の共通設定におけるUpwardLinkがある場合のpadding-top](./images/spacing-layout-pattern12.png)
+
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+  </div>
+  {/* 基本機能の共通設定でUpwardLinkがある場合のpadding-topは22px。サイドナビゲーションとヘッダーの余白と揃える */}
+  <div className="shr-px-2 shr-pb-2 shr-pt-[22px]">
+    <Cluster gap={2} grow="end">
+      <div className="shr-grow shr-basis-col2">
+        <SideMenu>
+          <SideMenuGroup heading="個人設定">
+            <SideMenuItem href="#" current>メニュー</SideMenuItem>
+            <SideMenuItem href="#">メニュー</SideMenuItem>
+          </SideMenuGroup>
+          <SideMenuGroup heading="共通設定">
+            <SideMenuItem href="#">メニュー</SideMenuItem>
+            <SideMenuItem href="#">メニュー</SideMenuItem>
+            <SideMenuItem href="#">メニュー</SideMenuItem>
+          </SideMenuGroup>
+        </SideMenu>
+      </div>
+      <Stack gap={2}>
+        <Stack>
+          <UpwardLink href="#">{'{一階層上の画面名}'}に戻る</UpwardLink>
+          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+          <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+        </Stack>
+        <Section>
+          <Stack>
+            <Heading>セクションタイトル</Heading>
+            <Panel padding={1.5}>
+              <Section>
+                <Stack>
+                  <Heading type="blockTitle">ブロックタイトル</Heading>
+                  <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                </Stack>
+              </Section>
+            </Panel>
+          </Stack>
+        </Section>
+      </Stack>
+    </Cluster>
+  </div>
+</div>
+```
