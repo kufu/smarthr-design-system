@@ -1,0 +1,398 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+import matter from 'gray-matter';
+
+import { type ChecklistItem, parseChecklist } from './parse-checklist.js';
+import { articlePathToUrl } from './render-doc-urls.js';
+import { absolutizeLinks, splitByCodeFence, stripImports } from './token-docs.js';
+
+/**
+ * トークンページにない基準を、コンポーネントやデザインパターンのページから集める（計画 3-0b の案2）。
+ *
+ * トークンページには、コンポーネントやデザインパターンに書いてある基準を載せない方針なので、
+ * スキルの側で、それらのページから「そのトークンにかかわる基準」を機械的に集めて添える。
+ * 何を集めるかはトークンページ（トークン名・リンク先）とほかのページの書き方だけで決まり、手で管理する一覧は持たない。
+ *
+ * 集めるもの
+ * 1. checklist.yaml の項目のうち、トークン名を含むもの
+ * 2. 余白のように値が数字のトークンは、`1.5（24px）` の形で値を書いている Markdown の表（とその節の説明文）
+ * 3. 2 の表の「場所」の列に出てくる用語が、同じページの見出しになっている場合は、その節（用語の説明と表）
+ */
+
+export type MdTable = { header: string[]; rows: string[][]; lines: string[] };
+
+const SEPARATOR = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
+
+/** 表のセルに埋め込まれたアイコンなどの JSX（`<FaCloudArrowDownIcon alt="..." />`）を落とす */
+function stripInlineJsx(line: string): string {
+  return line.replace(/\s*<[A-Z][A-Za-z0-9]*\b[^>]*\/>\s*/g, ' ');
+}
+
+function splitRow(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split(/(?<!\\)\|/)
+    .map((c) => c.trim());
+}
+
+/** Markdown の表を集める（先頭と末尾の `|` を省いた書き方にも対応する） */
+export function parseMarkdownTables(lines: string[]): Array<MdTable & { start: number; end: number }> {
+  const tables: Array<MdTable & { start: number; end: number }> = [];
+  for (let i = 0; i + 1 < lines.length; i++) {
+    if (!lines[i].includes('|') || !SEPARATOR.test(lines[i + 1])) continue;
+    let end = i + 2;
+    while (end < lines.length && lines[end].includes('|') && lines[end].trim() !== '') end++;
+    const tableLines = lines.slice(i, end).map((l) => stripInlineJsx(l.trim()));
+    tables.push({
+      header: splitRow(lines[i]),
+      rows: lines.slice(i + 2, end).map(splitRow),
+      lines: tableLines,
+      start: i,
+      end,
+    });
+    i = end - 1;
+  }
+  return tables;
+}
+
+/** トークンページの表の1列目にあるトークン名と、`<ColorToken name>`・`<ColorPaletteList colors>` のトークン名 */
+export function extractTokenNames(mdxSource: string, colorTokens: Record<string, Record<string, string>> = {}): string[] {
+  const { content } = matter(mdxSource);
+  const names = new Set<string>();
+  const textOnly = splitByCodeFence(content)
+    .filter((s) => !s.code)
+    .map((s) => s.text)
+    .join('\n');
+  for (const table of parseMarkdownTables(textOnly.split('\n'))) {
+    for (const row of table.rows) {
+      const m = row[0]?.match(/`([^`]+)`/);
+      if (m) names.add(m[1].trim());
+    }
+  }
+  for (const m of textOnly.matchAll(/<ColorToken\b[^>]*\bname="([^"]+)"/g)) names.add(m[1]);
+  for (const m of textOnly.matchAll(/<ColorPaletteList\b[^>]*\bcolors=\{\s*([A-Z_]+)\s*\}/g)) {
+    for (const name of Object.keys(colorTokens[m[1]] ?? {})) names.add(name);
+  }
+  return [...names];
+}
+
+/** トークンページからリンクしているコンポーネント・デザインパターンのページ（`products/components/layout/container` の形） */
+export function extractLinkedPages(mdxSource: string): string[] {
+  const pages = new Set<string>();
+  for (const m of mdxSource.matchAll(
+    /\]\((?:https:\/\/smarthr\.design)?\/(products\/(?:components|design-patterns)\/[^)#\s]*)/g,
+  )) {
+    pages.add(m[1].replace(/\/+$/, ''));
+  }
+  return [...pages].sort();
+}
+
+export type TokenNameRule = { name: string; kind: 'numeric' | 'distinctive' | 'backtick' };
+
+const isNumeric = (name: string) => /^\d+(\.\d+)?$/.test(name);
+
+/**
+ * トークン名ごとに、ほかのページの文中でどう探すかを決める。
+ * - numeric：数字の名前（余白の `1.5` など）は、`1.5（24px）` のように px を添えた書き方だけを拾う
+ * - distinctive：4文字以上で大文字か数字を含み、ほかのトークンページと名前がかぶらないもの（`TEXT_GREY`・`LAYER2`・`col6` など）は、どのページでも拾う
+ * - backtick：それ以外（`S`・`M`・`full`・かぶる名前の `DEFAULT` など）は、トークンページからリンクしているページで、バッククォートで囲んだものだけを拾う
+ */
+export function buildNameRules(names: string[], namesOfOtherPages: Set<string>): TokenNameRule[] {
+  return names.map((name) => {
+    if (isNumeric(name)) return { name, kind: 'numeric' };
+    if (name.length >= 4 && /[A-Z0-9]/.test(name) && !namesOfOtherPages.has(name)) return { name, kind: 'distinctive' };
+    return { name, kind: 'backtick' };
+  });
+}
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function ruleRegExp(rule: TokenNameRule): RegExp {
+  const n = escapeRe(rule.name);
+  switch (rule.kind) {
+    case 'numeric':
+      return new RegExp(`(?<![\\d.])${n}（\\d+(?:\\.\\d+)?px）`);
+    case 'distinctive':
+      return new RegExp(`(?<![A-Za-z0-9_])${n}(?![A-Za-z0-9_])`);
+    case 'backtick':
+      return new RegExp('`' + n + '`');
+  }
+}
+
+export function matchesRules(text: string, rules: TokenNameRule[], linked: boolean): boolean {
+  return rules.some((rule) => (linked || rule.kind !== 'backtick') && ruleRegExp(rule).test(text));
+}
+
+// ---------------------------------------------------------------------------
+// ページの読み込み
+
+export type ArticlePage = {
+  /** `products/components/layout/container` の形 */
+  dir: string;
+  title: string;
+  url: string;
+  /** ページの mdx（index.mdx と、取り込まれている _components/*.mdx） */
+  mdxFiles: Array<{ file: string; source: string }>;
+  checklist: ReturnType<typeof parseChecklist>;
+};
+
+function walk(dir: string, out: string[] = []): string[] {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out);
+    else out.push(p);
+  }
+  return out;
+}
+
+/** コンポーネントとデザインパターンのページを読み込む（トークンページは含めない） */
+export function loadArticlePages(articlesDir: string): ArticlePage[] {
+  const pages = new Map<string, ArticlePage>();
+  for (const root of ['products/components', 'products/design-patterns']) {
+    const abs = path.join(articlesDir, root);
+    if (!fs.existsSync(abs)) continue;
+    for (const file of walk(abs).sort()) {
+      if (!file.endsWith('index.mdx')) continue;
+      const dir = path.relative(articlesDir, path.dirname(file)).split(path.sep).join('/');
+      const source = fs.readFileSync(file, 'utf-8');
+      const mdxFiles = [{ file, source }];
+      const componentsDir = path.join(path.dirname(file), '_components');
+      if (fs.existsSync(componentsDir)) {
+        for (const f of walk(componentsDir).sort()) {
+          if (f.endsWith('.mdx')) mdxFiles.push({ file: f, source: fs.readFileSync(f, 'utf-8') });
+        }
+      }
+      pages.set(dir, {
+        dir,
+        title: String(matter(source).data.title ?? dir),
+        url: articlePathToUrl(dir),
+        mdxFiles,
+        checklist: parseChecklist(path.join(path.dirname(file), 'checklist.yaml')),
+      });
+    }
+  }
+  return [...pages.values()];
+}
+
+// ---------------------------------------------------------------------------
+// 値の表（余白など）
+
+type Section = {
+  level: number;
+  title: string;
+  path: string[];
+  /** 子の見出しより前にある、この節の説明文（表・画像・JSX・コードを除く） */
+  prose: string[];
+  tables: Array<MdTable & { proseBefore: string[] }>;
+  /** 子孫の節の添字 */
+  descendants: number[];
+  ancestors: number[];
+};
+
+const isProse = (line: string) => {
+  const t = line.trim();
+  return t !== '' && !/^[<!{|]/.test(t) && !t.startsWith('import ') && !/^[-*]?\s*$/.test(t);
+};
+
+/** mdx を見出しで区切る。コードブロックと JSX の行は読まない */
+export function parseSections(mdxSource: string): Section[] {
+  const { content } = matter(mdxSource);
+  const lines = splitByCodeFence(stripImports(content))
+    .map((seg) => (seg.code ? seg.text.replace(/[^\n]/g, '') : seg.text))
+    .join('\n')
+    .split('\n');
+  const tables = parseMarkdownTables(lines);
+  const sections: Section[] = [];
+  const stack: number[] = [];
+  let current: Section | null = null;
+  let pendingProse: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const table = tables.find((t) => t.start === i);
+    if (table) {
+      current?.tables.push({ ...table, proseBefore: pendingProse });
+      pendingProse = [];
+      i = table.end - 1;
+      continue;
+    }
+    const heading = lines[i].match(/^(#{2,6})\s+(.+?)\s*$/);
+    if (heading) {
+      const level = heading[1].length;
+      while (stack.length && sections[stack[stack.length - 1]].level >= level) stack.pop();
+      const ancestors = [...stack];
+      const section: Section = {
+        level,
+        title: heading[2],
+        path: [...ancestors.map((a) => sections[a].title), heading[2]],
+        prose: [],
+        tables: [],
+        descendants: [],
+        ancestors,
+      };
+      sections.push(section);
+      const idx = sections.length - 1;
+      for (const a of ancestors) sections[a].descendants.push(idx);
+      stack.push(idx);
+      current = section;
+      pendingProse = [];
+      continue;
+    }
+    if (current && isProse(lines[i])) {
+      // 表より前の説明文。表の後の行（「実装例：」など）は次の表の前置きになるが、表がなければ節の説明文として扱う
+      const line = lines[i].replace(/\s+$/, '');
+      if (current.tables.length === 0) current.prose.push(line);
+      pendingProse.push(line);
+    }
+  }
+  return sections;
+}
+
+function stripHeadingNumber(title: string): string {
+  return title.replace(/^\d+\.\s*/, '').replace(/`/g, '');
+}
+
+export type ValueTableBlock = {
+  /** 見出しの並び（ページの見出しは含まない） */
+  path: string[];
+  /** 表のない節（祖先の節）の説明文 */
+  prose: string[];
+  /** 表と、その前にある説明文 */
+  tables: Array<{ prose: string[]; lines: string[] }>;
+};
+
+/**
+ * 値を数字で書くトークン（余白）について、値を書いている表を、節の説明文ごと集める。
+ * あわせて、表の1列目に出てくる用語が同じページの見出しになっていれば、その節の説明と表も集める（例: smarthr-table の「一時操作エリア」）。
+ */
+export function collectValueTableBlocks(mdxSource: string, rules: TokenNameRule[]): ValueTableBlock[] {
+  const numericRules = rules.filter((r) => r.kind === 'numeric');
+  if (numericRules.length === 0) return [];
+  const sections = parseSections(mdxSource);
+  const selected = new Map<number, 'full' | 'prose'>();
+  const terms: string[] = [];
+
+  sections.forEach((section, idx) => {
+    const hit = section.tables.some((t) => t.rows.some((row) => row.some((cell) => matchesRules(cell, numericRules, true))));
+    if (!hit) return;
+    selected.set(idx, 'full');
+    for (const a of section.ancestors) if (!selected.has(a)) selected.set(a, 'prose');
+    for (const t of section.tables) for (const row of t.rows) terms.push(row[0] ?? '');
+  });
+  if (selected.size === 0) return [];
+
+  // 用語の節：見出し（番号を除いて5文字以上）が、値の表の1列目に出てくるもの。同じ見出しが複数あるときは最初の節だけ
+  const seenTerms = new Set<string>();
+  sections.forEach((section, idx) => {
+    if (selected.get(idx) === 'full') return;
+    const term = stripHeadingNumber(section.title);
+    if (term.length < 5 || seenTerms.has(term) || !terms.some((t) => t.includes(term))) return;
+    seenTerms.add(term);
+    selected.set(idx, 'full');
+    for (const d of section.descendants) if (sections[d].tables.length > 0) selected.set(d, 'full');
+    for (const a of section.ancestors) if (!selected.has(a)) selected.set(a, 'prose');
+  });
+
+  const blocks: ValueTableBlock[] = [];
+  for (const idx of [...selected.keys()].sort((a, b) => a - b)) {
+    const section = sections[idx];
+    const mode = selected.get(idx)!;
+    const tables = mode === 'full' ? section.tables.map((t) => ({ prose: t.proseBefore, lines: t.lines })) : [];
+    const prose = tables.length > 0 ? [] : section.prose;
+    if (prose.length === 0 && tables.length === 0) continue;
+    blocks.push({ path: section.path, prose, tables });
+  }
+  return blocks;
+}
+
+// ---------------------------------------------------------------------------
+// まとめ
+
+export type ChecklistReference = { item: ChecklistItem; pages: ArticlePage[] };
+
+export type PageReference = {
+  page: ArticlePage;
+  valueBlocks: ValueTableBlock[];
+  checklistItems: ChecklistReference[];
+};
+
+export function collectTokenReferences(options: {
+  rules: TokenNameRule[];
+  linkedPages: string[];
+  pages: ArticlePage[];
+}): PageReference[] {
+  const { rules, pages } = options;
+  const linked = new Set(options.linkedPages);
+  const byText = new Map<string, ChecklistReference>();
+  const refs = new Map<string, PageReference>();
+  const refOf = (page: ArticlePage) => {
+    if (!refs.has(page.dir)) refs.set(page.dir, { page, valueBlocks: [], checklistItems: [] });
+    return refs.get(page.dir)!;
+  };
+
+  // デザインパターンを先に、その中はパスの順に並べる
+  const ordered = [...pages].sort((a, b) => {
+    const pa = a.dir.startsWith('products/design-patterns') ? 0 : 1;
+    const pb = b.dir.startsWith('products/design-patterns') ? 0 : 1;
+    return pa - pb || a.dir.localeCompare(b.dir);
+  });
+
+  for (const page of ordered) {
+    const blocks = page.mdxFiles.flatMap(({ source }) => collectValueTableBlocks(source, rules));
+    if (blocks.length > 0) refOf(page).valueBlocks.push(...blocks);
+
+    for (const section of page.checklist ?? []) {
+      for (const item of section.items) {
+        const texts = [item.text, ...(item.sub_items ?? [])];
+        if (!texts.some((t) => matchesRules(t, rules, linked.has(page.dir)))) continue;
+        const existing = byText.get(item.text);
+        if (existing) {
+          existing.pages.push(page);
+          continue;
+        }
+        const ref: ChecklistReference = { item, pages: [page] };
+        byText.set(item.text, ref);
+        refOf(page).checklistItems.push(ref);
+      }
+    }
+  }
+  // 値の表が多いページ（余白なら「余白の取り方」）を先に、次にチェックリストだけのページを並べる
+  return [...refs.values()].sort(
+    (a, b) => b.valueBlocks.length - a.valueBlocks.length || ordered.indexOf(a.page) - ordered.indexOf(b.page),
+  );
+}
+
+const LEGEND =
+  '> ℹ️ ここにあるのは、このトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているものです。各ページから `scripts/generate-skills` が自動で集めています。どれも SmartHR Design System の基準であり、守らなければならない規則ではありません。`[must]` は基本的に合わせる基準、`[should]` は状況に応じて判断する推奨、`[avoid]` は避けることを推奨する使い方です。合わせない場合は、理由を明示してください。';
+
+/** `tokens/<slug>.md` の末尾に足す「ほかのページにある基準」の節 */
+export function renderTokenReferences(refs: PageReference[]): string {
+  if (refs.length === 0) return '';
+  const parts: string[] = ['## ほかのページにある基準', '', LEGEND, ''];
+  for (const { page, valueBlocks, checklistItems } of refs) {
+    parts.push(`### ${page.title}`, '', `出典：${page.url}`, '');
+    for (const block of valueBlocks) {
+      parts.push(`#### ${block.path.map(stripInlineLinks).join(' > ')}`, '');
+      if (block.prose.length) parts.push(...block.prose.map((l) => absolutizeLinks(l, page.url)), '');
+      for (const table of block.tables) {
+        if (table.prose.length) parts.push(...table.prose.map((l) => absolutizeLinks(l, page.url)), '');
+        parts.push(...table.lines.map((l) => absolutizeLinks(l, page.url)), '');
+      }
+    }
+    if (checklistItems.length > 0) {
+      parts.push('#### チェックリスト', '');
+      for (const { item, pages } of checklistItems) {
+        const also = pages.slice(1).map((p) => p.title);
+        parts.push(`- [${item.severity}] ${item.text}${also.length ? `（${also.join('・')} にも同じ基準）` : ''}`);
+        for (const sub of item.sub_items ?? []) parts.push(`  - ${sub}`);
+      }
+      parts.push('');
+    }
+  }
+  return parts.join('\n');
+}
+
+function stripInlineLinks(s: string): string {
+  return s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+}

@@ -2,6 +2,8 @@
 
 `smarthr-design-system` プラグインのコンポーネントガイドドキュメントを生成するスクリプト。3 レイヤー（Layer 1: smarthr-ui `metadata.json` / Layer 2: `eslint-plugin-smarthr` の各ルール README / Layer 3: `src/content/articles/products/components/**/checklist.yaml`）を合成し、`plugins/smarthr-design-system/skills/component-guidelines/` 配下に書き出します。
 
+あわせて、デザイントークンのガイド（`plugins/smarthr-design-system/skills/design-token-guidelines/tokens/`）も生成します。詳しくは「[デザイントークンのガイド](#デザイントークンのガイド)」を参照してください。
+
 ## セットアップ
 
 リポジトリルートで依存をインストールします。
@@ -22,8 +24,9 @@ pnpm --filter ./scripts/generate-skills generate
 - `plugins/smarthr-design-system/skills/component-guidelines/components/<PascalCase>.md`（個別コンポーネントドキュメント）
 - `plugins/smarthr-design-system/skills/component-guidelines/component-selector.md`（コンポーネント選定ガイド）
 - `plugins/smarthr-design-system/skills/design-review/references/doc-urls.md`（ガイド → 公式ドキュメントの URL の対応表。design-review が指摘の根拠に URL を付けるために使う）
+- `plugins/smarthr-design-system/skills/design-token-guidelines/tokens/<slug>.md`（各デザイントークンのガイド）
 
-エントリポイントの `plugins/smarthr-design-system/skills/component-guidelines/SKILL.md` は手動管理であり、`pnpm generate` では上書きしません。
+エントリポイントの `plugins/smarthr-design-system/skills/component-guidelines/SKILL.md` は手動管理であり、`pnpm generate` では上書きしません。`design-token-guidelines` の `SKILL.md` と `token-selector.md` も手動管理です。
 
 ## 入力ソース
 
@@ -33,6 +36,15 @@ pnpm --filter ./scripts/generate-skills generate
 | 1 (description / deprecated / relatedComponents) | `src/content/articles/products/components/**/index.mdx` の frontmatter | 同リポジトリ内、`parseIndexMdx` で抽出 |
 | 2 (eslint) | `kufu/tamatebako` の `packages/eslint-plugin-smarthr/rules/*/README.md` | コミット済みスナップショット `eslint-rules-snapshot.json` を読み込み（無い場合のみ GitHub API から取得） |
 | 3 (checklist) | `src/content/articles/products/components/**/checklist.yaml` | 同リポジトリ内、直接読み込み |
+
+デザイントークンのガイドの入力は次のとおりです。
+
+| ソース | 使い方 |
+| --- | --- |
+| `src/content/articles/products/design-tokens/<slug>/index.mdx` | 本文を Markdown にする（`lib/token-docs.ts`） |
+| `src/constants/colorTokens.ts` | 色のページの `<ColorToken>`・`<ColorPaletteList>`・`<ColorPalette>` の値を展開する |
+| `src/content/articles/products/{components,design-patterns}/**/index.mdx`・`_components/*.mdx` | 値を書いた表を集める（`lib/token-references.ts`） |
+| `src/content/articles/products/{components,design-patterns}/**/checklist.yaml` | トークン名を含む項目を集める（`lib/token-references.ts`） |
 
 Layer 2 のルール README はリポジトリにコミット済みのスナップショット `eslint-rules-snapshot.json` から読み込みます。**通常の `pnpm generate` はこのスナップショットを使うため、ネットワークも `GITHUB_TOKEN` も不要**です。
 
@@ -133,6 +145,42 @@ baseline 適用後の結果のみが表示されます。baseline で隠れて�
   - その他の相対パス → ラベル + 絶対 URL（例: `[よくあるテーブル](/products/design-patterns/smarthr-table/)` → `よくあるテーブル（https://smarthr.design/...）`）
   - 絶対 URL → ラベル + URL（括弧付き）
 - **インラインコード**: バッククォートを除去（例: `` `table` `` → `table`）。`input[type="text"]` や JSX 属性の引用符は保持する（引用符除去は重複比較用の `stripMarkdownInline` のみ）
+
+## デザイントークンのガイド
+
+`design-tokens/<slug>/index.mdx` ごとに `tokens/<slug>.md` を 1 つ生成します（トップの `design-tokens/index.mdx` は対象外）。LLM は使わず、mdx・yaml・定数の変換だけで作ります。
+
+トークンページには、コンポーネントやデザインパターンのページに書いてある基準（場所ごとの余白、Container の `size` の使い分けなど）を載せない方針です。そこで、ガイドの側で、それらのページから「そのトークンにかかわる基準」を集めて、末尾の「ほかのページにある基準」の節に載せます。何を集めるかは、トークンページとほかのページの書き方だけで決まり、手で管理する一覧は持ちません。ガイドラインを更新する人が、生成のために特別なことをする必要はありません。
+
+### 本文の変換（`lib/token-docs.ts`）
+
+- frontmatter の `title` を見出しに、`description` を概要にする（本文の最初の段落と同じなら出さない）
+- `import` 文を落とす。コードブロックの中は変換しない
+- `<ColorToken name="X">` は、`colorTokens.ts` から値を引いて `#### \`X\`` と値の行にする（子要素の説明文は残す）。セマンティックトークンが参照しているプリミティブトークン名も添える
+- `<ColorPaletteList colors={GROUP} />` はトークン名と値の表に、`<ColorPalette colorValue=... colorName=... />` は値の行にする
+- smarthr-ui の `<Table>`（`<Th>`・`<Td>`）は Markdown の表にする。サンプルだけの列は落とす
+- `<ResponseMessage>` は引用にする。`<Groupbox>`・`<BaseColumn>`・`<TableWrapper>` などのラッパーはタグだけ落とす
+- 見た目だけのサンプル（`<ComponentPreview>`・`<ShadowSample>`・`<SampleText>`）は落とす
+- サイト内リンク（`/products/...`）とページ内リンク（`#h3-2`）は `https://smarthr.design/` の絶対 URL にする
+- 扱いを決めていない JSX コンポーネントが残っていたら、生成を止める。トークンページに新しいコンポーネントを使ったら、`lib/token-docs.ts` に扱いを足してください
+
+### ほかのページから集める基準（`lib/token-references.ts`）
+
+トークン名は、トークンページの表の 1 列目（バッククォートで囲んだもの）と、`<ColorToken>`・`<ColorPaletteList>` から集めます。トークン名ごとに、ほかのページでの探し方を決めます。
+
+| トークン名の形 | 例 | 探し方 |
+| --- | --- | --- |
+| 数字 | 余白の `1.5` | `1.5（24px）` のように px を添えた書き方だけ。どのページでも探す |
+| 4 文字以上で大文字か数字を含み、ほかのトークンページと名前がかぶらない | `TEXT_GREY`・`LAYER2`・`col6`・`NARROW` | どのページでも、識別子の区切りで探す |
+| それ以外 | `S`・`M`・`full`・かぶっている `DEFAULT` | トークンページからリンクしているページだけで、バッククォートで囲んだものを探す |
+
+集めるものは次の 3 つです。
+
+1. **checklist.yaml の項目**：`text` か `sub_items` がトークン名を含むもの。同じ文の項目が複数のページにあるときは 1 つにまとめ、ほかのページ名を添えます。パターンの checklist.yaml が増えると、集まる範囲も自動で広がります。
+2. **値の表**：数字のトークン（余白）について、値を書いている Markdown の表を、その節と祖先の節の説明文ごと集めます（「余白の取り方」「よくあるテーブル」の余白の表など）。
+3. **用語の節**：2 の表の 1 列目に、同じページの見出し（番号を除いて 5 文字以上）が出てくるときは、その節の説明と表も集めます（例：「Panel外の下部の一時操作エリア」の「一時操作エリア」の節。そこに Pagination を置くことが書かれている）。同じ見出しが複数あるときは最初の節だけです。
+
+ページの並びは、値の表が多いページを先にし、次にデザインパターン、コンポーネントの順（それぞれパスの順）です。
 
 ## Progressive Disclosure アーキテクチャ
 

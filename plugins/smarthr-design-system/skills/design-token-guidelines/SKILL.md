@@ -1,0 +1,62 @@
+---
+name: design-token-guidelines
+description: >-
+  Guides correct selection of SmartHR design token values.
+  Use when choosing spacing (Stack gap, Panel padding, margin), colors (bgColor, text color, border),
+  font sizes, line heights, shadows (layer), radius, or container/dialog widths,
+  and when reviewing whether token values in JSX/TSX fit their intended use.
+  Covers semantic vs primitive token distinction, deprecated tokens,
+  and when each token value is (and is not) intended to be used.
+paths: ["**/*.tsx", "**/*.jsx"]
+---
+
+# SmartHR デザイントークン ガイド
+
+SmartHRプロダクトで使うデザイントークンの値を選ぶためのガイド。
+
+**重要**: トークンの値は事前知識で決めず、下記の該当ドキュメントを実際に読んでから選ぶこと。各トークンには「利用用途」「使用上の注意」などの基準があり、見た目が同じでも用途が異なるトークンがある（例：`COLUMN` と `BACKGROUND` は同じ色だが、置く場所が違う）。
+
+## ガイドラインの位置づけ
+
+デザイントークンの基準は SmartHR Design System の基準・ガイドラインであり、守らなければならない規則ではない。プロダクト開発を助けるための「補助線」で、どこまで合わせるかは開発の現場の判断が優先される（[ガイドラインとの向き合いかた](https://smarthr.design/products/#h2-2)）。
+
+- 「必ず読む」は、記憶ではなく最新の基準を確認するための指示であり、「必ず従う」という意味ではない。
+- 実装では基準に沿うことを既定とする。ただし、既存画面との整合・要件・ユーザーの指示など、合わせない理由がある場合は外してよい。そのときは基準との差分と理由を明示する。
+- 基準が書かれていないことは、その使い方を禁止しているという意味ではない。
+- コードをレビューするときは、基準との差分を「違反」と断定せず、差分と、意図を確認する問いとして伝える。
+
+## どのトークンを読むか迷っているとき
+
+**まず [token-selector.md](token-selector.md) を読む**こと。実装シーンからどのファイルを読むかの対応表がある。
+
+## 対象のトークンが分かっているとき
+
+**`tokens/<token>.md` を読んでから**値を選ぶこと。
+
+| カテゴリ | ファイル | 主な用途 |
+|---------|---------|---------|
+| 余白 | `tokens/spacing.md` | `gap`、`padding`、`margin` の数値 |
+| 色 | `tokens/color.md` | `bgColor`、テキスト色、枠線色 |
+| タイポグラフィ | `tokens/typography.md` | フォントサイズ、テキストスタイル |
+| 行送り | `tokens/leading.md` | `Text` の `leading`、`line-height` |
+| 幅 | `tokens/width.md` | `Container` の `size`、`Dialog` の `size` |
+| 影 | `tokens/shadow.md` | `Panel`（`Base`）の `layer`、`shr-shadow-layer-1` などの Tailwind CSS のクラス名 |
+| 角丸 | `tokens/radius.md` | `Panel`（`Base`）の `radius`、`shr-rounded-m` などの Tailwind CSS のクラス名 |
+| レイヤー順序 | `tokens/z-index.md` | `z-index` |
+| メディアクエリ | `tokens/media-query.md` | ビューポート幅などに応じたスタイルの切り替え |
+
+## ドキュメントの読み方
+
+`tokens/*.md` は、SmartHR Design System のトークンページから自動生成している。各ファイルは次の2つに分かれる。
+
+1. **トークンページの本文**：トークン一覧の表（名前と値）と、トークンごとの「利用用途」「使用上の注意」など。色の値は、サイトで色見本として表示しているものを文字にしてある。
+2. **「ほかのページにある基準」**：そのトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているもの。トークンページには載っていない、場所ごとの基準がここにある。
+   - 余白（`tokens/spacing.md`）は、「余白の取り方」パターンと「よくあるテーブル」パターンの余白の表がここにある。**余白の値は、トークンページの一覧ではなく、この表で場所から選ぶ**こと。
+   - 幅（`tokens/width.md`）は、`Container` の `size` と各 Dialog の `size` の使い分けがここにある。
+   - `[must]` / `[should]` / `[avoid]` の付いた行は、各ページの checklist.yaml から集めた基準。
+
+「使用上の注意」には、取り違えやすい別のトークンへの案内（「〇〇には△△を使ってください」）がある。色では `BACKGROUND`・`COLUMN`・`OVER_BACKGROUND` のように、見た目が似ていても使い分けるものがあるので、特に確認すること。
+
+## コンポーネントやパターンと合わせて使う
+
+トークンの値は、コンポーネントの props（`Stack` の `gap`、`Panel` の `layer` など）として指定することが多い。props の型や既定値は `component-guidelines` スキルの `components/<ComponentName>.md` で確認すること。ページ全体のレイアウトは `design-pattern-guidelines` スキルのパターンを参照すること。
