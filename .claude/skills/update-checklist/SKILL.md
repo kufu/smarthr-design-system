@@ -16,66 +16,39 @@ globs:
 
 ## このスキルについて
 
-`index.mdx` の変更に応じて、既存の `checklist.yaml` を差分更新する手順書。新規生成（`generate-checklist` SKILL）と異なり、人間レビューで確定済みの項目（severity・text・sub_items・note）を保護しつつ、変更が必要な項目のみを更新する。
+コンポーネントまたはデザインパターンの `index.mdx` の変更に応じて、既存の `checklist.yaml` を差分更新する手順書。新規生成（`generate-checklist` SKILL）と異なり、人間レビューで確定済みの項目（severity・text・sub_items・note）を保護しつつ、変更が必要な項目のみを更新する。
+
+共通の手順は「更新フロー」に書く。対象による違いは、後ろの「コンポーネントの場合」「デザインパターンの場合」の 2 節に同じ並びで書いているので、対象に合うほうを適用する。
 
 ## 関連プロンプト・SKILL の役割分担
 
 - **`.github/prompts/generate-checklist.md`**: ルール抽出方法の詳細仕様（抽出対象・除外パターン・見出し処理・sub_items 判別・severity 推測・Do/Don't 変換）。新規項目の抽出はこのプロンプトを参照する。
 - **`.github/prompts/update-checklist.md`**: 既存 checklist.yaml と再抽出結果の突き合わせ・差分マージ方法に専念。Layer 2 除外方針も含む。
+- **`generate-checklist` SKILL**: 対象ごとの節（パス・参考例・抽出時の追加ルール・スキップ判定・項目数の目安）は、この SKILL でもそのまま使う。
 - **本 SKILL**: スキップ判定・親ページの扱い・severity 横串確認・Layer 1 重複チェック・文体パターン等の **運用判断** を担う。
 
 ## 前提条件
 
-- 既存 `checklist.yaml` の確認: `src/content/articles/products/components/<dir>/checklist.yaml`
-- ディレクトリ名解決: `src/content/articles/products/components/` 配下を直接探索する（コンポーネント名を kebab-case 化したディレクトリ名。ネストする場合あり）
-- 参考例: `src/content/articles/products/components/button/checklist.yaml`
-- 対象がデザインパターンの場合: 次の「デザインパターンの場合」節の差分を適用したうえで更新フローを進める
-
-## デザインパターンの場合
-
-対象が `src/content/articles/products/design-patterns/<slug>/checklist.yaml` の場合は、`generate-checklist` SKILL の「デザインパターンの場合」節（パス・抽出時の追加ルール・スキップ判定・コンポーネント名の扱い・項目数の目安）を同様に適用する。更新フローでは加えて以下を読み替える。
-
-- **Step 2**: eslint ルール名一覧は読まない
-- **Step 3**: コンポーネント固有のスキップパターンは当てはまらない。更新後の index.mdx から指示文がなくなった場合のみスキップ（既存項目をすべて削除）を検討する
-- **Step 4 / Step 6**: Layer 2 でカバー済みの項目の除外・報告は行わない
-- **Step 6**: 変更レポートに「本文にない基準の候補」「実装例の修正候補」（報告する内容は `.github/prompts/generate-checklist.md` の同名ルールを参照）を加える。対象は今回変更された節の実装例に限る。扱いは `generate-checklist` SKILL の同名の項目と同じ
-- **Step 5-2**: grep 対象に `src/content/articles/products/design-patterns/**/checklist.yaml` も含める
-- **Step 8**: Layer 1 重複チェックは行わない
-- **CI**: `checklist-sync` の対象外のため、パターンの index.mdx を変更した PR では自主的にこの SKILL を実行する
+- 対象がコンポーネントかデザインパターンかを、依頼文と対象のパスから判断する
+- 対象の `checklist.yaml` がすでにあること（ない場合は `generate-checklist` SKILL を使う）
 
 ## 更新フロー
 
 ### Step 1: 対象を特定
 
-依頼文から対象コンポーネントを抽出。複数指定可。コンポーネント名 → ディレクトリ名の解決は `src/content/articles/products/components/` 配下を `find` / glob で探索する（コンポーネント名を kebab-case 化したディレクトリ名。ネストする場合あり）。
+依頼文から対象を抽出する。複数指定可。パスの解決は `generate-checklist` SKILL の対象ごとの節を参照する。
 
 ### Step 2: 入力を読み込む
 
-各対象について以下を読む。
+各対象について以下を読む。対象ごとに読み足すものは、対象ごとの節を参照する。
 
 - 変更後の `index.mdx`
 - `index.mdx` から import されている `.mdx`（`_components/*.mdx` 等）
 - 既存の `checklist.yaml`（更新前の確定版）
-- eslint ルール名一覧: `.github/data/eslint-rule-names.txt`
 
 ### Step 3: スキップ判定（更新後の index.mdx で再評価）
 
-`index.mdx` の変更内容によっては、既存 checklist.yaml ごと不要になる場合がある。以下のパターンに該当するか再評価する。
-
-スキップになりやすいパターン:
-
-- **Every Layout 外部委譲**: Stack / Cluster / Center / Reel 等。機能説明のみで指示文がない
-- **索引のみの親ページ**: Combobox 親、Dropdown 親。子コンポーネントへのリンク集のみ
-- **機能説明のみ**: SectioningContent 等。「〜できます」の記述はあるが Do/Don't がない
-- **自動挙動・props 規約のみ**: AppHeader 等。「props を渡すと自動で〜になる」「props に入れる内容のフォーマット規約」のみ
-- **deprecated 指定**: frontmatter に `deprecated: true` がセットされているコンポーネントは `deprecatedMessage` で代替を示すため checklist.yaml 不要 (例: AppLauncher)
-- **description で十分カバーされる内容**: 「〜の場合に使う」「〜の場合は使わない」が description と重複している場合 (例: Header / Calendar / LanguageSwitcher / Disclosure)
-- **mdx 冒頭の見出しなし説明文に規定が含まれ Layer 1 でカバーされる場合**: 冒頭文がそのまま Layer 1 として SKILL.md に取り込まれるため、Layer 3 に入れると重複する
-
-スキップ判定の例外（1 項目でも残すべきケース）:
-
-- **a11y 必須ルール**: アクセシブルな名前付与・代替テキスト等 (例: Badge のドット表示時のアクセシブル名)
-- **レイアウト判断ルール**: 他コンポーネントとの組み合わせ判断 (例: SpreadsheetTable の Reel 組み合わせ)
+`index.mdx` の変更内容によっては、既存 checklist.yaml ごと不要になる場合がある。対象ごとの節のスキップ判定に該当するか再評価する。
 
 スキップが妥当と判断したら、既存項目をすべて削除する旨を報告して更新を打ち切る。
 
@@ -87,8 +60,8 @@ globs:
 - **変更が必要な項目のみ更新**: index.mdx の変更に影響を受ける項目を特定
 - **新規項目は severity を提案**: 既存項目の severity パターンを参照して整合性を取る
 - **削除が必要な項目を明示**: index.mdx から削除された記述に対応する項目は削除
-- **Layer 2 でカバー済みの項目は除外**: eslint ルール名と意味的に一致するものは出力に含めない
 - **ハルシネーション禁止**: mdx に書かれていない知識は使わない。リンク先も辿らない
+- 対象ごとの抽出ルール（Layer 2 の除外など）は、対象ごとの節を参照する
 
 ### Step 5: 運用観点のセルフレビュー
 
@@ -104,10 +77,10 @@ globs:
 
 #### 5-2. severity 横串確認
 
-新規項目および severity 提案を含む項目について、特徴的な表現（「モーダルに表示します」「を使わない」等）を、既存の checklist.yaml で検索する。
+新規項目および severity 提案を含む項目について、特徴的な表現（「モーダルに表示します」「を使わない」等）を、既存の checklist.yaml で検索する。コンポーネントとデザインパターンの両方を対象にする。
 
 ```bash
-grep -r "<特徴的な表現>" src/content/articles/products/components/**/checklist.yaml
+grep -r "<特徴的な表現>" src/content/articles/products/components/**/checklist.yaml src/content/articles/products/design-patterns/**/checklist.yaml
 ```
 
 同じ表現に異なる severity が当たっていれば整合性を取る（例: 「モーダルに表示します」は FilterDropdown も SortDropdown も must）。
@@ -125,12 +98,11 @@ grep -r "<特徴的な表現>" src/content/articles/products/components/**/check
 
 ### Step 6: 変更内容をレポート
 
-人間レビューに渡す前に、以下を明示する。
+人間レビューに渡す前に、以下を明示する。対象ごとの「報告に加えるもの」も合わせて報告する。
 
 - 追加項目（severity 提案理由を併記）
 - 削除項目（削除理由として該当 mdx 記述の削除箇所を併記）
 - 更新項目（変更前 → 変更後の diff、変更理由）
-- Layer 2 でカバー済みのため除外した項目（該当 eslint ルール名を併記）
 - 無変更で維持した項目数
 
 ### Step 7: バリデーション
@@ -141,11 +113,29 @@ pnpm --filter ./scripts/generate-skills validate
 
 `error` がないことを確認。`warn` は内容に応じて対応。
 
-### Step 8: Layer 1 重複チェック
+### Step 8: 対象ごとの確認
 
-Layer 3 に入れようとしている項目が Layer 1（mdx 冒頭の説明文）と重複していないか確認する。mdx 構造から事前に予測でき（短い「冒頭説明 + props」構造のコンポーネントで重複しやすい）、重複する項目は checklist.yaml から削除する。ErrorScreen 子のように mdx 冒頭の見出しなし説明文がそのまま Layer 1 に取り込まれるケースで起きやすい。
+対象ごとの節にある「確認」を行う。
 
-反映結果を手元で確認したい場合のみ、リポジトリルートから `pnpm --filter ./scripts/generate-skills generate` を実行し、生成された `plugins/smarthr-design-system/skills/component-guidelines/components/<PascalCase>.md` の Layer 1 部分と突き合わせる（生成物はコミットしない）。
+## コンポーネントの場合
+
+対象が `src/content/articles/products/components/<dir>/checklist.yaml` の場合。パス・参考例・抽出時の追加ルール・スキップ判定・項目数の目安は、`generate-checklist` SKILL の「コンポーネントの場合」節と同じ。更新フローでは加えて以下を行う。
+
+- **入力に加えるもの（Step 2）**: eslint ルール名一覧 `.github/data/eslint-rule-names.txt`
+- **差分マージ（Step 4）**: Layer 2 でカバー済みの項目は除外する。eslint ルール名と意味的に一致するものは出力に含めない
+- **確認（Step 8）**: Layer 1 重複チェック。Layer 3 に入れようとしている項目が Layer 1（mdx 冒頭の説明文）と重複していないか確認し、重複する項目は削除する。短い「冒頭説明 + props」構造のコンポーネントで起きやすい。反映結果を手元で確認したい場合のみ `pnpm --filter ./scripts/generate-skills generate` を実行し、生成された `plugins/smarthr-design-system/skills/component-guidelines/components/<PascalCase>.md` の Layer 1 部分と突き合わせる（生成物はコミットしない）
+- **報告に加えるもの（Step 6）**: Layer 2 でカバー済みのため除外した項目（該当 eslint ルール名を併記）
+- **CI**: `checklist-sync` の対象。index.mdx を変更した PR では、この SKILL の結果（差分がなかった場合はその理由）を PR に含める（対応は CONTRIBUTING.md の「CIでの自動チェック」を参照）
+
+## デザインパターンの場合
+
+対象が `src/content/articles/products/design-patterns/<slug>/checklist.yaml` の場合。パス・参考例・抽出時の追加ルール・スキップ判定・項目数の目安は、`generate-checklist` SKILL の「デザインパターンの場合」節と同じ。更新フローでは加えて以下を行う。
+
+- **入力に加えるもの（Step 2）**: なし（eslint ルール名一覧は読まない）
+- **差分マージ（Step 4）**: Layer 2 に当たる情報はないため、eslint ルールによる除外は行わない
+- **確認（Step 8）**: Layer 1 に当たる情報はないため、Layer 1 重複チェックは行わない
+- **報告に加えるもの（Step 6）**: 「本文にない基準の候補」と「実装例の修正候補」（中身は `.github/prompts/generate-checklist.md` の同名ルールを参照）。対象は今回変更された節の実装例に限る。扱いは `generate-checklist` SKILL と同じ
+- **CI**: `checklist-sync` の対象外。パターンの index.mdx を変更した PR では、自主的にこの SKILL を実行する
 
 ## 成果物とコミット
 
