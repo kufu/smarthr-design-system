@@ -40,27 +40,30 @@ const CHROMATIC_DOMAIN = `${SHRUI_CHROMATIC_ID}.chromatic.com`;
 
 /**
  * GitHub API から SmartHR UI のリリース情報を取得
+ *
+ * smarthr-ui はモノレポで複数パッケージのリリースが同時に作られるため、最新リリースの一覧から探すと
+ * インストール済みのバージョンが一覧の範囲外に押し出されることがある。そのためタグを指定して直接取得する。
+ * 古いリリースはタグに `smarthr-ui-` の接頭辞がないため、見つからなければ `v${version}` も試す。
  */
 async function fetchSmartHRUIRelease(): Promise<GitHubAPIResponse> {
-  const releaseEndpoint = new URL('/repos/kufu/smarthr-ui/releases', GH_API_BASE_URL);
-  releaseEndpoint.searchParams.append('per_page', '10');
-  releaseEndpoint.searchParams.append('page', '1');
+  const tagCandidates = [`smarthr-ui-v${packageInfo.version}`, `v${packageInfo.version}`];
 
-  const releaseRes = await fetch(releaseEndpoint.toString());
-  if (!releaseRes.ok) {
-    throw new Error(`GitHub からリリース情報を取得できませんでした: ${releaseRes.statusText}`);
+  let release: ReleaseResponse | undefined;
+
+  for (const tag of tagCandidates) {
+    const releaseEndpoint = new URL(`/repos/kufu/smarthr-ui/releases/tags/${tag}`, GH_API_BASE_URL);
+    const releaseRes = await fetch(releaseEndpoint.toString());
+
+    if (releaseRes.status === 404) {
+      continue;
+    }
+    if (!releaseRes.ok) {
+      throw new Error(`GitHub からリリース情報を取得できませんでした: ${releaseRes.statusText}`);
+    }
+
+    release = await releaseRes.json();
+    break;
   }
-
-  const releases: ReleaseResponse[] = await releaseRes.json();
-  if (!releases || releases.length === 0) {
-    throw new Error('リリース情報が見つかりませんでした');
-  }
-
-  // package.json に記載されているバージョンと一致するリリース情報を取得
-  const release = releases.find((data) => {
-    const version = data.tag_name.replace(/^(smarthr-ui-)?v/, '');
-    return version === packageInfo.version;
-  });
 
   if (!release) {
     throw new Error(`バージョン ${packageInfo.version} のリリース情報が見つかりませんでした`);
