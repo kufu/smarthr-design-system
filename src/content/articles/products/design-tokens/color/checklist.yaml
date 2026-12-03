@@ -1,0 +1,192 @@
+items:
+  # セマンティックトークン > メイン
+  - severity: should
+    text: 'プライマリーカラー（`MAIN`）は、プロダクトの印象を司る箇所に使う'
+    source_section: 'セマンティックトークン > メイン'
+
+  - severity: should
+    text: '`MAIN` は次の場合に使う'
+    source_section: 'セマンティックトークン > メイン > 利用用途'
+    sub_items:
+      - '画面内で強調させたい最も重要な操作要素の背景色'
+      - '選択状態を表すための背景色、線'
+
+  - severity: should
+    text: '`WHITE` は次の場合に使う'
+    source_section: 'セマンティックトークン > メイン > 利用用途'
+    sub_items:
+      - '視覚的グルーピングのための矩形の背景色'
+      - '操作可能な状態を示すための背景色'
+
+  - severity: avoid
+    text: '`WHITE` をテキストに使わない'
+    source_section: 'セマンティックトークン > メイン > 使用上の注意'
+    sub_items:
+      - 'テキストには `TEXT_WHITE` を使う'
+
+  # セマンティックトークン > アクセント
+  - severity: should
+    text: '`DANGER` は次の場合に使う'
+    source_section: 'セマンティックトークン > アクセント > 利用用途'
+    sub_items:
+      - 'エラー状態を示す要素の背景色、線'
+      - '削除など破壊的な操作を示す要素の背景色、線'
+
+  - severity: avoid
+    text: 'エラー状態や破壊的操作ではない、注意を促す警告に `DANGER` を使わない'
+    source_section: 'セマンティックトークン > アクセント > 使用上の注意'
+    sub_items:
+      - '警告には `WARNING_YELLOW` を使う'
+
+  - severity: should
+    text: '`WARNING_YELLOW` は警告を示す要素の背景色、線に使う'
+    source_section: 'セマンティックトークン > アクセント > 利用用途'
+
+  - severity: avoid
+    text: 'エラー状態や、破壊的な操作を示す場合に `WARNING_YELLOW` を使わない'
+    source_section: 'セマンティックトークン > アクセント > 使用上の注意'
+    sub_items:
+      - '`DANGER` を使う'
+
+  # セマンティックトークン > 文字
+  - severity: should
+    text: '`TEXT_BLACK` は標準的な見出し、段落テキスト、ラベルテキストに使う'
+    source_section: 'セマンティックトークン > 文字 > 利用用途'
+
+  - severity: should
+    text: '文字色は、特別な意図がない場合は `TEXT_BLACK` を選ぶ'
+    source_section: 'セマンティックトークン > 文字 > 利用用途'
+    sub_items:
+      - 'ジャンプ率が文字の大きさで確保できないときは `TEXT_GREY` を使う'
+
+  - severity: should
+    text: '`TEXT_GREY` は次の場合に使う'
+    source_section: 'セマンティックトークン > 文字 > 利用用途'
+    sub_items:
+      - '本文に対しての補足の文字色'
+      - '文字の階層や強弱を文字の大きさ（ジャンプ率）で表現しづらい場合の文字色'
+
+  - severity: should
+    text: '`TEXT_LINK` は次の場合に使う'
+    source_section: 'セマンティックトークン > 文字 > 利用用途'
+    sub_items:
+      - 'リンクを表す文字色、下線'
+      - 'インタラクション可能な要素の文字色'
+
+  - severity: should
+    text: '`TEXT_DISABLED` は非活性状態を表す文字色に使う'
+    source_section: 'セマンティックトークン > 文字 > 利用用途'
+
+  - severity: avoid
+    text: '`TEXT_DISABLED` を単なるグレーテキストに使わない'
+    source_section: 'セマンティックトークン > 文字 > 使用上の注意'
+    sub_items:
+      - 'ジャンプ率を確保したいだけのときは `TEXT_GREY` を使う'
+
+  - severity: avoid
+    text: '`TEXT_DISABLED` を線や塗りの色に使わない'
+    source_section: 'セマンティックトークン > 文字 > 使用上の注意'
+
+  - severity: should
+    text: '`TEXT_WHITE` は `DANGER`、`MAIN` などの強い塗りの上にある文字色に使う'
+    source_section: 'セマンティックトークン > 文字 > 利用用途'
+
+  - severity: avoid
+    text: '`TEXT_WHITE` を線や塗りに使わない'
+    source_section: 'セマンティックトークン > 文字 > 使用上の注意'
+    sub_items:
+      - '線や塗りには `WHITE` を使う'
+
+  # セマンティックトークン > 線
+  - severity: should
+    text: '`BORDER` は線の色に使う'
+    source_section: 'セマンティックトークン > 線 > 利用用途'
+
+  - severity: should
+    text: '`TRANSPARENT` は例外的に、コンポーネントの枠線などを消すときに使う'
+    source_section: 'セマンティックトークン > 線 > 利用用途'
+
+  # セマンティックトークン > 背景
+  - severity: should
+    text: '`ACTION_BACKGROUND` は、周囲の要素の背景色に `WHITE`、`OVER_BACKGROUND`、`COLUMN` などがすでに使われている状況で、操作要素を配置する領域をそれらと区別したい場合に背景色として使う'
+    source_section: 'セマンティックトークン > 背景 > 利用用途'
+
+  - severity: avoid
+    text: 'テーブルヘッダーの背景色に `ACTION_BACKGROUND` を使わない'
+    source_section: 'セマンティックトークン > 背景 > 使用上の注意'
+    sub_items:
+      - 'テーブルヘッダーの背景色には `HEAD` を使う'
+
+  - severity: should
+    text: '`HEAD` は次の場合に使う'
+    source_section: 'セマンティックトークン > 背景 > 利用用途'
+    sub_items:
+      - 'テーブルヘッダーの背景色'
+      - '視覚的グルーピングの `COLUMN` 以上のネストが必要なとき'
+
+  - severity: avoid
+    text: 'TableBulkActionRow に `HEAD` を使わない'
+    source_section: 'セマンティックトークン > 背景 > 使用上の注意'
+    sub_items:
+      - 'TableBulkActionRow には `ACTION_BACKGROUND` を使う'
+
+  - severity: should
+    text: '`OVER_BACKGROUND` は `BACKGROUND` の上で使う囲み色（要素をグルーピングするときに使う色）に使う'
+    source_section: 'セマンティックトークン > 背景 > 利用用途'
+
+  - severity: avoid
+    text: '`OVER_BACKGROUND` を画面の背景色に使わない'
+    source_section: 'セマンティックトークン > 背景 > 使用上の注意'
+    sub_items:
+      - '画面の背景色には `BACKGROUND` を使う'
+
+  - severity: avoid
+    text: 'Panel の中など、`WHITE` の上で `OVER_BACKGROUND` を使わない'
+    source_section: 'セマンティックトークン > 背景 > 使用上の注意'
+    sub_items:
+      - '`WHITE` の上では `COLUMN` を使う'
+
+  - severity: should
+    text: '`COLUMN` は `WHITE` の上で使う囲み色（要素をグルーピングするときに使う色）に使う'
+    source_section: 'セマンティックトークン > 背景 > 利用用途'
+
+  - severity: avoid
+    text: '`COLUMN` を画面の背景色に使わない'
+    source_section: 'セマンティックトークン > 背景 > 使用上の注意'
+    sub_items:
+      - '画面の背景色には `BACKGROUND` を使う'
+
+  - severity: avoid
+    text: '`BACKGROUND` の上で `COLUMN` を使わない'
+    source_section: 'セマンティックトークン > 背景 > 使用上の注意'
+    sub_items:
+      - '`BACKGROUND` の上では `OVER_BACKGROUND` を使う'
+
+  - severity: should
+    text: '`BACKGROUND` はページの最背面の背景色に使う'
+    source_section: 'セマンティックトークン > 背景 > 利用用途'
+
+  - severity: avoid
+    text: '`WHITE` の上で `BACKGROUND` を使わない'
+    source_section: 'セマンティックトークン > 背景 > 使用上の注意'
+    sub_items:
+      - '`WHITE` の上では `COLUMN` を使う'
+
+  - severity: should
+    text: '`OVERLAY` はボタンなどの hover 時に重ねる色に使う'
+    source_section: 'セマンティックトークン > 背景 > 利用用途'
+    note: '本文に「現在 OVERLAY は使用されていません」とある'
+
+  - severity: should
+    text: '`SCRIM` はモーダル表示時のスクリム（モーダルの下の画面に重ねる）の色に使う'
+    source_section: 'セマンティックトークン > 背景 > 利用用途'
+
+  # セマンティックトークン > チャート（グラフ）
+  - severity: should
+    text: 'チャートには、多色チャート・単色チャートで指定された順序で色を使う'
+    source_section: 'セマンティックトークン > チャート（グラフ）'
+
+  # プリミティブトークン
+  - severity: should
+    text: 'プリミティブトークンの色は、セマンティックトークンだけで視覚設計を十分に行えない場合のみ使う'
+    source_section: 'プリミティブトークン'
