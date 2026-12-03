@@ -73,13 +73,13 @@ TabBarやSideNavを使った例は、[視覚的グルーピング](/products/des
     <div slot="img">
 ```tsx editable hideCode background=BACKGROUND
 <Cluster grow="end" gap={1}>
-  <Panel padding={1} style={{ width: '1rem' }} className="shr-grow">
+  <Panel padding={1} className="shr-w-[1rem] shr-grow">
     <Stack gap={0.5}>
       <Heading type="blockTitle">複数カラムのレイアウトを避ける</Heading>
       <p>折り返しの多すぎるコンテンツの理解は難しいです。</p>
     </Stack>
   </Panel>
-  <Panel padding={1} style={{ flexGrow: 1 }}>
+  <Panel padding={1} className="shr-grow">
     <Stack>
       <p>構造関係の理解も難しくなります。</p>
       <p>DOMはそのままに、適切な幅で折り返し垂直方向に積み上げるなど代替レイアウトを検討してください。</p>
@@ -207,7 +207,7 @@ const CollectionTableLayout = () => {
   const hasNoSearchResult = totalCount === 0
 
   return (
-    <div className="shr-bg-background" style={{ minHeight: '100svh', width: '100%' }}>
+    <div className="shr-min-h-[100svh] shr-w-full shr-bg-background">
       <div className="shr-z-1 shr-relative">
         <AppHeader
           appName="すごいプロダクト"
@@ -405,7 +405,7 @@ const SingleOneColumnLayout = () => {
   const isInitialState = totalCount === 0
   const hasNoSearchResult = totalCount === 0
   return (
-    <div className="shr-bg-background" style={{ minHeight: '100svh', width: '100%' }}>
+    <div className="shr-min-h-[100svh] shr-w-full shr-bg-background">
       <div className="shr-z-1 shr-relative">
         <AppHeader
           appName="機能名"
@@ -627,7 +627,7 @@ render(<SingleOneColumnLayout />)
 実装例：
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ minHeight: '100svh', width: '100%' }}>
+<div className="shr-min-h-[100svh] shr-w-full shr-bg-background">
   <div className="shr-z-1 shr-relative">
     <AppHeader
       appName="すごいプロダクト"
@@ -667,7 +667,7 @@ render(<SingleOneColumnLayout />)
         </InformationPanel>
       </Stack>
       <Cluster grow="end" gap={2}>
-        <Stack gap={2} style={{ flexBasis: '1em' }} className="shr-grow">
+        <Stack gap={2} className="shr-grow shr-basis-[1em]">
           <Section>
             <Stack>
               <Heading>セクションタイトル</Heading>
@@ -804,7 +804,7 @@ Panelのある見出し領域でコンテンツ領域との境界を明確に示
 実装例：
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ minHeight: '100svh', width: '100%' }}>
+<div className="shr-min-h-[100svh] shr-w-full shr-bg-background">
   <div className="shr-z-1 shr-relative">
     <AppHeader
       appName="すごいプロダクト"
@@ -819,7 +819,7 @@ Panelのある見出し領域でコンテンツ領域との境界を明確に示
   </div>
   <Container>
     <Cluster grow="end" gap={2}>
-      <div style={{ flexBasis: '15em' }} className="shr-grow">
+      <div className="shr-grow shr-basis-[15em]">
         <SideMenu>
           <SideMenuGroup heading="グループ1">
             <SideMenuItem current>項目1</SideMenuItem>
@@ -903,7 +903,7 @@ Panelのある見出し領域でコンテンツ領域との境界を明確に示
 実装例：
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ minHeight: '100svh', width: '100%' }}>
+<div className="shr-min-h-[100svh] shr-w-full shr-bg-background">
   <div className="shr-z-1 shr-relative">
     <AppHeader
       appName="すごいプロダクト"
@@ -939,7 +939,7 @@ Panelのある見出し領域でコンテンツ領域との境界を明確に示
       <Panel>
         <Groupbox rounded bgColor="OVER_BACKGROUND" padding={0} overflow="clip">
           <Cluster grow="end" gap={0}>
-            <Groupbox style={{ flexBasis: '15em' }} padding={{ block: 0.5, inline: 0 }} rounded="left" className="shr-shadow-layer-2 shr-grow" bgColor="WHITE">
+            <Groupbox padding={{ block: 0.5, inline: 0 }} rounded="left" className="shr-shadow-layer-2 shr-grow shr-basis-[15em]" bgColor="WHITE">
               <SideNav className="shr-bg-white">
                 <SideNavItemAnchor id="nav-1" href="#" current>項目1</SideNavItemAnchor>
                 <SideNavItemAnchor id="nav-2" href="#" >項目2</SideNavItemAnchor>
