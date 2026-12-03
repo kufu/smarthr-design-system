@@ -1,0 +1,32 @@
+items:
+  # セマンティックトークン > `LAYER0`
+  - severity: should
+    text: '`LAYER0` は例外的に、コンポーネントの影を打ち消したい場合に使う'
+    source_section: 'セマンティックトークン > `LAYER0`'
+
+  # セマンティックトークン > `LAYER1`
+  - severity: should
+    text: '`LAYER1` は背景の上に表示する視覚的グルーピングのための矩形に使う'
+    source_section: 'セマンティックトークン > `LAYER1`'
+
+  # セマンティックトークン > `LAYER2`
+  - severity: should
+    text: '`LAYER2` は次の場合に使う'
+    source_section: 'セマンティックトークン > `LAYER2`'
+    sub_items:
+      - 'マウスオーバー時のみ表示される要素'
+      - '`LAYER1` よりも強く高低差を示して、情報の上位・下位を表現したい場合（例: コレクションとシングルの 2 カラムのコレクション領域）'
+
+  # セマンティックトークン > `LAYER3`
+  - severity: should
+    text: '`LAYER3` は次の場合に使う'
+    source_section: 'セマンティックトークン > `LAYER3`'
+    sub_items:
+      - 'スクロールに関わらず画面内に固定表示する場合'
+      - '一時的に要素の上に重なって表示され、ユーザーによる明示的な操作で閉じられる場合'
+      - '一時的に既存の要素間に割り込んで表示される要素を視覚的に目立たせたい場合'
+
+  # セマンティックトークン > `LAYER4`
+  - severity: should
+    text: '`LAYER4` は例外的に、`LAYER3` を用いても背景とのコントラストが十分でない場合に使う'
+    source_section: 'セマンティックトークン > `LAYER4`'

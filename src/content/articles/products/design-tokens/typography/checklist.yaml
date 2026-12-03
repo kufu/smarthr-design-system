@@ -1,0 +1,77 @@
+items:
+  # 書体
+  - severity: should
+    text: '書体には `font-family: system-ui, sans-serif;` を指定する'
+    source_section: '書体'
+
+  # フォントサイズ > セマンティックトークン
+  - severity: should
+    text: 'フォントサイズは基本的に `M` を使い、レイアウト上不都合がある場合のみそれ以外のフォントサイズを選ぶ'
+    source_section: 'フォントサイズ > セマンティックトークン'
+
+  # フォントサイズ > セマンティックトークン > セマンティックトークン（旧）
+  - severity: avoid
+    text: '非推奨の旧セマンティックトークン（`SHORT`・`TALL`・`GRANDE`・`VENTI`）を使わない'
+    source_section: 'フォントサイズ > セマンティックトークン > セマンティックトークン（旧）'
+    sub_items:
+      - '現トークンに置き換える（`SHORT` → `S`、`TALL` → `M`、`GRANDE` → `L`、`VENTI` → `XL`）'
+
+  # テキストスタイル > 見出し
+  - severity: should
+    text: '見出しの行送りは `TIGHT`（フォントサイズの 1.25 倍）にする'
+    source_section: 'テキストスタイル > 見出し'
+
+  # テキストスタイル > 段落テキスト
+  - severity: should
+    text: '段落テキストの行送りは基本的に `NORMAL`（フォントサイズの 1.5 倍）にする'
+    source_section: 'テキストスタイル > 段落テキスト'
+
+  - severity: avoid
+    text: '段落テキストでサイズ小（`S`）とサイズ極小（`XS`）を積極的に使わない'
+    source_section: 'テキストスタイル > 段落テキスト'
+    sub_items:
+      - '使うのは、レイアウトの都合上どうしようもない場合に限る'
+
+  # テキストスタイル > ラベルテキスト
+  - severity: should
+    text: 'ボタンなどのラベルテキストの行送りは `NONE`（フォントサイズの 1 倍）にする'
+    source_section: 'テキストスタイル > ラベルテキスト'
+
+  - severity: avoid
+    text: 'ラベルテキストでサイズ小（`S`）を積極的に使わない'
+    source_section: 'テキストスタイル > ラベルテキスト'
+    sub_items:
+      - '使うのは、レイアウトの都合上どうしようもない場合に限る'
+
+  # テキストスタイル > 表
+  - severity: should
+    text: '表中のテキストは、基本的に段落テキストと同じスタイルで揃える'
+    source_section: 'テキストスタイル > 表'
+    sub_items:
+      - '表の見出し（`th`）の文字揃えは、データ（`td`）の文字揃えに合わせる'
+      - '表のデータに数字を表示する場合は、列を縦に読んだときに桁数を比較できるように右揃えにする'
+
+  # テキストスタイル > ウェイト、強調
+  - severity: should
+    text: 'テキストにウェイトや強調を指定する場合は Text を使う'
+    source_section: 'テキストスタイル > ウェイト、強調'
+
+  # テキストスタイル > リンク
+  - severity: should
+    text: 'テキストリンクは、次の場合に TextLink を使って表す'
+    source_section: 'テキストスタイル > リンク'
+    sub_items:
+      - '他の画面やヘルプセンターなどに移動させるために、画面の説明文や補助テキストにリンクを設置する場合'
+      - '一覧ビュー（コレクション）から詳細ビュー（シングル）に移動させるために、そのインスタンス名にリンクを設置する場合'
+
+  - severity: must
+    text: '操作を表す場合は、テキストリンクではなく Button を使う'
+    source_section: 'テキストスタイル > リンク'
+
+  - severity: should
+    text: 'TextLink が使えないときは、テキストに下線を表示し、文字の色を `TEXT_LINK` にする'
+    source_section: 'テキストスタイル > リンク'
+
+  - severity: should
+    text: '新規ウィンドウを開くリンクや、ヘルプセンターのポップアップダイアログを表示するリンクでは、移動先を事前に認知できるようにアイコンを組み合わせる'
+    source_section: 'テキストスタイル > リンク'
