@@ -64,8 +64,169 @@ SmartHRにおける権限は、現状すべてRBACです。将来的にABAC構�
 **一覧（アカウントのみ）**
 ![スクリーンショット:1〜3とグルーピングされた赤枠がスクリーンショット上に表示されている。タイトルが1、画面説明テキストが2、テーブルが3でグルーピングされている。](./images/permissions-settings1.png)
 
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      appName="サンプル"
+      navigations={[
+        { children: '機能', href: '#' },
+        { children: '設定', current: true, childNavigations: [{ children: '権限設定', href: '#' }] },
+      ]}
+    />
+  </div>
+  <Container>
+    <Stack gap={2}>
+      <Stack>
+        {/* 1. 画面タイトル */}
+        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+        <PageHeading autoPageTitle={false}>権限設定</PageHeading>
+        {/* 2. 画面説明テキスト */}
+        <p>
+          {'{機能名}を利用する権限を設定します。詳しくは、'}
+          <TextLink href="#">{'{ヘルプへのリンク}'}</TextLink>
+          を参照してください。
+        </p>
+      </Stack>
+      {/* 3. テーブル */}
+      <Section>
+        <Stack>
+          <Cluster align="center" grow="start">
+            <Heading>アカウント</Heading>
+            <Button prefix={<FaCirclePlusIcon />}>追加</Button>
+          </Cluster>
+          <Panel>
+            <Table rounded>
+              <thead>
+                <tr>
+                  <Th>アカウント名</Th>
+                  <Th>操作の権限</Th>
+                  <Th contentWidth="1px">操作</Th>
+                </tr>
+              </thead>
+              <tbody>
+              {[
+                { id: '1', name: '須磨 栄子', email: 'eiko.suma@example.com', role: '機能管理者' },
+                { id: '2', name: '草野 栄一郎', email: 'eiichiro.kusano@example.com', role: '業務担当者' },
+                { id: '3', name: '島袋 月代', email: 'tukuyo.shimabukuro@example.com', role: '業務担当者' },
+                { id: '4', name: '永山 侑太郎', email: 'yutaro.nagayama@example.com', role: '業務担当者' },
+                { id: '5', name: '上原 玲子', email: 'reiko.uehara@example.com', role: '業務担当者' },
+              ].map(({ id, name, email, role }) => (
+                  <tr key={id}>
+                    <Td>{`${name} <${email}>`}</Td>
+                    <Td>{role}</Td>
+                    <Td>
+                      <Cluster className="shr-flex-nowrap">
+                        <Button size="S" prefix={<FaPenIcon />}>編集</Button>
+                        <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
+                      </Cluster>
+                    </Td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          </Panel>
+        </Stack>
+      </Section>
+    </Stack>
+  </Container>
+</div>
+```
+
 **一覧（アカウントと独自の権限設定を扱う場合）**
 ![スクリーンショット：1〜3とグルーピングされた赤枠がスクリーンショット上に表示されている。タイトルが1、画面説明テキストが2、テーブルが3でグルーピングされている。3のタイトルは一覧（アカウントのみ）とは異なり、TabBarで表示されている。](./images/permissions-settings2.png)
+
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      appName="サンプル"
+      navigations={[
+        { children: '機能', href: '#' },
+        { children: '設定', current: true, childNavigations: [{ children: '権限設定', href: '#' }] },
+      ]}
+    />
+  </div>
+  <Container>
+    <Stack gap={2}>
+      <Stack>
+        {/* 1. 画面タイトル */}
+        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+        <PageHeading autoPageTitle={false}>権限設定</PageHeading>
+        {/* 2. 画面説明テキスト */}
+        <p>
+          {'{機能名}を利用する権限を設定します。詳しくは、'}
+          <TextLink href="#">{'{ヘルプへのリンク}'}</TextLink>
+          を参照してください。
+        </p>
+      </Stack>
+      {/* 3. テーブル：独自の権限設定がある場合は、TabBarで並列に表示する */}
+      <Section>
+        <Stack>
+          {/* 見出しはTabBarで代わりに示すため、visuallyHiddenで視覚的に隠している */}
+          <Heading visuallyHidden>アカウント</Heading>
+          <Cluster align="center" grow="start" gap={1}>
+            <TabBar bordered={false}>
+              <TabItem id="tab-account" onClick={() => {}} selected>
+                アカウント
+              </TabItem>
+              <TabItem id="tab-original" onClick={() => {}}>
+                {'{独自オブジェクト}'}
+              </TabItem>
+            </TabBar>
+            {/* ［追加］を押すと、それぞれのオブジェクトを追加するボタンが開く */}
+            <DropdownMenuButton trigger="追加">
+              <Button>アカウントを追加</Button>
+              <Button>{'{独自オブジェクト}を追加'}</Button>
+            </DropdownMenuButton>
+          </Cluster>
+          <Panel>
+            <Table rounded>
+              <thead>
+                <tr>
+                  <Th>アカウント名</Th>
+                  <Th>操作の権限</Th>
+                  <Th>{'{独自オブジェクト}'}</Th>
+                  <Th contentWidth="1px">操作</Th>
+                </tr>
+              </thead>
+              <tbody>
+              {[
+                { id: '1', name: '須磨 栄子', email: 'eiko.suma@example.com', role: '機能管理者' },
+                { id: '2', name: '草野 栄一郎', email: 'eiichiro.kusano@example.com', role: '業務担当者' },
+                { id: '3', name: '島袋 月代', email: 'tukuyo.shimabukuro@example.com', role: '業務担当者' },
+                { id: '4', name: '永山 侑太郎', email: 'yutaro.nagayama@example.com', role: '業務担当者' },
+                { id: '5', name: '上原 玲子', email: 'reiko.uehara@example.com', role: '業務担当者' },
+              ].map(({ id, name, email, role }) => (
+                  <tr key={id}>
+                    <Td>{`${name} <${email}>`}</Td>
+                    <Td>{role}</Td>
+                    <Td>{'{独自オブジェクト}'}</Td>
+                    <Td>
+                      <Cluster className="shr-flex-nowrap">
+                        <Button size="S" prefix={<FaPenIcon />}>編集</Button>
+                        <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
+                      </Cluster>
+                    </Td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          </Panel>
+        </Stack>
+      </Section>
+    </Stack>
+  </Container>
+</div>
+```
 
 #### 1. 画面タイトル
 
@@ -93,11 +254,47 @@ SmartHRにおける権限は、現状すべてRBACです。将来的にABAC構�
 
 ![スクリーンショット:よくあるテーブルのヘッダー部分、画面タイトルとその操作が強調されている](./images/permissions-settings1-heading.png)
 
+実装例：
+
+```tsx editable hideCode background=BACKGROUND canvas=800
+<Section className="shr-w-full">
+  {/* セクションタイトルは「アカウント」、追加ボタンのラベルは「追加」にする */}
+  <Cluster align="center" grow="start">
+    <Heading>アカウント</Heading>
+    <Button prefix={<FaCirclePlusIcon />}>追加</Button>
+  </Cluster>
+</Section>
+```
+
 アカウントのみを扱う場合のセクションタイトルは`アカウント`、オブジェクトの追加ボタンラベルは`追加`としてください。
 
 ##### 独自の権限設定がある場合
 
 ![スクリーンショット:よくあるテーブルのヘッダー部分、TabBarとその操作が強調されている](./images/permissions-settings2-heading.png)
+
+実装例：
+
+```tsx editable hideCode background=BACKGROUND canvas=800
+<Section className="shr-w-full">
+  <Heading visuallyHidden>アカウント</Heading>
+  <Cluster align="center" grow="start" gap={1}>
+    {/* TabBarのタイトルは左から「アカウント」「{独自オブジェクト}」にする */}
+    <TabBar bordered={false}>
+      <TabItem id="heading-tab-account" onClick={() => {}} selected>
+        アカウント
+      </TabItem>
+      <TabItem id="heading-tab-original" onClick={() => {}}>
+        {'{独自オブジェクト}'}
+      </TabItem>
+    </TabBar>
+    {/* DropdownMenuButtonのラベルは「追加」、パネル内のボタンラベルは「〜を追加」にする */}
+    <DropdownMenuButton trigger="追加">
+      <Button>アカウントを追加</Button>
+      <Button>{'{独自オブジェクト}を追加'}</Button>
+    </DropdownMenuButton>
+  </Cluster>
+</Section>
+```
 
 アカウントに紐づけが必要な独自の権限設定がある場合は、[TabBar](/products/components/tab-bar/)を使って並列に表示します。
 
@@ -108,6 +305,55 @@ TabBarのタイトルは左から`アカウント`、`{独自オブジェクト}
 ##### 初期表示
 
 ![スクリーンショット:権限の一覧でよくあるテーブルを使った初期表示。メッセージ部分が強調されている](./images/permissions-settings3-heading.png)
+
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      appName="サンプル"
+      navigations={[
+        { children: '機能', href: '#' },
+        { children: '設定', current: true, childNavigations: [{ children: '権限設定', href: '#' }] },
+      ]}
+    />
+  </div>
+  <Container>
+    <Stack gap={2}>
+      <Stack>
+        {/* 1. 画面タイトル */}
+        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+        <PageHeading autoPageTitle={false}>権限設定</PageHeading>
+        {/* 2. 画面説明テキスト */}
+        <p>
+          {'{機能名}を利用する権限を設定します。詳しくは、'}
+          <TextLink href="#">{'{ヘルプへのリンク}'}</TextLink>
+          を参照してください。
+        </p>
+      </Stack>
+      <Section>
+        <Stack>
+          <Cluster align="center" grow="start">
+            <Heading>アカウント</Heading>
+            <Button prefix={<FaCirclePlusIcon />}>追加</Button>
+          </Cluster>
+          {/* テーブルは表示せず、Panel内にメッセージとアカウントの追加を促すボタンを表示する */}
+          <Panel>
+            <Stack align="center" className="shr-px-4 shr-py-4">
+              {/* メッセージは「{機能名}の権限を持つアカウントはまだ登録されていません。」とする */}
+              <p>{'{機能名}の権限を持つアカウントはまだ登録されていません。'}</p>
+              <Button size="S" prefix={<FaCirclePlusIcon />}>アカウントを追加</Button>
+            </Stack>
+          </Panel>
+        </Stack>
+      </Section>
+    </Stack>
+  </Container>
+</div>
+```
 
 基本は[よくあるテーブルの初期表示](/products/design-patterns/smarthr-table/#h3-7)のパターンに従いますが、メッセージ部分は、`{機能名}の権限を持つアカウントはまだ登録されていません。`とします。
 
@@ -132,8 +378,149 @@ TabBarのタイトルは左から`アカウント`、`{独自オブジェクト}
 **詳細ダイアログ（アカウントのみ）**
 ![スクリーンショット:1〜3とグルーピングされた赤枠がスクリーンショット上に表示、強調されている。タイトルが1、アカウントの選択が2、操作の権限が3でグルーピングされている。](./images/permissions-settings1-dialog.png)
 
+実装例：
+
+```tsx editable hideCode withStyled
+type Item = React.ComponentProps<typeof SingleCombobox>['selectedItem']
+
+const ACCOUNTS = [
+  { label: '須磨 栄子 <eiko.suma@example.com>', value: 'eiko.suma' },
+  { label: '草野 栄一郎 <eiichiro.kusano@example.com>', value: 'eiichiro.kusano' },
+  { label: '島袋 月代 <tukuyo.shimabukuro@example.com>', value: 'tukuyo.shimabukuro' },
+]
+
+const AddAccountDialog = () => {
+  const [account, setAccount] = React.useState<Item>(null)
+
+  return (
+    <>
+      <RemoteDialogTrigger targetId="add-account-dialog">
+        <Button prefix={<FaCirclePlusIcon />}>アカウントを追加</Button>
+      </RemoteDialogTrigger>
+      {/* 1. ダイアログタイトルは、追加の場合は「アカウントの追加」、編集の場合は「アカウントの編集」にする */}
+      <FormDialog
+        id="add-account-dialog"
+        heading="アカウントの追加"
+        actionButton="登録"
+        onSubmit={(e, { close }) => {
+          e.preventDefault()
+          close()
+        }}
+      >
+        <Stack gap={1.5}>
+          {/* 2. アカウントの選択 */}
+          <FormControl label="アカウントの選択">
+            <SingleCombobox
+              name="account"
+              items={ACCOUNTS}
+              selectedItem={account}
+              onSelect={setAccount}
+              onClear={() => setAccount(null)}
+              dropdownHelpMessage="メールアドレス、氏名、社員番号で検索できます。"
+              width="100%"
+            />
+          </FormControl>
+          {/* 3. 操作の権限 */}
+          <Fieldset legend="操作の権限">
+            <Stack gap={0.5}>
+              <RadioButtonPanel name="role" value="operator" label="業務担当者" defaultChecked>
+                ［権限設定］・［〇〇〇］以外の操作が可能です。
+              </RadioButtonPanel>
+              <RadioButtonPanel name="role" value="admin" label="機能管理者">
+                すべての操作が可能です。
+              </RadioButtonPanel>
+            </Stack>
+          </Fieldset>
+        </Stack>
+      </FormDialog>
+    </>
+  )
+}
+
+render(<AddAccountDialog />)
+```
+
 **詳細ダイアログ（独自の権限設定がある場合）**
 ![スクリーンショット:1〜4とグルーピングされた赤枠がスクリーンショット上に表示、強調されている。タイトルが1、アカウントの選択が2、操作の権限が3、独自の権限設定が4でグルーピングされている。](./images/permissions-settings2-dialog.png)
+
+実装例：
+
+```tsx editable hideCode withStyled
+type Item = React.ComponentProps<typeof SingleCombobox>['selectedItem']
+
+const ACCOUNTS = [
+  { label: '須磨 栄子 <eiko.suma@example.com>', value: 'eiko.suma' },
+  { label: '草野 栄一郎 <eiichiro.kusano@example.com>', value: 'eiichiro.kusano' },
+  { label: '島袋 月代 <tukuyo.shimabukuro@example.com>', value: 'tukuyo.shimabukuro' },
+]
+
+const ORIGINAL_OBJECTS = [
+  { label: '{独自オブジェクト}1', value: 'original1' },
+  { label: '{独自オブジェクト}2', value: 'original2' },
+]
+
+const AddAccountWithOriginalDialog = () => {
+  const [account, setAccount] = React.useState<Item>(null)
+  const [original, setOriginal] = React.useState<Item>(null)
+
+  return (
+    <>
+      <RemoteDialogTrigger targetId="add-account-with-original-dialog">
+        <Button prefix={<FaCirclePlusIcon />}>アカウントを追加</Button>
+      </RemoteDialogTrigger>
+      {/* 1. ダイアログタイトルは、追加の場合は「アカウントの追加」、編集の場合は「アカウントの編集」にする */}
+      <FormDialog
+        id="add-account-with-original-dialog"
+        heading="アカウントの追加"
+        actionButton="登録"
+        onSubmit={(e, { close }) => {
+          e.preventDefault()
+          close()
+        }}
+      >
+        <Stack gap={1.5}>
+          {/* 2. アカウントの選択 */}
+          <FormControl label="アカウントの選択">
+            <SingleCombobox
+              name="account"
+              items={ACCOUNTS}
+              selectedItem={account}
+              onSelect={setAccount}
+              onClear={() => setAccount(null)}
+              dropdownHelpMessage="メールアドレス、氏名、社員番号で検索できます。"
+              width="100%"
+            />
+          </FormControl>
+          {/* 3. 操作の権限 */}
+          <Fieldset legend="操作の権限">
+            <Stack gap={0.5}>
+              <RadioButtonPanel name="role" value="operator" label="業務担当者" defaultChecked>
+                ［権限設定］・［〇〇〇］以外の操作が可能です。
+              </RadioButtonPanel>
+              <RadioButtonPanel name="role" value="admin" label="機能管理者">
+                すべての操作が可能です。
+              </RadioButtonPanel>
+            </Stack>
+          </Fieldset>
+          {/* 4. 独自の権限設定 */}
+          <FormControl label="{独自オブジェクト}の選択">
+            <SingleCombobox
+              name="original_object"
+              items={ORIGINAL_OBJECTS}
+              selectedItem={original}
+              onSelect={setOriginal}
+              onClear={() => setOriginal(null)}
+              width="100%"
+            />
+          </FormControl>
+        </Stack>
+      </FormDialog>
+    </>
+  )
+}
+
+render(<AddAccountWithOriginalDialog />)
+```
 
 #### 1. ダイアログタイトル
 
@@ -144,6 +531,39 @@ TabBarのタイトルは左から`アカウント`、`{独自オブジェクト}
 SmartHRのアカウントを選択します。単一選択の場合は[SingleCombobox](/products/components/combobox/)を使ってください。複数まとめて追加する場合は[MultiCombobox](/products/components/combobox/)を使ってください。
 
 ![スクリーンショット:アカウントのSingleComboboxを開いたとき](./images/permissions-settings-dialog-account.png)
+
+実装例：
+
+```tsx editable hideCode withStyled
+type Item = React.ComponentProps<typeof SingleCombobox>['selectedItem']
+
+const ACCOUNTS = [
+  { label: '須磨 栄子 <eiko.suma@example.com>', value: 'eiko.suma' },
+  { label: '草野 栄一郎 <eiichiro.kusano@example.com>', value: 'eiichiro.kusano' },
+  { label: '島袋 月代 <tukuyo.shimabukuro@example.com>', value: 'tukuyo.shimabukuro' },
+]
+
+const HelpMessageExample = () => {
+  const [account, setAccount] = React.useState<Item>(null)
+
+  return (
+    <FormControl label="アカウントの選択" className="shr-w-full">
+      {/* コンボボックスを押すとパネルが開く。パネル内の説明には、検索できる項目を明記する */}
+      <SingleCombobox
+        name="account"
+        items={ACCOUNTS}
+        selectedItem={account}
+        onSelect={setAccount}
+        onClear={() => setAccount(null)}
+        dropdownHelpMessage="メールアドレス、氏名、社員番号で検索できます。"
+        width="100%"
+      />
+    </FormControl>
+  )
+}
+
+render(<HelpMessageExample />)
+```
 
 Comboboxのパネル内の説明には`{検索対象名1}、{検索対象名2}で検索できます。`と、検索できる項目を明記します。
 
