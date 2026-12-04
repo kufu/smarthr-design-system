@@ -18,19 +18,271 @@ order: 7
 
 通常のFormControlやFieldsetのほかに、「オブジェクトを検索して選択」「サンプルファイルをダウンロードして、編集してアップロード」といった複雑な操作を要するものを含む場合、その部分を1つのステップに独立させることで、ユーザーの意識を集中させることを期待できます。
 
-![](./images/wizard_usecase_complex.jpg)
+![書類の作成（2/3）で従業員を検索・選択するステップから、矢印で書類の作成（3/3）の書類名・書類カテゴリーを入力するステップへ進む図](./images/wizard_usecase_complex.jpg)
+
+実装例：
+
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="wizard-complex-dialog">
+    <Button>書類を作成</Button>
+  </RemoteDialogTrigger>
+  <StepFormDialog
+    id="wizard-complex-dialog"
+    size="M"
+    heading="書類の作成"
+    stepLength={3}
+    firstStep={{ id: 'template', stepNumber: 1 }}
+    submitButton={(currentStep) => (currentStep.stepNumber === 3 ? '作成' : '次へ')}
+    onSubmit={(_, { goto, close, currentStep }) => {
+      if (currentStep.stepNumber === 1) {
+        goto({ id: 'employees', stepNumber: 2 })
+      } else if (currentStep.stepNumber === 2) {
+        goto({ id: 'document', stepNumber: 3 })
+      } else {
+        close()
+      }
+    }}
+  >
+    <StepFormDialogItem id="template" stepNumber={1}>
+      <FormControl label="書類テンプレート">
+        <Select
+          name="template"
+          options={[
+            { value: 'employment', label: '雇用契約書' },
+            { value: 'certificate', label: '在職証明書' },
+          ]}
+        />
+      </FormControl>
+    </StepFormDialogItem>
+    {/* 「オブジェクトを検索して選択」という複雑な操作を、1つのステップに独立させている */}
+    <StepFormDialogItem id="employees" stepNumber={2}>
+      <Stack gap={1.5}>
+        <p>書類作成の対象となる従業員を選択してください。</p>
+        <Stack gap={0.5}>
+          <Cluster align="center" grow="start" gap={1}>
+            <Cluster inline>
+              <SearchInput name="search" tooltipMessage="社員番号・氏名で検索できます。" />
+              <Button>検索</Button>
+            </Cluster>
+            <Cluster inline align="center" gap={1}>
+              <PageCounter start={1} end={4} total={50} />
+              <Pagination current={1} total={13} withoutNumbers onClick={() => null} />
+            </Cluster>
+          </Cluster>
+          <Table>
+            <thead>
+              <tr>
+                <ThCheckbox name="all_employees" />
+                <Th>社員番号</Th>
+                <Th>氏名</Th>
+                <Th>雇用形態</Th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { code: 'SHR0001', name: '草野 栄一郎' },
+                { code: 'SHR0002', name: '岩下 香澄' },
+                { code: 'SHR0003', name: '島袋 月代' },
+                { code: 'SHR0004', name: '永山 侑太郎' },
+              ].map(({ code, name }) => (
+                <tr key={code}>
+                  <TdCheckbox name="employees" value={code} aria-labelledby={`complex-${code}`} />
+                  <Td>{code}</Td>
+                  <Td id={`complex-${code}`}>
+                    <TextLink href="#">{name}</TextLink>
+                  </Td>
+                  <Td>正社員</Td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </Stack>
+      </Stack>
+    </StepFormDialogItem>
+    <StepFormDialogItem id="document" stepNumber={3}>
+      <Stack gap={1.5}>
+        <FormControl label="書類名">
+          <Input name="document_name" />
+        </FormControl>
+        <FormControl label="書類カテゴリー">
+          <Select
+            name="document_category"
+            hasBlank
+            options={[
+              { value: 'contract', label: '契約書' },
+              { value: 'certificate', label: '証明書' },
+            ]}
+          />
+        </FormControl>
+      </Stack>
+    </StepFormDialogItem>
+  </StepFormDialog>
+</>
+```
 
 ### 条件分岐がある場合
 
 ある項目でのユーザーの操作内容によって、後続の項目の有無や内容が大きく変わる場合、ステップを分けることで、条件分岐によるUIの変化が与える違和感を軽減できます。
 
-![](./images/wizard_usecase_conditional.jpg)
+![書類の作成（1/3）で書類の作成方法を選ぶステップから、選んだ方法によって、CSV形式届書をアップロードする2/3と、従業員を選択する2/3に分かれる矢印を示した図](./images/wizard_usecase_conditional.jpg)
+
+実装例：
+
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="wizard-conditional-dialog">
+    <Button>書類を作成</Button>
+  </RemoteDialogTrigger>
+  <StepFormDialog
+    id="wizard-conditional-dialog"
+    size="M"
+    heading="書類の作成"
+    stepLength={3}
+    firstStep={{ id: 'method', stepNumber: 1 }}
+    submitButton={(currentStep) => (currentStep.stepNumber === 3 ? '作成' : '次へ')}
+    onSubmit={(e, { goto, close, currentStep }) => {
+      if (currentStep.stepNumber === 1) {
+        // 1つ目のステップで選んだ作成方法によって、2つ目のステップの内容を切り替える
+        const method = new FormData(e.currentTarget).get('creation_method')
+        goto({ id: method === 'csv' ? 'csv_upload' : 'employees', stepNumber: 2 })
+      } else if (currentStep.stepNumber === 2) {
+        goto({ id: 'document', stepNumber: 3 })
+      } else {
+        close()
+      }
+    }}
+  >
+    <StepFormDialogItem id="method" stepNumber={1}>
+      <Fieldset legend="書類の作成方法">
+        <Stack gap={0.5}>
+          <RadioButtonPanel name="creation_method" value="csv" label="CSV形式届書を取り込んで作成する" defaultChecked>
+            給与計算ソフトから作成したCSVファイルを取り込んで作成します。
+          </RadioButtonPanel>
+          <RadioButtonPanel name="creation_method" value="employees" label="従業員を選んで作成する">
+            SmartHRに登録されている従業員情報をもとに書類を作成します。
+          </RadioButtonPanel>
+        </Stack>
+      </Fieldset>
+    </StepFormDialogItem>
+    {/* 「CSV形式届書を取り込んで作成する」を選んだ場合の2つ目のステップ */}
+    <StepFormDialogItem id="csv_upload" stepNumber={2}>
+      <FormControl label="CSV形式届書のアップロード">
+        <InputFile name="csv_file" label="ファイルを選択" />
+      </FormControl>
+    </StepFormDialogItem>
+    {/* 「従業員を選んで作成する」を選んだ場合の2つ目のステップ */}
+    <StepFormDialogItem id="employees" stepNumber={2}>
+      <Stack gap={1.5}>
+        <p>書類作成の対象となる従業員を選択してください。</p>
+        <Table>
+          <thead>
+            <tr>
+              <ThCheckbox name="all_employees" />
+              <Th>社員番号</Th>
+              <Th>氏名</Th>
+              <Th>雇用形態</Th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              { code: 'SHR0001', name: '草野 栄一郎' },
+              { code: 'SHR0002', name: '岩下 香澄' },
+              { code: 'SHR0003', name: '島袋 月代' },
+            ].map(({ code, name }) => (
+              <tr key={code}>
+                <TdCheckbox name="employees" value={code} aria-labelledby={`conditional-${code}`} />
+                <Td>{code}</Td>
+                <Td id={`conditional-${code}`}>
+                  <TextLink href="#">{name}</TextLink>
+                </Td>
+                <Td>正社員</Td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </Stack>
+    </StepFormDialogItem>
+    <StepFormDialogItem id="document" stepNumber={3}>
+      <FormControl label="書類名">
+        <Input name="document_name" />
+      </FormControl>
+    </StepFormDialogItem>
+  </StepFormDialog>
+</>
+```
 
 ### パラメーターの入力を伴って「ワンクッション必要な操作」をする場合
 
 [ワンクッション必要な操作](/products/design-patterns/confirmation-step/)は実行前に確認のダイアログを表示しますが、この際にあわせて何らかのパラメーターの入力を伴う場合、「パラメーターを入力するステップ」と「確認のためのステップ」で構成されたウィザードを採用することがあります。
 
-![](./images/wizard_usecase_parameter.jpg)
+![部署の廃止（1/2）で廃止日を入力するステップから、矢印で部署の廃止（2/2）の入力内容を確認して［廃止］ボタンを押すステップへ進む図](./images/wizard_usecase_parameter.jpg)
+
+実装例：
+
+```tsx editable hideCode withStyled
+const AbolishDepartmentDialog = () => {
+  const [abolishedOn, setAbolishedOn] = React.useState('2024-03-31')
+
+  return (
+    <>
+      <RemoteDialogTrigger targetId="wizard-parameter-dialog">
+        <Button>部署を廃止</Button>
+      </RemoteDialogTrigger>
+      <StepFormDialog
+        id="wizard-parameter-dialog"
+        size="S"
+        heading="部署の廃止"
+        stepLength={2}
+        firstStep={{ id: 'parameter', stepNumber: 1 }}
+        // 確認のためのステップでは、危険な操作を完了するボタンとして Danger ボタンを使う
+        submitButton={{
+          text: (currentStep) => (currentStep.stepNumber === 2 ? '廃止' : '次へ'),
+          theme: (currentStep) => (currentStep.stepNumber === 2 ? 'danger' : 'primary'),
+        }}
+        onSubmit={(_, { goto, close, currentStep }) => {
+          if (currentStep.stepNumber === 1) {
+            goto({ id: 'confirm', stepNumber: 2 })
+          } else {
+            close()
+          }
+        }}
+      >
+        {/* パラメーターを入力するステップ */}
+        <StepFormDialogItem id="parameter" stepNumber={1}>
+          <Stack gap={1.5}>
+            <DefinitionList>
+              <DefinitionListItem term="廃止する部署">営業本部</DefinitionListItem>
+            </DefinitionList>
+            <FormControl label="廃止日">
+              <Input
+                type="date"
+                name="abolished_on"
+                value={abolishedOn}
+                onChange={(e) => setAbolishedOn(e.currentTarget.value)}
+              />
+            </FormControl>
+          </Stack>
+        </StepFormDialogItem>
+        {/* 確認のためのステップ */}
+        <StepFormDialogItem id="confirm" stepNumber={2}>
+          <Stack gap={1.5}>
+            <p>{'以下の内容で部署を廃止しますか？　この操作は元に戻せません。'}</p>
+            <Panel bgColor="OVER_BACKGROUND" layer={0} padding={1}>
+              <DefinitionList>
+                <DefinitionListItem term="廃止する部署">営業本部</DefinitionListItem>
+                <DefinitionListItem term="廃止日">{abolishedOn.replaceAll('-', '/')}</DefinitionListItem>
+              </DefinitionList>
+            </Panel>
+          </Stack>
+        </StepFormDialogItem>
+      </StepFormDialog>
+    </>
+  )
+}
+
+render(<AbolishDepartmentDialog />)
+```
 
 
 ## 基本的な考え方
@@ -55,13 +307,182 @@ order: 7
 
 ウィザードは、基本的にはモーダルダイアログを使って提供します。SmartHRでは、専用のコンポーネントとして[StepFormDialog](/products/components/dialog/step-form-dialog/)を用意しています。
 
-![](./images/wizard_dialog.jpg)
+![StepFormDialogによるウィザードの例。書類の作成（2/3）で、従業員を検索・選択するテーブルと、［戻る］［キャンセル］［次へ］ボタンがある](./images/wizard_dialog.jpg)
+
+実装例：
+
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="wizard-dialog">
+    <Button>書類を作成</Button>
+  </RemoteDialogTrigger>
+  <StepFormDialog
+    id="wizard-dialog"
+    size="M"
+    // 1. ウィザードのタイトルとステップの進捗：heading（ステップの進捗は stepLength から自動で添えられる）
+    heading="書類の作成"
+    stepLength={3}
+    firstStep={{ id: 'template', stepNumber: 1 }}
+    // 2. 前後のステップへ移動するボタン：submitButton と［戻る］（2つ目以降のステップで自動で表示される）
+    // 3. ウィザードから抜け出すボタン：［キャンセル］（closeButton の既定値）
+    submitButton={(currentStep) => (currentStep.stepNumber === 3 ? '作成' : '次へ')}
+    onSubmit={(_, { goto, close, currentStep }) => {
+      if (currentStep.stepNumber === 1) {
+        goto({ id: 'employees', stepNumber: 2 })
+      } else if (currentStep.stepNumber === 2) {
+        goto({ id: 'document', stepNumber: 3 })
+      } else {
+        close()
+      }
+    }}
+  >
+    <StepFormDialogItem id="template" stepNumber={1}>
+      <FormControl label="書類テンプレート">
+        <Select
+          name="template"
+          options={[
+            { value: 'employment', label: '雇用契約書' },
+            { value: 'certificate', label: '在職証明書' },
+          ]}
+        />
+      </FormControl>
+    </StepFormDialogItem>
+    <StepFormDialogItem id="employees" stepNumber={2}>
+      <Stack gap={1.5}>
+        <p>書類作成の対象となる従業員を選択してください。</p>
+        <Stack gap={0.5}>
+          <Cluster align="center" grow="start" gap={1}>
+            <Cluster inline>
+              <SearchInput name="search" tooltipMessage="社員番号・氏名で検索できます。" />
+              <Button>検索</Button>
+            </Cluster>
+            <Cluster inline align="center" gap={1}>
+              <PageCounter start={1} end={4} total={50} />
+              <Pagination current={1} total={13} withoutNumbers onClick={() => null} />
+            </Cluster>
+          </Cluster>
+          <Table>
+            <thead>
+              <tr>
+                <ThCheckbox name="all_employees" />
+                <Th>社員番号</Th>
+                <Th>氏名</Th>
+                <Th>雇用形態</Th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { code: 'SHR0001', name: '草野 栄一郎' },
+                { code: 'SHR0002', name: '岩下 香澄' },
+                { code: 'SHR0003', name: '島袋 月代' },
+                { code: 'SHR0004', name: '永山 侑太郎' },
+              ].map(({ code, name }) => (
+                <tr key={code}>
+                  <TdCheckbox name="employees" value={code} aria-labelledby={`dialog-${code}`} />
+                  <Td>{code}</Td>
+                  <Td id={`dialog-${code}`}>
+                    <TextLink href="#">{name}</TextLink>
+                  </Td>
+                  <Td>正社員</Td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </Stack>
+      </Stack>
+    </StepFormDialogItem>
+    <StepFormDialogItem id="document" stepNumber={3}>
+      <FormControl label="書類名">
+        <Input name="document_name" />
+      </FormControl>
+    </StepFormDialogItem>
+  </StepFormDialog>
+</>
+```
 
 ### ページ全体を使ったウィザード
 
 他の[モーダルなUI](/products/design-patterns/modal-ui/)と同様に、表示したい情報が多い場合には、[FloatArea](/products/components/float-area/)を使ってページ全体をウィザードにします。
 
-![](./images/wizard_fullpage.jpg)
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      appName="情報管理"
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      navigations={[
+        { children: 'ホーム', href: '#' },
+        { children: 'バックグラウンド処理', href: '#' },
+        { children: '設定', childNavigations: [{ children: 'マスター設定', href: '#' }] },
+      ]}
+    />
+  </div>
+  <Container>
+    <form onSubmit={(e) => e.preventDefault()}>
+      <Stack gap={2}>
+        <Stack>
+          {/* 1. ウィザードのタイトルとステップの進捗 */}
+          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+          <PageHeading autoPageTitle={false}>書類の作成（2/3）</PageHeading>
+          <p>書類作成の対象となる従業員を選択してください。</p>
+        </Stack>
+        <Panel>
+          <Cluster align="center" grow="start" gap={1} className="shr-p-1">
+            <Cluster inline>
+              <SearchInput name="search" tooltipMessage="社員番号・氏名で検索できます。" />
+              <Button>検索</Button>
+            </Cluster>
+            <Cluster inline align="center" gap={1}>
+              <PageCounter start={1} end={10} total={50} />
+              <Pagination current={1} total={5} withoutNumbers onClick={() => null} />
+            </Cluster>
+          </Cluster>
+          <Table rounded="bottom">
+            <thead>
+              <tr>
+                <ThCheckbox name="all_employees" />
+                <Th>社員番号</Th>
+                <Th>氏名</Th>
+                <Th>雇用形態</Th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { code: 'SHR0001', name: '草野 栄一郎' },
+                { code: 'SHR0002', name: '岩下 香澄' },
+                { code: 'SHR0003', name: '島袋 月代' },
+                { code: 'SHR0004', name: '永山 侑太郎' },
+                { code: 'SHR0005', name: '上原 玲子' },
+              ].map(({ code, name }) => (
+                <tr key={code}>
+                  <TdCheckbox name="employees" value={code} aria-labelledby={`fullpage-${code}`} />
+                  <Td>{code}</Td>
+                  <Td id={`fullpage-${code}`}>
+                    <TextLink href="#">{name}</TextLink>
+                  </Td>
+                  <Td>正社員</Td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </Panel>
+        {/* 2. 前後のステップへ移動するボタン：tertiaryButton の［戻る］と primaryButton の［次へ］ */}
+        {/* 3. ウィザードから抜け出すボタン：secondaryButton の［キャンセル］ */}
+        <FloatArea
+          tertiaryButton={<Button>戻る</Button>}
+          secondaryButton={<Button>キャンセル</Button>}
+          primaryButton={
+            <Button type="submit" variant="primary">
+              次へ
+            </Button>
+          }
+        />
+      </Stack>
+    </form>
+  </Container>
+</div>
+```
 
 
 ## 構成
@@ -72,9 +493,11 @@ order: 7
 2. [前後のステップへ移動するボタン](#h3-8)
 3. [ウィザードから抜け出すボタン](#h3-9)
 
-![](./images/wizard_composition_dialog.jpg)
+![StepFormDialogによるウィザードの構成。1はタイトルエリアの「書類の作成（2/3）」、2は左端の［戻る］ボタンと右端の［次へ］ボタン、3は右から2番目の［キャンセル］ボタン](./images/wizard_composition_dialog.jpg)
 
-![](./images/wizard_composition_fullpage.jpg)
+![ページ全体を使ったウィザードの構成。1はページタイトルの「書類の作成（2/3）」、2はFloatAreaの左端の［戻る］ボタンと右端の［次へ］ボタン、3は右から2番目の［キャンセル］ボタン](./images/wizard_composition_fullpage.jpg)
+
+各要素の実装は、[モーダルダイアログによるウィザード](#h3-5)と[ページ全体を使ったウィザード](#h3-6)の実装例を参照してください。コード内のコメントに、上の1〜3の番号をつけています。
 
 
 ### 1. ウィザードのタイトルとステップの進捗
@@ -84,11 +507,135 @@ order: 7
 #### ステップごとのタイトル（任意）
 それぞれのステップに固有の名前をつけることもできます。この場合、タイトルエリアにステップのタイトルを書き、ウィザードのタイトルとステップの進捗はその上に添えます。
 
-![](./images/wizard_steptitle_dialog.jpg)
+![StepFormDialogのタイトルエリアの例。上に小さく「書類の作成（2/3）」、その下にステップのタイトル「従業員の選択」がある](./images/wizard_steptitle_dialog.jpg)
+
+実装例：
+
+```tsx editable hideCode withStyled
+const STEP_TITLES = ['書類の作成方法', '従業員の選択', '書類名の設定']
+
+const StepTitleDialog = () => {
+  // ステップごとのタイトルを heading の text に渡すため、現在のステップを持っておく
+  const [stepNumber, setStepNumber] = React.useState(1)
+
+  return (
+    <>
+      <RemoteDialogTrigger targetId="wizard-step-title-dialog">
+        <Button>書類を作成</Button>
+      </RemoteDialogTrigger>
+      <StepFormDialog
+        id="wizard-step-title-dialog"
+        size="M"
+        // text にステップのタイトル、sub にウィザードのタイトルを渡すと、ステップの進捗は sub に添えられる
+        heading={{ text: STEP_TITLES[stepNumber - 1], sub: '書類の作成' }}
+        stepLength={3}
+        firstStep={{ id: 'method', stepNumber: 1 }}
+        submitButton={(currentStep) => (currentStep.stepNumber === 3 ? '作成' : '次へ')}
+        onOpen={() => setStepNumber(1)}
+        onClickBack={() => setStepNumber((current) => current - 1)}
+        onSubmit={(_, { goto, close, currentStep }) => {
+          if (currentStep.stepNumber === 1) {
+            goto({ id: 'employees', stepNumber: 2 })
+            setStepNumber(2)
+          } else if (currentStep.stepNumber === 2) {
+            goto({ id: 'document', stepNumber: 3 })
+            setStepNumber(3)
+          } else {
+            close()
+          }
+        }}
+      >
+        <StepFormDialogItem id="method" stepNumber={1}>
+          <Fieldset legend="書類の作成方法">
+            <Stack gap={0.5}>
+              <RadioButtonPanel name="creation_method" value="employees" label="従業員を選んで作成する" defaultChecked>
+                SmartHRに登録されている従業員情報をもとに書類を作成します。
+              </RadioButtonPanel>
+              <RadioButtonPanel name="creation_method" value="csv" label="CSV形式届書を取り込んで作成する">
+                給与計算ソフトから作成したCSVファイルを取り込んで作成します。
+              </RadioButtonPanel>
+            </Stack>
+          </Fieldset>
+        </StepFormDialogItem>
+        <StepFormDialogItem id="employees" stepNumber={2}>
+          <Fieldset legend="書類作成の対象となる従業員">
+            <Stack gap={0.5}>
+              <Checkbox name="employees" value="SHR0001">草野 栄一郎</Checkbox>
+              <Checkbox name="employees" value="SHR0002">岩下 香澄</Checkbox>
+              <Checkbox name="employees" value="SHR0003">島袋 月代</Checkbox>
+            </Stack>
+          </Fieldset>
+        </StepFormDialogItem>
+        <StepFormDialogItem id="document" stepNumber={3}>
+          <FormControl label="書類名">
+            <Input name="document_name" />
+          </FormControl>
+        </StepFormDialogItem>
+      </StepFormDialog>
+    </>
+  )
+}
+
+render(<StepTitleDialog />)
+```
 
 [StepFormDialog](/products/components/dialog/step-form-dialog/)では、`heading` props に `text`（ウィザードのタイトル）と `sub`（ステップごとの補足）を渡すと、この表示パターンを実現できます。
 
-![](./images/wizard_steptitle_fullpage.jpg)
+ページ全体を使ったウィザードの例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      appName="情報管理"
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      navigations={[
+        { children: 'ホーム', href: '#' },
+        { children: 'バックグラウンド処理', href: '#' },
+        { children: '設定', childNavigations: [{ children: 'マスター設定', href: '#' }] },
+      ]}
+    />
+  </div>
+  <Container>
+    <form onSubmit={(e) => e.preventDefault()}>
+      <Stack gap={2}>
+        <Stack>
+          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+          <PageHeading autoPageTitle={false}>
+            {/* ウィザードのタイトルとステップの進捗を、ステップのタイトルの上に添える */}
+            <Stack as="span" gap={0.25}>
+              <Text size="M" leading="TIGHT" color="TEXT_GREY">
+                書類の作成（2/3）
+              </Text>
+              <span>従業員の選択</span>
+            </Stack>
+          </PageHeading>
+          <p>書類作成の対象となる従業員を選択してください。</p>
+        </Stack>
+        <Panel padding={1.5}>
+          <Fieldset legend="書類作成の対象となる従業員">
+            <Stack gap={0.5}>
+              <Checkbox name="employees" value="SHR0001">草野 栄一郎</Checkbox>
+              <Checkbox name="employees" value="SHR0002">岩下 香澄</Checkbox>
+              <Checkbox name="employees" value="SHR0003">島袋 月代</Checkbox>
+            </Stack>
+          </Fieldset>
+        </Panel>
+        <FloatArea
+          tertiaryButton={<Button>戻る</Button>}
+          secondaryButton={<Button>キャンセル</Button>}
+          primaryButton={
+            <Button type="submit" variant="primary">
+              次へ
+            </Button>
+          }
+        />
+      </Stack>
+    </form>
+  </Container>
+</div>
+```
 
 #### Stepperによる進捗の表示
 
@@ -96,7 +643,67 @@ order: 7
 
 ステップ数が多いなど、ユーザーに全体像を見せておきたい場合は、Stepperの採用を検討してください。
 
-![](./images/wizard_stepper.jpg)
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      appName="情報管理"
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      navigations={[
+        { children: 'ホーム', href: '#' },
+        { children: 'バックグラウンド処理', href: '#' },
+        { children: '設定', childNavigations: [{ children: 'マスター設定', href: '#' }] },
+      ]}
+    />
+  </div>
+  <Container>
+    <form onSubmit={(e) => e.preventDefault()}>
+      <Stack gap={2}>
+        <Stack>
+          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+          <PageHeading autoPageTitle={false}>
+            <Stack as="span" gap={0.25}>
+              <Text size="M" leading="TIGHT" color="TEXT_GREY">
+                書類の作成（2/3）
+              </Text>
+              <span>従業員の選択</span>
+            </Stack>
+          </PageHeading>
+          {/* ステップの進捗の表記（2/3）と、Stepper のステップ数・現在地をそろえる */}
+          <Stepper
+            type="horizontal"
+            activeIndex={1}
+            steps={[
+              { label: '書類の作成方法', status: 'completed' },
+              { label: '従業員の選択' },
+              { label: '書類名の設定' },
+            ]}
+          />
+        </Stack>
+        <Panel padding={1.5}>
+          <Fieldset legend="書類作成の対象となる従業員">
+            <Stack gap={0.5}>
+              <Checkbox name="employees" value="SHR0001">草野 栄一郎</Checkbox>
+              <Checkbox name="employees" value="SHR0002">岩下 香澄</Checkbox>
+              <Checkbox name="employees" value="SHR0003">島袋 月代</Checkbox>
+            </Stack>
+          </Fieldset>
+        </Panel>
+        <FloatArea
+          tertiaryButton={<Button>戻る</Button>}
+          secondaryButton={<Button>キャンセル</Button>}
+          primaryButton={
+            <Button type="submit" variant="primary">
+              次へ
+            </Button>
+          }
+        />
+      </Stack>
+    </form>
+  </Container>
+</div>
+```
 
 ### 2. 前後のステップへ移動するボタン
 
@@ -106,30 +713,235 @@ order: 7
 
 ただし、ステップの進捗によって、ボタンの有無やラベルが変わります。
 
+以下の実装例では、ダイアログはそれぞれのステップから開くようにしています。ステップの間を行き来する例は、[モーダルダイアログによるウィザード](#h3-5)の実装例を参照してください。
+
 #### 最初のステップ
 ［戻る］ボタンは省略します。
 
-![](./images/wizard_buttons_variation1.jpg)
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="wizard-first-step-dialog">
+    <Button>情報を公開</Button>
+  </RemoteDialogTrigger>
+  {/* StepFormDialog は、最初のステップでは［戻る］ボタンを表示しない */}
+  <StepFormDialog
+    id="wizard-first-step-dialog"
+    size="S"
+    heading="情報の公開"
+    stepLength={3}
+    firstStep={{ id: 'information', stepNumber: 1 }}
+    submitButton="次へ"
+    onSubmit={(_, { close }) => {
+      close()
+    }}
+  >
+    <StepFormDialogItem id="information" stepNumber={1}>
+      <FormControl label="公開する情報">
+        <Select
+          name="information"
+          options={[
+            { value: 'notice', label: 'お知らせ' },
+            { value: 'rule', label: '就業規則' },
+          ]}
+        />
+      </FormControl>
+    </StepFormDialogItem>
+  </StepFormDialog>
+</>
+```
 
-![](./images/wizard_buttons_variation1_full.jpg)
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      appName="情報管理"
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      navigations={[
+        { children: 'ホーム', href: '#' },
+        { children: 'バックグラウンド処理', href: '#' },
+        { children: '設定', childNavigations: [{ children: 'マスター設定', href: '#' }] },
+      ]}
+    />
+  </div>
+  <Container>
+    <form onSubmit={(e) => e.preventDefault()}>
+      <Stack gap={2}>
+        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+        <PageHeading autoPageTitle={false}>情報の公開（1/3）</PageHeading>
+        <Panel padding={1.5}>
+          <FormControl label="公開する情報">
+            <Select
+              name="information"
+              options={[
+                { value: 'notice', label: 'お知らせ' },
+                { value: 'rule', label: '就業規則' },
+              ]}
+            />
+          </FormControl>
+        </Panel>
+        {/* 最初のステップでは tertiaryButton の［戻る］を置かない */}
+        <FloatArea
+          secondaryButton={<Button>キャンセル</Button>}
+          primaryButton={
+            <Button type="submit" variant="primary">
+              次へ
+            </Button>
+          }
+        />
+      </Stack>
+    </form>
+  </Container>
+</div>
+```
 
 #### 途中のステップ
 
 ［戻る］・［次へ］両方のボタンを表示します。
 
-![](./images/wizard_buttons_variation2.jpg)
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="wizard-middle-step-dialog">
+    <Button>情報を公開</Button>
+  </RemoteDialogTrigger>
+  {/* 途中のステップの表示を示すため、firstStep で2つ目のステップから開いている */}
+  <StepFormDialog
+    id="wizard-middle-step-dialog"
+    size="S"
+    heading="情報の公開"
+    stepLength={3}
+    firstStep={{ id: 'scope', stepNumber: 2 }}
+    submitButton="次へ"
+    onSubmit={(_, { close }) => {
+      close()
+    }}
+  >
+    <StepFormDialogItem id="scope" stepNumber={2}>
+      <Fieldset legend="公開範囲">
+        <Cluster gap={1.5}>
+          <RadioButton name="scope" value="all" defaultChecked>すべての従業員</RadioButton>
+          <RadioButton name="scope" value="department">特定の部署</RadioButton>
+        </Cluster>
+      </Fieldset>
+    </StepFormDialogItem>
+  </StepFormDialog>
+</>
+```
 
-![](./images/wizard_buttons_variation2_full.jpg)
-
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      appName="情報管理"
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      navigations={[
+        { children: 'ホーム', href: '#' },
+        { children: 'バックグラウンド処理', href: '#' },
+        { children: '設定', childNavigations: [{ children: 'マスター設定', href: '#' }] },
+      ]}
+    />
+  </div>
+  <Container>
+    <form onSubmit={(e) => e.preventDefault()}>
+      <Stack gap={2}>
+        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+        <PageHeading autoPageTitle={false}>情報の公開（2/3）</PageHeading>
+        <Panel padding={1.5}>
+          <Fieldset legend="公開範囲">
+            <Cluster gap={1.5}>
+              <RadioButton name="scope" value="all" defaultChecked>すべての従業員</RadioButton>
+              <RadioButton name="scope" value="department">特定の部署</RadioButton>
+            </Cluster>
+          </Fieldset>
+        </Panel>
+        <FloatArea
+          tertiaryButton={<Button>戻る</Button>}
+          secondaryButton={<Button>キャンセル</Button>}
+          primaryButton={
+            <Button type="submit" variant="primary">
+              次へ
+            </Button>
+          }
+        />
+      </Stack>
+    </form>
+  </Container>
+</div>
+```
 
 #### 最後のステップ
 
 - 右端のボタンは、ウィザードを完了する操作です。ボタンを押すと、処理が実行され、またウィザードを開始する前の画面に移動します。
 - ボタンラベルは、ウィザードの目的であるタスクが完了することがわかるものにします。
 
-![](./images/wizard_buttons_variation3.jpg)
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="wizard-last-step-dialog">
+    <Button>情報を公開</Button>
+  </RemoteDialogTrigger>
+  {/* 最後のステップの表示を示すため、firstStep で3つ目のステップから開いている */}
+  <StepFormDialog
+    id="wizard-last-step-dialog"
+    size="S"
+    heading="情報の公開"
+    stepLength={3}
+    firstStep={{ id: 'confirm', stepNumber: 3 }}
+    submitButton="公開"
+    onSubmit={(_, { close }) => {
+      close()
+    }}
+  >
+    <StepFormDialogItem id="confirm" stepNumber={3}>
+      <p>内容を確認し、［公開］を押してください。</p>
+    </StepFormDialogItem>
+  </StepFormDialog>
+</>
+```
 
-![](./images/wizard_buttons_variation3_full.jpg)
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      appName="情報管理"
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      navigations={[
+        { children: 'ホーム', href: '#' },
+        { children: 'バックグラウンド処理', href: '#' },
+        { children: '設定', childNavigations: [{ children: 'マスター設定', href: '#' }] },
+      ]}
+    />
+  </div>
+  <Container>
+    <form onSubmit={(e) => e.preventDefault()}>
+      <Stack gap={2}>
+        <Stack>
+          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+          <PageHeading autoPageTitle={false}>情報の公開（3/3）</PageHeading>
+          <p>内容を確認し、［公開］を押してください。</p>
+        </Stack>
+        <Panel padding={1.5}>
+          <DefinitionList>
+            <DefinitionListItem term="公開する情報">お知らせ</DefinitionListItem>
+            <DefinitionListItem term="公開範囲">すべての従業員</DefinitionListItem>
+          </DefinitionList>
+        </Panel>
+        {/* 右端のボタンには、ウィザードの目的であるタスクが完了することがわかるラベルをつける */}
+        <FloatArea
+          tertiaryButton={<Button>戻る</Button>}
+          secondaryButton={<Button>キャンセル</Button>}
+          primaryButton={
+            <Button type="submit" variant="primary">
+              公開
+            </Button>
+          }
+        />
+      </Stack>
+    </form>
+  </Container>
+</div>
+```
 
 ### 3. ウィザードから抜け出すボタン
 - すべてのステップにおいて、右から2番目の場所に、ウィザードを中断して抜け出すボタンを置きます。ボタンラベルは `キャンセル` とします。
