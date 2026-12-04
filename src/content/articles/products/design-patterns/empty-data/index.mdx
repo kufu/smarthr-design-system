@@ -17,13 +17,74 @@ order: 13
 ## 種類
 
 ### データテーブルの表示例
-![データテーブルの値がない項目の表示例](./images/empty-data-data-table.png)
+```tsx editable hideCode background=BACKGROUND
+<Panel className="shr-w-full">
+  <Table rounded>
+    <thead>
+      <tr>
+        <Th>社員番号</Th>
+        <Th>氏名</Th>
+        <Th>ビジネスネーム</Th>
+        <Th>部署</Th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <Td>0001</Td>
+        <Td>須磨 叡智</Td>
+        {/* 値がない項目は空白表示にする */}
+        <Td />
+        <Td>社長室</Td>
+      </tr>
+      <tr>
+        <Td>0002</Td>
+        <Td>須磨 栄子</Td>
+        <Td>斎藤 栄子</Td>
+        <Td>営業本部</Td>
+      </tr>
+      <tr>
+        <Td>0003</Td>
+        <Td>須磨 瑛太</Td>
+        <Td />
+        <Td>経理部</Td>
+      </tr>
+    </tbody>
+  </Table>
+</Panel>
+```
 
 ### 定義リストの表示例
-![定義リストの値がない項目の表示例](./images/empty-data-definition-list.png)
+```tsx editable hideCode background=BACKGROUND
+<Section className="shr-w-full">
+  <Stack>
+    <Heading>基本情報</Heading>
+    <Panel padding={1.5}>
+      <DefinitionList>
+        <DefinitionListItem term="氏名" maxColumns={2}>須磨 叡智</DefinitionListItem>
+        {/* 値がない項目は空白表示にする */}
+        <DefinitionListItem term="本人確認書類" maxColumns={2} />
+        <DefinitionListItem term="氏名（ヨミガナ）" maxColumns={2}>スマ エイチ</DefinitionListItem>
+        <DefinitionListItem term="メールアドレス" maxColumns={2}>eichi.suma@example.com</DefinitionListItem>
+        <DefinitionListItem term="ビジネスネーム" maxColumns={2} />
+      </DefinitionList>
+    </Panel>
+  </Stack>
+</Section>
+```
 
 ### 例外の表示例
 「ダウンロード対象範囲」が`従業員情報のみ`の場合は、「家族情報の出力形式」は入力できない（未設定状態になる）ため、`-`を表示します。
 
-![値がない項目の例外の表示例](./images/empty-data-exception.png)
+```tsx editable hideCode background=BACKGROUND
+<Panel padding={1.5} className="shr-w-full">
+  <DefinitionList>
+    <DefinitionListItem term="ダウンロード対象範囲" maxColumns={2}>従業員情報のみ</DefinitionListItem>
+    {/* 「従業員情報のみ」のときは入力できない項目なので、空白ではなく「-」を TEXT_DISABLED で表示する */}
+    <DefinitionListItem term="家族情報の出力形式" maxColumns={2}>
+      <Text color="TEXT_DISABLED">-</Text>
+    </DefinitionListItem>
+    <DefinitionListItem term="ダウンロード対象の従業員" maxColumns={2}>全従業員（在職・休職・退職すべて）</DefinitionListItem>
+  </DefinitionList>
+</Panel>
+```
 
