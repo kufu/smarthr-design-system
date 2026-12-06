@@ -4,7 +4,6 @@ description: 'アカウントと、カスタム操作権限や独自設定の一
 order: 1
 ---
 
-import Grid from '@/components/article/Grid.astro'
 import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 RBACの独自権限パターンにおける一覧画面の設計をまとめています。ロール、カスタム操作権限、独自設定の有無によって画面の構成が異なります。
@@ -22,10 +21,10 @@ RBACの独自権限パターンにおける一覧画面の設計をまとめて�
 - [3. テーブルタイトルとアクション](#h3-2)
 - [4. テーブル](#h3-3)
 
-[アカウントに関連づける要素](/products/design-patterns/permissions-settings/rbac-standalone/#h3-0)の有無によって画面のレイアウトが変わりますが、「ロールなし」「カスタム操作権限なし」「独自設定なし」がもっとも基本的な構成です。
+[アカウントに関連づける要素](/products/design-patterns/permissions-settings/rbac-standalone/#h2-2)の有無によって画面のレイアウトが変わりますが、「ロールなし」「カスタム操作権限なし」「独自設定なし」がもっとも基本的な構成です。
 
 <ImgWithDesc description="もっとも基本的な構成の例（ロールなし・カスタム操作権限なし・独自設定なし）">
-![スクリーンショット:①画面名、②リード文、③テーブルタイトルとアクション、④テーブルが強調表示されている](./images/rbac-standalone-collection_annotation.png)
+![スクリーンショット:①画面タイトル、②リード文、③テーブルタイトルとアクション、④テーブルが強調表示されている](./images/rbac-standalone-collection_annotation.png)
 </ImgWithDesc>
 
 ### 1. 画面タイトル
@@ -63,7 +62,7 @@ CSVを用いた一括操作がある場合は[DropdownMenuButton](/products/comp
 | 1 | <span style={{ whiteSpace: 'nowrap' }}>アカウント名</span> | 権限を付与するアカウントです。形式は[アカウントの表記方法ガイドライン](/products/contents/ui-text/crew-account/#account-display-format)を参照してください。 |
 | 2 | <span style={{ whiteSpace: 'nowrap' }}>ロール</span> | ロール名を表示します。ロールを利用しないプロダクトでは、この列は表示しません。 |
 | 3 | <span style={{ whiteSpace: 'nowrap' }}>操作権限</span> | 操作権限名を表示します。カスタム操作権限を利用するプロダクトでは、[Chip](/products/components/chip/)を使ってシステム標準操作権限であることも表示します。 |
-| 4 | <span style={{ whiteSpace: 'nowrap' }}>独自設定</span> | 独自設定名を表示します。独自設定を利用しないプロダクトでは、この列は表示しません。 | |
+| 4 | <span style={{ whiteSpace: 'nowrap' }}>独自設定</span> | 列名は独自設定名とし、アカウントに設定した値を表示します。独自設定が複数ある場合は列を分けます。独自設定を利用しないプロダクトでは、この列は表示しません。 |
 | 5 | <span style={{ whiteSpace: 'nowrap' }}>操作</span> | アカウントの権限を操作するボタンを置きます。必要に応じて、[編集]と[削除]以外のボタンを置いても問題ありません。コンポーネントは[Secondaryボタン](/products/components/button/#h3-2)のサイズ小を使います。 |
 
 <ImgWithDesc description="ロールなし・カスタム操作権限なし・独自設定なしの例">
@@ -106,7 +105,7 @@ CSVを用いた一括操作がある場合は[DropdownMenuButton](/products/comp
 操作権限を追加するボタンはDropdownMenuButtonを使い、ボタンのラベルは`追加`とします。ドロップダウンパネル内のボタンラベルは、`アカウントを追加`と`操作権限を追加`とします。
 
 <ImgWithDesc description="[追加]ドロップダウンに[アカウントを追加]と[操作権限を追加]を配置した例">
-![スクリーンショット:追加ドロップダウンにアカウントを追加と操作権限を追加を配置した例](./images/rbac-standalone-collection_action2.png)
+![スクリーンショット:追加ドロップダウンに「アカウントを追加」と「操作権限を追加」ボタンを配置した例](./images/rbac-standalone-collection_action2.png)
 </ImgWithDesc>
 
 ### 4. テーブル
@@ -115,7 +114,7 @@ CSVを用いた一括操作がある場合は[DropdownMenuButton](/products/comp
 
 テーブルは`操作権限名`と`操作`を必須表示とし、必要に応じて項目を追加してください。操作列には[編集]と[削除]のボタンを置きます。
 
-一覧にシステム標準操作権限を表示する場合は、Chipを使ってシステム標準操作であることも表示します。また、システム標準操作権限は削除できないため操作列のボタンは適宜調整してください。
+一覧にシステム標準操作権限を表示する場合は、Chipを使ってシステム標準操作権限であることも表示します。また、システム標準操作権限は削除できないため、[権限による表示制御](/products/design-patterns/access-control-pattern/)を参考に操作列のボタンを調整してください。
 
 #### 初期表示
 
@@ -127,12 +126,12 @@ CSVを用いた一括操作がある場合は[DropdownMenuButton](/products/comp
 
 ## 独自設定
 
-独自設定を利用するプロダクトでは、`{独自設定}`タブを追加できます。ただし、その独自設定をアカウントと並列に管理することがユーザーにとって自然かどうかを十分に検討してください。
+独自設定を利用するプロダクトでは、`{独自設定名}`タブを追加できます。ただし、その独自設定をアカウントと並列に管理することがユーザーにとって自然かどうかを十分に検討してください。
 
-特殊な状況下や一部のユーザーのみにしか関係しない独自設定は、アカウントの一覧と同じ画面ではなく別の設定画面を提供してください。
+特殊な状況下や一部のユーザーにしか関係しない独自設定は、アカウントの一覧と同じ画面ではなく、別の設定画面を提供することを検討してください。
 
-<ImgWithDesc description="カスタム操作権限を利用する場合、アカウントと操作権限をタブで分けて表示する">
-![スクリーンショット:アカウントと操作権限をタブで分けた例](./images/rbac-standalone-collection_tab2.png)
+<ImgWithDesc description="独自設定を利用する場合、アカウントと独自設定をタブで分けて表示する">
+![スクリーンショット:アカウントと独自設定をタブで分けた例](./images/rbac-standalone-collection_tab2.png)
 </ImgWithDesc>
 
 ### 画面構成
@@ -150,8 +149,8 @@ CSVを用いた一括操作がある場合は[DropdownMenuButton](/products/comp
 
 独自設定を追加するボタンはDropdownMenuButtonを使い、ボタンのラベルは`追加`とします。ドロップダウンパネル内のボタンラベルは、`アカウントを追加`と`{独自設定名}を追加`とします。
 
-<ImgWithDesc description="[追加]ドロップダウンに[アカウントを追加]と[{独自設定}を追加]を配置した例">
-![スクリーンショット:追加ドロップダウンにアカウントを追加と{独自設定}を追加を配置した例](./images/rbac-standalone-collection_action3.png)
+<ImgWithDesc description="[追加]ドロップダウンに[アカウントを追加]と[{独自設定名}を追加]を配置した例">
+![スクリーンショット:追加ドロップダウンに「アカウントを追加」と「{独自設定名}を追加」ボタンを配置した例](./images/rbac-standalone-collection_action3.png)
 </ImgWithDesc>
 
 ### 4. テーブル
@@ -161,7 +160,7 @@ CSVを用いた一括操作がある場合は[DropdownMenuButton](/products/comp
 テーブルは`独自設定名`と`操作`を必須表示とし、必要に応じて項目を追加してください。操作列には[編集]と[削除]のボタンを置きます。
 
 <ImgWithDesc description="独自設定の一覧の例">
-![スクリーンショット:独自設定の一覧の例](./images/rbac-standalone-collection_tab2-empty.png)
+![スクリーンショット:独自設定の一覧の例](./images/rbac-standalone-collection_tab2.png)
 </ImgWithDesc>
 
 #### 初期表示
@@ -169,7 +168,7 @@ CSVを用いた一括操作がある場合は[DropdownMenuButton](/products/comp
 [よくあるテーブルの初期表示](/products/design-patterns/smarthr-table/#h3-7)のパターンに従いますが、メッセージ部分は、`{独自設定名}はまだ登録されていません。`とします。
 
 <ImgWithDesc description="独自設定一覧の初期表示の例">
-![スクリーンショット:独自設定の一覧でよくあるテーブルを使った初期表示。メッセージ部分が強調されている](./images/rbac-standalone-collection_table-empty.png)
+![スクリーンショット:独自設定の一覧でよくあるテーブルを使った初期表示。メッセージ部分が強調されている](./images/rbac-standalone-collection_tab2-empty.png)
 </ImgWithDesc>
 
 ## 関連リンク
