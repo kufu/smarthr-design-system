@@ -11,6 +11,7 @@ export const Dont = () => (
         { value: 'button2', content: '長いラベルのボタン2' },
         { value: 'button3', content: 'ボタン3' },
       ]}
+      className={styles.dont}
     />
   </IntlProvider>
 );
