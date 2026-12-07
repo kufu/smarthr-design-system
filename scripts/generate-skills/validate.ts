@@ -154,6 +154,18 @@ function validateOne(yamlPath: string): Report {
   const issues: Issue[] = [];
   const severityCounts: Record<Severity, number> = { must: 0, should: 0, avoid: 0 };
 
+  // デザインパターンは <slug>/checklist.yaml だけをスキル生成（collectPatternChecklists）と
+  // サイト表示（content.config.ts）の対象にしている。入れ子の位置に置くと validate だけ通って
+  // 生成・表示されないため、エラーにして気づけるようにする。
+  if (root.dir === DESIGN_PATTERNS_DIR && path.relative(root.dir, componentDir).includes(path.sep)) {
+    issues.push({
+      level: 'error',
+      code: 'PATTERN_CHECKLIST_NESTED',
+      message:
+        'デザインパターンの checklist.yaml は design-patterns/<slug>/checklist.yaml に置く（入れ子の位置はスキル生成・サイト表示の対象外）',
+    });
+  }
+
   let items: ChecklistItem[] = [];
   try {
     const raw = fs.readFileSync(yamlPath, 'utf-8');
