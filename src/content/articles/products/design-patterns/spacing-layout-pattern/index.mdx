@@ -69,6 +69,7 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
   </div>
   {/* ページの余白は2（32px）。Containerで自動的に適用される */}
   <Container>
+    {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
     <Stack gap={1.5}>
       <Stack>
         {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
@@ -379,6 +380,7 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
     <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
   </div>
   <Container>
+    {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
     <Stack gap={1.5}>
       {/* 見出しとコンテンツの間は1（16px） */}
       <Stack>
@@ -415,6 +417,7 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
       <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
     </div>
     <Container>
+      {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
       <Stack gap={1.5}>
         {/* 見出しとコンテンツの間はモバイルでも1（16px） */}
         <Stack>
@@ -557,22 +560,41 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
         <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
         <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
       </Stack>
-      <Section>
-        <Stack>
-          <Cluster align="center" grow="start">
-            <Heading>セクションタイトル</Heading>
-            <Button prefix={<FaPenIcon />}>ボタン</Button>
-          </Cluster>
-          <Panel padding={1.5}>
-            <Section>
-              <Stack>
-                <Heading type="blockTitle">ブロックタイトル</Heading>
-                <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
-              </Stack>
-            </Section>
-          </Panel>
-        </Stack>
-      </Section>
+      {/* セクション同士の間は2（32px）。タイトルエリアとの間とは別のStackで指定する */}
+      <Stack gap={2}>
+        <Section>
+          <Stack>
+            <Cluster align="center" grow="start">
+              <Heading>セクションタイトル</Heading>
+              <Button prefix={<FaPenIcon />}>ボタン</Button>
+            </Cluster>
+            <Panel padding={1.5}>
+              <Section>
+                <Stack>
+                  <Heading type="blockTitle">ブロックタイトル</Heading>
+                  <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                </Stack>
+              </Section>
+            </Panel>
+          </Stack>
+        </Section>
+        <Section>
+          <Stack>
+            <Cluster align="center" grow="start">
+              <Heading>セクションタイトル</Heading>
+              <Button prefix={<FaPenIcon />}>ボタン</Button>
+            </Cluster>
+            <Panel padding={1.5}>
+              <Section>
+                <Stack>
+                  <Heading type="blockTitle">ブロックタイトル</Heading>
+                  <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                </Stack>
+              </Section>
+            </Panel>
+          </Stack>
+        </Section>
+      </Stack>
     </Stack>
   </Container>
 </div>
@@ -721,6 +743,7 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
   </div>
   {/* 1. メインコンテンツのパディングはデスクトップ2（32px）、モバイル上下1.5（24px）・左右1（16px）。Containerで自動的に適用される */}
   <Container>
+    {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
     <Stack gap={1.5}>
       <Stack>
         {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
@@ -785,6 +808,7 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
     </div>
     {/* 1. メインコンテンツのパディングはモバイルでは上下1.5（24px）・左右1（16px）。Containerで自動的に適用される */}
     <Container>
+      {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
       <Stack gap={1.5}>
         <Stack>
           {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
@@ -851,6 +875,7 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
     </div>
     {/* 1. メインコンテンツのパディングはモバイルでは上下1.5（24px）・左右1（16px）。Containerで自動的に適用される */}
     <Container>
+      {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
       <Stack gap={1.5}>
         <Stack>
           {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
@@ -1003,6 +1028,7 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
           </SideMenuGroup>
         </SideMenu>
       </div>
+      {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
       <Stack gap={1.5}>
         <Stack>
           <UpwardLink href="#">{'{一階層上の画面名}'}に戻る</UpwardLink>
