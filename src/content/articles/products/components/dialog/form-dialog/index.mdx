@@ -27,12 +27,18 @@ FormDialogは内部でコンテンツを`<form>`要素で包むため、ActionDi
 
 ### 送信処理にform actionを使う場合は、送信後のダイアログの状態に注意する
 
-`onSubmit`のほかに、`action`でform要素の`action`属性を指定できます。`action`以外のform要素の属性は`formProps`で渡せます。
+`onSubmit`のほかに、`action`でform要素の`action`属性を指定できます。`action`以外のform要素の属性は`formProps`で渡します。
 
-- 関数を渡すと、送信時に`preventDefault`されず、Reactのform actionとして実行されます。URLを渡すと、ブラウザ標準のフォーム送信としてページを移動します。
-- `onSubmit`と併用した場合、`onSubmit`のなかで`preventDefault`するとactionは実行されません。送信前の入力チェックで送信を止めたいときに使えます。
-- action完了後、Reactが非制御の入力要素をリセットします。ダイアログを開いたままにする場合は、`defaultValue`などで入力値を復元してください。
-- FormDialogにはaction完了後にダイアログを閉じる手段がありません。完了後に閉じる必要がある場合は、開閉状態を制御できるControlledFormDialogを使ってください。
+- `action`には関数またはURLを渡せます。
+  - 関数を渡すと、送信時に`preventDefault`されずReactのform actionとして実行されます。
+  - URLを渡すと、ブラウザ標準のフォーム送信としてページを移動します。
+- `onSubmit`と併用すると、`onSubmit`はactionより先に呼ばれます。
+  - このとき、`onSubmit`のなかで`preventDefault`するとactionは実行されないため、送信前の入力チェックで送信を止めたいときに使えます。
+- 関数のactionが完了すると、Reactがフォーム内の非制御の入力要素をリセットします。
+  - エラーを表示するなどでダイアログを開いたままにする場合は、`defaultValue`などで入力値を復元してください。
+- `onSubmit`の第2引数の`close`を呼ぶと、送信と同時にダイアログを閉じられます。
+  - actionは閉じたあとも最後まで実行されますが、その結果をダイアログ内に表示できません。
+  - actionの完了を待ってから閉じたい場合は、ControlledFormDialogを使い、action内の処理が終わったあとに`isOpen`を`false`にしてください。
 
 ## 使い方チェックリスト
 
