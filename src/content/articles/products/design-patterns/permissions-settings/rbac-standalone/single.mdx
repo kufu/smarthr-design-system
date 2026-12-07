@@ -210,29 +210,29 @@ SubmitのPrimaryボタンのラベルは`追加`とします。
 
 ## アカウントの編集
 
-[一覧](/products/design-patterns/permissions-settings/rbac-standalone/collection/)の[（アカウントを）編集]ボタンから呼び出すダイアログです。ここでは対象のアカウントは一意に定まっているので、ActionDialogコンポーネントを採用して1画面にまとめます。
-
-ダイアログタイトルは`アカウントの編集` 、Primaryボタンのラベルは`更新` とします。
+アカウントの[一覧](/products/design-patterns/permissions-settings/rbac-standalone/collection/)の[編集]ボタンから呼び出します。ここでは対象のアカウントは一意に定まっているので、ActionDialogコンポーネントを採用して1画面にまとめます。
 
 ロールがない場合は、[ActionDialogパターン](#h3-0)の追加ダイアログと同じ構成です。以下はロールがある場合の構成です。
 
 ### 画面構成
 
 <Grid size="calc((100% - 24px * 1) / 2)">
-  <ImgWithDesc description="独自設定がない場合">
-  ![スクリーンショット:「アカウントの編集」ダイアログ。アカウントはComboboxではなくDefinitionListでアカウント名が表示されている。その下にロールと操作権限の項目が並んでいる。]()
+  <ImgWithDesc description="もっとも基本的な構成のアカウント編集ダイアログの例。">
+  ![スクリーンショット:もっとも基本的な構成のアカウント編集ダイアログの例。ダイアログタイトルが1、アカウントが2、操作権限が4にグルーピングされ、赤枠で強調されている。](./images/rbac-standalone-single-edit_annotation1.png)
   </ImgWithDesc>
-  <ImgWithDesc description="独自設定がある場合。操作権限の下に独自設定を列挙する">
-  ![スクリーンショット:独自設定がある場合の「アカウントの編集」ダイアログ。操作権限のRadioButtonPanelの下に、独自設定の項目が3つ並んでいる。]()
+  <ImgWithDesc description="ロールと独自設定を利用している場合の例。">
+  ![スクリーンショット:。ロールと独自設定を利用している場合の例。ダイアログタイトルが1、アカウントが2、ロールが3、操作権限が4、独自設定が5にグルーピングされ、赤枠で強調されている。](./images/rbac-standalone-single-edit_annotation2.png)
   </ImgWithDesc>
 </Grid>
 
 |要素|説明|
 |:---|:---|
-| 1. アカウント | 一意に定まり、かつ変更できないため、[DefinitionList](/products/components/definition-list/)を使ってアカウントを表示します。 |
-| 2. ロール | SingleComboboxを使い、ロール名を選択します。ロール名を選ぶと、そのロールで閲覧できる従業員の範囲がロール名の下に展開されます。表示される情報量はロールの設定内容によって変わります。 |
-| 3. 操作権限 | RadioButtonPanelを使い、操作権限を選択します。プロダクトの仕様に応じて、必要な操作権限を定義してください。カスタム操作権限がある場合は、[カスタム操作権限・独自設定がある場合](#h4-2)にならってSingleComboboxを使ってください。 |
-| <span style={{ whiteSpace: 'nowrap' }}>4. 独自設定</span> | 設定項目の性質や項目数に応じて、Combobox、RadioButton、RadioButtonPanelなどのコンポーネントを使い分けてください。 |
+|1. ダイアログタイトル|ダイアログタイトルは`アカウントの編集`とします。|
+|<span style={{ whiteSpace: 'nowrap' }}>2. アカウント</span>|一意に定まり、かつ変更できないため[DefinitionList](/products/components/definition-list/)を使ってアカウントを表示します。|
+|3. ロール|SingleComboboxを使用して選択しているロールを表示します。ロールを変更すると、そのロールで閲覧できる従業員の範囲の概要が展開されます。表示される内容はロールの設定に合わせて変更してください。ロールを利用しない場合は表示しません。|
+|4. 操作権限|RadioButtonPanelを使用して選択している操作権限を表示します。カスタム操作権限がある場合は、SingleComboboxを使用してください。|
+|5. 独自設定|オブジェクトの性質に適したコンポーネントを使用して選択している独自設定を表示します。独自設定を利用しない場合は表示しません。|
+|6. フッター|Primaryボタンのラベルは`更新` とします。|
 
 ## アカウントの削除
 
