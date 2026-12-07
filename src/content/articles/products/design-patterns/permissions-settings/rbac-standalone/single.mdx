@@ -32,10 +32,10 @@ RBACの独自権限パターンにおける詳細画面（アカウントの追�
 
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="もっとも基本的な構成の例（ロールなし、カスタム操作権限なし、独自設定なし）">
-  ![スクリーンショット:もっとも基本的な構成の例（ロールなし、カスタム操作権限なし、独自設定なし）。ダイアログタイトルが1、アカウント選択が2、操作権限の選択が4にグルーピングされ、赤枠でスクリーンショット上に表示、強調されている。](./images/rbac-standalone-single-action-dialog_annotation1.png)
+  ![スクリーンショット:もっとも基本的な構成の例（ロールなし、カスタム操作権限なし、独自設定なし）。ダイアログタイトルが1、アカウント選択が2、操作権限の選択が4、フッターが6にグルーピングされ、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_annotation1.png)
   </ImgWithDesc>
   <ImgWithDesc description="ロールあり、カスタム操作権限あり、独自設定ありの例">
-  ![スクリーンショット:ロールあり、カスタム操作権限あり、独自設定ありの例。ロール選択が2、操作権限の選択が3、独自設定が4にグルーピングされ、赤枠でスクリーンショット上に表示、強調されている。](./images/rbac-standalone-single-action-dialog_annotation2.png)
+  ![スクリーンショット:ロールあり、カスタム操作権限あり、独自設定ありの例。ロール選択が2、操作権限の選択が3、独自設定が4、フッターが6にグルーピングされ、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_annotation2.png)
   </ImgWithDesc>
 </Grid>
 
@@ -44,6 +44,7 @@ RBACの独自権限パターンにおける詳細画面（アカウントの追�
 - [3. ロールの選択](#h5-2)
 - [4. 操作権限の選択](#h5-3)
 - [5. 独自設定の選択](#h5-4)
+- [6. フッター](#h5-5)
 
 ##### 1. ダイアログタイトル
 
@@ -56,21 +57,21 @@ RBACの独自権限パターンにおける詳細画面（アカウントの追�
 アカウントの検索対象は、プロダクトの仕様に応じて、Comboboxのパネル内に`{検索対象名1}、{検索対象名2}で検索できます。`のように明記してください。
 
 <ImgWithDesc description="アカウントのComboboxのパネル内に、検索できる項目を明記する">
-![スクリーンショット:アカウントのComboboxを開いたときのパネル内に「メールアドレス、氏名、社員番号で検索できます。」と表示する例。赤枠でスクリーンショット上に表示、強調されている。](./images/rbac-standalone-single-action-dialog_account.png)
+![スクリーンショット:アカウントのComboboxを開いたときのパネル内に「メールアドレス、氏名、社員番号で検索できます。」と表示する例。赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_account.png)
 </ImgWithDesc>
 
 ##### 3. ロールの選択
 
 アカウントに対してロールを設定します。ロールを利用しないプロダクトでは表示しません。
 
-[SingleCombobox](/products/components/combobox/single-combobox/)を使い、ロールを選択します。ロールを選ぶと、そのロールで閲覧できる従業員の範囲の概要が展開されます。表示される情報量はロールの設定内容によって変わります。
+[SingleCombobox](/products/components/combobox/single-combobox/)を使い、ロールを選択します。ロールを選ぶと、そのロールで閲覧できる従業員の範囲の概要が展開されます。表示される内容はロールの設定に合わせて変更してください。
 
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="ロールが未選択のとき、閲覧できる従業員の範囲は何も表示しない。">
-  ![スクリーンショット:ロールが未選択のときの例。閲覧できる従業員の範囲に何も表示されていない様子が、赤枠でスクリーンショット上に強調されている。](./images/rbac-standalone-single-action-dialog_role1.png)
+  ![スクリーンショット:ロールが未選択のときの例。閲覧できる従業員の範囲に何も表示されていない様子が、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_role1.png)
   </ImgWithDesc>
   <ImgWithDesc description="ロールを選択すると、そのロールで閲覧できる従業員の範囲がの概要が展開される。">
-  ![スクリーンショット:ロールを選択して閲覧できる従業員の範囲の概要が展開された様子が、赤枠でスクリーンショット上に強調されている。](./images/rbac-standalone-single-action-dialog_role2.png)
+  ![スクリーンショット:ロールを選択して閲覧できる従業員の範囲の概要が展開された様子が、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_role2.png)
   </ImgWithDesc>
 </Grid>
 
@@ -85,10 +86,10 @@ RBACの独自権限パターンにおける詳細画面（アカウントの追�
 
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="操作権限がシステム標準のみの場合はRadioButtonPanelを使用する">
-  ![スクリーンショット:業務担当者と機能管理者の操作権限がRadioButtonPanelで表示され、赤枠でスクリーンショット上に強調されている。](./images/rbac-standalone-single-action-dialog_authority1.png)
+  ![スクリーンショット:業務担当者と機能管理者の操作権限がRadioButtonPanelで表示され、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_authority1.png)
   </ImgWithDesc>
   <ImgWithDesc description="カスタム操作権限がある場合はSingleComboboxを使用する">
-  ![スクリーンショット:操作権限がComboboxで表示され、赤枠でスクリーンショット上に強調されている。](./images/rbac-standalone-single-action-dialog_authority2.png)
+  ![スクリーンショット:操作権限がComboboxで表示され、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_authority2.png)
   </ImgWithDesc>
 </Grid>
 
@@ -101,10 +102,14 @@ RBACの独自権限パターンにおける詳細画面（アカウントの追�
 項目の性質や項目数に応じて、[Combobox](/products/components/combobox/)、[RadioButton](/products/components/radio-button/)、RadioButtonPanel、[Checkbox](/products/components/checkbox/)などのコンポーネントを使い分けてください。
 
 <ImgWithDesc description="独自設定はオブジェクトの性質に適したコンポーネントを使用する">
-![スクリーンショット:独自設定の選択にRadioButtonを使用した様子が、赤枠でスクリーンショット上に強調されている。](./images/rbac-standalone-single-action-dialog_extra.png)
+![スクリーンショット:独自設定の選択にRadioButtonを使用した様子が、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_extra.png)
 </ImgWithDesc>
 
 独自設定を利用するかどうかは、RBACの独自権限パターンの[独自設定](/products/design-patterns/permissions-settings/rbac-standalone/#h3-3)を参照してください。
+
+##### 6. フッター
+
+SubmitのPrimaryボタンのラベルは`追加`とします。
 
 ### StepFormDialogパターン
 
