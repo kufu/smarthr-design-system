@@ -1,9 +1,9 @@
 ---
 description: >-
-  smarthr-design-system のコンポーネント mdx から checklist.yaml を生成・更新する。
+  smarthr-design-system のコンポーネントとデザインパターンの mdx から checklist.yaml を生成・更新する。
   「checklist を作って」「checklist.yaml を生成して」「Layer 3 を整備して」等の
-  依頼に対応する。対象コンポーネントの index.mdx を読み、使い分けガイドを
-  YAML 形式で抽出する。デザインパターン（ページレイアウト等）の index.mdx にも対応する。
+  依頼に対応する。対象のコンポーネントまたはデザインパターンの index.mdx を読み、
+  使い分けガイドを YAML 形式で抽出する。
 globs:
   - "src/content/articles/products/components/**/index.mdx"
   - "src/content/articles/products/components/**/checklist.yaml"

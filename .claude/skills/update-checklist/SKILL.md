@@ -1,10 +1,10 @@
 ---
 description: >-
-  smarthr-design-system のコンポーネント mdx の変更に応じて、既存の
-  checklist.yaml を差分更新する。「checklist を更新して」「checklist.yaml を
+  smarthr-design-system のコンポーネントとデザインパターンの mdx の変更に応じて、
+  既存の checklist.yaml を差分更新する。「checklist を更新して」「checklist.yaml を
   更新して」「index.mdx の変更を checklist に反映して」等の依頼に対応する。
   対象の index.mdx と既存 checklist.yaml を読み、差分のみを既存 items に
-  マージする。デザインパターン（ページレイアウト等）の checklist.yaml にも対応する。
+  マージする。
 globs:
   - "src/content/articles/products/components/**/index.mdx"
   - "src/content/articles/products/components/**/checklist.yaml"
