@@ -1012,45 +1012,46 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
   <div className="shr-relative shr-z-1">
     <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
   </div>
-  {/* 基本機能の共通設定でUpwardLinkがある場合のpadding-topは22px。サイドナビゲーションとヘッダーの余白と揃える */}
-  <div className="shr-px-2 shr-pb-2 shr-pt-[22px]">
-    <Cluster gap={2} grow="end">
-      <div className="shr-grow shr-basis-col2">
-        <SideMenu>
-          <SideMenuGroup heading="個人設定">
-            <SideMenuItem href="#" current>メニュー</SideMenuItem>
-            <SideMenuItem href="#">メニュー</SideMenuItem>
-          </SideMenuGroup>
-          <SideMenuGroup heading="共通設定">
-            <SideMenuItem href="#">メニュー</SideMenuItem>
-            <SideMenuItem href="#">メニュー</SideMenuItem>
-            <SideMenuItem href="#">メニュー</SideMenuItem>
-          </SideMenuGroup>
-        </SideMenu>
-      </div>
-      {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
-      <Stack gap={1.5}>
-        <Stack>
-          <UpwardLink href="#">{'{一階層上の画面名}'}に戻る</UpwardLink>
-          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
-          <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
-          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
-        </Stack>
+  {/* 1. UpwardLinkがある場合のpadding-topはデスクトップ2（32px）、モバイル1.5（24px）。Containerで自動的に適用される */}
+  <Container>
+    {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
+    <Stack gap={1.5}>
+      <Stack>
+        <UpwardLink href="#">一覧に戻る</UpwardLink>
+        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+        <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
+        <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+      </Stack>
+      <Stack gap={2}>
         <Section>
           <Stack>
             <Heading>セクションタイトル</Heading>
             <Panel padding={1.5}>
-              <Section>
-                <Stack>
-                  <Heading type="blockTitle">ブロックタイトル</Heading>
-                  <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
-                </Stack>
-              </Section>
+              <DefinitionList>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+              </DefinitionList>
+            </Panel>
+          </Stack>
+        </Section>
+        <Section>
+          <Stack>
+            <Heading>セクションタイトル</Heading>
+            <Panel padding={1.5}>
+              <DefinitionList>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+              </DefinitionList>
             </Panel>
           </Stack>
         </Section>
       </Stack>
-    </Cluster>
-  </div>
+    </Stack>
+  </Container>
 </div>
 ```
