@@ -461,6 +461,14 @@
 
 > ℹ️ ここにあるのは、このトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているものです。各ページから `scripts/generate-skills` が自動で集めています。どれも SmartHR Design System の基準であり、守らなければならない規則ではありません。`[must]` は基本的に合わせる基準、`[should]` は状況に応じて判断する推奨、`[avoid]` は避けることを推奨する使い方です。合わせない場合は、理由を明示してください。
 
+### ページレイアウト
+
+出典：https://smarthr.design/products/design-patterns/page-layout/
+
+#### チェックリスト
+
+- [should] セクションが1つで横幅を広く使いたい場合は、Panel を使わずにコンテンツ領域の背景色が WHITE になるよう領域を区切ることを検討してよい
+
 ### Button
 
 出典：https://smarthr.design/products/components/button/
