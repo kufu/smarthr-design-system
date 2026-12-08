@@ -19,6 +19,7 @@ import { absolutizeLinks, splitByCodeFence, stripImports } from './token-docs.js
  * 2. 余白のように値が数字のトークンは、`1.5（24px）` の形で値を書いている Markdown の表（とその節の説明文）
  * 3. 2 の表の「場所」の列に出てくる用語が、同じページの見出しになっている場合は、その節（用語の説明と表）
  * 4. トークンページからリンクしているページで、見出しがトークン名そのものの節（Container の `WIDE` の説明など）
+ * 5. 本文の段落・リストの項目のうち、トークンページへのリンクか、トークン名を含むもの（Tooltip の「アイコンの色には `TEXT_GREY`」など）
  */
 
 export type MdTable = { header: string[]; rows: string[][]; lines: string[] };
@@ -322,6 +323,111 @@ export function collectPageBlocks(mdxSource: string, rules: TokenNameRule[], lin
 }
 
 // ---------------------------------------------------------------------------
+// 本文の段落
+
+export type ProseBlock = {
+  /** 見出しの並び（ページの見出しは含まない） */
+  path: string[];
+  /** 段落ごとの行 */
+  paragraphs: string[][];
+};
+
+const LIST_ITEM = /^(?:[-*]|\d+\.)\s/;
+
+/** 文中のアイコンなどの JSX は、属性（`color="TEXT_GREY"` など）が読めるようにコードとして残す */
+function inlineJsxToCode(line: string): string {
+  return line.replace(/<([A-Z][A-Za-z0-9]*\b[^>]*?)\s*\/>/g, (_, inner: string) => `\`<${inner.trim()} />\``);
+}
+
+/** リンクと記号を除くと、ほとんど文字が残らない行（「関連するページ」のリンクの並びなど） */
+function isLinkOnly(lines: string[]): boolean {
+  const remaining = lines
+    .join('')
+    .replace(/\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/^\s*(?:[-*]|\d+\.)\s*/gm, '')
+    .replace(/[\s\p{P}\p{S}]/gu, '');
+  return remaining.length < 8;
+}
+
+/** mdx の本文を、見出しの並びと段落（空行で区切った行のまとまり）に分ける。コード・JSX の行・表は読まない */
+function splitParagraphs(mdxSource: string): Array<{ path: string[]; lines: string[] }> {
+  const { content } = matter(mdxSource);
+  const lines = splitByCodeFence(stripImports(content))
+    .map((seg) => (seg.code ? seg.text.replace(/[^\n]/g, '') : seg.text))
+    .join('\n')
+    .split('\n');
+  const tableLines = new Set<number>();
+  for (const t of parseMarkdownTables(lines)) for (let i = t.start; i < t.end; i++) tableLines.add(i);
+
+  const out: Array<{ path: string[]; lines: string[] }> = [];
+  const headings: Array<{ level: number; title: string }> = [];
+  let current: string[] = [];
+  const flush = () => {
+    if (current.length) out.push({ path: headings.map((h) => h.title), lines: current });
+    current = [];
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].replace(/\s+$/, '');
+    const heading = line.match(/^(#{2,6})\s+(.+?)\s*$/);
+    if (heading) {
+      flush();
+      const level = heading[1].length;
+      while (headings.length && headings[headings.length - 1].level >= level) headings.pop();
+      headings.push({ level, title: heading[2] });
+      continue;
+    }
+    const t = line.trim();
+    if (t === '' || tableLines.has(i) || /^[<{!|]/.test(t) || /^[-*]?\s*$/.test(t)) {
+      flush();
+      continue;
+    }
+    current.push(inlineJsxToCode(line));
+  }
+  flush();
+  return out;
+}
+
+/**
+ * 本文の段落とリストの項目のうち、トークンページへのリンクか、トークン名を含むものを集める。
+ * リストは、前置きの行が当たればまとめて、当たらなければ当たった項目だけ（前置きの行を添えて）集める。
+ */
+export function collectProseBlocks(
+  mdxSource: string,
+  rules: TokenNameRule[],
+  options: { linked?: boolean; tokenPagePath?: string } = {},
+): ProseBlock[] {
+  const linkRe = options.tokenPagePath
+    ? new RegExp(`\\]\\((?:https://smarthr\\.design)?/${escapeRe(options.tokenPagePath)}/?[)#]`)
+    : null;
+  const hits = (lines: string[]) => {
+    const text = lines.join('\n');
+    return (linkRe?.test(text) ?? false) || matchesRules(text, rules, options.linked ?? false);
+  };
+
+  const blocks: ProseBlock[] = [];
+  for (const { path: headingPath, lines } of splitParagraphs(mdxSource)) {
+    const firstItem = lines.findIndex((l) => LIST_ITEM.test(l));
+    let picked: string[] = [];
+    if (firstItem === -1 || (firstItem > 0 && hits(lines.slice(0, firstItem)))) {
+      if (hits(lines)) picked = lines;
+    } else {
+      const items: string[][] = [];
+      for (const l of lines.slice(firstItem)) {
+        if (LIST_ITEM.test(l) || items.length === 0) items.push([l]);
+        else items[items.length - 1].push(l);
+      }
+      const matched = items.filter(hits);
+      if (matched.length) picked = [...lines.slice(0, firstItem), ...matched.flat()];
+    }
+    if (picked.length === 0 || isLinkOnly(picked)) continue;
+    const last = blocks[blocks.length - 1];
+    if (last && last.path.join('\u0000') === headingPath.join('\u0000')) last.paragraphs.push(picked);
+    else blocks.push({ path: headingPath, paragraphs: [picked] });
+  }
+  return blocks;
+}
+
+// ---------------------------------------------------------------------------
 // まとめ
 
 export type ChecklistReference = { item: ChecklistItem; pages: ArticlePage[] };
@@ -329,6 +435,7 @@ export type ChecklistReference = { item: ChecklistItem; pages: ArticlePage[] };
 export type PageReference = {
   page: ArticlePage;
   valueBlocks: ValueTableBlock[];
+  proseBlocks: ProseBlock[];
   checklistItems: ChecklistReference[];
 };
 
@@ -336,13 +443,15 @@ export function collectTokenReferences(options: {
   rules: TokenNameRule[];
   linkedPages: string[];
   pages: ArticlePage[];
+  /** トークンページのパス（`products/design-tokens/color` の形）。本文でこのページへリンクしている段落を集める */
+  tokenPagePath?: string;
 }): PageReference[] {
   const { rules, pages } = options;
   const linked = new Set(options.linkedPages);
   const byText = new Map<string, ChecklistReference>();
   const refs = new Map<string, PageReference>();
   const refOf = (page: ArticlePage) => {
-    if (!refs.has(page.dir)) refs.set(page.dir, { page, valueBlocks: [], checklistItems: [] });
+    if (!refs.has(page.dir)) refs.set(page.dir, { page, valueBlocks: [], proseBlocks: [], checklistItems: [] });
     return refs.get(page.dir)!;
   };
 
@@ -356,6 +465,18 @@ export function collectTokenReferences(options: {
   for (const page of ordered) {
     const blocks = page.mdxFiles.flatMap(({ source }) => collectPageBlocks(source, rules, linked.has(page.dir)));
     if (blocks.length > 0) refOf(page).valueBlocks.push(...blocks);
+
+    // 値の表・トークン名の節として集めた行と重なる段落は除く
+    const collectedLines = new Set(
+      blocks.flatMap((b) => [...b.prose, ...b.tables.flatMap((t) => [...t.prose, ...t.lines])]).map((l) => l.trim()),
+    );
+    const proseBlocks = page.mdxFiles
+      .flatMap(({ source }) =>
+        collectProseBlocks(source, rules, { linked: linked.has(page.dir), tokenPagePath: options.tokenPagePath }),
+      )
+      .map((b) => ({ ...b, paragraphs: b.paragraphs.filter((p) => !p.every((l) => collectedLines.has(l.trim()))) }))
+      .filter((b) => b.paragraphs.length > 0);
+    if (proseBlocks.length > 0) refOf(page).proseBlocks.push(...proseBlocks);
 
     for (const section of page.checklist ?? []) {
       for (const item of section.items) {
@@ -372,7 +493,7 @@ export function collectTokenReferences(options: {
       }
     }
   }
-  // 値の表が多いページ（余白なら「余白の取り方」）を先に、次にチェックリストだけのページを並べる
+  // 値の表が多いページ（余白なら「余白の取り方」）を先に、次に本文やチェックリストだけのページを並べる
   return [...refs.values()].sort(
     (a, b) => b.valueBlocks.length - a.valueBlocks.length || ordered.indexOf(a.page) - ordered.indexOf(b.page),
   );
@@ -385,7 +506,7 @@ const LEGEND =
 export function renderTokenReferences(refs: PageReference[]): string {
   if (refs.length === 0) return '';
   const parts: string[] = ['## ほかのページにある基準', '', LEGEND, ''];
-  for (const { page, valueBlocks, checklistItems } of refs) {
+  for (const { page, valueBlocks, proseBlocks, checklistItems } of refs) {
     parts.push(`### ${page.title}`, '', `出典：${page.url}`, '');
     for (const block of valueBlocks) {
       parts.push(`#### ${block.path.map(stripInlineLinks).join(' > ')}`, '');
@@ -394,6 +515,10 @@ export function renderTokenReferences(refs: PageReference[]): string {
         if (table.prose.length) parts.push(...table.prose.map((l) => absolutizeLinks(l, page.url)), '');
         parts.push(...table.lines.map((l) => absolutizeLinks(l, page.url)), '');
       }
+    }
+    for (const block of proseBlocks) {
+      parts.push(`#### ${block.path.length ? block.path.map(stripInlineLinks).join(' > ') : '概要'}`, '');
+      for (const paragraph of block.paragraphs) parts.push(...paragraph.map((l) => absolutizeLinks(l, page.url)), '');
     }
     if (checklistItems.length > 0) {
       parts.push('#### チェックリスト', '');

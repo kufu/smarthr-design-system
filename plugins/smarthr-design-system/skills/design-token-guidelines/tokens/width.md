@@ -163,3 +163,19 @@ SmartHR UIでは、ダイアログの横幅をサイズ（`size`props）で指�
 - [should] コレクションやシングルの標準的な画面や、特に理由がない場合は `DEFAULT` を使う
 - [should] 複数カラムのレイアウトで 1 つのカラムに 1 ページ相当の情報を表示する場合は `WIDE` を検討する
 - [should] 横スクロールを必須とするような大量のデータを表示する場合は `FULL` を検討する
+
+### MessageDialog
+
+出典：https://smarthr.design/products/components/dialog/message-dialog/
+
+#### レイアウト > 基準サイズ
+
+SmartHR UIでは、ダイアログの横幅をサイズ（`size`props）で指定できます。各サイズの基準値は[幅のセマンティックトークン](https://smarthr.design/products/design-tokens/width/#h3-2)を参照しています。
+
+### ModelessDialog
+
+出典：https://smarthr.design/products/components/dialog/modeless-dialog/
+
+#### レイアウト > 基準サイズ
+
+SmartHR UIでは、ダイアログの横幅をサイズ（`size`props）で指定できます。各サイズの基準値は[幅のセマンティックトークン](https://smarthr.design/products/design-tokens/width/#h3-2)を参照しています。

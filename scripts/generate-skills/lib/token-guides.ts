@@ -51,6 +51,7 @@ export function generateTokenGuides(options: {
       rules: buildNameRules(namesBySlug.get(page.slug) ?? [], namesOfOtherPages),
       linkedPages: extractLinkedPages(page.source),
       pages: articlePages,
+      tokenPagePath: page.articlePath.replace(/\/index\.mdx$/, ''),
     });
     const content = [
       GENERATED_NOTICE(page.articlePath),

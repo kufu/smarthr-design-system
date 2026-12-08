@@ -165,6 +165,10 @@ CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連しま�
 | 1. [UpwardLink](https://smarthr.design/products/components/text-link/upward-link/)がある場合のpadding-top | `2（32px）` | `1.5（24px）` | （[代表的なページ内レイアウトのパディング](https://smarthr.design/products/design-patterns/spacing-layout-pattern/#h3-6)の一部） |
 | 2. 基本機能の共通設定において[UpwardLink](https://smarthr.design/products/components/text-link/upward-link/)がある場合のpadding-top | `22px` | 同左 | 基本機能のサイドナビゲーションとヘッダーの余白と揃えるため、この値としています。 |
 
+#### 基本的な考え方 > 基準サイズ
+
+SmartHRにおいては、**基準サイズの16pxを`1`** とした[プリミティブトークン](https://smarthr.design/products/design-tokens/spacing/#h2-1)を使用します。
+
 ### よくあるテーブル
 
 出典：https://smarthr.design/products/design-patterns/smarthr-table/
@@ -256,6 +260,23 @@ CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連しま�
 | 見出し・テーブル操作エリアと、一時操作エリアの間 | `1（16px）` |
 | テーブルと、テーブル下部の一時操作エリアの間 | `1.5（24px）` |
 
+### よくあるリスト
+
+出典：https://smarthr.design/products/design-patterns/smarthr-list/
+
+#### レイアウト > モバイル > 要素間の余白
+
+基本的に[余白の取り方/モバイル](https://smarthr.design/products/design-patterns/spacing-layout-pattern/)に従って配置しますが、オブジェクトが詳細ビューを持つ場合のリスト項目の右側のPaddingは`0.5（8px）`とします。
+
+### Dialog
+
+出典：https://smarthr.design/products/components/dialog/
+
+#### 概要
+
+拡大したダイアログの画面や、コンポーネント内の余白は以下のとおりです。
+基本的には、[代表的なダイアログ内レイアウトのパディング](https://smarthr.design/products/design-patterns/spacing-layout-pattern/#h3-7)に従って配置しますが、ダイアログの左右と裏側の領域（スクリムで隠されている領域）のパディングは`0（0px）`とします。
+
 ### StepFormDialog
 
 出典：https://smarthr.design/products/components/dialog/step-form-dialog/
@@ -269,7 +290,23 @@ CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連しま�
 
 出典：https://smarthr.design/products/components/float-area/
 
+#### レイアウト > レイアウト例 > スクロール固定中
+
+対象の領域の左右に`0.5（8px）`ずつはみ出し、画面の下辺から`1.5（24px）`の余白をとった位置に置きます。
+
+#### レイアウト > レイアウト例 > スクロール固定解除後
+
+対象の領域の下辺との間に `1.5（24px）` の余白を取ります。
+
 #### チェックリスト
 
 - [must] スクロール固定中の FloatArea は、対象の領域の左右に 0.5（8px）ずつはみ出し、画面の下辺から 1.5（24px）の余白をとった位置に置く
 - [must] スクロール固定解除後の FloatArea は、対象の領域の下辺との間に 1.5（24px）の余白を取る
+
+### Layout
+
+出典：https://smarthr.design/products/components/layout/
+
+#### 概要
+
+これらのコンポーネントは主に余白を管理しています。内部的には[余白のデザイントークン](https://smarthr.design/products/design-tokens/spacing/)を使用しています。

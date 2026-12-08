@@ -5,6 +5,7 @@ import {
   type ArticlePage,
   buildNameRules,
   collectPageBlocks,
+  collectProseBlocks,
   collectTokenReferences,
   extractLinkedPages,
   extractTokenNames,
@@ -186,6 +187,74 @@ title: 'Container'
 
   it('リンクしていないページでは集めない', () => {
     assert.deepEqual(collectPageBlocks(containerMdx, rules, false), []);
+  });
+});
+
+describe('collectProseBlocks', () => {
+  const rules = buildNameRules(['TEXT_GREY', 'M'], new Set());
+  const mdx = `---
+title: 'Tooltip'
+---
+import { Foo } from './foo'
+
+## レイアウト
+
+### アイコン
+
+補足する対象の横に <FaCircleInfoIcon color="TEXT_GREY" /> アイコンを配置します。
+アイコンの色には[\`TEXT_GREY\`](/products/design-tokens/color/#h3-2)を使います。
+
+関係のない段落です。
+
+### 文字
+
+文字の大きさは[フォントサイズ](/products/design-tokens/color/)を参照し、\`M\` 以上を使ってください。
+
+## 関連するページ
+
+* [色](/products/design-tokens/color/)
+* [余白](/products/design-tokens/spacing/)
+
+## 一覧
+
+使い分けは次のとおりです。
+- 補足には TEXT_GREY を使う
+- 関係のない項目
+
+| 列 | 値 |
+| :-- | :-- |
+| 色 | TEXT_GREY |
+`;
+
+  it('トークンページへのリンクかトークン名を含む段落を、見出しの並びと一緒に集める', () => {
+    const blocks = collectProseBlocks(mdx, rules, { tokenPagePath: 'products/design-tokens/color' });
+    assert.deepEqual(blocks[0].path, ['レイアウト', 'アイコン']);
+    assert.deepEqual(blocks[0].paragraphs, [
+      [
+        '補足する対象の横に `<FaCircleInfoIcon color="TEXT_GREY" />` アイコンを配置します。',
+        'アイコンの色には[`TEXT_GREY`](/products/design-tokens/color/#h3-2)を使います。',
+      ],
+    ]);
+    assert.deepEqual(blocks[1].path, ['レイアウト', '文字']);
+  });
+
+  it('リンクだけのリストと、表の行は集めない', () => {
+    const out = JSON.stringify(collectProseBlocks(mdx, rules, { tokenPagePath: 'products/design-tokens/color' }));
+    assert.doesNotMatch(out, /関連するページ|\[色\]|\| 色/);
+  });
+
+  it('リストは、当たった項目だけを前置きの行と一緒に集める', () => {
+    const blocks = collectProseBlocks(mdx, rules, { tokenPagePath: 'products/design-tokens/color' });
+    assert.deepEqual(blocks.at(-1), {
+      path: ['一覧'],
+      paragraphs: [['使い分けは次のとおりです。', '- 補足には TEXT_GREY を使う']],
+    });
+  });
+
+  it('紛らわしい名前は、トークンページからリンクしているページでだけ拾う', () => {
+    const src = "---\ntitle: 't'\n---\n## 見出し\n\n大きさは `M` にします。\n";
+    assert.equal(collectProseBlocks(src, rules).length, 0);
+    assert.equal(collectProseBlocks(src, rules, { linked: true }).length, 1);
   });
 });
 
