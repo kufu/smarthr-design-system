@@ -305,57 +305,66 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 
 実装例：
 
-```tsx editable hideCode
-<>
-  <RemoteDialogTrigger targetId="margin-dialog">
-    <Button>ダイアログを開く</Button>
-  </RemoteDialogTrigger>
-  <FormDialog
-    id="margin-dialog"
-    heading="ダイアログタイトル"
-    actionButton="登録"
-    onSubmit={(e, { close }) => {
-      close()
-    }}
-    size="S"
-  >
-    {/* 1. 説明テキストとフォーム要素のセクションの間は2（32px） */}
-    <Stack gap={2}>
-      <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
-      {/* 2. フォーム要素同士の間は1.5（24px） */}
-      <Stack gap={1.5}>
-        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
-          <Groupbox>
-            <Cluster gap={{ row: 1, column: 1.5 }}>
-              <Checkbox name="checkbox_1" defaultChecked>ラベルテキスト</Checkbox>
-              <Checkbox name="checkbox_2" defaultChecked>ラベルテキスト</Checkbox>
-              <Checkbox name="checkbox_3" defaultChecked>ラベルテキスト</Checkbox>
-            </Cluster>
-          </Groupbox>
-        </Fieldset>
-        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
-          <Groupbox>
-            <Cluster gap={{ row: 1, column: 1.5 }}>
-              <Checkbox name="checkbox_4" defaultChecked>ラベルテキスト</Checkbox>
-              <Checkbox name="checkbox_5" defaultChecked>ラベルテキスト</Checkbox>
-            </Cluster>
-          </Groupbox>
-        </Fieldset>
-        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
-          <Groupbox>
-            {/* 3. フォーム要素内の説明テキストとフォームの間は1（16px） */}
-            <Stack>
-              <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
-              <FormControl label={{ text: 'ラベル', styleType: 'subBlockTitle' }}>
-                <Select name="select" options={[{ value: '1', label: '選択肢1' }, { value: '2', label: '選択肢2' }]} hasBlank />
-              </FormControl>
-            </Stack>
-          </Groupbox>
-        </Fieldset>
-      </Stack>
-    </Stack>
-  </FormDialog>
-</>
+```tsx editable hideCode withStyled
+const MarginDialog = () => {
+  const { mobile } = useEnvironment()
+
+  return (
+    <>
+      <RemoteDialogTrigger targetId="margin-dialog">
+        <Button>ダイアログを開く</Button>
+      </RemoteDialogTrigger>
+      <FormDialog
+        id="margin-dialog"
+        heading="ダイアログタイトル"
+        actionButton="登録"
+        onSubmit={(e, { close }) => {
+          close()
+        }}
+        size="S"
+        contentPadding={mobile ? 1 : 1.5}
+      >
+        {/* 1. 説明テキストとフォーム要素のセクションの間は2（32px） */}
+        <Stack gap={2}>
+          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+          {/* 2. フォーム要素同士の間は1.5（24px） */}
+          <Stack gap={1.5}>
+            <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
+              <Groupbox>
+                <Cluster gap={{ row: 1, column: 1.5 }}>
+                  <Checkbox name="checkbox_1" defaultChecked>ラベルテキスト</Checkbox>
+                  <Checkbox name="checkbox_2" defaultChecked>ラベルテキスト</Checkbox>
+                  <Checkbox name="checkbox_3" defaultChecked>ラベルテキスト</Checkbox>
+                </Cluster>
+              </Groupbox>
+            </Fieldset>
+            <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
+              <Groupbox>
+                <Cluster gap={{ row: 1, column: 1.5 }}>
+                  <Checkbox name="checkbox_4" defaultChecked>ラベルテキスト</Checkbox>
+                  <Checkbox name="checkbox_5" defaultChecked>ラベルテキスト</Checkbox>
+                </Cluster>
+              </Groupbox>
+            </Fieldset>
+            <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
+              <Groupbox>
+                {/* 3. フォーム要素内の説明テキストとフォームの間は1（16px） */}
+                <Stack>
+                  <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                  <FormControl label={{ text: 'ラベル', styleType: 'subBlockTitle' }}>
+                    <Select name="select" options={[{ value: '1', label: '選択肢1' }, { value: '2', label: '選択肢2' }]} hasBlank />
+                  </FormControl>
+                </Stack>
+              </Groupbox>
+            </Fieldset>
+          </Stack>
+        </Stack>
+      </FormDialog>
+    </>
+  )
+}
+
+render(<MarginDialog />)
 ```
 
 #### 見出しとコンテンツのマージン
@@ -934,7 +943,7 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 
 | 場所 | デスクトップ | モバイル | 補足 |
 | :--- | :--- | :--- | :--- |
-| 1. コンテンツエリアのパディング | `1.5（24px）` | `1（16px）` | [Dialog](/products/components/dialog/)の各コンポーネントを使用することで、自動的に適用されます。`contentPadding`propsで値を指定できます。 |
+| 1. コンテンツエリアのパディング | `1.5（24px）` | `1（16px）` | [Dialog](/products/components/dialog/)の各コンポーネントを使用すると、デスクトップの値が自動的に適用されます。モバイルでは`contentPadding`propsに`1`を指定してください。 |
 | 2. コンテンツエリア内のグループのパディング | `1（16px）` | 同左 | [Groupbox](/products/components/groupbox/)を使用することで自動的に適用されます。 |
 
 <ImgWithDesc description="デスクトップとモバイル">
@@ -943,57 +952,66 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 
 実装例：
 
-```tsx editable hideCode
-<>
-  <RemoteDialogTrigger targetId="padding-dialog">
-    <Button>ダイアログを開く</Button>
-  </RemoteDialogTrigger>
-  <FormDialog
-    id="padding-dialog"
-    heading="ダイアログタイトル"
-    actionButton="登録"
-    onSubmit={(e, { close }) => {
-      close()
-    }}
-    size="S"
-  >
-    {/* 1. コンテンツエリアのパディングはデスクトップ1.5（24px）、モバイル1（16px）。ダイアログで自動的に適用される */}
-    <Stack gap={2}>
-      <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
-      {/* 2. コンテンツエリア内のグループのパディングは1（16px）。Groupboxで自動的に適用される */}
-      <Stack gap={1.5}>
-        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
-          <Groupbox>
-            <Cluster gap={{ row: 1, column: 1.5 }}>
-              <Checkbox name="checkbox_1" defaultChecked>ラベルテキスト</Checkbox>
-              <Checkbox name="checkbox_2" defaultChecked>ラベルテキスト</Checkbox>
-              <Checkbox name="checkbox_3" defaultChecked>ラベルテキスト</Checkbox>
-            </Cluster>
-          </Groupbox>
-        </Fieldset>
-        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
-          <Groupbox>
-            <Cluster gap={{ row: 1, column: 1.5 }}>
-              <Checkbox name="checkbox_4" defaultChecked>ラベルテキスト</Checkbox>
-              <Checkbox name="checkbox_5" defaultChecked>ラベルテキスト</Checkbox>
-            </Cluster>
-          </Groupbox>
-        </Fieldset>
-        <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
-          <Groupbox>
-            {/* 3. フォーム要素内の説明テキストとフォームの間は1（16px） */}
-            <Stack>
-              <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
-              <FormControl label={{ text: 'ラベル', styleType: 'subBlockTitle' }}>
-                <Select name="select" options={[{ value: '1', label: '選択肢1' }, { value: '2', label: '選択肢2' }]} hasBlank />
-              </FormControl>
-            </Stack>
-          </Groupbox>
-        </Fieldset>
-      </Stack>
-    </Stack>
-  </FormDialog>
-</>
+```tsx editable hideCode withStyled
+const PaddingDialog = () => {
+  const { mobile } = useEnvironment()
+
+  return (
+    <>
+      <RemoteDialogTrigger targetId="padding-dialog">
+        <Button>ダイアログを開く</Button>
+      </RemoteDialogTrigger>
+      {/* 1. コンテンツエリアのパディングはデスクトップ1.5（24px）、モバイル1（16px）。モバイルではcontentPaddingで指定する */}
+      <FormDialog
+        id="padding-dialog"
+        heading="ダイアログタイトル"
+        actionButton="登録"
+        onSubmit={(e, { close }) => {
+          close()
+        }}
+        size="S"
+        contentPadding={mobile ? 1 : 1.5}
+      >
+        <Stack gap={2}>
+          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+          {/* 2. コンテンツエリア内のグループのパディングは1（16px）。Groupboxで自動的に適用される */}
+          <Stack gap={1.5}>
+            <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
+              <Groupbox>
+                <Cluster gap={{ row: 1, column: 1.5 }}>
+                  <Checkbox name="checkbox_1" defaultChecked>ラベルテキスト</Checkbox>
+                  <Checkbox name="checkbox_2" defaultChecked>ラベルテキスト</Checkbox>
+                  <Checkbox name="checkbox_3" defaultChecked>ラベルテキスト</Checkbox>
+                </Cluster>
+              </Groupbox>
+            </Fieldset>
+            <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
+              <Groupbox>
+                <Cluster gap={{ row: 1, column: 1.5 }}>
+                  <Checkbox name="checkbox_4" defaultChecked>ラベルテキスト</Checkbox>
+                  <Checkbox name="checkbox_5" defaultChecked>ラベルテキスト</Checkbox>
+                </Cluster>
+              </Groupbox>
+            </Fieldset>
+            <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
+              <Groupbox>
+                {/* 3. フォーム要素内の説明テキストとフォームの間は1（16px） */}
+                <Stack>
+                  <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                  <FormControl label={{ text: 'ラベル', styleType: 'subBlockTitle' }}>
+                    <Select name="select" options={[{ value: '1', label: '選択肢1' }, { value: '2', label: '選択肢2' }]} hasBlank />
+                  </FormControl>
+                </Stack>
+              </Groupbox>
+            </Fieldset>
+          </Stack>
+        </Stack>
+      </FormDialog>
+    </>
+  )
+}
+
+render(<PaddingDialog />)
 ```
 
 ### UpwardLinkがある場合のパディング
