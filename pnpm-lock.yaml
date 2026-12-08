@@ -344,8 +344,8 @@ importers:
         specifier: ^1.1.0
         version: 1.1.0(typescript@6.0.3)
       textlint-rule-preset-smarthr:
-        specifier: ^1.38.3
-        version: 1.38.3(supports-color@9.4.0)
+        specifier: ^1.38.4
+        version: 1.38.4(supports-color@9.4.0)
       textlint-rule-prh:
         specifier: ^6.1.1
         version: 6.1.1
@@ -2161,9 +2161,6 @@ packages:
 
   '@textlint/markdown-to-ast@16.1.4':
     resolution: {integrity: sha512-MkLkOBCABmjmxDCKfkrPlsG2AX3+mbuaXjn43+dcuz2hrujjxkzPFfcbDdaVaapgC9MME2rXhnXigj5wexC77w==}
-
-  '@textlint/module-interop@15.8.0':
-    resolution: {integrity: sha512-rt+OR1WYGoLOY8HkA/aBPrqufF6yUUEsKEAh7XohTsT3lp9IyZFT6zOIbjul9P4FAzsmSPkcrYjVx3Bz/IUfkg==}
 
   '@textlint/module-interop@16.1.4':
     resolution: {integrity: sha512-JpTY21/6CndK+Tr9Ua0ea7tbHU4w6Maox7raLg6sZ95mxox+qW11VuGldRqZRBK5UNUp+/rpww6v3bVfTGuiug==}
@@ -5829,8 +5826,8 @@ packages:
   textlint-rule-no-nfd@2.0.2:
     resolution: {integrity: sha512-lIUvcQ+wqtConpPQU2YwEJl2dRcRyyrxPYZ3V76UwnkVg++XPLIrE5mLDgyNE/UIQ34e/KitJfMLqKWvnkFbNQ==}
 
-  textlint-rule-preset-smarthr@1.38.3:
-    resolution: {integrity: sha512-3VCSf2WKnbfxP0PgTHP8hSIGJ3tNOPWRSetjQxUwevjF7exFV6+53+I9BhEb2vbUWDiDvXREfpfNQ8djz9IRNg==}
+  textlint-rule-preset-smarthr@1.38.4:
+    resolution: {integrity: sha512-yGFP2ZrvUsejjUXwSSRDnWvFpK99OWMVLOUpVzRMAke8MLeBfASnRxzBvYvDRflk2DXbS6WmlTl6/eKSx+D58g==}
 
   textlint-rule-prh@5.3.0:
     resolution: {integrity: sha512-gdod+lL1SWUDyXs1ICEwvQawaSshT3mvPGufBIjF2R5WFPdKQDMsiuzsjkLm+aF+9d97dA6pFsiyC8gSW7mSgg==}
@@ -8110,8 +8107,6 @@ snapshots:
   '@textlint/markdown-to-ast@16.1.4':
     dependencies:
       '@textlint/ast-node-types': 16.1.4
-
-  '@textlint/module-interop@15.8.0': {}
 
   '@textlint/module-interop@16.1.4': {}
 
@@ -12875,11 +12870,11 @@ snapshots:
       match-index: 1.0.3
       textlint-rule-helper: 2.5.0
 
-  textlint-rule-preset-smarthr@1.38.3(supports-color@9.4.0):
+  textlint-rule-preset-smarthr@1.38.4(supports-color@9.4.0):
     dependencies:
       '@textlint-rule/textlint-rule-no-unmatched-pair': 2.0.4
       '@textlint-rule/textlint-rule-pattern': 2.0.2
-      '@textlint/module-interop': 15.8.0
+      '@textlint/module-interop': 16.1.4
       js-yaml: 5.5.0
       textlint-rule-ja-hiragana-daimeishi: 1.0.0
       textlint-rule-ja-hiragana-hojodoushi: 1.1.0
