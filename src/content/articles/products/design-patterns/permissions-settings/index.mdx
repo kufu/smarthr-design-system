@@ -80,7 +80,7 @@ SmartHRにおける権限は、現状すべてRBACです。将来的にABAC構�
     />
   </div>
   <Container>
-    <Stack gap={2}>
+    <Stack gap={1.5}>
       <Stack>
         {/* 1. 画面タイトル */}
         {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
@@ -103,30 +103,62 @@ SmartHRにおける権限は、現状すべてRBACです。将来的にABAC構�
             <Table rounded>
               <thead>
                 <tr>
-                  <Th>アカウント名</Th>
-                  <Th>操作の権限</Th>
-                  <Th contentWidth="1px">操作</Th>
+                    <Th>アカウント名</Th>
+                    <Th contentWidth="1px">操作の権限</Th>
+                    <Th contentWidth="1px">操作</Th>
                 </tr>
               </thead>
               <tbody>
-              {[
-                { id: '1', name: '須磨 栄子', email: 'eiko.suma@example.com', role: '機能管理者' },
-                { id: '2', name: '草野 栄一郎', email: 'eiichiro.kusano@example.com', role: '業務担当者' },
-                { id: '3', name: '島袋 月代', email: 'tukuyo.shimabukuro@example.com', role: '業務担当者' },
-                { id: '4', name: '永山 侑太郎', email: 'yutaro.nagayama@example.com', role: '業務担当者' },
-                { id: '5', name: '上原 玲子', email: 'reiko.uehara@example.com', role: '業務担当者' },
-              ].map(({ id, name, email, role }) => (
-                  <tr key={id}>
-                    <Td>{`${name} <${email}>`}</Td>
-                    <Td>{role}</Td>
-                    <Td>
-                      <Cluster className="shr-flex-nowrap">
-                        <Button size="S" prefix={<FaPenIcon />}>編集</Button>
-                        <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
-                      </Cluster>
-                    </Td>
-                  </tr>
-                ))}
+                <tr>
+                  <Td>{'須磨 栄子 <eiko.suma@example.com>'}</Td>
+                  <Td>機能管理者</Td>
+                  <Td>
+                    <Cluster className="shr-flex-nowrap">
+                      <Button size="S" prefix={<FaPenIcon />}>編集</Button>
+                      <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
+                    </Cluster>
+                  </Td>
+                </tr>
+                <tr>
+                  <Td>{'草野 栄一郎 <eiichiro.kusano@example.com>'}</Td>
+                  <Td>業務担当者</Td>
+                  <Td>
+                    <Cluster className="shr-flex-nowrap">
+                      <Button size="S" prefix={<FaPenIcon />}>編集</Button>
+                      <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
+                    </Cluster>
+                  </Td>
+                </tr>
+                <tr>
+                  <Td>{'島袋 月代 <tukuyo.shimabukuro@example.com>'}</Td>
+                  <Td>業務担当者</Td>
+                  <Td>
+                    <Cluster className="shr-flex-nowrap">
+                      <Button size="S" prefix={<FaPenIcon />}>編集</Button>
+                      <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
+                    </Cluster>
+                  </Td>
+                </tr>
+                <tr>
+                  <Td>{'永山 侑太郎 <yutaro.nagayama@example.com>'}</Td>
+                  <Td>業務担当者</Td>
+                  <Td>
+                    <Cluster className="shr-flex-nowrap">
+                      <Button size="S" prefix={<FaPenIcon />}>編集</Button>
+                      <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
+                    </Cluster>
+                  </Td>
+                </tr>
+                <tr>
+                  <Td>{'上原 玲子 <reiko.uehara@example.com>'}</Td>
+                  <Td>業務担当者</Td>
+                  <Td>
+                    <Cluster className="shr-flex-nowrap">
+                      <Button size="S" prefix={<FaPenIcon />}>編集</Button>
+                      <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
+                    </Cluster>
+                  </Td>
+                </tr>
               </tbody>
             </Table>
           </Panel>
@@ -156,7 +188,7 @@ SmartHRにおける権限は、現状すべてRBACです。将来的にABAC構�
     />
   </div>
   <Container>
-    <Stack gap={2}>
+    <Stack gap={1.5}>
       <Stack>
         {/* 1. 画面タイトル */}
         {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
@@ -192,32 +224,68 @@ SmartHRにおける権限は、現状すべてRBACです。将来的にABAC構�
             <Table rounded>
               <thead>
                 <tr>
-                  <Th>アカウント名</Th>
-                  <Th>操作の権限</Th>
-                  <Th>{'{独自オブジェクト}'}</Th>
-                  <Th contentWidth="1px">操作</Th>
+                    <Th>アカウント名</Th>
+                    <Th contentWidth="1px">操作の権限</Th>
+                    <Th>{'{独自オブジェクト}'}</Th>
+                    <Th contentWidth="1px">操作</Th>
                 </tr>
               </thead>
               <tbody>
-              {[
-                { id: '1', name: '須磨 栄子', email: 'eiko.suma@example.com', role: '機能管理者' },
-                { id: '2', name: '草野 栄一郎', email: 'eiichiro.kusano@example.com', role: '業務担当者' },
-                { id: '3', name: '島袋 月代', email: 'tukuyo.shimabukuro@example.com', role: '業務担当者' },
-                { id: '4', name: '永山 侑太郎', email: 'yutaro.nagayama@example.com', role: '業務担当者' },
-                { id: '5', name: '上原 玲子', email: 'reiko.uehara@example.com', role: '業務担当者' },
-              ].map(({ id, name, email, role }) => (
-                  <tr key={id}>
-                    <Td>{`${name} <${email}>`}</Td>
-                    <Td>{role}</Td>
-                    <Td>{'{独自オブジェクト}'}</Td>
-                    <Td>
-                      <Cluster className="shr-flex-nowrap">
-                        <Button size="S" prefix={<FaPenIcon />}>編集</Button>
-                        <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
-                      </Cluster>
-                    </Td>
-                  </tr>
-                ))}
+                <tr>
+                  <Td>{'須磨 栄子 <eiko.suma@example.com>'}</Td>
+                  <Td>機能管理者</Td>
+                  <Td>{'{独自オブジェクト}'}</Td>
+                  <Td>
+                    <Cluster className="shr-flex-nowrap">
+                      <Button size="S" prefix={<FaPenIcon />}>編集</Button>
+                      <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
+                    </Cluster>
+                  </Td>
+                </tr>
+                <tr>
+                  <Td>{'草野 栄一郎 <eiichiro.kusano@example.com>'}</Td>
+                  <Td>業務担当者</Td>
+                  <Td>{'{独自オブジェクト}'}</Td>
+                  <Td>
+                    <Cluster className="shr-flex-nowrap">
+                      <Button size="S" prefix={<FaPenIcon />}>編集</Button>
+                      <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
+                    </Cluster>
+                  </Td>
+                </tr>
+                <tr>
+                  <Td>{'島袋 月代 <tukuyo.shimabukuro@example.com>'}</Td>
+                  <Td>業務担当者</Td>
+                  <Td>{'{独自オブジェクト}'}</Td>
+                  <Td>
+                    <Cluster className="shr-flex-nowrap">
+                      <Button size="S" prefix={<FaPenIcon />}>編集</Button>
+                      <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
+                    </Cluster>
+                  </Td>
+                </tr>
+                <tr>
+                  <Td>{'永山 侑太郎 <yutaro.nagayama@example.com>'}</Td>
+                  <Td>業務担当者</Td>
+                  <Td>{'{独自オブジェクト}'}</Td>
+                  <Td>
+                    <Cluster className="shr-flex-nowrap">
+                      <Button size="S" prefix={<FaPenIcon />}>編集</Button>
+                      <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
+                    </Cluster>
+                  </Td>
+                </tr>
+                <tr>
+                  <Td>{'上原 玲子 <reiko.uehara@example.com>'}</Td>
+                  <Td>業務担当者</Td>
+                  <Td>{'{独自オブジェクト}'}</Td>
+                  <Td>
+                    <Cluster className="shr-flex-nowrap">
+                      <Button size="S" prefix={<FaPenIcon />}>編集</Button>
+                      <Button size="S" prefix={<FaTrashCanIcon />}>削除</Button>
+                    </Cluster>
+                  </Td>
+                </tr>
               </tbody>
             </Table>
           </Panel>
@@ -322,7 +390,7 @@ TabBarのタイトルは左から`アカウント`、`{独自オブジェクト}
     />
   </div>
   <Container>
-    <Stack gap={2}>
+    <Stack gap={1.5}>
       <Stack>
         {/* 1. 画面タイトル */}
         {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
@@ -534,7 +602,7 @@ SmartHRのアカウントを選択します。単一選択の場合は[SingleCom
 
 実装例：
 
-```tsx editable hideCode withStyled
+```tsx editable hideCode withStyled background=BACKGROUND
 type Item = React.ComponentProps<typeof SingleCombobox>['selectedItem']
 
 const ACCOUNTS = [
