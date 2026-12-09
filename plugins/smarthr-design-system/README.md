@@ -5,6 +5,7 @@ SmartHR Design Systemのコンポーネントガイドラインとデザイン�
 - smarthr-uiのコンポーネントを正しく選択・使用するための知識（Props仕様・eslintルール・使い方チェックリスト）
 - SmartHRプロダクトのページレイアウトやUIパターンを正しく実装するためのデザインパターンガイドライン
 - 実装の変更差分を上の2つのガイドに照らしてレビューするデザインレビュー
+- 情報設計のアウトプット（概念モデル・オブジェクトモデル）を記事に照らし、作者に振り返ってもらう問いを返すレビュー
 
 をスキルとして配布する。
 
@@ -27,7 +28,7 @@ Settings > Plugins > Browse Marketplaceから「SmartHR Design System」を検�
 
 ## スキル構成
 
-プラグインは**3つのスキル**を提供する。ガイドの2つは[Progressive Disclosureパターン](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices#progressive-disclosure-patterns)を採用しており、AIが必要に応じて段階的にドキュメントを読み込む。`design-review`はこの2つのガイドを使ってレビューする。
+プラグインは**4つのスキル**を提供する。ガイドの2つは[Progressive Disclosureパターン](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices#progressive-disclosure-patterns)を採用しており、AIが必要に応じて段階的にドキュメントを読み込む。`design-review`はこの2つのガイドを使ってレビューする。`ia-output-review`は実装ではなく、情報設計のアウトプットをレビューする。
 
 ### `component-guidelines`
 
@@ -105,6 +106,34 @@ skills/design-review/
 - ガイドと異なる箇所があれば、FigmaのURLを渡して実装とデザインカンプを突き合わせることや、デザインの意図を確かめることを案内する
 - レビューのスキルは、AIが自分でできると判断して起動しないことがある。確実に使うときは名前で呼ぶ
 
+### `ia-output-review`
+
+FigJam（または画像）で描かれた概念モデルとオブジェクトモデルを、デザインシステムの記事（[情報設計のアウトプット](https://smarthr.design/products/information-architecture/ia-outputs/)）に照らして読み、作者に振り返ってもらうための問いを返す。合否や正解は付けず、図をそう描いた理由を尋ねる。
+
+- 問いには、記事の「妥当性を判断する観点」の引用、図の位置、前提（ユーザーの業務の説明やPRD）のどこに照らしたかを付ける。前提が理由を答えていることは問わない
+- FigJamはリモートのFigma MCPの`use_figma`で読む（必須）。図を読んだら、問いの前に要約（凡例の読み方、要素の数、読み取れなかった要素）だけを見せて、読み違いを直してもらう
+- 問いはまずチャットに出す。ユーザーが了承したものだけを、FigJamにコメントとして付ける（付けたコメントはスキルからは消せない）
+- 画像を渡したときは、色や線の種類を確かに読めないので、構造と名前についてだけ問う。コメントは付けない
+
+```
+skills/ia-output-review/
+├── SKILL.md                       エントリポイント（手動管理）
+├── references/
+│   ├── conceptual-model.mdx       概念モデルの記事（src/content へのシンボリックリンク）
+│   ├── object-model.mdx           オブジェクトモデルの記事（src/content へのシンボリックリンク）
+│   └── question-format.md         問いの書式と決まり（手動管理）
+└── scripts/                       use_figma に渡すスクリプト（手動管理）
+    ├── list-sections.js           ページやセクションの中のセクションの一覧（読み取りのみ）
+    ├── extract-diagram.js         図の構造の読み取り（読み取りのみ）
+    └── post-comments.js           問いをコメントとして付ける
+```
+
+使い方（Claude Code）:
+
+```
+/smarthr-design-system:ia-output-review https://www.figma.com/board/<fileKey>/...?node-id=<セクションのID>
+```
+
 ## 開発者向け情報
 
 ### component-guidelines
@@ -120,6 +149,12 @@ skills/design-review/
 ### design-review
 
 `references/doc-urls.md`は`scripts/generate-skills/`で自動生成される。コンポーネントの対応はcomponent-guidelinesの生成と同じ対応付け（専用のページが無いものは`relatedComponents`の親のページ）から、パターンの対応は`patterns/*.mdx`のシンボリックリンクの先から作る。URLは人間向けの情報なので、AIが読むガイド本体には入れない。`SKILL.md`と`references/reviewer-prompt.md`は手動管理。
+
+### ia-output-review
+
+`references/*.mdx`はデザインシステムサイトの記事（`src/content/articles/products/information-architecture/ia-outputs/`）へのシンボリックリンクで、記事の更新にそのまま追従する。`SKILL.md`、`references/question-format.md`、`scripts/*.js`は手動管理。
+
+`scripts/*.js`は`use_figma`の`code`にそのまま渡すスクリプトで、先頭の定数（`TARGET_ID`や`COMMENTS`）だけを置き換えて使う。`post-comments.js`は、FigJamのPlugin APIの`figma.comments.create`（型定義に載っていない）を使う。動作確認でコメントを付けるときは、自分で用意したテスト用のファイルを使うこと。公開リポジトリなので、プロダクトのFigJamやPRDの内容をリポジトリに置かない。
 
 ### ローカル動作確認
 
