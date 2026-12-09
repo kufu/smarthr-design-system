@@ -749,6 +749,7 @@ render(<StepTitleDialog />)
             </Stack>
           </PageHeading>
           {/* ステップの進捗の表記（2/3）と、Stepper のステップ数・現在地をそろえる */}
+          {/* Groupbox の既定の背景色（COLUMN）はページの背景（BACKGROUND）と見分けにくいため、OVER_BACKGROUND にしている */}
           <Groupbox bgColor="OVER_BACKGROUND">
             <Stepper
               type="horizontal"
