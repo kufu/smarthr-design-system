@@ -560,39 +560,6 @@ SmartHRのアカウントを選択します。単一選択の場合は[SingleCom
 
 ![スクリーンショット:アカウントのSingleComboboxを開いたとき](./images/permissions-settings-dialog-account.png)
 
-実装例：
-
-```tsx editable hideCode withStyled background=BACKGROUND
-type Item = React.ComponentProps<typeof SingleCombobox>['selectedItem']
-
-const ACCOUNTS = [
-  { label: '須磨 栄子 <eiko.suma@example.com>', value: 'eiko.suma' },
-  { label: '草野 栄一郎 <eiichiro.kusano@example.com>', value: 'eiichiro.kusano' },
-  { label: '島袋 月代 <tukuyo.shimabukuro@example.com>', value: 'tukuyo.shimabukuro' },
-]
-
-const HelpMessageExample = () => {
-  const [account, setAccount] = React.useState<Item>(null)
-
-  return (
-    <FormControl label="アカウントの選択" className="shr-w-full">
-      {/* コンボボックスを押すとパネルが開く。パネル内の説明には、検索できる項目を明記する */}
-      <SingleCombobox
-        name="account"
-        items={ACCOUNTS}
-        selectedItem={account}
-        onSelect={setAccount}
-        onClear={() => setAccount(null)}
-        dropdownHelpMessage="メールアドレス、氏名、社員番号で検索できます。"
-        width="100%"
-      />
-    </FormControl>
-  )
-}
-
-render(<HelpMessageExample />)
-```
-
 Comboboxのパネル内の説明には`{検索対象名1}、{検索対象名2}で検索できます。`と、検索できる項目を明記します。
 
 #### 3. 操作の権限
