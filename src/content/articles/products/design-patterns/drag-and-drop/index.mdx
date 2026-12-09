@@ -43,13 +43,23 @@ SmartHRに頻出する、ドラッグ&ドロップを使用するUIのパター�
 
 ```tsx editable hideCode background=BACKGROUND canvas=600
 <Stack as="ul" gap={0.75} className="shr-w-full">
-  {['カードの見出し1', 'カードの見出し2', 'カードの見出し3', 'カードの見出し4'].map((title) => (
-    // カード全体（Panel）をドラッガブル領域にする。画像の破線枠にあたる
-    <Panel key={title} as="li" padding={1.5} draggable className="shr-cursor-grab">
-      <Text as="p" weight="bold">{title}</Text>
-      <p>カードのテキスト</p>
-    </Panel>
-  ))}
+  {/* カード全体（Panel）をドラッガブル領域にする。画像の破線枠にあたる */}
+  <Panel as="li" padding={1.5} draggable className="shr-cursor-grab">
+    <Text as="p" weight="bold">カードの見出し1</Text>
+    <p>カードのテキスト</p>
+  </Panel>
+  <Panel as="li" padding={1.5} draggable className="shr-cursor-grab">
+    <Text as="p" weight="bold">カードの見出し2</Text>
+    <p>カードのテキスト</p>
+  </Panel>
+  <Panel as="li" padding={1.5} draggable className="shr-cursor-grab">
+    <Text as="p" weight="bold">カードの見出し3</Text>
+    <p>カードのテキスト</p>
+  </Panel>
+  <Panel as="li" padding={1.5} draggable className="shr-cursor-grab">
+    <Text as="p" weight="bold">カードの見出し4</Text>
+    <p>カードのテキスト</p>
+  </Panel>
 </Stack>
 ```
 
@@ -72,26 +82,75 @@ HTMLのインタラクティブな要素がカードの中にある場合は、�
 
 ```tsx editable hideCode background=BACKGROUND canvas=600
 <Stack as="ul" gap={0.75} className="shr-w-full">
-  {['カードの見出し1', 'カードの見出し2', 'カードの見出し3', 'カードの見出し4'].map((title) => (
-    <Panel key={title} as="li" padding={{ block: 1.5, inline: 1 }}>
-      <Cluster grow="start" align="center" gap={1}>
-        <Cluster inline align="center" gap={1}>
-          {/* ハンドルだけをドラッガブル領域にする。画像の破線枠にあたる */}
-          <div draggable className="shr-cursor-grab shr-p-0.5">
-            <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-          </div>
-          <div>
-            <Text as="p" weight="bold">{title}</Text>
-            <p>カードのテキスト</p>
-          </div>
-        </Cluster>
-        <Cluster>
-          <Button><FaArrowUpIcon alt="上に移動" /></Button>
-          <Button><FaArrowDownIcon alt="下に移動" /></Button>
-        </Cluster>
+  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+    <Cluster grow="start" align="center" gap={1}>
+      <Cluster inline align="center" gap={1}>
+        {/* ハンドルだけをドラッガブル領域にする。画像の破線枠にあたる */}
+        <div draggable className="shr-cursor-grab shr-p-0.5">
+          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+        </div>
+        <div>
+          <Text as="p" weight="bold">カードの見出し1</Text>
+          <p>カードのテキスト</p>
+        </div>
       </Cluster>
-    </Panel>
-  ))}
+      <Cluster>
+        <Button><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+      </Cluster>
+    </Cluster>
+  </Panel>
+  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+    <Cluster grow="start" align="center" gap={1}>
+      <Cluster inline align="center" gap={1}>
+        <div draggable className="shr-cursor-grab shr-p-0.5">
+          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+        </div>
+        <div>
+          <Text as="p" weight="bold">カードの見出し2</Text>
+          <p>カードのテキスト</p>
+        </div>
+      </Cluster>
+      <Cluster>
+        <Button><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+      </Cluster>
+    </Cluster>
+  </Panel>
+  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+    <Cluster grow="start" align="center" gap={1}>
+      <Cluster inline align="center" gap={1}>
+        <div draggable className="shr-cursor-grab shr-p-0.5">
+          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+        </div>
+        <div>
+          <Text as="p" weight="bold">カードの見出し3</Text>
+          <p>カードのテキスト</p>
+        </div>
+      </Cluster>
+      <Cluster>
+        <Button><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+      </Cluster>
+    </Cluster>
+  </Panel>
+  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+    <Cluster grow="start" align="center" gap={1}>
+      <Cluster inline align="center" gap={1}>
+        <div draggable className="shr-cursor-grab shr-p-0.5">
+          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+        </div>
+        <div>
+          <Text as="p" weight="bold">カードの見出し4</Text>
+          <p>カードのテキスト</p>
+        </div>
+      </Cluster>
+      <Cluster>
+        <Button><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+      </Cluster>
+    </Cluster>
+  </Panel>
 </Stack>
 ```
     </div>
@@ -106,21 +165,55 @@ HTMLのインタラクティブな要素がカードの中にある場合は、�
 
 ```tsx editable hideCode background=BACKGROUND canvas=600
 <Stack as="ul" gap={0.75} className="shr-w-full">
-  {['カードの見出し1', 'カードの見出し2', 'カードの見出し3', 'カードの見出し4'].map((title) => (
-    // カード全体をドラッガブル領域にしているのに、中にボタンがある。画像の破線枠にあたる
-    <Panel key={title} as="li" padding={1.5} draggable className="shr-cursor-grab">
-      <Cluster grow="start" align="center" gap={1}>
-        <div>
-          <Text as="p" weight="bold">{title}</Text>
-          <p>カードのテキスト</p>
-        </div>
-        <Cluster>
-          <Button><FaArrowUpIcon alt="上に移動" /></Button>
-          <Button><FaArrowDownIcon alt="下に移動" /></Button>
-        </Cluster>
+  {/* カード全体をドラッガブル領域にしているのに、中にボタンがある。画像の破線枠にあたる */}
+  <Panel as="li" padding={1.5} draggable className="shr-cursor-grab">
+    <Cluster grow="start" align="center" gap={1}>
+      <div>
+        <Text as="p" weight="bold">カードの見出し1</Text>
+        <p>カードのテキスト</p>
+      </div>
+      <Cluster>
+        <Button><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button><FaArrowDownIcon alt="下に移動" /></Button>
       </Cluster>
-    </Panel>
-  ))}
+    </Cluster>
+  </Panel>
+  <Panel as="li" padding={1.5} draggable className="shr-cursor-grab">
+    <Cluster grow="start" align="center" gap={1}>
+      <div>
+        <Text as="p" weight="bold">カードの見出し2</Text>
+        <p>カードのテキスト</p>
+      </div>
+      <Cluster>
+        <Button><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+      </Cluster>
+    </Cluster>
+  </Panel>
+  <Panel as="li" padding={1.5} draggable className="shr-cursor-grab">
+    <Cluster grow="start" align="center" gap={1}>
+      <div>
+        <Text as="p" weight="bold">カードの見出し3</Text>
+        <p>カードのテキスト</p>
+      </div>
+      <Cluster>
+        <Button><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+      </Cluster>
+    </Cluster>
+  </Panel>
+  <Panel as="li" padding={1.5} draggable className="shr-cursor-grab">
+    <Cluster grow="start" align="center" gap={1}>
+      <div>
+        <Text as="p" weight="bold">カードの見出し4</Text>
+        <p>カードのテキスト</p>
+      </div>
+      <Cluster>
+        <Button><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+      </Cluster>
+    </Cluster>
+  </Panel>
 </Stack>
 ```
     </div>
@@ -219,7 +312,7 @@ const MenuReorderList = () => {
               </div>
             </Cluster>
             {/* ドラッグ&ドロップと同じ並べ替えを、キーボードで操作できるメニューでもできるようにする */}
-            <DropdownMenuButton trigger={{ text: `${title}の操作`, onlyIcon: true }}>
+            <DropdownMenuButton trigger="操作">
               <Button disabled={index === items.length - 1} disabledReason="末尾のカードです" onClick={() => move(index, 1)}>
                 下に移動する
               </Button>
@@ -245,20 +338,51 @@ render(<MenuReorderList />)
 
 ```tsx editable hideCode background=BACKGROUND canvas=600
 <Stack as="ul" gap={0.75} className="shr-w-full">
-  {['カードの見出し1', 'カードの見出し2', 'カードの見出し3', 'カードの見出し4'].map((title) => (
-    <Panel key={title} as="li" padding={{ block: 1.5, inline: 1 }}>
-      {/* ハンドルしかなく、キーボードで並べ替える手段がない */}
-      <Cluster align="center" gap={1}>
-        <div draggable className="shr-cursor-grab shr-p-0.5">
-          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-        </div>
-        <div>
-          <Text as="p" weight="bold">{title}</Text>
-          <p>カードのテキスト</p>
-        </div>
-      </Cluster>
-    </Panel>
-  ))}
+  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+    {/* ハンドルしかなく、キーボードで並べ替える手段がない */}
+    <Cluster align="center" gap={1}>
+      <div draggable className="shr-cursor-grab shr-p-0.5">
+        <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+      </div>
+      <div>
+        <Text as="p" weight="bold">カードの見出し1</Text>
+        <p>カードのテキスト</p>
+      </div>
+    </Cluster>
+  </Panel>
+  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+    <Cluster align="center" gap={1}>
+      <div draggable className="shr-cursor-grab shr-p-0.5">
+        <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+      </div>
+      <div>
+        <Text as="p" weight="bold">カードの見出し2</Text>
+        <p>カードのテキスト</p>
+      </div>
+    </Cluster>
+  </Panel>
+  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+    <Cluster align="center" gap={1}>
+      <div draggable className="shr-cursor-grab shr-p-0.5">
+        <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+      </div>
+      <div>
+        <Text as="p" weight="bold">カードの見出し3</Text>
+        <p>カードのテキスト</p>
+      </div>
+    </Cluster>
+  </Panel>
+  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+    <Cluster align="center" gap={1}>
+      <div draggable className="shr-cursor-grab shr-p-0.5">
+        <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+      </div>
+      <div>
+        <Text as="p" weight="bold">カードの見出し4</Text>
+        <p>カードのテキスト</p>
+      </div>
+    </Cluster>
+  </Panel>
 </Stack>
 ```
     </div>
@@ -347,25 +471,74 @@ render(<CancellableList />)
 ```tsx editable hideCode background=BACKGROUND canvas=600
 <Stack as="ul" gap={0.75} className="shr-w-full">
   {/* ②と③の位置を変えたあとの状態。元に戻す手段がない */}
-  {['カードの見出し①', 'カードの見出し③', 'カードの見出し②', 'カードの見出し④'].map((title) => (
-    <Panel key={title} as="li" padding={{ block: 1.5, inline: 1 }}>
-      <Cluster grow="start" align="center" gap={1}>
-        <Cluster inline align="center" gap={1}>
-          <div draggable className="shr-cursor-grab shr-p-0.5">
-            <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-          </div>
-          <div>
-            <Text as="p" weight="bold">{title}</Text>
-            <p>カードのテキスト</p>
-          </div>
-        </Cluster>
-        <Cluster>
-          <Button><FaArrowUpIcon alt="上に移動" /></Button>
-          <Button><FaArrowDownIcon alt="下に移動" /></Button>
-        </Cluster>
+  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+    <Cluster grow="start" align="center" gap={1}>
+      <Cluster inline align="center" gap={1}>
+        <div draggable className="shr-cursor-grab shr-p-0.5">
+          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+        </div>
+        <div>
+          <Text as="p" weight="bold">カードの見出し①</Text>
+          <p>カードのテキスト</p>
+        </div>
       </Cluster>
-    </Panel>
-  ))}
+      <Cluster>
+        <Button><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+      </Cluster>
+    </Cluster>
+  </Panel>
+  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+    <Cluster grow="start" align="center" gap={1}>
+      <Cluster inline align="center" gap={1}>
+        <div draggable className="shr-cursor-grab shr-p-0.5">
+          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+        </div>
+        <div>
+          <Text as="p" weight="bold">カードの見出し③</Text>
+          <p>カードのテキスト</p>
+        </div>
+      </Cluster>
+      <Cluster>
+        <Button><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+      </Cluster>
+    </Cluster>
+  </Panel>
+  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+    <Cluster grow="start" align="center" gap={1}>
+      <Cluster inline align="center" gap={1}>
+        <div draggable className="shr-cursor-grab shr-p-0.5">
+          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+        </div>
+        <div>
+          <Text as="p" weight="bold">カードの見出し②</Text>
+          <p>カードのテキスト</p>
+        </div>
+      </Cluster>
+      <Cluster>
+        <Button><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+      </Cluster>
+    </Cluster>
+  </Panel>
+  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+    <Cluster grow="start" align="center" gap={1}>
+      <Cluster inline align="center" gap={1}>
+        <div draggable className="shr-cursor-grab shr-p-0.5">
+          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+        </div>
+        <div>
+          <Text as="p" weight="bold">カードの見出し④</Text>
+          <p>カードのテキスト</p>
+        </div>
+      </Cluster>
+      <Cluster>
+        <Button><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+      </Cluster>
+    </Cluster>
+  </Panel>
 </Stack>
 ```
     </div>
