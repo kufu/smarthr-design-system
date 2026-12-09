@@ -488,10 +488,10 @@ const CancellableList = () => {
               </Button>
             ) : (
               <Cluster>
-                <Button disabled={index === 0} disabledReason="先頭のカードです" onClick={() => move(index, -1)}>
+                <Button disabled={index === 0} onClick={() => move(index, -1)}>
                   <FaArrowUpIcon alt="上に移動" />
                 </Button>
-                <Button disabled={index === items.length - 1} disabledReason="末尾のカードです" onClick={() => move(index, 1)}>
+                <Button disabled={index === items.length - 1} onClick={() => move(index, 1)}>
                   <FaArrowDownIcon alt="下に移動" />
                 </Button>
               </Cluster>
