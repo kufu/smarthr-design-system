@@ -62,7 +62,7 @@ order: 7
     {/* 「オブジェクトを検索して選択」という複雑な操作を、1つのステップに独立させている */}
     <StepFormDialogItem id="employees" stepNumber={2}>
       <p className="shr-border-b-shorthand shr-p-1.5">書類作成の対象となる従業員を選択してください。</p>
-      <Cluster align="center" grow="start" gap={1} className="shr-border-b-shorthand shr-p-1">
+      <Cluster align="center" grow="start" gap={1} className="shr-border-b-shorthand shr-px-1.5 shr-py-1">
         <Cluster inline>
           <SearchInput name="search" tooltipMessage="社員番号・氏名で検索できます。" />
           <Button>検索</Button>
@@ -388,7 +388,7 @@ render(<AbolishDepartmentDialog />)
     </StepFormDialogItem>
     <StepFormDialogItem id="employees" stepNumber={2}>
       <p className="shr-border-b-shorthand shr-p-1.5">書類作成の対象となる従業員を選択してください。</p>
-      <Cluster align="center" grow="start" gap={1} className="shr-border-b-shorthand shr-p-1">
+      <Cluster align="center" grow="start" gap={1} className="shr-border-b-shorthand shr-px-1.5 shr-py-1">
         <Cluster inline>
           <SearchInput name="search" tooltipMessage="社員番号・氏名で検索できます。" />
           <Button>検索</Button>
@@ -474,7 +474,8 @@ render(<AbolishDepartmentDialog />)
   </div>
   <Container>
     <form onSubmit={(e) => e.preventDefault()}>
-      <Stack gap={2}>
+      <Stack gap={1.5}>
+        {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的にマージンが大きく見えるため1.5（24px）にしている */}
         <Stack>
           {/* 1. ウィザードのタイトルとステップの進捗 */}
           {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
@@ -637,7 +638,7 @@ const StepTitleDialog = () => {
         </StepFormDialogItem>
         <StepFormDialogItem id="employees" stepNumber={2}>
           <Fieldset legend="書類作成の対象となる従業員">
-            <Stack gap={0.5}>
+            <Stack>
               <Checkbox name="employees" value="SHR0001">草野 栄一郎</Checkbox>
               <Checkbox name="employees" value="SHR0002">岩下 香澄</Checkbox>
               <Checkbox name="employees" value="SHR0003">島袋 月代</Checkbox>
@@ -677,7 +678,8 @@ render(<StepTitleDialog />)
   </div>
   <Container>
     <form onSubmit={(e) => e.preventDefault()}>
-      <Stack gap={2}>
+      <Stack gap={1.5}>
+        {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的にマージンが大きく見えるため1.5（24px）にしている */}
         <Stack>
           {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
           <PageHeading autoPageTitle={false}>
@@ -693,7 +695,7 @@ render(<StepTitleDialog />)
         </Stack>
         <Panel padding={1.5}>
           <Fieldset legend="書類作成の対象となる従業員">
-            <Stack gap={0.5}>
+            <Stack>
               <Checkbox name="employees" value="SHR0001">草野 栄一郎</Checkbox>
               <Checkbox name="employees" value="SHR0002">岩下 香澄</Checkbox>
               <Checkbox name="employees" value="SHR0003">島袋 月代</Checkbox>
@@ -738,7 +740,8 @@ render(<StepTitleDialog />)
   <Container>
     <form onSubmit={(e) => e.preventDefault()}>
       <Stack gap={2}>
-        <Stack>
+        <Stack gap={1.5}>
+          {/* タイトルエリア内の要素同士の間は1.5（24px）にしている */}
           {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
           <PageHeading autoPageTitle={false}>
             <Stack as="span" gap={0.25}>
@@ -764,7 +767,7 @@ render(<StepTitleDialog />)
         </Stack>
         <Panel padding={1.5}>
           <Fieldset legend="書類作成の対象となる従業員">
-            <Stack gap={0.5}>
+            <Stack>
               <Checkbox name="employees" value="SHR0001">草野 栄一郎</Checkbox>
               <Checkbox name="employees" value="SHR0002">岩下 香澄</Checkbox>
               <Checkbox name="employees" value="SHR0003">島袋 月代</Checkbox>
@@ -847,7 +850,8 @@ render(<StepTitleDialog />)
   </div>
   <Container>
     <form onSubmit={(e) => e.preventDefault()}>
-      <Stack gap={2}>
+      <Stack gap={1.5}>
+        {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的にマージンが大きく見えるため1.5（24px）にしている */}
         {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
         <PageHeading autoPageTitle={false}>情報の公開（1/3）</PageHeading>
         <Panel padding={1.5}>
@@ -925,7 +929,8 @@ render(<StepTitleDialog />)
   </div>
   <Container>
     <form onSubmit={(e) => e.preventDefault()}>
-      <Stack gap={2}>
+      <Stack gap={1.5}>
+        {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的にマージンが大きく見えるため1.5（24px）にしている */}
         {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
         <PageHeading autoPageTitle={false}>情報の公開（2/3）</PageHeading>
         <Panel padding={1.5}>
@@ -996,7 +1001,8 @@ render(<StepTitleDialog />)
   </div>
   <Container>
     <form onSubmit={(e) => e.preventDefault()}>
-      <Stack gap={2}>
+      <Stack gap={1.5}>
+        {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的にマージンが大きく見えるため1.5（24px）にしている */}
         <Stack>
           {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
           <PageHeading autoPageTitle={false}>情報の公開（3/3）</PageHeading>
