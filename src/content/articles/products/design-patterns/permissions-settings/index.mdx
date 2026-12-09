@@ -322,47 +322,11 @@ SmartHRにおける権限は、現状すべてRBACです。将来的にABAC構�
 
 ![スクリーンショット:よくあるテーブルのヘッダー部分、画面タイトルとその操作が強調されている](./images/permissions-settings1-heading.png)
 
-実装例：
-
-```tsx editable hideCode background=BACKGROUND canvas=800
-<Section className="shr-w-full">
-  {/* セクションタイトルは「アカウント」、追加ボタンのラベルは「追加」にする */}
-  <Cluster align="center" grow="start">
-    <Heading>アカウント</Heading>
-    <Button prefix={<FaCirclePlusIcon />}>追加</Button>
-  </Cluster>
-</Section>
-```
-
 アカウントのみを扱う場合のセクションタイトルは`アカウント`、オブジェクトの追加ボタンラベルは`追加`としてください。
 
 ##### 独自の権限設定がある場合
 
 ![スクリーンショット:よくあるテーブルのヘッダー部分、TabBarとその操作が強調されている](./images/permissions-settings2-heading.png)
-
-実装例：
-
-```tsx editable hideCode background=BACKGROUND canvas=800
-<Section className="shr-w-full">
-  <Heading visuallyHidden>アカウント</Heading>
-  <Cluster align="center" grow="start" gap={1}>
-    {/* TabBarのタイトルは左から「アカウント」「{独自オブジェクト}」にする */}
-    <TabBar bordered={false}>
-      <TabItem id="heading-tab-account" onClick={() => {}} selected>
-        アカウント
-      </TabItem>
-      <TabItem id="heading-tab-original" onClick={() => {}}>
-        {'{独自オブジェクト}'}
-      </TabItem>
-    </TabBar>
-    {/* DropdownMenuButtonのラベルは「追加」、パネル内のボタンラベルは「〜を追加」にする */}
-    <DropdownMenuButton trigger="追加">
-      <Button>アカウントを追加</Button>
-      <Button>{'{独自オブジェクト}を追加'}</Button>
-    </DropdownMenuButton>
-  </Cluster>
-</Section>
-```
 
 アカウントに紐づけが必要な独自の権限設定がある場合は、[TabBar](/products/components/tab-bar/)を使って並列に表示します。
 
@@ -371,10 +335,6 @@ TabBarのタイトルは左から`アカウント`、`{独自オブジェクト}
 それぞれのオブジェクトを追加する[DropdownMenuButton](/products/components/dropdown/dropdown-menu-button/)のラベルは`追加`とします。ドロップダウンパネル内のボタンラベルはそれぞれ、`アカウントを追加`、`{独自オブジェクト}を追加`とします。
 
 ##### 初期表示
-
-![スクリーンショット:権限の一覧でよくあるテーブルを使った初期表示。メッセージ部分が強調されている](./images/permissions-settings3-heading.png)
-
-実装例：
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
@@ -411,8 +371,8 @@ TabBarのタイトルは左から`アカウント`、`{独自オブジェクト}
           {/* テーブルは表示せず、Panel内にメッセージとアカウントの追加を促すボタンを表示する */}
           <Panel>
             <Stack align="center" className="shr-px-4 shr-py-4">
-              {/* メッセージは「{機能名}の権限を持つアカウントはまだ登録されていません。」とする */}
-              <p>{'{機能名}の権限を持つアカウントはまだ登録されていません。'}</p>
+              {/* メッセージは「{機能名}の権限を持つアカウントは登録されていません。」とする */}
+              <p>{'{機能名}の権限を持つアカウントは登録されていません。'}</p>
               <Button size="S" prefix={<FaCirclePlusIcon />}>アカウントを追加</Button>
             </Stack>
           </Panel>
@@ -423,7 +383,7 @@ TabBarのタイトルは左から`アカウント`、`{独自オブジェクト}
 </div>
 ```
 
-基本は[よくあるテーブルの初期表示](/products/design-patterns/smarthr-table/#h3-7)のパターンに従いますが、メッセージ部分は、`{機能名}の権限を持つアカウントはまだ登録されていません。`とします。
+基本は[よくあるテーブルの初期表示](/products/design-patterns/smarthr-table/#h3-7)のパターンに従いますが、メッセージ部分は、`{機能名}の権限を持つアカウントは登録されていません。`とします。
 
 ### 共通設定権限継承パターン
 
