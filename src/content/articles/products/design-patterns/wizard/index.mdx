@@ -30,6 +30,8 @@ order: 7
   <StepFormDialog
     id="wizard-complex-dialog"
     size="M"
+    // テーブルをダイアログの幅いっぱいに表示するため、本文の余白をなくし、テーブル以外の要素に余白をつけている
+    contentPadding={0}
     heading="書類の作成"
     stepLength={3}
     firstStep={{ id: 'template', stepNumber: 1 }}
@@ -45,77 +47,77 @@ order: 7
     }}
   >
     <StepFormDialogItem id="template" stepNumber={1}>
-      <FormControl label="書類テンプレート">
-        <Select
-          name="template"
-          options={[
-            { value: 'employment', label: '雇用契約書' },
-            { value: 'certificate', label: '在職証明書' },
-          ]}
-        />
-      </FormControl>
-    </StepFormDialogItem>
-    {/* 「オブジェクトを検索して選択」という複雑な操作を、1つのステップに独立させている */}
-    <StepFormDialogItem id="employees" stepNumber={2}>
-      <Stack gap={1.5}>
-        <p>書類作成の対象となる従業員を選択してください。</p>
-        <Stack gap={0.5}>
-          <Cluster align="center" grow="start" gap={1}>
-            <Cluster inline>
-              <SearchInput name="search" tooltipMessage="社員番号・氏名で検索できます。" />
-              <Button>検索</Button>
-            </Cluster>
-            <Cluster inline align="center" gap={1}>
-              <PageCounter start={1} end={4} total={50} />
-              <Pagination current={1} total={13} withoutNumbers onClick={() => null} />
-            </Cluster>
-          </Cluster>
-          <Table>
-            <thead>
-              <tr>
-                <ThCheckbox name="all_employees" />
-                <Th>社員番号</Th>
-                <Th>氏名</Th>
-                <Th>雇用形態</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                { code: 'SHR0001', name: '草野 栄一郎' },
-                { code: 'SHR0002', name: '岩下 香澄' },
-                { code: 'SHR0003', name: '島袋 月代' },
-                { code: 'SHR0004', name: '永山 侑太郎' },
-              ].map(({ code, name }) => (
-                <tr key={code}>
-                  <TdCheckbox name="employees" value={code} aria-labelledby={`complex-${code}`} />
-                  <Td>{code}</Td>
-                  <Td id={`complex-${code}`}>
-                    <TextLink href="#">{name}</TextLink>
-                  </Td>
-                  <Td>正社員</Td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </Stack>
-      </Stack>
-    </StepFormDialogItem>
-    <StepFormDialogItem id="document" stepNumber={3}>
-      <Stack gap={1.5}>
-        <FormControl label="書類名">
-          <Input name="document_name" />
-        </FormControl>
-        <FormControl label="書類カテゴリー">
+      <div className="shr-p-1.5">
+        <FormControl label="書類テンプレート">
           <Select
-            name="document_category"
-            hasBlank
+            name="template"
             options={[
-              { value: 'contract', label: '契約書' },
-              { value: 'certificate', label: '証明書' },
+              { value: 'employment', label: '雇用契約書' },
+              { value: 'certificate', label: '在職証明書' },
             ]}
           />
         </FormControl>
-      </Stack>
+      </div>
+    </StepFormDialogItem>
+    {/* 「オブジェクトを検索して選択」という複雑な操作を、1つのステップに独立させている */}
+    <StepFormDialogItem id="employees" stepNumber={2}>
+      <p className="shr-border-b-shorthand shr-p-1.5">書類作成の対象となる従業員を選択してください。</p>
+      <Cluster align="center" grow="start" gap={1} className="shr-p-1">
+        <Cluster inline>
+          <SearchInput name="search" tooltipMessage="社員番号・氏名で検索できます。" />
+          <Button>検索</Button>
+        </Cluster>
+        <Cluster inline align="center" gap={1}>
+          <PageCounter start={1} end={4} total={50} />
+          <Pagination current={1} total={13} withoutNumbers onClick={() => null} />
+        </Cluster>
+      </Cluster>
+      <Table>
+        <thead>
+          <tr>
+            <ThCheckbox name="all_employees" />
+            <Th>社員番号</Th>
+            <Th>氏名</Th>
+            <Th>雇用形態</Th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            { code: 'SHR0001', name: '草野 栄一郎' },
+            { code: 'SHR0002', name: '岩下 香澄' },
+            { code: 'SHR0003', name: '島袋 月代' },
+            { code: 'SHR0004', name: '永山 侑太郎' },
+          ].map(({ code, name }) => (
+            <tr key={code}>
+              <TdCheckbox name="employees" value={code} aria-labelledby={`complex-${code}`} />
+              <Td>{code}</Td>
+              <Td id={`complex-${code}`}>
+                <TextLink href="#">{name}</TextLink>
+              </Td>
+              <Td>正社員</Td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </StepFormDialogItem>
+    <StepFormDialogItem id="document" stepNumber={3}>
+      <div className="shr-p-1.5">
+        <Stack gap={1.5}>
+          <FormControl label="書類名">
+            <Input name="document_name" />
+          </FormControl>
+          <FormControl label="書類カテゴリー">
+            <Select
+              name="document_category"
+              hasBlank
+              options={[
+                { value: 'contract', label: '契約書' },
+                { value: 'certificate', label: '証明書' },
+              ]}
+            />
+          </FormControl>
+        </Stack>
+      </div>
     </StepFormDialogItem>
   </StepFormDialog>
 </>
@@ -137,6 +139,8 @@ order: 7
   <StepFormDialog
     id="wizard-conditional-dialog"
     size="M"
+    // テーブルをダイアログの幅いっぱいに表示するため、本文の余白をなくし、テーブル以外の要素に余白をつけている
+    contentPadding={0}
     heading="書類の作成"
     stepLength={3}
     firstStep={{ id: 'method', stepNumber: 1 }}
@@ -154,59 +158,63 @@ order: 7
     }}
   >
     <StepFormDialogItem id="method" stepNumber={1}>
-      <Fieldset legend="書類の作成方法">
-        <Stack gap={0.5}>
-          <RadioButtonPanel name="creation_method" value="csv" label="CSV形式届書を取り込んで作成する" defaultChecked>
-            給与計算ソフトから作成したCSVファイルを取り込んで作成します。
-          </RadioButtonPanel>
-          <RadioButtonPanel name="creation_method" value="employees" label="従業員を選んで作成する">
-            SmartHRに登録されている従業員情報をもとに書類を作成します。
-          </RadioButtonPanel>
-        </Stack>
-      </Fieldset>
+      <div className="shr-p-1.5">
+        <Fieldset legend="書類の作成方法">
+          <Stack gap={0.5}>
+            <RadioButtonPanel name="creation_method" value="csv" label="CSV形式届書を取り込んで作成する" defaultChecked>
+              給与計算ソフトから作成したCSVファイルを取り込んで作成します。
+            </RadioButtonPanel>
+            <RadioButtonPanel name="creation_method" value="employees" label="従業員を選んで作成する">
+              SmartHRに登録されている従業員情報をもとに書類を作成します。
+            </RadioButtonPanel>
+          </Stack>
+        </Fieldset>
+      </div>
     </StepFormDialogItem>
     {/* 「CSV形式届書を取り込んで作成する」を選んだ場合の2つ目のステップ */}
     <StepFormDialogItem id="csv_upload" stepNumber={2}>
-      <FormControl label="CSV形式届書のアップロード">
-        <InputFile name="csv_file" label="ファイルを選択" />
-      </FormControl>
+      <div className="shr-p-1.5">
+        <FormControl label="CSV形式届書のアップロード">
+          <InputFile name="csv_file" label="ファイルを選択" />
+        </FormControl>
+      </div>
     </StepFormDialogItem>
     {/* 「従業員を選んで作成する」を選んだ場合の2つ目のステップ */}
     <StepFormDialogItem id="employees" stepNumber={2}>
-      <Stack gap={1.5}>
-        <p>書類作成の対象となる従業員を選択してください。</p>
-        <Table>
-          <thead>
-            <tr>
-              <ThCheckbox name="all_employees" />
-              <Th>社員番号</Th>
-              <Th>氏名</Th>
-              <Th>雇用形態</Th>
+      <p className="shr-border-b-shorthand shr-p-1.5">書類作成の対象となる従業員を選択してください。</p>
+      <Table>
+        <thead>
+          <tr>
+            <ThCheckbox name="all_employees" />
+            <Th>社員番号</Th>
+            <Th>氏名</Th>
+            <Th>雇用形態</Th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            { code: 'SHR0001', name: '草野 栄一郎' },
+            { code: 'SHR0002', name: '岩下 香澄' },
+            { code: 'SHR0003', name: '島袋 月代' },
+          ].map(({ code, name }) => (
+            <tr key={code}>
+              <TdCheckbox name="employees" value={code} aria-labelledby={`conditional-${code}`} />
+              <Td>{code}</Td>
+              <Td id={`conditional-${code}`}>
+                <TextLink href="#">{name}</TextLink>
+              </Td>
+              <Td>正社員</Td>
             </tr>
-          </thead>
-          <tbody>
-            {[
-              { code: 'SHR0001', name: '草野 栄一郎' },
-              { code: 'SHR0002', name: '岩下 香澄' },
-              { code: 'SHR0003', name: '島袋 月代' },
-            ].map(({ code, name }) => (
-              <tr key={code}>
-                <TdCheckbox name="employees" value={code} aria-labelledby={`conditional-${code}`} />
-                <Td>{code}</Td>
-                <Td id={`conditional-${code}`}>
-                  <TextLink href="#">{name}</TextLink>
-                </Td>
-                <Td>正社員</Td>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
-      </Stack>
+          ))}
+        </tbody>
+      </Table>
     </StepFormDialogItem>
     <StepFormDialogItem id="document" stepNumber={3}>
-      <FormControl label="書類名">
-        <Input name="document_name" />
-      </FormControl>
+      <div className="shr-p-1.5">
+        <FormControl label="書類名">
+          <Input name="document_name" />
+        </FormControl>
+      </div>
     </StepFormDialogItem>
   </StepFormDialog>
 </>
@@ -319,6 +327,8 @@ render(<AbolishDepartmentDialog />)
   <StepFormDialog
     id="wizard-dialog"
     size="M"
+    // テーブルをダイアログの幅いっぱいに表示するため、本文の余白をなくし、テーブル以外の要素に余白をつけている
+    contentPadding={0}
     // 1. ウィザードのタイトルとステップの進捗：heading（ステップの進捗は stepLength から自動で添えられる）
     heading="書類の作成"
     stepLength={3}
@@ -337,64 +347,64 @@ render(<AbolishDepartmentDialog />)
     }}
   >
     <StepFormDialogItem id="template" stepNumber={1}>
-      <FormControl label="書類テンプレート">
-        <Select
-          name="template"
-          options={[
-            { value: 'employment', label: '雇用契約書' },
-            { value: 'certificate', label: '在職証明書' },
-          ]}
-        />
-      </FormControl>
+      <div className="shr-p-1.5">
+        <FormControl label="書類テンプレート">
+          <Select
+            name="template"
+            options={[
+              { value: 'employment', label: '雇用契約書' },
+              { value: 'certificate', label: '在職証明書' },
+            ]}
+          />
+        </FormControl>
+      </div>
     </StepFormDialogItem>
     <StepFormDialogItem id="employees" stepNumber={2}>
-      <Stack gap={1.5}>
-        <p>書類作成の対象となる従業員を選択してください。</p>
-        <Stack gap={0.5}>
-          <Cluster align="center" grow="start" gap={1}>
-            <Cluster inline>
-              <SearchInput name="search" tooltipMessage="社員番号・氏名で検索できます。" />
-              <Button>検索</Button>
-            </Cluster>
-            <Cluster inline align="center" gap={1}>
-              <PageCounter start={1} end={4} total={50} />
-              <Pagination current={1} total={13} withoutNumbers onClick={() => null} />
-            </Cluster>
-          </Cluster>
-          <Table>
-            <thead>
-              <tr>
-                <ThCheckbox name="all_employees" />
-                <Th>社員番号</Th>
-                <Th>氏名</Th>
-                <Th>雇用形態</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                { code: 'SHR0001', name: '草野 栄一郎' },
-                { code: 'SHR0002', name: '岩下 香澄' },
-                { code: 'SHR0003', name: '島袋 月代' },
-                { code: 'SHR0004', name: '永山 侑太郎' },
-              ].map(({ code, name }) => (
-                <tr key={code}>
-                  <TdCheckbox name="employees" value={code} aria-labelledby={`dialog-${code}`} />
-                  <Td>{code}</Td>
-                  <Td id={`dialog-${code}`}>
-                    <TextLink href="#">{name}</TextLink>
-                  </Td>
-                  <Td>正社員</Td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </Stack>
-      </Stack>
+      <p className="shr-border-b-shorthand shr-p-1.5">書類作成の対象となる従業員を選択してください。</p>
+      <Cluster align="center" grow="start" gap={1} className="shr-p-1">
+        <Cluster inline>
+          <SearchInput name="search" tooltipMessage="社員番号・氏名で検索できます。" />
+          <Button>検索</Button>
+        </Cluster>
+        <Cluster inline align="center" gap={1}>
+          <PageCounter start={1} end={4} total={50} />
+          <Pagination current={1} total={13} withoutNumbers onClick={() => null} />
+        </Cluster>
+      </Cluster>
+      <Table>
+        <thead>
+          <tr>
+            <ThCheckbox name="all_employees" />
+            <Th>社員番号</Th>
+            <Th>氏名</Th>
+            <Th>雇用形態</Th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            { code: 'SHR0001', name: '草野 栄一郎' },
+            { code: 'SHR0002', name: '岩下 香澄' },
+            { code: 'SHR0003', name: '島袋 月代' },
+            { code: 'SHR0004', name: '永山 侑太郎' },
+          ].map(({ code, name }) => (
+            <tr key={code}>
+              <TdCheckbox name="employees" value={code} aria-labelledby={`dialog-${code}`} />
+              <Td>{code}</Td>
+              <Td id={`dialog-${code}`}>
+                <TextLink href="#">{name}</TextLink>
+              </Td>
+              <Td>正社員</Td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
     </StepFormDialogItem>
     <StepFormDialogItem id="document" stepNumber={3}>
-      <FormControl label="書類名">
-        <Input name="document_name" />
-      </FormControl>
+      <div className="shr-p-1.5">
+        <FormControl label="書類名">
+          <Input name="document_name" />
+        </FormControl>
+      </div>
     </StepFormDialogItem>
   </StepFormDialog>
 </>
