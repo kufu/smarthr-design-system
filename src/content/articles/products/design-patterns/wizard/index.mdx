@@ -301,14 +301,14 @@ const AbolishDepartmentDialog = () => {
         </StepFormDialogItem>
         {/* 確認のためのステップ */}
         <StepFormDialogItem id="confirm" stepNumber={2}>
-          <Stack gap={1.5}>
+          <Stack gap={2}>
             <p>{'以下の内容で部署を廃止しますか？　この操作は元に戻せません。'}</p>
-            <Panel bgColor="OVER_BACKGROUND" layer={0} padding={1}>
+            <Groupbox>
               <DefinitionList>
                 <DefinitionListItem term={{ text: '廃止する部署', styleType: 'blockTitle' }}>営業本部</DefinitionListItem>
                 <DefinitionListItem term={{ text: '廃止日', styleType: 'blockTitle' }}>{abolishedOn.replaceAll('-', '/')}</DefinitionListItem>
               </DefinitionList>
-            </Panel>
+            </Groupbox>
           </Stack>
         </StepFormDialogItem>
       </StepFormDialog>
