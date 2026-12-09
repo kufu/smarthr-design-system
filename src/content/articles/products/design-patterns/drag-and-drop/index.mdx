@@ -104,8 +104,8 @@ render(
           </div>
         </Cluster>
         <Cluster>
-          <Button><FaArrowUpIcon alt="上に移動" /></Button>
-          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+          <Button size="S"><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
         </Cluster>
       </Cluster>
     </Panel>
@@ -121,8 +121,8 @@ render(
           </div>
         </Cluster>
         <Cluster>
-          <Button><FaArrowUpIcon alt="上に移動" /></Button>
-          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+          <Button size="S"><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
         </Cluster>
       </Cluster>
     </Panel>
@@ -138,8 +138,8 @@ render(
           </div>
         </Cluster>
         <Cluster>
-          <Button><FaArrowUpIcon alt="上に移動" /></Button>
-          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+          <Button size="S"><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
         </Cluster>
       </Cluster>
     </Panel>
@@ -155,8 +155,8 @@ render(
           </div>
         </Cluster>
         <Cluster>
-          <Button><FaArrowUpIcon alt="上に移動" /></Button>
-          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+          <Button size="S"><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
         </Cluster>
       </Cluster>
     </Panel>
@@ -183,8 +183,8 @@ render(
         <p>カードのテキスト</p>
       </div>
       <Cluster>
-        <Button><FaArrowUpIcon alt="上に移動" /></Button>
-        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+        <Button size="S"><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
       </Cluster>
     </Cluster>
   </Panel>
@@ -195,8 +195,8 @@ render(
         <p>カードのテキスト</p>
       </div>
       <Cluster>
-        <Button><FaArrowUpIcon alt="上に移動" /></Button>
-        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+        <Button size="S"><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
       </Cluster>
     </Cluster>
   </Panel>
@@ -207,8 +207,8 @@ render(
         <p>カードのテキスト</p>
       </div>
       <Cluster>
-        <Button><FaArrowUpIcon alt="上に移動" /></Button>
-        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+        <Button size="S"><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
       </Cluster>
     </Cluster>
   </Panel>
@@ -219,8 +219,8 @@ render(
         <p>カードのテキスト</p>
       </div>
       <Cluster>
-        <Button><FaArrowUpIcon alt="上に移動" /></Button>
-        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+        <Button size="S"><FaArrowUpIcon alt="上に移動" /></Button>
+        <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
       </Cluster>
     </Cluster>
   </Panel>
@@ -283,10 +283,10 @@ const ButtonReorderList = () => {
             </Cluster>
             {/* ドラッグ&ドロップと同じ並べ替えを、Tabキーでフォーカスできるボタンでもできるようにする */}
             <Cluster>
-              <Button disabled={index === 0} onClick={() => move(index, -1)}>
+              <Button size="S" disabled={index === 0} onClick={() => move(index, -1)}>
                 <FaArrowUpIcon alt="上に移動" />
               </Button>
-              <Button disabled={index === items.length - 1} onClick={() => move(index, 1)}>
+              <Button size="S" disabled={index === items.length - 1} onClick={() => move(index, 1)}>
                 <FaArrowDownIcon alt="下に移動" />
               </Button>
             </Cluster>
@@ -338,7 +338,7 @@ const MenuReorderList = () => {
               </div>
             </Cluster>
             {/* ドラッグ&ドロップと同じ並べ替えを、キーボードで操作できるメニューでもできるようにする */}
-            <DropdownMenuButton trigger={{ text: `${title}の操作`, onlyIcon: true }}>
+            <DropdownMenuButton trigger={{ text: `${title}の操作`, size: 'S', onlyIcon: true }}>
               <Button disabled={index === items.length - 1} onClick={() => move(index, 1)}>
                 下に移動する
               </Button>
@@ -488,10 +488,10 @@ const CancellableList = () => {
               </Button>
             ) : (
               <Cluster>
-                <Button disabled={index === 0} onClick={() => move(index, -1)}>
+                <Button size="S" disabled={index === 0} onClick={() => move(index, -1)}>
                   <FaArrowUpIcon alt="上に移動" />
                 </Button>
-                <Button disabled={index === items.length - 1} onClick={() => move(index, 1)}>
+                <Button size="S" disabled={index === items.length - 1} onClick={() => move(index, 1)}>
                   <FaArrowDownIcon alt="下に移動" />
                 </Button>
               </Cluster>
@@ -536,8 +536,8 @@ render(
           </div>
         </Cluster>
         <Cluster>
-          <Button><FaArrowUpIcon alt="上に移動" /></Button>
-          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+          <Button size="S"><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
         </Cluster>
       </Cluster>
     </Panel>
@@ -553,8 +553,8 @@ render(
           </div>
         </Cluster>
         <Cluster>
-          <Button><FaArrowUpIcon alt="上に移動" /></Button>
-          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+          <Button size="S"><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
         </Cluster>
       </Cluster>
     </Panel>
@@ -570,8 +570,8 @@ render(
           </div>
         </Cluster>
         <Cluster>
-          <Button><FaArrowUpIcon alt="上に移動" /></Button>
-          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+          <Button size="S"><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
         </Cluster>
       </Cluster>
     </Panel>
@@ -587,8 +587,8 @@ render(
           </div>
         </Cluster>
         <Cluster>
-          <Button><FaArrowUpIcon alt="上に移動" /></Button>
-          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+          <Button size="S"><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button size="S"><FaArrowDownIcon alt="下に移動" /></Button>
         </Cluster>
       </Cluster>
     </Panel>
