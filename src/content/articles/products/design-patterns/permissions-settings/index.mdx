@@ -430,6 +430,7 @@ const AddAccountDialog = () => {
         id="add-account-dialog"
         heading="アカウントの追加"
         actionButton="登録"
+        size="S"
         onSubmit={(e, { close }) => {
           e.preventDefault()
           close()
@@ -449,7 +450,7 @@ const AddAccountDialog = () => {
             />
           </FormControl>
           {/* 3. 操作の権限 */}
-          <Fieldset legend="操作の権限">
+          <Fieldset legend="操作の権限" innerMargin={0.5}>
             <Stack gap={0.5}>
               <RadioButtonPanel name="role" value="operator" label="業務担当者" defaultChecked>
                 ［権限設定］・［〇〇〇］以外の操作が可能です。
@@ -501,6 +502,7 @@ const AddAccountWithOriginalDialog = () => {
         id="add-account-with-original-dialog"
         heading="アカウントの追加"
         actionButton="登録"
+        size="S"
         onSubmit={(e, { close }) => {
           e.preventDefault()
           close()
@@ -520,7 +522,7 @@ const AddAccountWithOriginalDialog = () => {
             />
           </FormControl>
           {/* 3. 操作の権限 */}
-          <Fieldset legend="操作の権限">
+          <Fieldset legend="操作の権限" innerMargin={0.5}>
             <Stack gap={0.5}>
               <RadioButtonPanel name="role" value="operator" label="業務担当者" defaultChecked>
                 ［権限設定］・［〇〇〇］以外の操作が可能です。
