@@ -271,7 +271,7 @@ order: 18
       ]}
     />
   </div>
-  <Container>
+  <Container size="WIDE">
     <Stack gap={1.5}>
       <Stack>
         <UpwardLink href="#">バックグラウンド処理一覧に戻る</UpwardLink>
@@ -283,9 +283,9 @@ order: 18
         </Cluster>
       </Stack>
       {/* 前提となる処理情報を左に、関心がもっとも高い処理結果を右に大きく配置する */}
-      <Cluster gap={1.5} grow="end" align="flex-start">
+      <Cluster gap={2} grow="end" align="flex-start">
         {/* 3. 処理情報 */}
-        <Section className="shr-basis-[300px]">
+        <Section className="shr-basis-col3">
           <Stack>
             <Heading>処理情報</Heading>
             <Panel padding={1.5}>
@@ -356,7 +356,7 @@ order: 18
       ]}
     />
   </div>
-  <Container>
+  <Container size="WIDE">
     <Stack gap={1.5}>
       <Stack>
         <UpwardLink href="#">バックグラウンド処理一覧に戻る</UpwardLink>
@@ -368,9 +368,9 @@ order: 18
         </Cluster>
       </Stack>
       {/* 前提となる処理情報を左に、関心がもっとも高い処理結果を右に大きく配置する */}
-      <Cluster gap={1.5} grow="end" align="flex-start">
+      <Cluster gap={2} grow="end" align="flex-start">
         {/* 3. 処理情報 */}
-        <Section className="shr-basis-[300px]">
+        <Section className="shr-basis-col3">
           <Stack>
             <Heading>処理情報</Heading>
             <Panel padding={1.5}>
