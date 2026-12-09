@@ -41,7 +41,7 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 <Panel padding={1.5}>
   {/* セクション内の要素同士の間は1.5（24px） */}
   <Stack gap={1.5}>
-    {/* 関連性の高いラベルと入力欄の間は、FormControlで自動的に小さい余白になる */}
+    {/* 関連性の高いラベルと入力欄の間は、FormControlで自動的に小さいマージンになる */}
     <FormControl label={{ text: '社員番号', styleType: 'blockTitle' }}>
       <Input name="employee_code" />
     </FormControl>
@@ -67,9 +67,9 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
   <div className="shr-relative shr-z-1">
     <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
   </div>
-  {/* ページの余白は2（32px）。Containerで自動的に適用される */}
+  {/* ページのパディングは2（32px）。Containerで自動的に適用される */}
   <Container>
-    {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
+    {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的にマージンが大きく見えるため1.5（24px）にしている */}
     <Stack gap={1.5}>
       <Stack>
         {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
@@ -77,10 +77,10 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
         <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
       </Stack>
       <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }} innerMargin={1}>
-        {/* コンテンツエリアの余白は1.5（24px） */}
+        {/* コンテンツエリアのパディングは1.5（24px） */}
         <Panel padding={1.5}>
           <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
-            {/* グループの余白は1（16px）。Groupboxで自動的に適用される */}
+            {/* グループのパディングは1（16px）。Groupboxで自動的に適用される */}
             <Groupbox>
               <Stack>
                 <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
@@ -389,7 +389,7 @@ render(<MarginDialog />)
     <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
   </div>
   <Container>
-    {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
+    {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的にマージンが大きく見えるため1.5（24px）にしている */}
     <Stack gap={1.5}>
       {/* 見出しとコンテンツの間は1（16px） */}
       <Stack>
@@ -426,7 +426,7 @@ render(<MarginDialog />)
       <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
     </div>
     <Container>
-      {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
+      {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的にマージンが大きく見えるため1.5（24px）にしている */}
       <Stack gap={1.5}>
         {/* 見出しとコンテンツの間はモバイルでも1（16px） */}
         <Stack>
@@ -499,7 +499,7 @@ render(<MarginDialog />)
   <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }} innerMargin={1}>
     <Panel padding={1.5}>
       <Stack gap={1.5}>
-        {/* 1. 見出しとラベル・説明テキストの間の余白は、FormControlやFieldsetで自動的に適用される */}
+        {/* 1. 見出しとラベル・説明テキストの間のマージンは、FormControlやFieldsetで自動的に適用される */}
         <Fieldset
           legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }}
           statusLabels={<RequiredLabel />}
@@ -764,7 +764,7 @@ render(<MarginDialog />)
   </div>
   {/* 1. メインコンテンツのパディングはデスクトップ2（32px）、モバイル上下1.5（24px）・左右1（16px）。Containerで自動的に適用される */}
   <Container>
-    {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
+    {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的にマージンが大きく見えるため1.5（24px）にしている */}
     <Stack gap={1.5}>
       <Stack>
         {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
@@ -829,7 +829,7 @@ render(<MarginDialog />)
     </div>
     {/* 1. メインコンテンツのパディングはモバイルでは上下1.5（24px）・左右1（16px）。Containerで自動的に適用される */}
     <Container>
-      {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
+      {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的にマージンが大きく見えるため1.5（24px）にしている */}
       <Stack gap={1.5}>
         <Stack>
           {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
@@ -896,7 +896,7 @@ render(<MarginDialog />)
     </div>
     {/* 1. メインコンテンツのパディングはモバイルでは上下1.5（24px）・左右1（16px）。Containerで自動的に適用される */}
     <Container>
-      {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
+      {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的にマージンが大きく見えるため1.5（24px）にしている */}
       <Stack gap={1.5}>
         <Stack>
           {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
@@ -1046,7 +1046,7 @@ render(<PaddingDialog />)
   </div>
   {/* 1. UpwardLinkがある場合のpadding-topはデスクトップ2（32px）、モバイル1.5（24px）。Containerで自動的に適用される */}
   <Container>
-    {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的に余白が大きく見えるため1.5（24px）にしている */}
+    {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的にマージンが大きく見えるため1.5（24px）にしている */}
     <Stack gap={1.5}>
       <Stack>
         <UpwardLink href="#">一覧に戻る</UpwardLink>
