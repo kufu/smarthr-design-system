@@ -82,21 +82,38 @@ order: 7
           </tr>
         </thead>
         <tbody>
-          {[
-            { code: 'SHR0001', name: '草野 栄一郎' },
-            { code: 'SHR0002', name: '岩下 香澄' },
-            { code: 'SHR0003', name: '島袋 月代' },
-            { code: 'SHR0004', name: '永山 侑太郎' },
-          ].map(({ code, name }) => (
-            <tr key={code}>
-              <TdCheckbox name="employees" value={code} aria-labelledby={`complex-${code}`} />
-              <Td>{code}</Td>
-              <Td id={`complex-${code}`}>
-                <TextLink href="#">{name}</TextLink>
-              </Td>
-              <Td>正社員</Td>
-            </tr>
-          ))}
+          <tr>
+            <TdCheckbox name="employees" value="SHR0001" aria-labelledby="complex-SHR0001" />
+            <Td>SHR0001</Td>
+            <Td id="complex-SHR0001">
+              <TextLink href="#">草野 栄一郎</TextLink>
+            </Td>
+            <Td>正社員</Td>
+          </tr>
+          <tr>
+            <TdCheckbox name="employees" value="SHR0002" aria-labelledby="complex-SHR0002" />
+            <Td>SHR0002</Td>
+            <Td id="complex-SHR0002">
+              <TextLink href="#">岩下 香澄</TextLink>
+            </Td>
+            <Td>正社員</Td>
+          </tr>
+          <tr>
+            <TdCheckbox name="employees" value="SHR0003" aria-labelledby="complex-SHR0003" />
+            <Td>SHR0003</Td>
+            <Td id="complex-SHR0003">
+              <TextLink href="#">島袋 月代</TextLink>
+            </Td>
+            <Td>正社員</Td>
+          </tr>
+          <tr>
+            <TdCheckbox name="employees" value="SHR0004" aria-labelledby="complex-SHR0004" />
+            <Td>SHR0004</Td>
+            <Td id="complex-SHR0004">
+              <TextLink href="#">永山 侑太郎</TextLink>
+            </Td>
+            <Td>正社員</Td>
+          </tr>
         </tbody>
       </Table>
     </StepFormDialogItem>
@@ -192,20 +209,30 @@ order: 7
           </tr>
         </thead>
         <tbody>
-          {[
-            { code: 'SHR0001', name: '草野 栄一郎' },
-            { code: 'SHR0002', name: '岩下 香澄' },
-            { code: 'SHR0003', name: '島袋 月代' },
-          ].map(({ code, name }) => (
-            <tr key={code}>
-              <TdCheckbox name="employees" value={code} aria-labelledby={`conditional-${code}`} />
-              <Td>{code}</Td>
-              <Td id={`conditional-${code}`}>
-                <TextLink href="#">{name}</TextLink>
-              </Td>
-              <Td>正社員</Td>
-            </tr>
-          ))}
+          <tr>
+            <TdCheckbox name="employees" value="SHR0001" aria-labelledby="conditional-SHR0001" />
+            <Td>SHR0001</Td>
+            <Td id="conditional-SHR0001">
+              <TextLink href="#">草野 栄一郎</TextLink>
+            </Td>
+            <Td>正社員</Td>
+          </tr>
+          <tr>
+            <TdCheckbox name="employees" value="SHR0002" aria-labelledby="conditional-SHR0002" />
+            <Td>SHR0002</Td>
+            <Td id="conditional-SHR0002">
+              <TextLink href="#">岩下 香澄</TextLink>
+            </Td>
+            <Td>正社員</Td>
+          </tr>
+          <tr>
+            <TdCheckbox name="employees" value="SHR0003" aria-labelledby="conditional-SHR0003" />
+            <Td>SHR0003</Td>
+            <Td id="conditional-SHR0003">
+              <TextLink href="#">島袋 月代</TextLink>
+            </Td>
+            <Td>正社員</Td>
+          </tr>
         </tbody>
       </Table>
     </StepFormDialogItem>
@@ -381,21 +408,38 @@ render(<AbolishDepartmentDialog />)
           </tr>
         </thead>
         <tbody>
-          {[
-            { code: 'SHR0001', name: '草野 栄一郎' },
-            { code: 'SHR0002', name: '岩下 香澄' },
-            { code: 'SHR0003', name: '島袋 月代' },
-            { code: 'SHR0004', name: '永山 侑太郎' },
-          ].map(({ code, name }) => (
-            <tr key={code}>
-              <TdCheckbox name="employees" value={code} aria-labelledby={`dialog-${code}`} />
-              <Td>{code}</Td>
-              <Td id={`dialog-${code}`}>
-                <TextLink href="#">{name}</TextLink>
-              </Td>
-              <Td>正社員</Td>
-            </tr>
-          ))}
+          <tr>
+            <TdCheckbox name="employees" value="SHR0001" aria-labelledby="dialog-SHR0001" />
+            <Td>SHR0001</Td>
+            <Td id="dialog-SHR0001">
+              <TextLink href="#">草野 栄一郎</TextLink>
+            </Td>
+            <Td>正社員</Td>
+          </tr>
+          <tr>
+            <TdCheckbox name="employees" value="SHR0002" aria-labelledby="dialog-SHR0002" />
+            <Td>SHR0002</Td>
+            <Td id="dialog-SHR0002">
+              <TextLink href="#">岩下 香澄</TextLink>
+            </Td>
+            <Td>正社員</Td>
+          </tr>
+          <tr>
+            <TdCheckbox name="employees" value="SHR0003" aria-labelledby="dialog-SHR0003" />
+            <Td>SHR0003</Td>
+            <Td id="dialog-SHR0003">
+              <TextLink href="#">島袋 月代</TextLink>
+            </Td>
+            <Td>正社員</Td>
+          </tr>
+          <tr>
+            <TdCheckbox name="employees" value="SHR0004" aria-labelledby="dialog-SHR0004" />
+            <Td>SHR0004</Td>
+            <Td id="dialog-SHR0004">
+              <TextLink href="#">永山 侑太郎</TextLink>
+            </Td>
+            <Td>正社員</Td>
+          </tr>
         </tbody>
       </Table>
     </StepFormDialogItem>
@@ -458,22 +502,46 @@ render(<AbolishDepartmentDialog />)
               </tr>
             </thead>
             <tbody>
-              {[
-                { code: 'SHR0001', name: '草野 栄一郎' },
-                { code: 'SHR0002', name: '岩下 香澄' },
-                { code: 'SHR0003', name: '島袋 月代' },
-                { code: 'SHR0004', name: '永山 侑太郎' },
-                { code: 'SHR0005', name: '上原 玲子' },
-              ].map(({ code, name }) => (
-                <tr key={code}>
-                  <TdCheckbox name="employees" value={code} aria-labelledby={`fullpage-${code}`} />
-                  <Td>{code}</Td>
-                  <Td id={`fullpage-${code}`}>
-                    <TextLink href="#">{name}</TextLink>
-                  </Td>
-                  <Td>正社員</Td>
-                </tr>
-              ))}
+              <tr>
+                <TdCheckbox name="employees" value="SHR0001" aria-labelledby="fullpage-SHR0001" />
+                <Td>SHR0001</Td>
+                <Td id="fullpage-SHR0001">
+                  <TextLink href="#">草野 栄一郎</TextLink>
+                </Td>
+                <Td>正社員</Td>
+              </tr>
+              <tr>
+                <TdCheckbox name="employees" value="SHR0002" aria-labelledby="fullpage-SHR0002" />
+                <Td>SHR0002</Td>
+                <Td id="fullpage-SHR0002">
+                  <TextLink href="#">岩下 香澄</TextLink>
+                </Td>
+                <Td>正社員</Td>
+              </tr>
+              <tr>
+                <TdCheckbox name="employees" value="SHR0003" aria-labelledby="fullpage-SHR0003" />
+                <Td>SHR0003</Td>
+                <Td id="fullpage-SHR0003">
+                  <TextLink href="#">島袋 月代</TextLink>
+                </Td>
+                <Td>正社員</Td>
+              </tr>
+              <tr>
+                <TdCheckbox name="employees" value="SHR0004" aria-labelledby="fullpage-SHR0004" />
+                <Td>SHR0004</Td>
+                <Td id="fullpage-SHR0004">
+                  <TextLink href="#">永山 侑太郎</TextLink>
+                </Td>
+                <Td>正社員</Td>
+              </tr>
+              <tr>
+                <TdCheckbox name="employees" value="SHR0005" aria-labelledby="fullpage-SHR0005" />
+                <Td>SHR0005</Td>
+                <Td id="fullpage-SHR0005">
+                  <TextLink href="#">上原 玲子</TextLink>
+                </Td>
+                <Td>正社員</Td>
+              </tr>
             </tbody>
           </Table>
         </Panel>
