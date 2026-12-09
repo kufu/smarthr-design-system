@@ -1,0 +1,133 @@
+items:
+  # 基本的な考え方
+  - severity: should
+    text: '視覚的グルーピングは、情報の支配関係や意味的なまとまりといった情報の関係性を視覚的に表現するために使う'
+    source_section: '基本的な考え方'
+
+  # 基本的な考え方 > 視覚的グルーピングの表現に一貫性を持たせる
+  - severity: should
+    text: 'デザインパターンに基づいたグルーピングを検討する'
+    source_section: '基本的な考え方 > 視覚的グルーピングの表現に一貫性を持たせる'
+
+  - severity: must
+    text: '階層や性質、コンテキストが同一の要素は、特別な理由がない限り同じ表現でグルーピングする'
+    source_section: '基本的な考え方 > 視覚的グルーピングの表現に一貫性を持たせる'
+    note: '特別な理由 の定義不在。要人間判断'
+
+  # 基本的な考え方 > 階層を深くしない
+  - severity: avoid
+    text: 'グループの階層が深くなることを避け、ユーザーのユースケースに基づいて情報設計やページ構成を見直す'
+    source_section: '基本的な考え方 > 階層を深くしない'
+
+  # 考慮する法則
+  - severity: should
+    text: 'ゲシュタルト心理学におけるゲシュタルト原則を考慮して視覚的グルーピングを設計する'
+    source_section: '考慮する法則'
+
+  # 種類 > 余白
+  - severity: should
+    text: '関連の深い要素同士ほど近接させ、関連の薄い要素とはそれよりも大きな距離を取る'
+    source_section: '種類 > 余白'
+
+  - severity: avoid
+    text: '多重の階層など複雑なグループを、余白だけで表現しない'
+    source_section: '種類 > 余白'
+    note: '原文は「多重の階層など複雑なグループの表現には向いていません」（否定的事実）'
+
+  # 種類 > 矩形
+  - severity: should
+    text: '余白によるグルーピングでは不都合が生じる場合に矩形の使用を検討し、過度に使わない'
+    source_section: '種類 > 矩形'
+    sub_items:
+      - 'モバイルでは画面幅が小さく画面が冗長で複雑になりやすいため、より慎重に検討する'
+    note: '過度 の定義不在。要人間判断'
+
+  - severity: must
+    text: '背景と異なる色で矩形の領域を表現する'
+    source_section: '種類 > 矩形'
+
+  - severity: avoid
+    text: '影だけで矩形の領域を表現しない'
+    source_section: '種類 > 矩形'
+
+  - severity: avoid
+    text: '画面の背景色が `BACKGROUND` の上に置く矩形の背景色に、`BACKGROUND` と同色の `COLUMN` を使わない'
+    source_section: '種類 > 矩形'
+    note: "本文ではなく DoAndDont のラベル（Do は `OVER_BACKGROUND`、Don't は `COLUMN`）から抽出"
+
+  # 種類 > 罫線
+  - severity: should
+    text: '罫線は、余白や矩形でグループを表現できない場合の最終手段として使う'
+    source_section: '種類 > 罫線'
+
+  # デザインパターン > セクション
+  - severity: should
+    text: '見出し領域（セクションタイトルと操作）と、コンテンツを内包する Panel で構成する'
+    source_section: 'デザインパターン > セクション'
+
+  - severity: should
+    text: 'セクションについての説明は Panel の内部に含める'
+    source_section: 'デザインパターン > セクション'
+
+  - severity: should
+    text: '基本的に見出し領域と Panel を垂直方向に積み重ねてレイアウトする'
+    source_section: 'デザインパターン > セクション'
+    sub_items:
+      - 'セクションの範囲を視覚的に明確に示したい場合（ドラッグアンドドロップで並べ替えられるセクションなど）は、Panel の中に見出し領域を含めてもよい'
+
+  # デザインパターン > セクション > セクションの内容を切り替えるレイアウト > TabBarを使う場合
+  - severity: should
+    text: '見出し領域に TabBar を配置し、Panel を切り替える'
+    source_section: 'デザインパターン > セクション > セクションの内容を切り替えるレイアウト > TabBarを使う場合'
+
+  - severity: must
+    text: '見出しを省略する場合は、Heading の `visuallyHidden` props を使うなどしてマシンリーダブルにする'
+    source_section: 'デザインパターン > セクション > セクションの内容を切り替えるレイアウト > TabBarを使う場合'
+
+  - severity: should
+    text: '操作の対象がタブごとに異なる場合は、DropdownMenuButton で操作をまとめる'
+    source_section: 'デザインパターン > セクション > セクションの内容を切り替えるレイアウト > TabBarを使う場合'
+
+  # デザインパターン > セクション > セクションの内容を切り替えるレイアウト > SideNavを使う場合
+  - severity: should
+    text: 'Panel を左右に2分割して SideNav とコンテンツを配置し、左の SideNav で右のコンテンツを切り替える'
+    source_section: 'デザインパターン > セクション > セクションの内容を切り替えるレイアウト > SideNavを使う場合'
+
+  # デザインパターン > ブロック（セクション内のグループ）
+  - severity: should
+    text: 'セクション内の要素のグループは、見出し領域（ブロックタイトルと操作）とコンテンツで構成する'
+    source_section: 'デザインパターン > ブロック（セクション内のグループ）'
+
+  - severity: should
+    text: 'コンテンツは基本的に余白でグルーピングし、次のようにまとまりを示しづらい場合は Groupbox を使って矩形で領域を示す'
+    source_section: 'デザインパターン > ブロック（セクション内のグループ）'
+    sub_items:
+      - 'RadioButtonやCheckboxが並んでおり、グループの領域がわかりづらい場合'
+      - 'ドラッグ&ドロップによって項目をユーザーが並べ替える場合'
+      - '前後のブロックのコンテンツがGroupboxでグルーピングされており、視覚的な印象を揃えたい場合'
+
+  # デザインパターン > 複数のセクションを内包するグループ
+  - severity: should
+    text: '複数のセクションを TabBar や SideNav で切り替える場合は、複数のセクションを視覚的にグルーピングする'
+    source_section: 'デザインパターン > 複数のセクションを内包するグループ'
+
+  - severity: must
+    text: '階層が深くなりやすいため、情報設計やページ構成の妥当性を検討したうえで設計する'
+    source_section: 'デザインパターン > 複数のセクションを内包するグループ'
+
+  # デザインパターン > 複数のセクションを内包するグループ > TabBarを使う場合
+  - severity: should
+    text: 'TabBar を使う場合は、次のレイアウトを採用する'
+    source_section: 'デザインパターン > 複数のセクションを内包するグループ > TabBarを使う場合'
+    sub_items:
+      - 'TabBarの下に複数セクションを配置したPanelを配置する'
+      - 'TabBarによって、Panelを切り替える'
+
+  # デザインパターン > 複数のセクションを内包するグループ > SideNavを使う場合
+  - severity: should
+    text: 'SideNav を使う場合は、次のレイアウトを採用する'
+    source_section: 'デザインパターン > 複数のセクションを内包するグループ > SideNavを使う場合'
+    sub_items:
+      - 'Panelを左右に2分割しSideNavとコンテンツを配置する'
+      - '右カラムのコンテンツ内に複数のセクションを配置する'
+      - '左カラムのSideNavによって、右カラムのコンテンツを切り替える'

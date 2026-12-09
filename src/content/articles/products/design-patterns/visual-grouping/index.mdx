@@ -6,6 +6,7 @@ order: 2
 
 import { Text, Cluster } from 'smarthr-ui'
 import DoAndDont from '@/components/article/DoAndDont.astro'
+import Checklist from '@/components/article/Checklist/Checklist.astro'
 
 余白・矩形・罫線などを用いて、関連性のある複数の要素に視覚的なまとまりをもたせることを視覚的グルーピングと呼びます。
 SmartHRプロダクトの基本的な視覚的グルーピングのパターンをまとめています。
@@ -669,7 +670,7 @@ SmartHRの製品開発では、ゲシュタルト心理学におけるゲシュ�
 ## デザインパターン
 
 ### セクション
-見出し領域（[セクションタイトル](/products/components/heading/#h3-1)と操作）とコンテンツを内包する[Panel](/products/components/panel/)によって構成されるグループをセクションと呼びます。セクションについての説明はPanelの内部に含めます。[よくあるテーブル](/products/design-patterns/smarthr-table/)もセクションの一種です。
+見出し領域（[セクションタイトル](/products/components/heading/#h3-1)と操作）とコンテンツを内包する[Panel](/products/components/panel/)で構成するグループをセクションと呼びます。セクションについての説明はPanelの内部に含めます。[よくあるテーブル](/products/design-patterns/smarthr-table/)もセクションの一種です。
 
 ```tsx editable hideCode canvas=800 background=BACKGROUND
 <Container size="NARROW">
@@ -939,7 +940,7 @@ Panelを左右に2分割しSideNavとコンテンツを配置し、左のSideNav
 ```
 
 ### ブロック（セクション内のグループ）
-見出し領域（[ブロックタイトル](/products/components/heading/#h3-2)と操作）とコンテンツによって構成される、セクション内の要素のグループをブロックと呼びます。
+見出し領域（[ブロックタイトル](/products/components/heading/#h3-2)と操作）とコンテンツで構成する、セクション内の要素のグループをブロックと呼びます。
 
 ![スクリーンショット:ブロックの例。セクション内の3つのブロック（見出しと説明テキスト、見出しと2つのテキストフィールド、見出しと2つのRadioButtonPanel）をそれぞれ赤枠で示している](./images/block-basic.png)
 
@@ -1312,3 +1313,7 @@ SideNavを使う場合は以下のようなレイアウトを採用します。
 ### 関連ページ
 
 - [色のみで領域やグループを表現しない | 弱視・ロービジョンのユーザビリティチェックリスト](/accessibility/insight/low-vision/grouping/)
+
+## 使い方チェックリスト
+
+<Checklist name="VisualGrouping" title="視覚的グルーピング" />
