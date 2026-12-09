@@ -531,6 +531,18 @@ render(<MarginDialog />)
             <RadioButton name="radio">ラベルテキスト</RadioButton>
           </Stack>
         </Fieldset>
+        {/* helpMessageがあり、選択肢を横に並べる場合は、見出しと選択肢の間をinnerMarginで0.5（8px）にしている */}
+        <Fieldset
+          legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }}
+          helpMessage="ヘルプメッセージ"
+          innerMargin={0.5}
+        >
+          <Cluster gap={{ row: 1, column: 1.5 }}>
+            <RadioButton name="radio_horizontal" defaultChecked>ラベルテキスト</RadioButton>
+            <RadioButton name="radio_horizontal">ラベルテキスト</RadioButton>
+            <RadioButton name="radio_horizontal">ラベルテキスト</RadioButton>
+          </Cluster>
+        </Fieldset>
         <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }}>
           {/* 2. Checkboxのrow-gapは1（16px）。Stackで指定する */}
           <Stack>
