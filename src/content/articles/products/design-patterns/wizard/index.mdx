@@ -749,15 +749,17 @@ render(<StepTitleDialog />)
             </Stack>
           </PageHeading>
           {/* ステップの進捗の表記（2/3）と、Stepper のステップ数・現在地をそろえる */}
-          <Stepper
-            type="horizontal"
-            activeIndex={1}
-            steps={[
-              { label: '書類の作成方法', status: 'completed' },
-              { label: '従業員の選択' },
-              { label: '書類名の設定' },
-            ]}
-          />
+          <Groupbox>
+            <Stepper
+              type="horizontal"
+              activeIndex={1}
+              steps={[
+                { label: '書類の作成方法', status: 'completed' },
+                { label: '従業員の選択' },
+                { label: '書類名の設定' },
+              ]}
+            />
+          </Groupbox>
         </Stack>
         <Panel padding={1.5}>
           <Fieldset legend="書類作成の対象となる従業員">
