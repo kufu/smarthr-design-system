@@ -62,7 +62,7 @@ order: 7
     {/* 「オブジェクトを検索して選択」という複雑な操作を、1つのステップに独立させている */}
     <StepFormDialogItem id="employees" stepNumber={2}>
       <p className="shr-border-b-shorthand shr-p-1.5">書類作成の対象となる従業員を選択してください。</p>
-      <Cluster align="center" grow="start" gap={1} className="shr-p-1">
+      <Cluster align="center" grow="start" gap={1} className="shr-border-b-shorthand shr-p-1">
         <Cluster inline>
           <SearchInput name="search" tooltipMessage="社員番号・氏名で検索できます。" />
           <Button>検索</Button>
@@ -361,7 +361,7 @@ render(<AbolishDepartmentDialog />)
     </StepFormDialogItem>
     <StepFormDialogItem id="employees" stepNumber={2}>
       <p className="shr-border-b-shorthand shr-p-1.5">書類作成の対象となる従業員を選択してください。</p>
-      <Cluster align="center" grow="start" gap={1} className="shr-p-1">
+      <Cluster align="center" grow="start" gap={1} className="shr-border-b-shorthand shr-p-1">
         <Cluster inline>
           <SearchInput name="search" tooltipMessage="社員番号・氏名で検索できます。" />
           <Button>検索</Button>
