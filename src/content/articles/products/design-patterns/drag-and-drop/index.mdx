@@ -41,7 +41,7 @@ SmartHRに頻出する、ドラッグ&ドロップを使用するUIのパター�
 
 実装例：
 
-```tsx editable hideCode background=BACKGROUND canvas=600
+```tsx editable hideCode background=BACKGROUND canvas=400
 <Stack as="ul" className="shr-w-full">
   {/* カード全体（Panel）をドラッガブル領域にする。画像の破線枠にあたる */}
   <Panel as="li" padding={1.5} draggable className="shr-cursor-grab">
@@ -80,7 +80,7 @@ HTMLのインタラクティブな要素がカードの中にある場合は、�
 
 実装例：
 
-```tsx editable hideCode withStyled background=BACKGROUND canvas=600
+```tsx editable hideCode withStyled background=BACKGROUND canvas=400
 // ドラッグ中の見た目をハンドルだけでなくカード全体にする
 const dragWholeCard = (e: React.DragEvent<HTMLElement>) => {
   const card = e.currentTarget.closest('li')
@@ -173,7 +173,7 @@ render(
 
 実装例：
 
-```tsx editable hideCode background=BACKGROUND canvas=600
+```tsx editable hideCode background=BACKGROUND canvas=400
 <Stack as="ul" className="shr-w-full">
   {/* カード全体をドラッガブル領域にしているのに、中にボタンがある。画像の破線枠にあたる */}
   <Panel as="li" padding={1.5} draggable className="shr-cursor-grab">
@@ -250,7 +250,7 @@ render(
   <DoAndDont type="do" width="calc((100% - 16px) / 2)">
     <div slot="img">
 
-```tsx editable hideCode withStyled background=BACKGROUND canvas=600
+```tsx editable hideCode withStyled background=BACKGROUND canvas=400
 // ドラッグ中の見た目をハンドルだけでなくカード全体にする
 const dragWholeCard = (e: React.DragEvent<HTMLElement>) => {
   const card = e.currentTarget.closest('li')
@@ -306,7 +306,7 @@ render(<ButtonReorderList />)
   <DoAndDont type="do" width="calc((100% - 16px) / 2)">
     <div slot="img">
 
-```tsx editable hideCode withStyled background=BACKGROUND canvas=600
+```tsx editable hideCode withStyled background=BACKGROUND canvas=400
 // ドラッグ中の見た目をハンドルだけでなくカード全体にする
 const dragWholeCard = (e: React.DragEvent<HTMLElement>) => {
   const card = e.currentTarget.closest('li')
@@ -362,7 +362,7 @@ render(<MenuReorderList />)
   <DoAndDont type="dont" width="calc((100% - 16px) / 2)">
     <div slot="img">
 
-```tsx editable hideCode withStyled background=BACKGROUND canvas=600
+```tsx editable hideCode withStyled background=BACKGROUND canvas=400
 // ドラッグ中の見た目をハンドルだけでなくカード全体にする
 const dragWholeCard = (e: React.DragEvent<HTMLElement>) => {
   const card = e.currentTarget.closest('li')
@@ -438,7 +438,7 @@ render(
   <DoAndDont type="do" width="calc(50% - 8px)">
     <div slot="img">
 
-```tsx editable hideCode withStyled background=BACKGROUND canvas=600
+```tsx editable hideCode withStyled background=BACKGROUND canvas=400
 // ドラッグ中の見た目をハンドルだけでなくカード全体にする
 const dragWholeCard = (e: React.DragEvent<HTMLElement>) => {
   const card = e.currentTarget.closest('li')
@@ -513,7 +513,7 @@ render(<CancellableList />)
   <DoAndDont type="dont" width="calc(50% - 8px)">
     <div slot="img">
 
-```tsx editable hideCode withStyled background=BACKGROUND canvas=600
+```tsx editable hideCode withStyled background=BACKGROUND canvas=400
 // ドラッグ中の見た目をハンドルだけでなくカード全体にする
 const dragWholeCard = (e: React.DragEvent<HTMLElement>) => {
   const card = e.currentTarget.closest('li')
