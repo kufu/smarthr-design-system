@@ -903,7 +903,7 @@ render(<StepTitleDialog />)
   >
     <StepFormDialogItem id="scope" stepNumber={2}>
       <Fieldset legend="公開範囲">
-        <Cluster gap={1.5}>
+        <Cluster gap={{ row: 1, column: 1.5 }}>
           <RadioButton name="scope" value="all" defaultChecked>すべての従業員</RadioButton>
           <RadioButton name="scope" value="department">特定の部署</RadioButton>
         </Cluster>
@@ -935,7 +935,7 @@ render(<StepTitleDialog />)
         <PageHeading autoPageTitle={false}>情報の公開（2/3）</PageHeading>
         <Panel padding={1.5}>
           <Fieldset legend="公開範囲">
-            <Cluster gap={1.5}>
+            <Cluster gap={{ row: 1, column: 1.5 }}>
               <RadioButton name="scope" value="all" defaultChecked>すべての従業員</RadioButton>
               <RadioButton name="scope" value="department">特定の部署</RadioButton>
             </Cluster>
