@@ -478,6 +478,7 @@ const CancellableList = () => {
             {lastMove?.moved === title ? (
               // 直前に動かしたカードに、動かす前の並びに戻すボタンを表示する
               <Button
+                size="S"
                 prefix={<FaRotateLeftIcon />}
                 onClick={() => {
                   setItems(lastMove.previous)
