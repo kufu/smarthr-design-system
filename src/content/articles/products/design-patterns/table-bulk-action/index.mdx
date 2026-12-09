@@ -24,8 +24,8 @@ order: 10
 実装例：コード内のコメントの番号は、上の図の番号に対応しています。チェックボックスを操作すると、選択状態にあわせて表示が変わります。
 
 ```tsx editable hideCode withStyled background=BACKGROUND
-// 1ページに表示するオブジェクト
-const OBJECTS = [1, 2, 3, 4, 5].map((id) => ({ id, name: `オブジェクト${id}` }))
+// 1ページに表示するオブジェクトのID
+const OBJECT_IDS = [1, 2, 3, 4, 5]
 // テーブルのページ送り上のオブジェクトの総数
 const TOTAL_COUNT = 100
 
@@ -36,7 +36,7 @@ const BulkActionTable = () => {
   const [isAllSelected, setIsAllSelected] = React.useState(false)
   const [currentPage, setCurrentPage] = React.useState(1)
 
-  const isPageAllSelected = selectedIds.length === OBJECTS.length
+  const isPageAllSelected = selectedIds.length === OBJECT_IDS.length
   const isMixed = selectedIds.length > 0 && !isPageAllSelected
 
   const clearSelection = () => {
@@ -53,7 +53,7 @@ const BulkActionTable = () => {
   if (isAllSelected) {
     message = `一覧のオブジェクト${TOTAL_COUNT}件すべてが選択されています。`
   } else if (isPageAllSelected) {
-    message = `このページのオブジェクト${OBJECTS.length}件すべてが選択されています。`
+    message = `このページのオブジェクト${OBJECT_IDS.length}件すべてが選択されています。`
   }
 
   return (
@@ -67,7 +67,7 @@ const BulkActionTable = () => {
                 name="select_all"
                 checked={selectedIds.length > 0}
                 mixed={isMixed}
-                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECTS.map(({ id }) => id)))}
+                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECT_IDS))}
               />
               <Th>オブジェクト名</Th>
               <Th contentWidth="1px">操作</Th>
@@ -89,25 +89,87 @@ const BulkActionTable = () => {
             )}
           </thead>
           <tbody>
-            {OBJECTS.map(({ id, name }) => (
-              <tr key={id}>
-                {/* 2. 個別選択するチェックボックス */}
-                <TdCheckbox
-                  name="select_object"
-                  aria-labelledby={`object-${id}`}
-                  checked={selectedIds.includes(id)}
-                  onChange={() => toggleObject(id)}
-                />
-                <Td id={`object-${id}`}>{name}</Td>
-                <Td>
-                  <Cluster className="shr-flex-nowrap">
-                    <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
-                    <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
-                    <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
-                  </Cluster>
-                </Td>
-              </tr>
-            ))}
+            {/* 2. 個別選択するチェックボックス */}
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-1"
+                checked={selectedIds.includes(1)}
+                onChange={() => toggleObject(1)}
+              />
+              <Td id="object-1">オブジェクト1</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-2"
+                checked={selectedIds.includes(2)}
+                onChange={() => toggleObject(2)}
+              />
+              <Td id="object-2">オブジェクト2</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-3"
+                checked={selectedIds.includes(3)}
+                onChange={() => toggleObject(3)}
+              />
+              <Td id="object-3">オブジェクト3</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-4"
+                checked={selectedIds.includes(4)}
+                onChange={() => toggleObject(4)}
+              />
+              <Td id="object-4">オブジェクト4</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-5"
+                checked={selectedIds.includes(5)}
+                onChange={() => toggleObject(5)}
+              />
+              <Td id="object-5">オブジェクト5</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
           </tbody>
         </Table>
       </Panel>
@@ -115,7 +177,7 @@ const BulkActionTable = () => {
         {/* ページ送りで他のページに移動したら、すべての選択状態を解除する */}
         <Pagination
           current={currentPage}
-          total={TOTAL_COUNT / OBJECTS.length}
+          total={TOTAL_COUNT / OBJECT_IDS.length}
           onClick={(page: number) => {
             setCurrentPage(page)
             clearSelection()
@@ -151,8 +213,8 @@ render(<BulkActionTable />)
 実装例：一括選択するチェックボックスや個別選択するチェックボックスを操作すると、上の3つの画像の状態（選択状態・混在選択状態・未選択状態）を切り替えられます。
 
 ```tsx editable hideCode withStyled background=BACKGROUND
-// 1ページに表示するオブジェクト
-const OBJECTS = [1, 2, 3, 4, 5].map((id) => ({ id, name: `オブジェクト${id}` }))
+// 1ページに表示するオブジェクトのID
+const OBJECT_IDS = [1, 2, 3, 4, 5]
 // テーブルのページ送り上のオブジェクトの総数
 const TOTAL_COUNT = 100
 
@@ -163,7 +225,7 @@ const BulkActionTable = () => {
   const [isAllSelected, setIsAllSelected] = React.useState(false)
   const [currentPage, setCurrentPage] = React.useState(1)
 
-  const isPageAllSelected = selectedIds.length === OBJECTS.length
+  const isPageAllSelected = selectedIds.length === OBJECT_IDS.length
   const isMixed = selectedIds.length > 0 && !isPageAllSelected
 
   const clearSelection = () => {
@@ -180,7 +242,7 @@ const BulkActionTable = () => {
   if (isAllSelected) {
     message = `一覧のオブジェクト${TOTAL_COUNT}件すべてが選択されています。`
   } else if (isPageAllSelected) {
-    message = `このページのオブジェクト${OBJECTS.length}件すべてが選択されています。`
+    message = `このページのオブジェクト${OBJECT_IDS.length}件すべてが選択されています。`
   }
 
   return (
@@ -194,7 +256,7 @@ const BulkActionTable = () => {
                 name="select_all"
                 checked={selectedIds.length > 0}
                 mixed={isMixed}
-                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECTS.map(({ id }) => id)))}
+                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECT_IDS))}
               />
               <Th>オブジェクト名</Th>
               <Th contentWidth="1px">操作</Th>
@@ -216,25 +278,87 @@ const BulkActionTable = () => {
             )}
           </thead>
           <tbody>
-            {OBJECTS.map(({ id, name }) => (
-              <tr key={id}>
-                {/* 2. 個別選択するチェックボックス */}
-                <TdCheckbox
-                  name="select_object"
-                  aria-labelledby={`object-${id}`}
-                  checked={selectedIds.includes(id)}
-                  onChange={() => toggleObject(id)}
-                />
-                <Td id={`object-${id}`}>{name}</Td>
-                <Td>
-                  <Cluster className="shr-flex-nowrap">
-                    <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
-                    <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
-                    <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
-                  </Cluster>
-                </Td>
-              </tr>
-            ))}
+            {/* 2. 個別選択するチェックボックス */}
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-1"
+                checked={selectedIds.includes(1)}
+                onChange={() => toggleObject(1)}
+              />
+              <Td id="object-1">オブジェクト1</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-2"
+                checked={selectedIds.includes(2)}
+                onChange={() => toggleObject(2)}
+              />
+              <Td id="object-2">オブジェクト2</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-3"
+                checked={selectedIds.includes(3)}
+                onChange={() => toggleObject(3)}
+              />
+              <Td id="object-3">オブジェクト3</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-4"
+                checked={selectedIds.includes(4)}
+                onChange={() => toggleObject(4)}
+              />
+              <Td id="object-4">オブジェクト4</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-5"
+                checked={selectedIds.includes(5)}
+                onChange={() => toggleObject(5)}
+              />
+              <Td id="object-5">オブジェクト5</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
           </tbody>
         </Table>
       </Panel>
@@ -242,7 +366,7 @@ const BulkActionTable = () => {
         {/* ページ送りで他のページに移動したら、すべての選択状態を解除する */}
         <Pagination
           current={currentPage}
-          total={TOTAL_COUNT / OBJECTS.length}
+          total={TOTAL_COUNT / OBJECT_IDS.length}
           onClick={(page: number) => {
             setCurrentPage(page)
             clearSelection()
@@ -267,8 +391,8 @@ render(<BulkActionTable />)
 実装例：
 
 ```tsx editable hideCode withStyled background=BACKGROUND
-// 1ページに表示するオブジェクト
-const OBJECTS = [1, 2, 3, 4, 5].map((id) => ({ id, name: `オブジェクト${id}` }))
+// 1ページに表示するオブジェクトのID
+const OBJECT_IDS = [1, 2, 3, 4, 5]
 // テーブルのページ送り上のオブジェクトの総数
 const TOTAL_COUNT = 100
 
@@ -279,7 +403,7 @@ const BulkActionTable = () => {
   const [isAllSelected, setIsAllSelected] = React.useState(false)
   const [currentPage, setCurrentPage] = React.useState(1)
 
-  const isPageAllSelected = selectedIds.length === OBJECTS.length
+  const isPageAllSelected = selectedIds.length === OBJECT_IDS.length
   const isMixed = selectedIds.length > 0 && !isPageAllSelected
 
   const clearSelection = () => {
@@ -296,7 +420,7 @@ const BulkActionTable = () => {
   if (isAllSelected) {
     message = `一覧のオブジェクト${TOTAL_COUNT}件すべてが選択されています。`
   } else if (isPageAllSelected) {
-    message = `このページのオブジェクト${OBJECTS.length}件すべてが選択されています。`
+    message = `このページのオブジェクト${OBJECT_IDS.length}件すべてが選択されています。`
   }
 
   return (
@@ -310,7 +434,7 @@ const BulkActionTable = () => {
                 name="select_all"
                 checked={selectedIds.length > 0}
                 mixed={isMixed}
-                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECTS.map(({ id }) => id)))}
+                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECT_IDS))}
               />
               <Th>オブジェクト名</Th>
               <Th contentWidth="1px">操作</Th>
@@ -332,25 +456,87 @@ const BulkActionTable = () => {
             )}
           </thead>
           <tbody>
-            {OBJECTS.map(({ id, name }) => (
-              <tr key={id}>
-                {/* 2. 個別選択するチェックボックス */}
-                <TdCheckbox
-                  name="select_object"
-                  aria-labelledby={`object-${id}`}
-                  checked={selectedIds.includes(id)}
-                  onChange={() => toggleObject(id)}
-                />
-                <Td id={`object-${id}`}>{name}</Td>
-                <Td>
-                  <Cluster className="shr-flex-nowrap">
-                    <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
-                    <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
-                    <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
-                  </Cluster>
-                </Td>
-              </tr>
-            ))}
+            {/* 2. 個別選択するチェックボックス */}
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-1"
+                checked={selectedIds.includes(1)}
+                onChange={() => toggleObject(1)}
+              />
+              <Td id="object-1">オブジェクト1</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-2"
+                checked={selectedIds.includes(2)}
+                onChange={() => toggleObject(2)}
+              />
+              <Td id="object-2">オブジェクト2</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-3"
+                checked={selectedIds.includes(3)}
+                onChange={() => toggleObject(3)}
+              />
+              <Td id="object-3">オブジェクト3</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-4"
+                checked={selectedIds.includes(4)}
+                onChange={() => toggleObject(4)}
+              />
+              <Td id="object-4">オブジェクト4</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-5"
+                checked={selectedIds.includes(5)}
+                onChange={() => toggleObject(5)}
+              />
+              <Td id="object-5">オブジェクト5</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
           </tbody>
         </Table>
       </Panel>
@@ -358,7 +544,7 @@ const BulkActionTable = () => {
         {/* ページ送りで他のページに移動したら、すべての選択状態を解除する */}
         <Pagination
           current={currentPage}
-          total={TOTAL_COUNT / OBJECTS.length}
+          total={TOTAL_COUNT / OBJECT_IDS.length}
           onClick={(page: number) => {
             setCurrentPage(page)
             clearSelection()
@@ -391,8 +577,8 @@ SmartHR UIではこのエリアを`BulkActionRow`と呼んでいます。
 実装例：
 
 ```tsx editable hideCode withStyled background=BACKGROUND
-// 1ページに表示するオブジェクト
-const OBJECTS = [1, 2, 3, 4, 5].map((id) => ({ id, name: `オブジェクト${id}` }))
+// 1ページに表示するオブジェクトのID
+const OBJECT_IDS = [1, 2, 3, 4, 5]
 // テーブルのページ送り上のオブジェクトの総数
 const TOTAL_COUNT = 100
 
@@ -403,7 +589,7 @@ const BulkActionTable = () => {
   const [isAllSelected, setIsAllSelected] = React.useState(false)
   const [currentPage, setCurrentPage] = React.useState(1)
 
-  const isPageAllSelected = selectedIds.length === OBJECTS.length
+  const isPageAllSelected = selectedIds.length === OBJECT_IDS.length
   const isMixed = selectedIds.length > 0 && !isPageAllSelected
 
   const clearSelection = () => {
@@ -420,7 +606,7 @@ const BulkActionTable = () => {
   if (isAllSelected) {
     message = `一覧のオブジェクト${TOTAL_COUNT}件すべてが選択されています。`
   } else if (isPageAllSelected) {
-    message = `このページのオブジェクト${OBJECTS.length}件すべてが選択されています。`
+    message = `このページのオブジェクト${OBJECT_IDS.length}件すべてが選択されています。`
   } else if (isMixed) {
     message = `${selectedIds.length}件のオブジェクトが選択されています。`
   }
@@ -436,7 +622,7 @@ const BulkActionTable = () => {
                 name="select_all"
                 checked={selectedIds.length > 0}
                 mixed={isMixed}
-                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECTS.map(({ id }) => id)))}
+                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECT_IDS))}
               />
               <Th>オブジェクト名</Th>
               <Th contentWidth="1px">操作</Th>
@@ -456,25 +642,87 @@ const BulkActionTable = () => {
             </BulkActionRow>
           </thead>
           <tbody>
-            {OBJECTS.map(({ id, name }) => (
-              <tr key={id}>
-                {/* 2. 個別選択するチェックボックス */}
-                <TdCheckbox
-                  name="select_object"
-                  aria-labelledby={`object-${id}`}
-                  checked={selectedIds.includes(id)}
-                  onChange={() => toggleObject(id)}
-                />
-                <Td id={`object-${id}`}>{name}</Td>
-                <Td>
-                  <Cluster className="shr-flex-nowrap">
-                    <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
-                    <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
-                    <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
-                  </Cluster>
-                </Td>
-              </tr>
-            ))}
+            {/* 2. 個別選択するチェックボックス */}
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-1"
+                checked={selectedIds.includes(1)}
+                onChange={() => toggleObject(1)}
+              />
+              <Td id="object-1">オブジェクト1</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-2"
+                checked={selectedIds.includes(2)}
+                onChange={() => toggleObject(2)}
+              />
+              <Td id="object-2">オブジェクト2</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-3"
+                checked={selectedIds.includes(3)}
+                onChange={() => toggleObject(3)}
+              />
+              <Td id="object-3">オブジェクト3</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-4"
+                checked={selectedIds.includes(4)}
+                onChange={() => toggleObject(4)}
+              />
+              <Td id="object-4">オブジェクト4</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-5"
+                checked={selectedIds.includes(5)}
+                onChange={() => toggleObject(5)}
+              />
+              <Td id="object-5">オブジェクト5</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
           </tbody>
         </Table>
       </Panel>
@@ -482,7 +730,7 @@ const BulkActionTable = () => {
         {/* ページ送りで他のページに移動したら、すべての選択状態を解除する */}
         <Pagination
           current={currentPage}
-          total={TOTAL_COUNT / OBJECTS.length}
+          total={TOTAL_COUNT / OBJECT_IDS.length}
           onClick={(page: number) => {
             setCurrentPage(page)
             clearSelection()
@@ -504,8 +752,8 @@ render(<BulkActionTable />)
 実装例：チェックボックスを操作すると、下のライティングパターンにあわせて文言が変わります。
 
 ```tsx editable hideCode withStyled background=BACKGROUND
-// 1ページに表示するオブジェクト
-const OBJECTS = [1, 2, 3, 4, 5].map((id) => ({ id, name: `オブジェクト${id}` }))
+// 1ページに表示するオブジェクトのID
+const OBJECT_IDS = [1, 2, 3, 4, 5]
 // テーブルのページ送り上のオブジェクトの総数
 const TOTAL_COUNT = 100
 
@@ -516,7 +764,7 @@ const BulkActionTable = () => {
   const [isAllSelected, setIsAllSelected] = React.useState(false)
   const [currentPage, setCurrentPage] = React.useState(1)
 
-  const isPageAllSelected = selectedIds.length === OBJECTS.length
+  const isPageAllSelected = selectedIds.length === OBJECT_IDS.length
   const isMixed = selectedIds.length > 0 && !isPageAllSelected
 
   const clearSelection = () => {
@@ -533,7 +781,7 @@ const BulkActionTable = () => {
   if (isAllSelected) {
     message = `一覧のオブジェクト${TOTAL_COUNT}件すべてが選択されています。`
   } else if (isPageAllSelected) {
-    message = `このページのオブジェクト${OBJECTS.length}件すべてが選択されています。`
+    message = `このページのオブジェクト${OBJECT_IDS.length}件すべてが選択されています。`
   }
 
   return (
@@ -547,7 +795,7 @@ const BulkActionTable = () => {
                 name="select_all"
                 checked={selectedIds.length > 0}
                 mixed={isMixed}
-                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECTS.map(({ id }) => id)))}
+                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECT_IDS))}
               />
               <Th>オブジェクト名</Th>
               <Th contentWidth="1px">操作</Th>
@@ -569,25 +817,87 @@ const BulkActionTable = () => {
             )}
           </thead>
           <tbody>
-            {OBJECTS.map(({ id, name }) => (
-              <tr key={id}>
-                {/* 2. 個別選択するチェックボックス */}
-                <TdCheckbox
-                  name="select_object"
-                  aria-labelledby={`object-${id}`}
-                  checked={selectedIds.includes(id)}
-                  onChange={() => toggleObject(id)}
-                />
-                <Td id={`object-${id}`}>{name}</Td>
-                <Td>
-                  <Cluster className="shr-flex-nowrap">
-                    <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
-                    <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
-                    <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
-                  </Cluster>
-                </Td>
-              </tr>
-            ))}
+            {/* 2. 個別選択するチェックボックス */}
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-1"
+                checked={selectedIds.includes(1)}
+                onChange={() => toggleObject(1)}
+              />
+              <Td id="object-1">オブジェクト1</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-2"
+                checked={selectedIds.includes(2)}
+                onChange={() => toggleObject(2)}
+              />
+              <Td id="object-2">オブジェクト2</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-3"
+                checked={selectedIds.includes(3)}
+                onChange={() => toggleObject(3)}
+              />
+              <Td id="object-3">オブジェクト3</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-4"
+                checked={selectedIds.includes(4)}
+                onChange={() => toggleObject(4)}
+              />
+              <Td id="object-4">オブジェクト4</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-5"
+                checked={selectedIds.includes(5)}
+                onChange={() => toggleObject(5)}
+              />
+              <Td id="object-5">オブジェクト5</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
           </tbody>
         </Table>
       </Panel>
@@ -595,7 +905,7 @@ const BulkActionTable = () => {
         {/* ページ送りで他のページに移動したら、すべての選択状態を解除する */}
         <Pagination
           current={currentPage}
-          total={TOTAL_COUNT / OBJECTS.length}
+          total={TOTAL_COUNT / OBJECT_IDS.length}
           onClick={(page: number) => {
             setCurrentPage(page)
             clearSelection()
@@ -635,8 +945,8 @@ render(<BulkActionTable />)
 実装例：
 
 ```tsx editable hideCode withStyled background=BACKGROUND
-// 1ページに表示するオブジェクト
-const OBJECTS = [1, 2, 3, 4, 5].map((id) => ({ id, name: `オブジェクト${id}` }))
+// 1ページに表示するオブジェクトのID
+const OBJECT_IDS = [1, 2, 3, 4, 5]
 // テーブルのページ送り上のオブジェクトの総数
 const TOTAL_COUNT = 100
 
@@ -647,7 +957,7 @@ const BulkActionTable = () => {
   const [isAllSelected, setIsAllSelected] = React.useState(false)
   const [currentPage, setCurrentPage] = React.useState(1)
 
-  const isPageAllSelected = selectedIds.length === OBJECTS.length
+  const isPageAllSelected = selectedIds.length === OBJECT_IDS.length
   const isMixed = selectedIds.length > 0 && !isPageAllSelected
 
   const clearSelection = () => {
@@ -664,7 +974,7 @@ const BulkActionTable = () => {
   if (isAllSelected) {
     message = `一覧のオブジェクト${TOTAL_COUNT}件すべてが選択されています。`
   } else if (isPageAllSelected) {
-    message = `このページのオブジェクト${OBJECTS.length}件すべてが選択されています。`
+    message = `このページのオブジェクト${OBJECT_IDS.length}件すべてが選択されています。`
   }
 
   return (
@@ -678,7 +988,7 @@ const BulkActionTable = () => {
                 name="select_all"
                 checked={selectedIds.length > 0}
                 mixed={isMixed}
-                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECTS.map(({ id }) => id)))}
+                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECT_IDS))}
               />
               <Th>オブジェクト名</Th>
               <Th contentWidth="1px">操作</Th>
@@ -700,25 +1010,87 @@ const BulkActionTable = () => {
             )}
           </thead>
           <tbody>
-            {OBJECTS.map(({ id, name }) => (
-              <tr key={id}>
-                {/* 2. 個別選択するチェックボックス */}
-                <TdCheckbox
-                  name="select_object"
-                  aria-labelledby={`object-${id}`}
-                  checked={selectedIds.includes(id)}
-                  onChange={() => toggleObject(id)}
-                />
-                <Td id={`object-${id}`}>{name}</Td>
-                <Td>
-                  <Cluster className="shr-flex-nowrap">
-                    <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
-                    <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
-                    <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
-                  </Cluster>
-                </Td>
-              </tr>
-            ))}
+            {/* 2. 個別選択するチェックボックス */}
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-1"
+                checked={selectedIds.includes(1)}
+                onChange={() => toggleObject(1)}
+              />
+              <Td id="object-1">オブジェクト1</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-2"
+                checked={selectedIds.includes(2)}
+                onChange={() => toggleObject(2)}
+              />
+              <Td id="object-2">オブジェクト2</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-3"
+                checked={selectedIds.includes(3)}
+                onChange={() => toggleObject(3)}
+              />
+              <Td id="object-3">オブジェクト3</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-4"
+                checked={selectedIds.includes(4)}
+                onChange={() => toggleObject(4)}
+              />
+              <Td id="object-4">オブジェクト4</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-5"
+                checked={selectedIds.includes(5)}
+                onChange={() => toggleObject(5)}
+              />
+              <Td id="object-5">オブジェクト5</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
           </tbody>
         </Table>
       </Panel>
@@ -726,7 +1098,7 @@ const BulkActionTable = () => {
         {/* ページ送りで他のページに移動したら、すべての選択状態を解除する */}
         <Pagination
           current={currentPage}
-          total={TOTAL_COUNT / OBJECTS.length}
+          total={TOTAL_COUNT / OBJECT_IDS.length}
           onClick={(page: number) => {
             setCurrentPage(page)
             clearSelection()
@@ -751,8 +1123,8 @@ render(<BulkActionTable />)
 実装例：
 
 ```tsx editable hideCode withStyled background=BACKGROUND
-// 1ページに表示するオブジェクト
-const OBJECTS = [1, 2, 3, 4, 5].map((id) => ({ id, name: `オブジェクト${id}` }))
+// 1ページに表示するオブジェクトのID
+const OBJECT_IDS = [1, 2, 3, 4, 5]
 // テーブルのページ送り上のオブジェクトの総数
 const TOTAL_COUNT = 100
 
@@ -763,7 +1135,7 @@ const BulkActionTable = () => {
   const [isAllSelected, setIsAllSelected] = React.useState(false)
   const [currentPage, setCurrentPage] = React.useState(1)
 
-  const isPageAllSelected = selectedIds.length === OBJECTS.length
+  const isPageAllSelected = selectedIds.length === OBJECT_IDS.length
   const isMixed = selectedIds.length > 0 && !isPageAllSelected
 
   const clearSelection = () => {
@@ -780,7 +1152,7 @@ const BulkActionTable = () => {
   if (isAllSelected) {
     message = `一覧のオブジェクト${TOTAL_COUNT}件すべてが選択されています。`
   } else if (isPageAllSelected) {
-    message = `このページのオブジェクト${OBJECTS.length}件すべてが選択されています。`
+    message = `このページのオブジェクト${OBJECT_IDS.length}件すべてが選択されています。`
   }
 
   return (
@@ -794,7 +1166,7 @@ const BulkActionTable = () => {
                 name="select_all"
                 checked={selectedIds.length > 0}
                 mixed={isMixed}
-                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECTS.map(({ id }) => id)))}
+                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECT_IDS))}
               />
               <Th>オブジェクト名</Th>
               <Th contentWidth="1px">操作</Th>
@@ -824,25 +1196,87 @@ const BulkActionTable = () => {
             )}
           </thead>
           <tbody>
-            {OBJECTS.map(({ id, name }) => (
-              <tr key={id}>
-                {/* 2. 個別選択するチェックボックス */}
-                <TdCheckbox
-                  name="select_object"
-                  aria-labelledby={`object-${id}`}
-                  checked={selectedIds.includes(id)}
-                  onChange={() => toggleObject(id)}
-                />
-                <Td id={`object-${id}`}>{name}</Td>
-                <Td>
-                  <Cluster className="shr-flex-nowrap">
-                    <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
-                    <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
-                    <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
-                  </Cluster>
-                </Td>
-              </tr>
-            ))}
+            {/* 2. 個別選択するチェックボックス */}
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-1"
+                checked={selectedIds.includes(1)}
+                onChange={() => toggleObject(1)}
+              />
+              <Td id="object-1">オブジェクト1</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-2"
+                checked={selectedIds.includes(2)}
+                onChange={() => toggleObject(2)}
+              />
+              <Td id="object-2">オブジェクト2</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-3"
+                checked={selectedIds.includes(3)}
+                onChange={() => toggleObject(3)}
+              />
+              <Td id="object-3">オブジェクト3</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-4"
+                checked={selectedIds.includes(4)}
+                onChange={() => toggleObject(4)}
+              />
+              <Td id="object-4">オブジェクト4</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-5"
+                checked={selectedIds.includes(5)}
+                onChange={() => toggleObject(5)}
+              />
+              <Td id="object-5">オブジェクト5</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
           </tbody>
         </Table>
       </Panel>
@@ -850,7 +1284,7 @@ const BulkActionTable = () => {
         {/* ページ送りで他のページに移動したら、すべての選択状態を解除する */}
         <Pagination
           current={currentPage}
-          total={TOTAL_COUNT / OBJECTS.length}
+          total={TOTAL_COUNT / OBJECT_IDS.length}
           onClick={(page: number) => {
             setCurrentPage(page)
             clearSelection()
@@ -934,8 +1368,8 @@ render(<BulkActionTable />)
 実装例：「一覧のオブジェクト100件すべてを選択」を押すと、テキストリンクが「選択解除」に変わります。
 
 ```tsx editable hideCode withStyled background=BACKGROUND
-// 1ページに表示するオブジェクト
-const OBJECTS = [1, 2, 3, 4, 5].map((id) => ({ id, name: `オブジェクト${id}` }))
+// 1ページに表示するオブジェクトのID
+const OBJECT_IDS = [1, 2, 3, 4, 5]
 // テーブルのページ送り上のオブジェクトの総数
 const TOTAL_COUNT = 100
 
@@ -946,7 +1380,7 @@ const BulkActionTable = () => {
   const [isAllSelected, setIsAllSelected] = React.useState(false)
   const [currentPage, setCurrentPage] = React.useState(1)
 
-  const isPageAllSelected = selectedIds.length === OBJECTS.length
+  const isPageAllSelected = selectedIds.length === OBJECT_IDS.length
   const isMixed = selectedIds.length > 0 && !isPageAllSelected
 
   const clearSelection = () => {
@@ -963,7 +1397,7 @@ const BulkActionTable = () => {
   if (isAllSelected) {
     message = `一覧のオブジェクト${TOTAL_COUNT}件すべてが選択されています。`
   } else if (isPageAllSelected) {
-    message = `このページのオブジェクト${OBJECTS.length}件すべてが選択されています。`
+    message = `このページのオブジェクト${OBJECT_IDS.length}件すべてが選択されています。`
   }
 
   return (
@@ -977,7 +1411,7 @@ const BulkActionTable = () => {
                 name="select_all"
                 checked={selectedIds.length > 0}
                 mixed={isMixed}
-                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECTS.map(({ id }) => id)))}
+                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECT_IDS))}
               />
               <Th>オブジェクト名</Th>
               <Th contentWidth="1px">操作</Th>
@@ -999,25 +1433,87 @@ const BulkActionTable = () => {
             )}
           </thead>
           <tbody>
-            {OBJECTS.map(({ id, name }) => (
-              <tr key={id}>
-                {/* 2. 個別選択するチェックボックス */}
-                <TdCheckbox
-                  name="select_object"
-                  aria-labelledby={`object-${id}`}
-                  checked={selectedIds.includes(id)}
-                  onChange={() => toggleObject(id)}
-                />
-                <Td id={`object-${id}`}>{name}</Td>
-                <Td>
-                  <Cluster className="shr-flex-nowrap">
-                    <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
-                    <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
-                    <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
-                  </Cluster>
-                </Td>
-              </tr>
-            ))}
+            {/* 2. 個別選択するチェックボックス */}
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-1"
+                checked={selectedIds.includes(1)}
+                onChange={() => toggleObject(1)}
+              />
+              <Td id="object-1">オブジェクト1</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-2"
+                checked={selectedIds.includes(2)}
+                onChange={() => toggleObject(2)}
+              />
+              <Td id="object-2">オブジェクト2</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-3"
+                checked={selectedIds.includes(3)}
+                onChange={() => toggleObject(3)}
+              />
+              <Td id="object-3">オブジェクト3</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-4"
+                checked={selectedIds.includes(4)}
+                onChange={() => toggleObject(4)}
+              />
+              <Td id="object-4">オブジェクト4</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-5"
+                checked={selectedIds.includes(5)}
+                onChange={() => toggleObject(5)}
+              />
+              <Td id="object-5">オブジェクト5</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
           </tbody>
         </Table>
       </Panel>
@@ -1025,7 +1521,7 @@ const BulkActionTable = () => {
         {/* ページ送りで他のページに移動したら、すべての選択状態を解除する */}
         <Pagination
           current={currentPage}
-          total={TOTAL_COUNT / OBJECTS.length}
+          total={TOTAL_COUNT / OBJECT_IDS.length}
           onClick={(page: number) => {
             setCurrentPage(page)
             clearSelection()
@@ -1050,8 +1546,8 @@ render(<BulkActionTable />)
 実装例：「選択解除」を押すと、すべての選択状態を解除します。
 
 ```tsx editable hideCode withStyled background=BACKGROUND
-// 1ページに表示するオブジェクト
-const OBJECTS = [1, 2, 3, 4, 5].map((id) => ({ id, name: `オブジェクト${id}` }))
+// 1ページに表示するオブジェクトのID
+const OBJECT_IDS = [1, 2, 3, 4, 5]
 // テーブルのページ送り上のオブジェクトの総数
 const TOTAL_COUNT = 100
 
@@ -1062,7 +1558,7 @@ const BulkActionTable = () => {
   const [isAllSelected, setIsAllSelected] = React.useState(true)
   const [currentPage, setCurrentPage] = React.useState(1)
 
-  const isPageAllSelected = selectedIds.length === OBJECTS.length
+  const isPageAllSelected = selectedIds.length === OBJECT_IDS.length
   const isMixed = selectedIds.length > 0 && !isPageAllSelected
 
   const clearSelection = () => {
@@ -1079,7 +1575,7 @@ const BulkActionTable = () => {
   if (isAllSelected) {
     message = `一覧のオブジェクト${TOTAL_COUNT}件すべてが選択されています。`
   } else if (isPageAllSelected) {
-    message = `このページのオブジェクト${OBJECTS.length}件すべてが選択されています。`
+    message = `このページのオブジェクト${OBJECT_IDS.length}件すべてが選択されています。`
   }
 
   return (
@@ -1093,7 +1589,7 @@ const BulkActionTable = () => {
                 name="select_all"
                 checked={selectedIds.length > 0}
                 mixed={isMixed}
-                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECTS.map(({ id }) => id)))}
+                onChange={() => (selectedIds.length > 0 ? clearSelection() : setSelectedIds(OBJECT_IDS))}
               />
               <Th>オブジェクト名</Th>
               <Th contentWidth="1px">操作</Th>
@@ -1115,25 +1611,87 @@ const BulkActionTable = () => {
             )}
           </thead>
           <tbody>
-            {OBJECTS.map(({ id, name }) => (
-              <tr key={id}>
-                {/* 2. 個別選択するチェックボックス */}
-                <TdCheckbox
-                  name="select_object"
-                  aria-labelledby={`object-${id}`}
-                  checked={selectedIds.includes(id)}
-                  onChange={() => toggleObject(id)}
-                />
-                <Td id={`object-${id}`}>{name}</Td>
-                <Td>
-                  <Cluster className="shr-flex-nowrap">
-                    <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
-                    <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
-                    <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
-                  </Cluster>
-                </Td>
-              </tr>
-            ))}
+            {/* 2. 個別選択するチェックボックス */}
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-1"
+                checked={selectedIds.includes(1)}
+                onChange={() => toggleObject(1)}
+              />
+              <Td id="object-1">オブジェクト1</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-2"
+                checked={selectedIds.includes(2)}
+                onChange={() => toggleObject(2)}
+              />
+              <Td id="object-2">オブジェクト2</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-3"
+                checked={selectedIds.includes(3)}
+                onChange={() => toggleObject(3)}
+              />
+              <Td id="object-3">オブジェクト3</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-4"
+                checked={selectedIds.includes(4)}
+                onChange={() => toggleObject(4)}
+              />
+              <Td id="object-4">オブジェクト4</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
+            <tr>
+              <TdCheckbox
+                name="select_object"
+                aria-labelledby="object-5"
+                checked={selectedIds.includes(5)}
+                onChange={() => toggleObject(5)}
+              />
+              <Td id="object-5">オブジェクト5</Td>
+              <Td>
+                <Cluster className="shr-flex-nowrap">
+                  <Button size="S" prefix={<FaPenIcon />}>操作1</Button>
+                  <Button size="S" prefix={<FaCopyIcon />}>操作2</Button>
+                  <Button size="S" prefix={<FaTrashCanIcon />}>操作3</Button>
+                </Cluster>
+              </Td>
+            </tr>
           </tbody>
         </Table>
       </Panel>
@@ -1141,7 +1699,7 @@ const BulkActionTable = () => {
         {/* ページ送りで他のページに移動したら、すべての選択状態を解除する */}
         <Pagination
           current={currentPage}
-          total={TOTAL_COUNT / OBJECTS.length}
+          total={TOTAL_COUNT / OBJECT_IDS.length}
           onClick={(page: number) => {
             setCurrentPage(page)
             clearSelection()
