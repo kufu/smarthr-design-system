@@ -283,10 +283,10 @@ const ButtonReorderList = () => {
             </Cluster>
             {/* ドラッグ&ドロップと同じ並べ替えを、Tabキーでフォーカスできるボタンでもできるようにする */}
             <Cluster>
-              <Button disabled={index === 0} disabledReason="先頭のカードです" onClick={() => move(index, -1)}>
+              <Button disabled={index === 0} onClick={() => move(index, -1)}>
                 <FaArrowUpIcon alt="上に移動" />
               </Button>
-              <Button disabled={index === items.length - 1} disabledReason="末尾のカードです" onClick={() => move(index, 1)}>
+              <Button disabled={index === items.length - 1} onClick={() => move(index, 1)}>
                 <FaArrowDownIcon alt="下に移動" />
               </Button>
             </Cluster>
@@ -338,11 +338,11 @@ const MenuReorderList = () => {
               </div>
             </Cluster>
             {/* ドラッグ&ドロップと同じ並べ替えを、キーボードで操作できるメニューでもできるようにする */}
-            <DropdownMenuButton trigger="操作">
-              <Button disabled={index === items.length - 1} disabledReason="末尾のカードです" onClick={() => move(index, 1)}>
+            <DropdownMenuButton trigger={{ text: `${title}の操作`, onlyIcon: true }}>
+              <Button disabled={index === items.length - 1} onClick={() => move(index, 1)}>
                 下に移動する
               </Button>
-              <Button disabled={index === 0} disabledReason="先頭のカードです" onClick={() => move(index, -1)}>
+              <Button disabled={index === 0} onClick={() => move(index, -1)}>
                 上に移動する
               </Button>
             </DropdownMenuButton>
