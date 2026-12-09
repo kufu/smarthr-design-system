@@ -287,7 +287,7 @@ const AbolishDepartmentDialog = () => {
         <StepFormDialogItem id="parameter" stepNumber={1}>
           <Stack gap={1.5}>
             <DefinitionList>
-              <DefinitionListItem term="廃止する部署">営業本部</DefinitionListItem>
+              <DefinitionListItem term={{ text: '廃止する部署', styleType: 'blockTitle' }}>営業本部</DefinitionListItem>
             </DefinitionList>
             <FormControl label="廃止日">
               <Input
@@ -305,8 +305,8 @@ const AbolishDepartmentDialog = () => {
             <p>{'以下の内容で部署を廃止しますか？　この操作は元に戻せません。'}</p>
             <Panel bgColor="OVER_BACKGROUND" layer={0} padding={1}>
               <DefinitionList>
-                <DefinitionListItem term="廃止する部署">営業本部</DefinitionListItem>
-                <DefinitionListItem term="廃止日">{abolishedOn.replaceAll('-', '/')}</DefinitionListItem>
+                <DefinitionListItem term={{ text: '廃止する部署', styleType: 'blockTitle' }}>営業本部</DefinitionListItem>
+                <DefinitionListItem term={{ text: '廃止日', styleType: 'blockTitle' }}>{abolishedOn.replaceAll('-', '/')}</DefinitionListItem>
               </DefinitionList>
             </Panel>
           </Stack>
