@@ -95,7 +95,7 @@ render(
       <Cluster grow="start" align="center" gap={1}>
         <Cluster inline align="center">
           {/* ハンドルだけをドラッガブル領域にする。画像の破線枠にあたる */}
-          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+          <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
             <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
           </div>
           <div>
@@ -112,7 +112,7 @@ render(
     <Panel as="li" padding={1}>
       <Cluster grow="start" align="center" gap={1}>
         <Cluster inline align="center">
-          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+          <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
             <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
           </div>
           <div>
@@ -129,7 +129,7 @@ render(
     <Panel as="li" padding={1}>
       <Cluster grow="start" align="center" gap={1}>
         <Cluster inline align="center">
-          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+          <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
             <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
           </div>
           <div>
@@ -146,7 +146,7 @@ render(
     <Panel as="li" padding={1}>
       <Cluster grow="start" align="center" gap={1}>
         <Cluster inline align="center">
-          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+          <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
             <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
           </div>
           <div>
@@ -273,7 +273,7 @@ const ButtonReorderList = () => {
         <Panel key={title} as="li" padding={1}>
           <Cluster grow="start" align="center" gap={1}>
             <Cluster inline align="center">
-              <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+              <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
                 <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
               </div>
               <div>
@@ -329,7 +329,7 @@ const MenuReorderList = () => {
         <Panel key={title} as="li" padding={1}>
           <Cluster grow="start" align="center" gap={1}>
             <Cluster inline align="center">
-              <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+              <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
                 <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
               </div>
               <div>
@@ -376,7 +376,7 @@ render(
     <Panel as="li" padding={1}>
       {/* ハンドルしかなく、キーボードで並べ替える手段がない */}
       <Cluster align="center">
-        <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+        <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
           <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
         </div>
         <div>
@@ -387,7 +387,7 @@ render(
     </Panel>
     <Panel as="li" padding={1}>
       <Cluster align="center">
-        <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+        <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
           <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
         </div>
         <div>
@@ -398,7 +398,7 @@ render(
     </Panel>
     <Panel as="li" padding={1}>
       <Cluster align="center">
-        <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+        <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
           <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
         </div>
         <div>
@@ -409,7 +409,7 @@ render(
     </Panel>
     <Panel as="li" padding={1}>
       <Cluster align="center">
-        <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+        <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
           <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
         </div>
         <div>
@@ -467,7 +467,7 @@ const CancellableList = () => {
         <Panel key={title} as="li" padding={1}>
           <Cluster grow="start" align="center" gap={1}>
             <Cluster inline align="center">
-              <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+              <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
                 <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
               </div>
               <div>
@@ -528,7 +528,7 @@ render(
     <Panel as="li" padding={1}>
       <Cluster grow="start" align="center" gap={1}>
         <Cluster inline align="center">
-          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+          <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
             <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
           </div>
           <div>
@@ -545,7 +545,7 @@ render(
     <Panel as="li" padding={1}>
       <Cluster grow="start" align="center" gap={1}>
         <Cluster inline align="center">
-          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+          <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
             <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
           </div>
           <div>
@@ -562,7 +562,7 @@ render(
     <Panel as="li" padding={1}>
       <Cluster grow="start" align="center" gap={1}>
         <Cluster inline align="center">
-          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+          <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
             <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
           </div>
           <div>
@@ -579,7 +579,7 @@ render(
     <Panel as="li" padding={1}>
       <Cluster grow="start" align="center" gap={1}>
         <Cluster inline align="center">
-          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+          <div draggable onDragStart={dragWholeCard} className="-shr-ms-0.5 shr-cursor-grab shr-p-0.5">
             <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
           </div>
           <div>
