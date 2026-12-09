@@ -902,7 +902,7 @@ render(<StepTitleDialog />)
     }}
   >
     <StepFormDialogItem id="scope" stepNumber={2}>
-      <Fieldset legend="公開範囲">
+      <Fieldset legend="公開範囲" innerMargin={0.5}>
         <Cluster gap={{ row: 1, column: 1.5 }}>
           <RadioButton name="scope" value="all" defaultChecked>すべての従業員</RadioButton>
           <RadioButton name="scope" value="department">特定の部署</RadioButton>
@@ -934,7 +934,7 @@ render(<StepTitleDialog />)
         {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
         <PageHeading autoPageTitle={false}>情報の公開（2/3）</PageHeading>
         <Panel padding={1.5}>
-          <Fieldset legend="公開範囲">
+          <Fieldset legend="公開範囲" innerMargin={0.5}>
             <Cluster gap={{ row: 1, column: 1.5 }}>
               <RadioButton name="scope" value="all" defaultChecked>すべての従業員</RadioButton>
               <RadioButton name="scope" value="department">特定の部署</RadioButton>
@@ -1010,8 +1010,8 @@ render(<StepTitleDialog />)
         </Stack>
         <Panel padding={1.5}>
           <DefinitionList>
-            <DefinitionListItem term="公開する情報">お知らせ</DefinitionListItem>
-            <DefinitionListItem term="公開範囲">すべての従業員</DefinitionListItem>
+            <DefinitionListItem term={{ text: '公開する情報', styleType: 'blockTitle' }}>お知らせ</DefinitionListItem>
+            <DefinitionListItem term={{ text: '公開範囲', styleType: 'blockTitle' }}>すべての従業員</DefinitionListItem>
           </DefinitionList>
         </Panel>
         {/* 右端のボタンには、ウィザードの目的であるタスクが完了することがわかるラベルをつける */}
