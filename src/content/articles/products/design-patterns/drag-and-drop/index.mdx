@@ -42,7 +42,7 @@ SmartHRに頻出する、ドラッグ&ドロップを使用するUIのパター�
 実装例：
 
 ```tsx editable hideCode background=BACKGROUND canvas=600
-<Stack as="ul" gap={0.75} className="shr-w-full">
+<Stack as="ul" className="shr-w-full">
   {/* カード全体（Panel）をドラッガブル領域にする。画像の破線枠にあたる */}
   <Panel as="li" padding={1.5} draggable className="shr-cursor-grab">
     <Text as="p" weight="bold">カードの見出し1</Text>
@@ -81,7 +81,7 @@ HTMLのインタラクティブな要素がカードの中にある場合は、�
 実装例：
 
 ```tsx editable hideCode background=BACKGROUND canvas=600
-<Stack as="ul" gap={0.75} className="shr-w-full">
+<Stack as="ul" className="shr-w-full">
   <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
     <Cluster grow="start" align="center" gap={1}>
       <Cluster inline align="center" gap={1}>
@@ -164,7 +164,7 @@ HTMLのインタラクティブな要素がカードの中にある場合は、�
 実装例：
 
 ```tsx editable hideCode background=BACKGROUND canvas=600
-<Stack as="ul" gap={0.75} className="shr-w-full">
+<Stack as="ul" className="shr-w-full">
   {/* カード全体をドラッガブル領域にしているのに、中にボタンがある。画像の破線枠にあたる */}
   <Panel as="li" padding={1.5} draggable className="shr-cursor-grab">
     <Cluster grow="start" align="center" gap={1}>
@@ -250,7 +250,7 @@ const ButtonReorderList = () => {
   }
 
   return (
-    <Stack as="ul" gap={0.75} className="shr-w-full">
+    <Stack as="ul" className="shr-w-full">
       {items.map((title, index) => (
         <Panel key={title} as="li" padding={{ block: 1.5, inline: 1 }}>
           <Cluster grow="start" align="center" gap={1}>
@@ -298,7 +298,7 @@ const MenuReorderList = () => {
   }
 
   return (
-    <Stack as="ul" gap={0.75} className="shr-w-full">
+    <Stack as="ul" className="shr-w-full">
       {items.map((title, index) => (
         <Panel key={title} as="li" padding={{ block: 1.5, inline: 1 }}>
           <Cluster grow="start" align="center" gap={1}>
@@ -337,7 +337,7 @@ render(<MenuReorderList />)
     <div slot="img">
 
 ```tsx editable hideCode background=BACKGROUND canvas=600
-<Stack as="ul" gap={0.75} className="shr-w-full">
+<Stack as="ul" className="shr-w-full">
   <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
     {/* ハンドルしかなく、キーボードで並べ替える手段がない */}
     <Cluster align="center" gap={1}>
@@ -418,7 +418,7 @@ const CancellableList = () => {
   }
 
   return (
-    <Stack as="ul" gap={0.75} className="shr-w-full">
+    <Stack as="ul" className="shr-w-full">
       {items.map((title, index) => (
         <Panel key={title} as="li" padding={{ block: 1.5, inline: 1 }}>
           <Cluster grow="start" align="center" gap={1}>
@@ -469,7 +469,7 @@ render(<CancellableList />)
     <div slot="img">
 
 ```tsx editable hideCode background=BACKGROUND canvas=600
-<Stack as="ul" gap={0.75} className="shr-w-full">
+<Stack as="ul" className="shr-w-full">
   {/* ②と③の位置を変えたあとの状態。元に戻す手段がない */}
   <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
     <Cluster grow="start" align="center" gap={1}>
