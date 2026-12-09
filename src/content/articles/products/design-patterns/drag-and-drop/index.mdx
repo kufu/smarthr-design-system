@@ -80,78 +80,88 @@ HTMLのインタラクティブな要素がカードの中にある場合は、�
 
 実装例：
 
-```tsx editable hideCode background=BACKGROUND canvas=600
-<Stack as="ul" className="shr-w-full">
-  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
-    <Cluster grow="start" align="center" gap={1}>
-      <Cluster inline align="center" gap={1}>
-        {/* ハンドルだけをドラッガブル領域にする。画像の破線枠にあたる */}
-        <div draggable className="shr-cursor-grab shr-p-0.5">
-          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-        </div>
-        <div>
-          <Text as="p" weight="bold">カードの見出し1</Text>
-          <p>カードのテキスト</p>
-        </div>
+```tsx editable hideCode withStyled background=BACKGROUND canvas=600
+// ドラッグ中の見た目をハンドルだけでなくカード全体にする
+const dragWholeCard = (e: React.DragEvent<HTMLElement>) => {
+  const card = e.currentTarget.closest('li')
+  if (!card) return
+  const rect = card.getBoundingClientRect()
+  e.dataTransfer.setDragImage(card, e.clientX - rect.left, e.clientY - rect.top)
+}
+
+render(
+  <Stack as="ul" className="shr-w-full">
+    <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+      <Cluster grow="start" align="center" gap={1}>
+        <Cluster inline align="center" gap={1}>
+          {/* ハンドルだけをドラッガブル領域にする。画像の破線枠にあたる */}
+          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+            <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+          </div>
+          <div>
+            <Text as="p" weight="bold">カードの見出し1</Text>
+            <p>カードのテキスト</p>
+          </div>
+        </Cluster>
+        <Cluster>
+          <Button><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+        </Cluster>
       </Cluster>
-      <Cluster>
-        <Button><FaArrowUpIcon alt="上に移動" /></Button>
-        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+    </Panel>
+    <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+      <Cluster grow="start" align="center" gap={1}>
+        <Cluster inline align="center" gap={1}>
+          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+            <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+          </div>
+          <div>
+            <Text as="p" weight="bold">カードの見出し2</Text>
+            <p>カードのテキスト</p>
+          </div>
+        </Cluster>
+        <Cluster>
+          <Button><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+        </Cluster>
       </Cluster>
-    </Cluster>
-  </Panel>
-  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
-    <Cluster grow="start" align="center" gap={1}>
-      <Cluster inline align="center" gap={1}>
-        <div draggable className="shr-cursor-grab shr-p-0.5">
-          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-        </div>
-        <div>
-          <Text as="p" weight="bold">カードの見出し2</Text>
-          <p>カードのテキスト</p>
-        </div>
+    </Panel>
+    <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+      <Cluster grow="start" align="center" gap={1}>
+        <Cluster inline align="center" gap={1}>
+          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+            <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+          </div>
+          <div>
+            <Text as="p" weight="bold">カードの見出し3</Text>
+            <p>カードのテキスト</p>
+          </div>
+        </Cluster>
+        <Cluster>
+          <Button><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+        </Cluster>
       </Cluster>
-      <Cluster>
-        <Button><FaArrowUpIcon alt="上に移動" /></Button>
-        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+    </Panel>
+    <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+      <Cluster grow="start" align="center" gap={1}>
+        <Cluster inline align="center" gap={1}>
+          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+            <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+          </div>
+          <div>
+            <Text as="p" weight="bold">カードの見出し4</Text>
+            <p>カードのテキスト</p>
+          </div>
+        </Cluster>
+        <Cluster>
+          <Button><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+        </Cluster>
       </Cluster>
-    </Cluster>
-  </Panel>
-  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
-    <Cluster grow="start" align="center" gap={1}>
-      <Cluster inline align="center" gap={1}>
-        <div draggable className="shr-cursor-grab shr-p-0.5">
-          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-        </div>
-        <div>
-          <Text as="p" weight="bold">カードの見出し3</Text>
-          <p>カードのテキスト</p>
-        </div>
-      </Cluster>
-      <Cluster>
-        <Button><FaArrowUpIcon alt="上に移動" /></Button>
-        <Button><FaArrowDownIcon alt="下に移動" /></Button>
-      </Cluster>
-    </Cluster>
-  </Panel>
-  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
-    <Cluster grow="start" align="center" gap={1}>
-      <Cluster inline align="center" gap={1}>
-        <div draggable className="shr-cursor-grab shr-p-0.5">
-          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-        </div>
-        <div>
-          <Text as="p" weight="bold">カードの見出し4</Text>
-          <p>カードのテキスト</p>
-        </div>
-      </Cluster>
-      <Cluster>
-        <Button><FaArrowUpIcon alt="上に移動" /></Button>
-        <Button><FaArrowDownIcon alt="下に移動" /></Button>
-      </Cluster>
-    </Cluster>
-  </Panel>
-</Stack>
+    </Panel>
+  </Stack>
+)
 ```
     </div>
     <Text slot="label">カード全体ではなく、ハンドルのみがドラッガブル領域になっている</Text>
@@ -241,6 +251,14 @@ HTMLのインタラクティブな要素がカードの中にある場合は、�
     <div slot="img">
 
 ```tsx editable hideCode withStyled background=BACKGROUND canvas=600
+// ドラッグ中の見た目をハンドルだけでなくカード全体にする
+const dragWholeCard = (e: React.DragEvent<HTMLElement>) => {
+  const card = e.currentTarget.closest('li')
+  if (!card) return
+  const rect = card.getBoundingClientRect()
+  e.dataTransfer.setDragImage(card, e.clientX - rect.left, e.clientY - rect.top)
+}
+
 const ButtonReorderList = () => {
   const [items, setItems] = React.useState(['カードの見出し1', 'カードの見出し2', 'カードの見出し3', 'カードの見出し4'])
   const move = (index: number, offset: number) => {
@@ -255,7 +273,7 @@ const ButtonReorderList = () => {
         <Panel key={title} as="li" padding={{ block: 1.5, inline: 1 }}>
           <Cluster grow="start" align="center" gap={1}>
             <Cluster inline align="center" gap={1}>
-              <div draggable className="shr-cursor-grab shr-p-0.5">
+              <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
                 <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
               </div>
               <div>
@@ -289,6 +307,14 @@ render(<ButtonReorderList />)
     <div slot="img">
 
 ```tsx editable hideCode withStyled background=BACKGROUND canvas=600
+// ドラッグ中の見た目をハンドルだけでなくカード全体にする
+const dragWholeCard = (e: React.DragEvent<HTMLElement>) => {
+  const card = e.currentTarget.closest('li')
+  if (!card) return
+  const rect = card.getBoundingClientRect()
+  e.dataTransfer.setDragImage(card, e.clientX - rect.left, e.clientY - rect.top)
+}
+
 const MenuReorderList = () => {
   const [items, setItems] = React.useState(['カードの見出し1', 'カードの見出し2', 'カードの見出し3', 'カードの見出し4'])
   const move = (index: number, offset: number) => {
@@ -303,7 +329,7 @@ const MenuReorderList = () => {
         <Panel key={title} as="li" padding={{ block: 1.5, inline: 1 }}>
           <Cluster grow="start" align="center" gap={1}>
             <Cluster inline align="center" gap={1}>
-              <div draggable className="shr-cursor-grab shr-p-0.5">
+              <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
                 <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
               </div>
               <div>
@@ -336,54 +362,64 @@ render(<MenuReorderList />)
   <DoAndDont type="dont" width="calc((100% - 32px) / 3)">
     <div slot="img">
 
-```tsx editable hideCode background=BACKGROUND canvas=600
-<Stack as="ul" className="shr-w-full">
-  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
-    {/* ハンドルしかなく、キーボードで並べ替える手段がない */}
-    <Cluster align="center" gap={1}>
-      <div draggable className="shr-cursor-grab shr-p-0.5">
-        <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-      </div>
-      <div>
-        <Text as="p" weight="bold">カードの見出し1</Text>
-        <p>カードのテキスト</p>
-      </div>
-    </Cluster>
-  </Panel>
-  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
-    <Cluster align="center" gap={1}>
-      <div draggable className="shr-cursor-grab shr-p-0.5">
-        <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-      </div>
-      <div>
-        <Text as="p" weight="bold">カードの見出し2</Text>
-        <p>カードのテキスト</p>
-      </div>
-    </Cluster>
-  </Panel>
-  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
-    <Cluster align="center" gap={1}>
-      <div draggable className="shr-cursor-grab shr-p-0.5">
-        <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-      </div>
-      <div>
-        <Text as="p" weight="bold">カードの見出し3</Text>
-        <p>カードのテキスト</p>
-      </div>
-    </Cluster>
-  </Panel>
-  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
-    <Cluster align="center" gap={1}>
-      <div draggable className="shr-cursor-grab shr-p-0.5">
-        <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-      </div>
-      <div>
-        <Text as="p" weight="bold">カードの見出し4</Text>
-        <p>カードのテキスト</p>
-      </div>
-    </Cluster>
-  </Panel>
-</Stack>
+```tsx editable hideCode withStyled background=BACKGROUND canvas=600
+// ドラッグ中の見た目をハンドルだけでなくカード全体にする
+const dragWholeCard = (e: React.DragEvent<HTMLElement>) => {
+  const card = e.currentTarget.closest('li')
+  if (!card) return
+  const rect = card.getBoundingClientRect()
+  e.dataTransfer.setDragImage(card, e.clientX - rect.left, e.clientY - rect.top)
+}
+
+render(
+  <Stack as="ul" className="shr-w-full">
+    <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+      {/* ハンドルしかなく、キーボードで並べ替える手段がない */}
+      <Cluster align="center" gap={1}>
+        <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+        </div>
+        <div>
+          <Text as="p" weight="bold">カードの見出し1</Text>
+          <p>カードのテキスト</p>
+        </div>
+      </Cluster>
+    </Panel>
+    <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+      <Cluster align="center" gap={1}>
+        <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+        </div>
+        <div>
+          <Text as="p" weight="bold">カードの見出し2</Text>
+          <p>カードのテキスト</p>
+        </div>
+      </Cluster>
+    </Panel>
+    <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+      <Cluster align="center" gap={1}>
+        <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+        </div>
+        <div>
+          <Text as="p" weight="bold">カードの見出し3</Text>
+          <p>カードのテキスト</p>
+        </div>
+      </Cluster>
+    </Panel>
+    <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+      <Cluster align="center" gap={1}>
+        <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+        </div>
+        <div>
+          <Text as="p" weight="bold">カードの見出し4</Text>
+          <p>カードのテキスト</p>
+        </div>
+      </Cluster>
+    </Panel>
+  </Stack>
+)
 ```
     </div>
     <Text slot="label">ドラッグ&ドロップの操作がマウスやタッチ操作でしかできない</Text>
@@ -403,6 +439,14 @@ render(<MenuReorderList />)
     <div slot="img">
 
 ```tsx editable hideCode withStyled background=BACKGROUND canvas=600
+// ドラッグ中の見た目をハンドルだけでなくカード全体にする
+const dragWholeCard = (e: React.DragEvent<HTMLElement>) => {
+  const card = e.currentTarget.closest('li')
+  if (!card) return
+  const rect = card.getBoundingClientRect()
+  e.dataTransfer.setDragImage(card, e.clientX - rect.left, e.clientY - rect.top)
+}
+
 const CancellableList = () => {
   // ②と③の位置を変えた直後の状態から始める
   const [items, setItems] = React.useState(['カードの見出し①', 'カードの見出し③', 'カードの見出し②', 'カードの見出し④'])
@@ -423,7 +467,7 @@ const CancellableList = () => {
         <Panel key={title} as="li" padding={{ block: 1.5, inline: 1 }}>
           <Cluster grow="start" align="center" gap={1}>
             <Cluster inline align="center" gap={1}>
-              <div draggable className="shr-cursor-grab shr-p-0.5">
+              <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
                 <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
               </div>
               <div>
@@ -468,78 +512,88 @@ render(<CancellableList />)
   <DoAndDont type="dont" width="calc(50% - 8px)">
     <div slot="img">
 
-```tsx editable hideCode background=BACKGROUND canvas=600
-<Stack as="ul" className="shr-w-full">
-  {/* ②と③の位置を変えたあとの状態。元に戻す手段がない */}
-  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
-    <Cluster grow="start" align="center" gap={1}>
-      <Cluster inline align="center" gap={1}>
-        <div draggable className="shr-cursor-grab shr-p-0.5">
-          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-        </div>
-        <div>
-          <Text as="p" weight="bold">カードの見出し①</Text>
-          <p>カードのテキスト</p>
-        </div>
+```tsx editable hideCode withStyled background=BACKGROUND canvas=600
+// ドラッグ中の見た目をハンドルだけでなくカード全体にする
+const dragWholeCard = (e: React.DragEvent<HTMLElement>) => {
+  const card = e.currentTarget.closest('li')
+  if (!card) return
+  const rect = card.getBoundingClientRect()
+  e.dataTransfer.setDragImage(card, e.clientX - rect.left, e.clientY - rect.top)
+}
+
+render(
+  <Stack as="ul" className="shr-w-full">
+    {/* ②と③の位置を変えたあとの状態。元に戻す手段がない */}
+    <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+      <Cluster grow="start" align="center" gap={1}>
+        <Cluster inline align="center" gap={1}>
+          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+            <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+          </div>
+          <div>
+            <Text as="p" weight="bold">カードの見出し①</Text>
+            <p>カードのテキスト</p>
+          </div>
+        </Cluster>
+        <Cluster>
+          <Button><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+        </Cluster>
       </Cluster>
-      <Cluster>
-        <Button><FaArrowUpIcon alt="上に移動" /></Button>
-        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+    </Panel>
+    <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+      <Cluster grow="start" align="center" gap={1}>
+        <Cluster inline align="center" gap={1}>
+          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+            <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+          </div>
+          <div>
+            <Text as="p" weight="bold">カードの見出し③</Text>
+            <p>カードのテキスト</p>
+          </div>
+        </Cluster>
+        <Cluster>
+          <Button><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+        </Cluster>
       </Cluster>
-    </Cluster>
-  </Panel>
-  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
-    <Cluster grow="start" align="center" gap={1}>
-      <Cluster inline align="center" gap={1}>
-        <div draggable className="shr-cursor-grab shr-p-0.5">
-          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-        </div>
-        <div>
-          <Text as="p" weight="bold">カードの見出し③</Text>
-          <p>カードのテキスト</p>
-        </div>
+    </Panel>
+    <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+      <Cluster grow="start" align="center" gap={1}>
+        <Cluster inline align="center" gap={1}>
+          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+            <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+          </div>
+          <div>
+            <Text as="p" weight="bold">カードの見出し②</Text>
+            <p>カードのテキスト</p>
+          </div>
+        </Cluster>
+        <Cluster>
+          <Button><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+        </Cluster>
       </Cluster>
-      <Cluster>
-        <Button><FaArrowUpIcon alt="上に移動" /></Button>
-        <Button><FaArrowDownIcon alt="下に移動" /></Button>
+    </Panel>
+    <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
+      <Cluster grow="start" align="center" gap={1}>
+        <Cluster inline align="center" gap={1}>
+          <div draggable onDragStart={dragWholeCard} className="shr-cursor-grab shr-p-0.5">
+            <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
+          </div>
+          <div>
+            <Text as="p" weight="bold">カードの見出し④</Text>
+            <p>カードのテキスト</p>
+          </div>
+        </Cluster>
+        <Cluster>
+          <Button><FaArrowUpIcon alt="上に移動" /></Button>
+          <Button><FaArrowDownIcon alt="下に移動" /></Button>
+        </Cluster>
       </Cluster>
-    </Cluster>
-  </Panel>
-  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
-    <Cluster grow="start" align="center" gap={1}>
-      <Cluster inline align="center" gap={1}>
-        <div draggable className="shr-cursor-grab shr-p-0.5">
-          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-        </div>
-        <div>
-          <Text as="p" weight="bold">カードの見出し②</Text>
-          <p>カードのテキスト</p>
-        </div>
-      </Cluster>
-      <Cluster>
-        <Button><FaArrowUpIcon alt="上に移動" /></Button>
-        <Button><FaArrowDownIcon alt="下に移動" /></Button>
-      </Cluster>
-    </Cluster>
-  </Panel>
-  <Panel as="li" padding={{ block: 1.5, inline: 1 }}>
-    <Cluster grow="start" align="center" gap={1}>
-      <Cluster inline align="center" gap={1}>
-        <div draggable className="shr-cursor-grab shr-p-0.5">
-          <FaGripVerticalIcon alt="ドラッグして並べ替えられます" />
-        </div>
-        <div>
-          <Text as="p" weight="bold">カードの見出し④</Text>
-          <p>カードのテキスト</p>
-        </div>
-      </Cluster>
-      <Cluster>
-        <Button><FaArrowUpIcon alt="上に移動" /></Button>
-        <Button><FaArrowDownIcon alt="下に移動" /></Button>
-      </Cluster>
-    </Cluster>
-  </Panel>
-</Stack>
+    </Panel>
+  </Stack>
+)
 ```
     </div>
     <Text slot="label">②と③の位置を変えるアクションのあとで、アクションをキャンセルする方法がない</Text>
