@@ -78,12 +78,12 @@ order: 13
 ```tsx editable hideCode background=BACKGROUND
 <Panel padding={1.5} className="shr-w-full">
   <DefinitionList>
-    <DefinitionListItem term="ダウンロード対象範囲" maxColumns={2}>従業員情報のみ</DefinitionListItem>
+    <DefinitionListItem term={{ text: 'ダウンロード対象範囲', styleType: 'blockTitle' }} maxColumns={2}>従業員情報のみ</DefinitionListItem>
     {/* 「従業員情報のみ」のときは入力できない項目なので、空白ではなく「-」を TEXT_DISABLED で表示する */}
-    <DefinitionListItem term="家族情報の出力形式" maxColumns={2}>
+    <DefinitionListItem term={{ text: '家族情報の出力形式', styleType: 'blockTitle' }} maxColumns={2}>
       <Text color="TEXT_DISABLED">-</Text>
     </DefinitionListItem>
-    <DefinitionListItem term="ダウンロード対象の従業員" maxColumns={2}>全従業員（在職・休職・退職すべて）</DefinitionListItem>
+    <DefinitionListItem term={{ text: 'ダウンロード対象の従業員', styleType: 'blockTitle' }} maxColumns={2}>全従業員（在職・休職・退職すべて）</DefinitionListItem>
   </DefinitionList>
 </Panel>
 ```
