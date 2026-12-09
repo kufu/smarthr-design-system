@@ -139,7 +139,7 @@ order: 18
               <Td>
                 <TextLink href="#">従業員の一括招待</TextLink>
               </Td>
-              <Td>2024/05/30 19:00:00</Td>
+              <Td><TimestampFormatter date="2024-05-30T19:00:00+09:00" timeParts={['hour', 'minute', 'second']} /></Td>
               {/* 処理中の場合、結果概要には何も表示しない */}
               <Td />
             </tr>
@@ -150,7 +150,7 @@ order: 18
               <Td>
                 <TextLink href="#">従業員情報のダウンロード</TextLink>
               </Td>
-              <Td>2024/05/30 18:30:00</Td>
+              <Td><TimestampFormatter date="2024-05-30T18:30:00+09:00" timeParts={['hour', 'minute', 'second']} /></Td>
               <Td>120件の従業員情報のダウンロードに成功しました。</Td>
             </tr>
             <tr>
@@ -160,7 +160,7 @@ order: 18
               <Td>
                 <TextLink href="#">従業員の一括招待</TextLink>
               </Td>
-              <Td>2024/05/30 17:00:00</Td>
+              <Td><TimestampFormatter date="2024-05-30T17:00:00+09:00" timeParts={['hour', 'minute', 'second']} /></Td>
               <Td>48件の従業員の招待に成功しました。2件の従業員の招待に失敗しました。</Td>
             </tr>
             <tr>
@@ -170,7 +170,7 @@ order: 18
               <Td>
                 <TextLink href="#">評価の削除</TextLink>
               </Td>
-              <Td>2024/05/30 16:00:00</Td>
+              <Td><TimestampFormatter date="2024-05-30T16:00:00+09:00" timeParts={['hour', 'minute', 'second']} /></Td>
               <Td>3件の評価の削除に失敗しました。</Td>
             </tr>
           </tbody>
@@ -291,7 +291,7 @@ order: 18
             <Panel padding={1.5}>
               <DefinitionList>
                 <DefinitionListItem term={{ text: '実行者', styleType: 'blockTitle' }} fullWidth>smarthr@example.com</DefinitionListItem>
-                <DefinitionListItem term={{ text: '受付日時', styleType: 'blockTitle' }} fullWidth>2024/05/01 12:00:00</DefinitionListItem>
+                <DefinitionListItem term={{ text: '受付日時', styleType: 'blockTitle' }} fullWidth><TimestampFormatter date="2024-05-01T12:00:00+09:00" timeParts={['hour', 'minute', 'second']} /></DefinitionListItem>
                 <DefinitionListItem term={{ text: '所要時間', styleType: 'blockTitle' }} fullWidth>1分未満</DefinitionListItem>
               </DefinitionList>
             </Panel>
@@ -320,7 +320,7 @@ order: 18
                     </Cluster>
                     {/* ダウンロードに関する情報は、見出しをつけずに添付ファイルの補足テキストとして記載する */}
                     <Text as="p" size="S" color="TEXT_GREY">
-                      ダウンロードは2024/05/04 12:00まで有効です。ファイルをダウンロードすると、5分後に削除され、アクセスできなくなります。
+                      ダウンロードは<TimestampFormatter date="2024-05-04T12:00:00+09:00" />まで有効です。ファイルをダウンロードすると、5分後に削除され、アクセスできなくなります。
                     </Text>
                   </Stack>
                 </DefinitionListItem>
@@ -376,7 +376,7 @@ order: 18
             <Panel padding={1.5}>
               <DefinitionList>
                 <DefinitionListItem term={{ text: '実行者', styleType: 'blockTitle' }} fullWidth>smarthr@example.com</DefinitionListItem>
-                <DefinitionListItem term={{ text: '受付日時', styleType: 'blockTitle' }} fullWidth>2024/05/01 12:00:00</DefinitionListItem>
+                <DefinitionListItem term={{ text: '受付日時', styleType: 'blockTitle' }} fullWidth><TimestampFormatter date="2024-05-01T12:00:00+09:00" timeParts={['hour', 'minute', 'second']} /></DefinitionListItem>
                 <DefinitionListItem term={{ text: '所要時間', styleType: 'blockTitle' }} fullWidth>1分未満</DefinitionListItem>
               </DefinitionList>
             </Panel>
@@ -406,7 +406,7 @@ order: 18
                     </Cluster>
                     {/* ダウンロードに関する情報は、見出しをつけずに添付ファイルの補足テキストとして記載する */}
                     <Text as="p" size="S" color="TEXT_GREY">
-                      ダウンロードは2024/05/04 12:00まで有効です。ファイルをダウンロードすると、5分後に削除され、アクセスできなくなります。
+                      ダウンロードは<TimestampFormatter date="2024-05-04T12:00:00+09:00" />まで有効です。ファイルをダウンロードすると、5分後に削除され、アクセスできなくなります。
                     </Text>
                   </Stack>
                 </DefinitionListItem>
