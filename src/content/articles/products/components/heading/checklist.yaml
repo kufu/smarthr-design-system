@@ -6,7 +6,8 @@ items:
     sub_items:
       - '見出しは PageHeading（`screenTitle`）→ `sectionTitle` → `blockTitle` → `subBlockTitle` → `subSubBlockTitle` の順に使う'
       - '上位の見出しの下には 1 つ下のタイプを使う（例：`sectionTitle` の下は `blockTitle`、`blockTitle` の下は `subBlockTitle`）'
-      - 'タイプを飛ばさずに使う（例：`sectionTitle` のすぐ下には `subBlockTitle` ではなく `blockTitle` を置く）'
+      - '上の階層を飛ばして下の階層を使うのはかまわない（例：セクションを分けない画面やダイアログでは、タイトルのすぐ下に `blockTitle` を置く）'
+      - '上下が逆にならないようにする（例：`subBlockTitle` は `blockTitle` より後に使う）'
 
   # 種類 > 画面タイトル
   - severity: must
