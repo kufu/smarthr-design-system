@@ -59,13 +59,14 @@ order: 13
   <Stack>
     <Heading>基本情報</Heading>
     <Panel padding={1.5}>
+      {/* セクションの見出し（sectionTitle）に続く階層にするため、項目名を blockTitle にする */}
       <DefinitionList>
-        <DefinitionListItem term="氏名" maxColumns={2}>須磨 叡智</DefinitionListItem>
+        <DefinitionListItem term={{ text: '氏名', styleType: 'blockTitle' }} maxColumns={2}>須磨 叡智</DefinitionListItem>
         {/* 値がない項目は空白表示にする */}
-        <DefinitionListItem term="本人確認書類" maxColumns={2} />
-        <DefinitionListItem term="氏名（ヨミガナ）" maxColumns={2}>スマ エイチ</DefinitionListItem>
-        <DefinitionListItem term="メールアドレス" maxColumns={2}>eichi.suma@example.com</DefinitionListItem>
-        <DefinitionListItem term="ビジネスネーム" maxColumns={2} />
+        <DefinitionListItem term={{ text: '本人確認書類', styleType: 'blockTitle' }} maxColumns={2} />
+        <DefinitionListItem term={{ text: '氏名（ヨミガナ）', styleType: 'blockTitle' }} maxColumns={2}>スマ エイチ</DefinitionListItem>
+        <DefinitionListItem term={{ text: 'メールアドレス', styleType: 'blockTitle' }} maxColumns={2}>eichi.suma@example.com</DefinitionListItem>
+        <DefinitionListItem term={{ text: 'ビジネスネーム', styleType: 'blockTitle' }} maxColumns={2} />
       </DefinitionList>
     </Panel>
   </Stack>

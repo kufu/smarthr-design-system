@@ -289,10 +289,11 @@ order: 18
           <Stack>
             <Heading>処理情報</Heading>
             <Panel padding={1.5}>
+              {/* セクションの見出し（sectionTitle）に続く階層にするため、項目名を blockTitle にする */}
               <DefinitionList>
-                <DefinitionListItem term="実行者" fullWidth>smarthr@example.com</DefinitionListItem>
-                <DefinitionListItem term="受付日時" fullWidth>2024/05/01 12:00:00</DefinitionListItem>
-                <DefinitionListItem term="所要時間" fullWidth>1分未満</DefinitionListItem>
+                <DefinitionListItem term={{ text: '実行者', styleType: 'blockTitle' }} fullWidth>smarthr@example.com</DefinitionListItem>
+                <DefinitionListItem term={{ text: '受付日時', styleType: 'blockTitle' }} fullWidth>2024/05/01 12:00:00</DefinitionListItem>
+                <DefinitionListItem term={{ text: '所要時間', styleType: 'blockTitle' }} fullWidth>1分未満</DefinitionListItem>
               </DefinitionList>
             </Panel>
           </Stack>
@@ -303,14 +304,14 @@ order: 18
             <Heading>処理結果</Heading>
             <Panel padding={1.5}>
               <DefinitionList>
-                <DefinitionListItem term="結果詳細" fullWidth>
+                <DefinitionListItem term={{ text: '結果詳細', styleType: 'blockTitle' }} fullWidth>
                   従業員情報のダウンロードに成功しました。ファイルをダウンロードしてください。
                 </DefinitionListItem>
                 {/* エラーがない場合は「-」を表示する */}
-                <DefinitionListItem term="エラー内容" fullWidth>
+                <DefinitionListItem term={{ text: 'エラー内容', styleType: 'blockTitle' }} fullWidth>
                   -
                 </DefinitionListItem>
-                <DefinitionListItem term="添付ファイル" fullWidth>
+                <DefinitionListItem term={{ text: '添付ファイル', styleType: 'blockTitle' }} fullWidth>
                   <Stack gap={0.5}>
                     <Cluster inline align="center">
                       <span>example.csv</span>
@@ -324,7 +325,7 @@ order: 18
                     </Text>
                   </Stack>
                 </DefinitionListItem>
-                <DefinitionListItem term="ファイルの利用可能者" fullWidth>
+                <DefinitionListItem term={{ text: 'ファイルの利用可能者', styleType: 'blockTitle' }} fullWidth>
                   処理を実行した操作者のみダウンロード可能
                 </DefinitionListItem>
               </DefinitionList>
@@ -374,10 +375,11 @@ order: 18
           <Stack>
             <Heading>処理情報</Heading>
             <Panel padding={1.5}>
+              {/* セクションの見出し（sectionTitle）に続く階層にするため、項目名を blockTitle にする */}
               <DefinitionList>
-                <DefinitionListItem term="実行者" fullWidth>smarthr@example.com</DefinitionListItem>
-                <DefinitionListItem term="受付日時" fullWidth>2024/05/01 12:00:00</DefinitionListItem>
-                <DefinitionListItem term="所要時間" fullWidth>1分未満</DefinitionListItem>
+                <DefinitionListItem term={{ text: '実行者', styleType: 'blockTitle' }} fullWidth>smarthr@example.com</DefinitionListItem>
+                <DefinitionListItem term={{ text: '受付日時', styleType: 'blockTitle' }} fullWidth>2024/05/01 12:00:00</DefinitionListItem>
+                <DefinitionListItem term={{ text: '所要時間', styleType: 'blockTitle' }} fullWidth>1分未満</DefinitionListItem>
               </DefinitionList>
             </Panel>
           </Stack>
@@ -388,14 +390,14 @@ order: 18
             <Heading>処理結果</Heading>
             <Panel padding={1.5}>
               <DefinitionList>
-                <DefinitionListItem term="結果詳細" fullWidth>
+                <DefinitionListItem term={{ text: '結果詳細', styleType: 'blockTitle' }} fullWidth>
                   従業員情報のダウンロードに成功しました。ファイルをダウンロードしてください。
                 </DefinitionListItem>
                 {/* エラーがない場合は「-」を表示する */}
-                <DefinitionListItem term="エラー内容" fullWidth>
+                <DefinitionListItem term={{ text: 'エラー内容', styleType: 'blockTitle' }} fullWidth>
                   -
                 </DefinitionListItem>
-                <DefinitionListItem term="添付ファイル" fullWidth>
+                <DefinitionListItem term={{ text: '添付ファイル', styleType: 'blockTitle' }} fullWidth>
                   <Stack gap={0.5}>
                     {/* ダウンロード権限がない場合は、ボタンを表示せず、ファイル名とダウンロードできない理由を表示する */}
                     <Cluster inline align="center">
@@ -410,7 +412,7 @@ order: 18
                     </Text>
                   </Stack>
                 </DefinitionListItem>
-                <DefinitionListItem term="ファイルの利用可能者" fullWidth>
+                <DefinitionListItem term={{ text: 'ファイルの利用可能者', styleType: 'blockTitle' }} fullWidth>
                   処理を実行した操作者のみダウンロード可能
                 </DefinitionListItem>
               </DefinitionList>
