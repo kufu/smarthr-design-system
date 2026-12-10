@@ -199,6 +199,16 @@ order: 7
     {/* 「従業員を選んで作成する」を選んだ場合の2つ目のステップ */}
     <StepFormDialogItem id="employees" stepNumber={2}>
       <p className="shr-border-b-shorthand shr-p-1.5">書類作成の対象となる従業員を選択してください。</p>
+      <Cluster align="center" grow="start" gap={1} className="shr-border-b-shorthand shr-px-1.5 shr-py-1">
+        <Cluster inline>
+          <SearchInput name="search" tooltipMessage="社員番号・氏名で検索できます。" />
+          <Button>検索</Button>
+        </Cluster>
+        <Cluster inline align="center" gap={1}>
+          <PageCounter start={1} end={4} total={50} />
+          <Pagination current={1} total={13} withoutNumbers onClick={() => null} />
+        </Cluster>
+      </Cluster>
       <Table>
         <thead>
           <tr>
@@ -230,6 +240,14 @@ order: 7
             <Td>SHR0003</Td>
             <Td id="conditional-SHR0003">
               <TextLink href="#">島袋 月代</TextLink>
+            </Td>
+            <Td>正社員</Td>
+          </tr>
+          <tr>
+            <TdCheckbox name="employees" value="SHR0004" aria-labelledby="conditional-SHR0004" />
+            <Td>SHR0004</Td>
+            <Td id="conditional-SHR0004">
+              <TextLink href="#">永山 侑太郎</TextLink>
             </Td>
             <Td>正社員</Td>
           </tr>
