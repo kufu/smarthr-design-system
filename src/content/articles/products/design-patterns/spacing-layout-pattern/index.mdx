@@ -87,7 +87,8 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 ![スクリーンショット（モバイル）:代表的なページ内レイアウトのマージンの例。セクションや要素同士の余白の大きさが色分けされて示されている。](./images/spacing-layout-pattern1-mobile.png)
 </ImgWithDesc>
 
-デスクトップの実装例：
+<details>
+<summary>デスクトップの実装例：</summary>
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
@@ -156,7 +157,10 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 </div>
 ```
 
-モバイルの実装例：
+</details>
+
+<details>
+<summary>モバイルの実装例：</summary>
 
 <div style="max-width: 448px">
 ```tsx editable hideCode background=DOT
@@ -231,6 +235,8 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 ```
 </div>
 
+</details>
+
 #### 代表的なダイアログ内レイアウトのマージン
 
 | 場所 | デスクトップ・モバイル |
@@ -243,7 +249,8 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 ![スクリーンショット:代表的なダイアログ内レイアウトのマージンの例。セクションや要素同士の余白の大きさが色分けされて示されている。](./images/spacing-layout-pattern2.png)
 </ImgWithDesc>
 
-実装例：
+<details>
+<summary>実装例：</summary>
 
 ```tsx editable hideCode withStyled
 const MarginDialog = () => {
@@ -307,6 +314,8 @@ const MarginDialog = () => {
 render(<MarginDialog />)
 ```
 
+</details>
+
 #### 見出しとコンテンツのマージン
 
 | 場所 | デスクトップ・モバイル |
@@ -321,7 +330,8 @@ render(<MarginDialog />)
 ![スクリーンショット（モバイル）:見出しとコンテンツのマージン](./images/spacing-layout-pattern3-mobile.png)
 </ImgWithDesc>
 
-デスクトップの実装例：
+<details>
+<summary>デスクトップの実装例：</summary>
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
@@ -355,7 +365,10 @@ render(<MarginDialog />)
 </div>
 ```
 
-モバイルの実装例：
+</details>
+
+<details>
+<summary>モバイルの実装例：</summary>
 
 <div style="max-width: 448px">
 ```tsx editable hideCode background=DOT
@@ -394,6 +407,8 @@ render(<MarginDialog />)
 ```
 </div>
 
+</details>
+
 #### UpwardLinkと画面タイトルのマージン
 
 | 場所 | デスクトップ・モバイル |
@@ -402,7 +417,8 @@ render(<MarginDialog />)
 
 ![スクリーンショット:UpwardLinkと画面タイトルのマージン](./images/spacing-layout-pattern11.png)
 
-実装例：
+<details>
+<summary>実装例：</summary>
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
@@ -421,6 +437,8 @@ render(<MarginDialog />)
 </div>
 ```
 
+</details>
+
 #### 小さい要素間のマージン
 
 コンポーネント内で確保されているものと、個別で指定する必要のあるものがあります。
@@ -432,7 +450,8 @@ render(<MarginDialog />)
 
 ![スクリーンショット:小さい要素間のマージンの例。ブロックタイトルや要素同士の余白の大きさが色分けされて示されている。](./images/spacing-layout-pattern4.png)
 
-実装例：
+<details>
+<summary>実装例：</summary>
 
 ```tsx editable hideCode background=BACKGROUND
 <div className="shr-w-full">
@@ -496,6 +515,8 @@ render(<MarginDialog />)
 </div>
 ```
 
+</details>
+
 #### 視覚的に余白が大きく見える場合のマージン
 
 配置するコンポーネントによっては、実際に指定した余白の値よりも**視覚的に余白が大きく見える**場合があります。以下のような場合に例外的に小さな余白を設定することで、視覚的な余白を調整します。
@@ -509,7 +530,8 @@ render(<MarginDialog />)
 
 ![スクリーンショット:タイトルエリアにInformationPanelを配置しない場合のタイトルエリアと最初のセクションのマージン。実際に指定している24pxよりも余白が大きく見える。](./images/spacing-layout-pattern10.png)
 
-実装例：
+<details>
+<summary>実装例：</summary>
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
@@ -561,6 +583,8 @@ render(<MarginDialog />)
 </div>
 ```
 
+</details>
+
 ### 水平方向のマージン
 
 水平方向に要素を配置する場合は[Cluster](/products/components/layout/cluster/)や[Reel](/products/components/layout/reel/)を使用し、`gap` propsにマージンを設定してください。
@@ -579,7 +603,8 @@ render(<MarginDialog />)
 
 ![スクリーンショット:アイコンやラベルなどの小さい要素間のマージンの例。インラインで配置される要素間の余白の大きさが色分けされて示されている。](./images/spacing-layout-pattern9.png)
 
-実装例：
+<details>
+<summary>実装例：</summary>
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
@@ -669,6 +694,8 @@ render(<MarginDialog />)
 </div>
 ```
 
+</details>
+
 
 
 ## パディング（Padding）
@@ -695,7 +722,8 @@ render(<MarginDialog />)
 ![スクリーンショット（モバイルのデフォルトとPanel幅いっぱいのパターン）:代表的なページ内レイアウトのパディングの例。コンテンツ内のパディングの大きさが色分けされて示されている。](./images/spacing-layout-pattern5-mobile.png)
 </ImgWithDesc>
 
-デスクトップの実装例：
+<details>
+<summary>デスクトップの実装例：</summary>
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
@@ -757,7 +785,10 @@ render(<MarginDialog />)
 </div>
 ```
 
-モバイル（デフォルト）の実装例：
+</details>
+
+<details>
+<summary>モバイル（デフォルト）の実装例：</summary>
 
 <div style="max-width: 448px">
 ```tsx editable hideCode background=DOT
@@ -824,7 +855,10 @@ render(<MarginDialog />)
 ```
 </div>
 
-モバイル（Panel幅いっぱい）の実装例：
+</details>
+
+<details>
+<summary>モバイル（Panel幅いっぱい）の実装例：</summary>
 
 <div style="max-width: 448px">
 ```tsx editable hideCode background=DOT
@@ -891,6 +925,8 @@ render(<MarginDialog />)
 ```
 </div>
 
+</details>
+
 ### 代表的なダイアログ内レイアウトのパディング
 
 | 場所 | デスクトップ | モバイル | 補足 |
@@ -902,7 +938,8 @@ render(<MarginDialog />)
 ![スクリーンショット:代表的なダイアログ内レイアウトのパディングの例。コンテンツ内のパディングの大きさが色分けされて示されている。](./images/spacing-layout-pattern6.png)
 </ImgWithDesc>
 
-実装例：
+<details>
+<summary>実装例：</summary>
 
 ```tsx editable hideCode withStyled
 const PaddingDialog = () => {
@@ -966,6 +1003,8 @@ const PaddingDialog = () => {
 render(<PaddingDialog />)
 ```
 
+</details>
+
 ### UpwardLinkがある場合のパディング
 
 | 場所 | デスクトップ | モバイル | 補足 |
@@ -977,7 +1016,8 @@ render(<PaddingDialog />)
 
 ![スクリーンショット:2. 基本機能の共通設定におけるUpwardLinkがある場合のpadding-top](./images/spacing-layout-pattern12.png)
 
-実装例（1. UpwardLinkがある場合）：
+<details>
+<summary>実装例（1. UpwardLinkがある場合）：</summary>
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-w-full shr-bg-background">
@@ -1027,3 +1067,5 @@ render(<PaddingDialog />)
   </Container>
 </div>
 ```
+
+</details>
