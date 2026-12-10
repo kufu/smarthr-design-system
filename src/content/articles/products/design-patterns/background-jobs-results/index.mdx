@@ -96,7 +96,90 @@ order: 18
 
 各情報を以下のように配置します。
 
-![バックグラウンド処理結果の一覧画面のレイアウト](./images/back-ground-jobs-results1.png)
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      appName="機能名"
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      helpPageUrl="#"
+      features={[{ id: 'app', name: 'アプリ', url: '#', favorite: true }]}
+      userInfo={{ empCode: '001', email: 'info@example.com', firstName: '須磨', lastName: '栄子' }}
+      navigations={[
+        { children: 'ナビゲーション', href: '#' },
+        { children: 'ナビゲーション', href: '#' },
+        { children: 'バックグラウンド処理', href: '#', current: true },
+      ]}
+    />
+  </div>
+  <Container>
+    <Stack gap={1.5}>
+      {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+      <PageHeading autoPageTitle={false}>バックグラウンド処理</PageHeading>
+      <Panel>
+        <Table rounded>
+          <thead>
+            <tr>
+              {/* 1. ステータス */}
+              <Th contentWidth="1px">ステータス</Th>
+              {/* 2. 処理名 */}
+              <Th>処理名</Th>
+              {/* 3. 受付日時 */}
+              <Th>受付日時</Th>
+              {/* 4. 結果概要 */}
+              <Th>結果概要</Th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <Td>
+                <StatusLabel type="blue">処理中</StatusLabel>
+              </Td>
+              <Td>
+                <TextLink href="#">従業員の一括招待</TextLink>
+              </Td>
+              <Td><TimestampFormatter date="2024-05-30T19:00:00+09:00" timeParts={['hour', 'minute', 'second']} /></Td>
+              {/* 処理中の場合、結果概要には何も表示しない */}
+              <Td />
+            </tr>
+            <tr>
+              <Td>
+                <StatusLabel>成功</StatusLabel>
+              </Td>
+              <Td>
+                <TextLink href="#">従業員情報のダウンロード</TextLink>
+              </Td>
+              <Td><TimestampFormatter date="2024-05-30T18:30:00+09:00" timeParts={['hour', 'minute', 'second']} /></Td>
+              <Td>120件の従業員情報のダウンロードに成功しました。</Td>
+            </tr>
+            <tr>
+              <Td>
+                <StatusLabel type="warning">一部失敗</StatusLabel>
+              </Td>
+              <Td>
+                <TextLink href="#">従業員の一括招待</TextLink>
+              </Td>
+              <Td><TimestampFormatter date="2024-05-30T17:00:00+09:00" timeParts={['hour', 'minute', 'second']} /></Td>
+              <Td>48件の従業員の招待に成功しました。2件の従業員の招待に失敗しました。</Td>
+            </tr>
+            <tr>
+              <Td>
+                <StatusLabel type="error">失敗</StatusLabel>
+              </Td>
+              <Td>
+                <TextLink href="#">評価の削除</TextLink>
+              </Td>
+              <Td><TimestampFormatter date="2024-05-30T16:00:00+09:00" timeParts={['hour', 'minute', 'second']} /></Td>
+              <Td>3件の評価の削除に失敗しました。</Td>
+            </tr>
+          </tbody>
+        </Table>
+      </Panel>
+    </Stack>
+  </Container>
+</div>
+```
 
 ## バックグラウンド処理結果の詳細画面
 
@@ -171,8 +254,171 @@ order: 18
 
 どちらの情報もファーストビューに表示されるよう、上下でなく左右に配置しています。
 
-![バックグラウンド処理結果の詳細画面のレイアウト](./images/back-ground-jobs-results2.png)
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      appName="機能名"
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      helpPageUrl="#"
+      features={[{ id: 'app', name: 'アプリ', url: '#', favorite: true }]}
+      userInfo={{ empCode: '001', email: 'info@example.com', firstName: '須磨', lastName: '栄子' }}
+      navigations={[
+        { children: 'ナビゲーション', href: '#' },
+        { children: 'ナビゲーション', href: '#' },
+        { children: 'バックグラウンド処理', href: '#', current: true },
+      ]}
+    />
+  </div>
+  <Container>
+    <Stack gap={1.5}>
+      <Stack>
+        <UpwardLink href="#">バックグラウンド処理一覧に戻る</UpwardLink>
+        {/* 1. ステータス・2. 処理名 */}
+        <Cluster align="center">
+          <StatusLabel>成功</StatusLabel>
+          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+          <PageHeading autoPageTitle={false}>従業員情報のダウンロード</PageHeading>
+        </Cluster>
+      </Stack>
+      {/* 前提となる処理情報を左に、関心がもっとも高い処理結果を右に大きく配置する */}
+      <Cluster gap={2} grow="end" align="flex-start">
+        {/* 3. 処理情報 */}
+        <Section className="shr-grow shr-basis-col2">
+          <Stack>
+            <Heading>処理情報</Heading>
+            <Panel padding={1.5}>
+              <DefinitionList>
+                <DefinitionListItem term={{ text: '実行者', styleType: 'blockTitle' }} fullWidth>smarthr@example.com</DefinitionListItem>
+                <DefinitionListItem term={{ text: '受付日時', styleType: 'blockTitle' }} fullWidth><TimestampFormatter date="2024-05-01T12:00:00+09:00" timeParts={['hour', 'minute', 'second']} /></DefinitionListItem>
+                <DefinitionListItem term={{ text: '所要時間', styleType: 'blockTitle' }} fullWidth>1分未満</DefinitionListItem>
+              </DefinitionList>
+            </Panel>
+          </Stack>
+        </Section>
+        {/* 4. 処理結果 */}
+        <Section>
+          <Stack>
+            <Heading>処理結果</Heading>
+            <Panel padding={1.5}>
+              <DefinitionList>
+                <DefinitionListItem term={{ text: '結果詳細', styleType: 'blockTitle' }} fullWidth>
+                  従業員情報のダウンロードに成功しました。ファイルをダウンロードしてください。
+                </DefinitionListItem>
+                {/* エラーがない場合は「-」を表示する */}
+                <DefinitionListItem term={{ text: 'エラー内容', styleType: 'blockTitle' }} fullWidth>
+                  -
+                </DefinitionListItem>
+                <DefinitionListItem term={{ text: '添付ファイル', styleType: 'blockTitle' }} fullWidth>
+                  <Stack gap={0.5}>
+                    <Cluster inline align="center">
+                      <span>example.csv</span>
+                      <Button size="S" prefix={<FaCloudArrowDownIcon />}>
+                        ダウンロード
+                      </Button>
+                    </Cluster>
+                    {/* ダウンロードに関する情報は、見出しをつけずに添付ファイルの補足テキストとして記載する */}
+                    <Text as="p" size="S" color="TEXT_GREY">
+                      ダウンロードは<TimestampFormatter date="2024-05-04T12:00:00+09:00" />まで有効です。ファイルをダウンロードすると、5分後に削除され、アクセスできなくなります。
+                    </Text>
+                  </Stack>
+                </DefinitionListItem>
+                <DefinitionListItem term={{ text: 'ファイルの利用可能者', styleType: 'blockTitle' }} fullWidth>
+                  処理を実行した操作者のみダウンロード可能
+                </DefinitionListItem>
+              </DefinitionList>
+            </Panel>
+          </Stack>
+        </Section>
+      </Cluster>
+    </Stack>
+  </Container>
+</div>
+```
 
 ダウンロード権限がないアカウントでの表示はダウンロードボタンは非表示にし、Tooltipで理由を表示してください。
 
-![ダウンロード権限がないアカウントへの表示](./images/back-ground-jobs-results3.png)
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader
+      appName="機能名"
+      tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
+      currentTenantId="smarthr"
+      helpPageUrl="#"
+      features={[{ id: 'app', name: 'アプリ', url: '#', favorite: true }]}
+      userInfo={{ empCode: '001', email: 'info@example.com', firstName: '須磨', lastName: '栄子' }}
+      navigations={[
+        { children: 'ナビゲーション', href: '#' },
+        { children: 'ナビゲーション', href: '#' },
+        { children: 'バックグラウンド処理', href: '#', current: true },
+      ]}
+    />
+  </div>
+  <Container>
+    <Stack gap={1.5}>
+      <Stack>
+        <UpwardLink href="#">バックグラウンド処理一覧に戻る</UpwardLink>
+        {/* 1. ステータス・2. 処理名 */}
+        <Cluster align="center">
+          <StatusLabel>成功</StatusLabel>
+          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+          <PageHeading autoPageTitle={false}>従業員情報のダウンロード</PageHeading>
+        </Cluster>
+      </Stack>
+      {/* 前提となる処理情報を左に、関心がもっとも高い処理結果を右に大きく配置する */}
+      <Cluster gap={2} grow="end" align="flex-start">
+        {/* 3. 処理情報 */}
+        <Section className="shr-grow shr-basis-col2">
+          <Stack>
+            <Heading>処理情報</Heading>
+            <Panel padding={1.5}>
+              <DefinitionList>
+                <DefinitionListItem term={{ text: '実行者', styleType: 'blockTitle' }} fullWidth>smarthr@example.com</DefinitionListItem>
+                <DefinitionListItem term={{ text: '受付日時', styleType: 'blockTitle' }} fullWidth><TimestampFormatter date="2024-05-01T12:00:00+09:00" timeParts={['hour', 'minute', 'second']} /></DefinitionListItem>
+                <DefinitionListItem term={{ text: '所要時間', styleType: 'blockTitle' }} fullWidth>1分未満</DefinitionListItem>
+              </DefinitionList>
+            </Panel>
+          </Stack>
+        </Section>
+        {/* 4. 処理結果 */}
+        <Section>
+          <Stack>
+            <Heading>処理結果</Heading>
+            <Panel padding={1.5}>
+              <DefinitionList>
+                <DefinitionListItem term={{ text: '結果詳細', styleType: 'blockTitle' }} fullWidth>
+                  従業員情報のダウンロードに成功しました。ファイルをダウンロードしてください。
+                </DefinitionListItem>
+                {/* エラーがない場合は「-」を表示する */}
+                <DefinitionListItem term={{ text: 'エラー内容', styleType: 'blockTitle' }} fullWidth>
+                  -
+                </DefinitionListItem>
+                <DefinitionListItem term={{ text: '添付ファイル', styleType: 'blockTitle' }} fullWidth>
+                  <Stack gap={0.5}>
+                    {/* ダウンロード権限がない場合は、ボタンを表示せず、ファイル名とダウンロードできない理由を表示する */}
+                    <Cluster inline align="center">
+                      <span>example.csv</span>
+                      <Tooltip message="このファイルに対するダウンロード権限がありません。" triggerType="icon">
+                        <FaCircleInfoIcon alt="ダウンロードできない理由" color="TEXT_GREY" />
+                      </Tooltip>
+                    </Cluster>
+                    {/* ダウンロードに関する情報は、見出しをつけずに添付ファイルの補足テキストとして記載する */}
+                    <Text as="p" size="S" color="TEXT_GREY">
+                      ダウンロードは<TimestampFormatter date="2024-05-04T12:00:00+09:00" />まで有効です。ファイルをダウンロードすると、5分後に削除され、アクセスできなくなります。
+                    </Text>
+                  </Stack>
+                </DefinitionListItem>
+                <DefinitionListItem term={{ text: 'ファイルの利用可能者', styleType: 'blockTitle' }} fullWidth>
+                  処理を実行した操作者のみダウンロード可能
+                </DefinitionListItem>
+              </DefinitionList>
+            </Panel>
+          </Stack>
+        </Section>
+      </Cluster>
+    </Stack>
+  </Container>
+</div>
+```
