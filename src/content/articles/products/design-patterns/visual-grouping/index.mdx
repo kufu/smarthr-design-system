@@ -769,6 +769,7 @@ SmartHRの製品開発では、ゲシュタルト心理学におけるゲシュ�
 
 - 見出しは省略できます。（ただし、Headingの`visuallyHidden`propsを使うなどマシンリーダブルになるよう注意してください。）
 - 操作の対象がタブごとに異なる場合は[DropdownMenuButton](/products/components/dropdown/dropdown-menu-button/)で操作をまとめます。
+- Panelによって切り替えの影響範囲が明確なため、TabBarの下線は省略（`bordered={false}`）します。
 
 ```tsx editable hideCode canvas=1400 background=BACKGROUND
 <Container>
@@ -878,6 +879,8 @@ SmartHRの製品開発では、ゲシュタルト心理学におけるゲシュ�
 
 ##### SideNavを使う場合
 Panelを左右に2分割しSideNavとコンテンツを配置し、左のSideNavで右のコンテンツを切り替えます。
+
+左カラムのSideNavは背景色が`WHITE`の領域に置き、[影](/products/design-tokens/shadow/)（レイヤー順序`1`）をつけて右カラムと区別します。
 
 ```tsx editable hideCode canvas=1400 background=BACKGROUND
 <Container>
@@ -1148,6 +1151,8 @@ Panelを左右に2分割しSideNavとコンテンツを配置し、左のSideNav
 ### 複数のセクションを内包するグループ
 複数のセクションを[TabBar](/products/components/tab-bar/)や[SideNav](/products/components/side-nav/)で切り替える場合、複数のセクションを視覚的にグルーピングします。これによりユーザーが切り替えの影響範囲を明確に理解したうえで操作を行えます。
 
+グルーピングには、Panelの中に背景色が`OVER_BACKGROUND`の[Groupbox](/products/components/groupbox/)を置き、その上に複数のセクションを配置します。
+
 ただし、このパターンでは階層が深くなりやすいため、情報設計やページ構成の妥当性について検討したうえで注意して設計してください。
 
 #### TabBarを使う場合
@@ -1155,6 +1160,7 @@ TabBarを使う場合は以下のようなレイアウトを採用します。
 
 - TabBarの下に複数セクションを配置したPanelを配置する。
 - TabBarによって、Panelを切り替える。
+- Panelによって切り替えの影響範囲が明確なため、TabBarの下線は省略（`bordered={false}`）する。
 
 ```tsx editable hideCode canvas=1400 background=BACKGROUND
 <Container>
@@ -1229,6 +1235,7 @@ TabBarを使う場合は以下のようなレイアウトを採用します。
 SideNavを使う場合は以下のようなレイアウトを採用します。
 
 - Panelを左右に2分割しSideNavとコンテンツを配置する。
+- 左カラムのSideNavは背景色が`WHITE`の領域に置き、[影](/products/design-tokens/shadow/)（レイヤー順序`1`）をつけて右カラムと区別する。
 - 右カラムのコンテンツ内に複数のセクションを配置する。
 - 左カラムのSideNavによって、右カラムのコンテンツを切り替える。
 

@@ -88,9 +88,17 @@ items:
     text: '操作の対象がタブごとに異なる場合は、DropdownMenuButton で操作をまとめる'
     source_section: 'デザインパターン > セクション > セクションの内容を切り替えるレイアウト > TabBarを使う場合'
 
+  - severity: should
+    text: 'TabBar の下線は省略（`bordered={false}`）する'
+    source_section: 'デザインパターン > セクション > セクションの内容を切り替えるレイアウト > TabBarを使う場合'
+
   # デザインパターン > セクション > セクションの内容を切り替えるレイアウト > SideNavを使う場合
   - severity: should
     text: 'Panel を左右に2分割して SideNav とコンテンツを配置し、左の SideNav で右のコンテンツを切り替える'
+    source_section: 'デザインパターン > セクション > セクションの内容を切り替えるレイアウト > SideNavを使う場合'
+
+  - severity: should
+    text: '左カラムの SideNav は背景色が `WHITE` の領域に置き、影（レイヤー順序 `1`）をつけて右カラムと区別する'
     source_section: 'デザインパターン > セクション > セクションの内容を切り替えるレイアウト > SideNavを使う場合'
 
   # デザインパターン > ブロック（セクション内のグループ）
@@ -111,6 +119,10 @@ items:
     text: '複数のセクションを TabBar や SideNav で切り替える場合は、複数のセクションを視覚的にグルーピングする'
     source_section: 'デザインパターン > 複数のセクションを内包するグループ'
 
+  - severity: should
+    text: 'Panel の中に背景色が `OVER_BACKGROUND` の Groupbox を置き、その上に複数のセクションを配置してグルーピングする'
+    source_section: 'デザインパターン > 複数のセクションを内包するグループ'
+
   - severity: must
     text: '階層が深くなりやすいため、情報設計やページ構成の妥当性を検討したうえで設計する'
     source_section: 'デザインパターン > 複数のセクションを内包するグループ'
@@ -122,6 +134,7 @@ items:
     sub_items:
       - 'TabBarの下に複数セクションを配置したPanelを配置する'
       - 'TabBarによって、Panelを切り替える'
+      - 'TabBarの下線は省略（`bordered={false}`）する'
 
   # デザインパターン > 複数のセクションを内包するグループ > SideNavを使う場合
   - severity: should
@@ -129,5 +142,6 @@ items:
     source_section: 'デザインパターン > 複数のセクションを内包するグループ > SideNavを使う場合'
     sub_items:
       - 'Panelを左右に2分割しSideNavとコンテンツを配置する'
+      - '左カラムのSideNavは背景色が`WHITE`の領域に置き、影（レイヤー順序`1`）をつけて右カラムと区別する'
       - '右カラムのコンテンツ内に複数のセクションを配置する'
       - '左カラムのSideNavによって、右カラムのコンテンツを切り替える'
