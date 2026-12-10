@@ -6,6 +6,8 @@ order: 5
 import { ResponseMessage } from '@/components/ResponseMessage'
 import { Groupbox } from 'smarthr-ui'
 
+import Checklist from '@/components/article/Checklist/Checklist.astro'
+
 モバイル対応をする基準と、その対応方法を定義します。
 
 SmartHRにおいて、従業員のモバイルからの利用は全体の7割以上を占めます。業種や業態によっても異なりますが、業務中にデスクトップを使わない利用者も多いためモバイルの考慮は必須です。
@@ -32,7 +34,7 @@ SmartHRにおいて、従業員のモバイルからの利用は全体の7割以
 
 ### 複雑な操作を避ける
 
-モバイルはデスクトップと比べて、移動中や空き時間のような短い時間で利用される傾向があります。デスクトップ向けに設計されたUIをレスポンシブに再レイアウトするだけでなく、情報の取捨選択や簡潔な表現の徹底が求められます。
+モバイルはデスクトップと比べて、移動中や空き時間のような短い時間で利用される傾向があります。デスクトップ向けに設計されたUIをレスポンシブに再レイアウトするだけでなく、情報の取捨選択や簡潔な表現を徹底します。
 
 モバイルにおける従業員向け機能では、基本的に1画面で複数の操作をさせるべきではありません。デスクトップ向けに最適化されたUIをレスポンシブデザインで対応するには限界があるため、アダプティブに設計する必要があります。
 
@@ -230,3 +232,7 @@ render(<MobileUnsupportedPage />)
 - [達成基準 1.4.10: リフローを理解する](https://waic.jp/translations/WCAG21/Understanding/reflow)
 - [ボタン | Apple Developer Documentation](https://developer.apple.com/jp/design/human-interface-guidelines/buttons#Best-practices)
 - [商品一覧ページにおけるページネーションの代替案 – U-Site](https://u-site.jp/alertbox/alternatives-pagination-listing-pages)
+
+## 使い方チェックリスト
+
+<Checklist name="MobileFriendlyLayout" title="モバイルレイアウト" />

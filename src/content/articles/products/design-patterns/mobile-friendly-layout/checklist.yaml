@@ -1,0 +1,38 @@
+items:
+  # モバイルレイアウトの定義
+  - severity: should
+    text: 'メディアクエリのセマンティックトークンのうち `SCREEN_SMALL` に一致する環境をモバイルと判定し、モバイルレイアウトの適用対象とする'
+    source_section: 'モバイルレイアウトの定義'
+
+  # 基本的な考え方 > 複雑な操作を避ける
+  - severity: should
+    text: 'デスクトップ向けに設計されたUIをレスポンシブに再レイアウトするだけでなく、情報の取捨選択や簡潔な表現を徹底する'
+    source_section: '基本的な考え方 > 複雑な操作を避ける'
+
+  - severity: avoid
+    text: 'モバイルにおける従業員向け機能では、基本的に1画面で複数の操作をさせない'
+    source_section: '基本的な考え方 > 複雑な操作を避ける'
+
+  - severity: should
+    text: 'デスクトップ向けに最適化されたUIはレスポンシブデザインだけで対応せず、アダプティブに設計する'
+    source_section: '基本的な考え方 > 複雑な操作を避ける'
+
+  # 設計基準 > 余白の取り方
+  - severity: should
+    text: 'モバイルではパディングの一部を小さく設定し、より多くのコンテンツを表示できるようにする（余白の取り方を参照）'
+    source_section: '設計基準 > 余白の取り方'
+    note: '小さくする「一部」の範囲は本文になく、余白の取り方に委ねている'
+
+  # 実装上の注意 > モバイルかどうかの判定にはuseEnvironmentを使う
+  - severity: must
+    text: 'モバイルかどうかの判定には `useEnvironment` フックで `mobile` を取得し、必要に応じてコンポーネントに割り当てる'
+    source_section: '実装上の注意 > モバイルかどうかの判定には`useEnvironment`を使う'
+    sub_items:
+      - '各プロダクトでユーザーエージェントの判定を実装する必要はない'
+
+  # 実装上の注意 > モバイルからの利用を推奨しない管理者向けの画面にはNotificationBarを表示する
+  - severity: should
+    text: 'モバイルからの利用を推奨しない管理者向けの画面には、デスクトップでの利用を促す NotificationBar を表示する'
+    source_section: '実装上の注意 > モバイルからの利用を推奨しない管理者向けの画面にはNotificationBarを表示する'
+    sub_items:
+      - 'NotificationBar は `info` タイプで「管理者・担当者向け画面はスマートフォンで正しく表示されない場合があります。」と表示する'
