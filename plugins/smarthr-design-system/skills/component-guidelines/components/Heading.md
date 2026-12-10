@@ -82,7 +82,7 @@ Headingレベルの自動計算用のコンポーネントであるSectioningFra
 
 ### 使用上の注意
 - [must] Heading はコンテンツのアウトラインに沿って順に使用する
-  - ブロックタイトルの前にサブ・ブロックタイトルを使わない
+  - 見出しは `screenTitle` → `sectionTitle` → `blockTitle` → `subBlockTitle` → `subSubBlockTitle` の順に使う
 
 ### 種類 > 画面タイトル
 - [must] 画面のタイトルには PageHeading コンポーネントを使う
