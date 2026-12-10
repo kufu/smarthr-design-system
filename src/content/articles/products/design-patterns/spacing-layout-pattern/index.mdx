@@ -35,70 +35,10 @@ SmartHRの製品開発では、人間の認知に関する以下の法則を考�
 
 ![スクリーンショット:ゲシュタルト原則における近接の法則をもとに配置されたラベルと入力欄の例。社員番号、氏名、部署の3つの入力欄が縦に並んでおり、ラベルと入力欄の間はの余白が小さく、入力欄と次の入力欄のラベルの間の余白は大きくレイアウトされている。](./images/spacing-layout-pattern8.png)
 
-実装例：
-
-```tsx editable hideCode background=BACKGROUND
-<Panel padding={1.5}>
-  {/* セクション内の要素同士の間は1.5（24px） */}
-  <Stack gap={1.5}>
-    {/* 関連性の高いラベルと入力欄の間は、FormControlで自動的に小さいマージンになる */}
-    <FormControl label={{ text: '社員番号', styleType: 'blockTitle' }}>
-      <Input name="employee_code" />
-    </FormControl>
-    <FormControl label={{ text: '氏名', styleType: 'blockTitle' }}>
-      <Input name="name" />
-    </FormControl>
-    <FormControl label={{ text: '部署', styleType: 'blockTitle' }}>
-      <Input name="department" />
-    </FormControl>
-  </Stack>
-</Panel>
-```
-
 ### 視線誘導の法則
 [視線誘導の「視線は大きいものから小さいものへ移動する」法則](/products/design-patterns/visual-guidance/#h3-1)のとおり、余白は外側から内側に向かうにつれて狭くすることで、外側の要素から内側の要素に視線を誘導する効果を期待できます。
 
 ![スクリーンショット:視線誘導の法則をもとに配置された画面内の要素の例。ページタイトル、本文、セクションタイトル、ブロックタイトル、コンテンツと要素が深くなるにつれて、要素周辺の余白が小さくなっている。](./images/spacing-layout-pattern7.png)
-
-実装例：
-
-```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-w-full shr-bg-background">
-  <div className="shr-relative shr-z-1">
-    <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
-  </div>
-  {/* ページのパディングは2（32px）。Containerで自動的に適用される */}
-  <Container>
-    {/* セクション同士の間は2（32px）だが、タイトルエリアにInformationPanelを配置しない場合は視覚的にマージンが大きく見えるため1.5（24px）にしている */}
-    <Stack gap={1.5}>
-      <Stack>
-        {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
-        <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
-        <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
-      </Stack>
-      <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }} innerMargin={1}>
-        {/* コンテンツエリアのパディングは1.5（24px） */}
-        <Panel padding={1.5}>
-          <Fieldset legend={{ text: 'ブロックタイトル', styleType: 'blockTitle' }} innerMargin={0.5}>
-            {/* グループのパディングは1（16px）。Groupboxで自動的に適用される */}
-            <Groupbox>
-              <Stack>
-                <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
-                <Cluster gap={{ row: 1, column: 1.5 }}>
-                  <Checkbox name="checkbox_1" defaultChecked>ラベルテキスト</Checkbox>
-                  <Checkbox name="checkbox_2" defaultChecked>ラベルテキスト</Checkbox>
-                  <Checkbox name="checkbox_3" defaultChecked>ラベルテキスト</Checkbox>
-                  <Checkbox name="checkbox_4" defaultChecked>ラベルテキスト</Checkbox>
-                </Cluster>
-              </Stack>
-            </Groupbox>
-          </Fieldset>
-        </Panel>
-      </Fieldset>
-    </Stack>
-  </Container>
-</div>
-```
 
 ## 種類
 以下の余白を定義します。
