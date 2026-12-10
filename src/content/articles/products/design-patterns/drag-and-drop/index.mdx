@@ -39,10 +39,11 @@ SmartHRに頻出する、ドラッグ&ドロップを使用するUIのパター�
 ![見出しとテキストだけのカード4枚の縦並びリスト。1枚目のカード全体がピンクの破線枠と塗りで囲まれ、カード全体がドラッガブル領域であることを示している](./images/smarthr-draggable-list-full-card-handler.png)
 </ImgWithDesc>
 
-実装例：
+<details>
+<summary>実装例：</summary>
 
-```tsx editable hideCode background=BACKGROUND canvas=400
-<Stack as="ul" className="shr-w-full">
+```tsx editable hideCode background=BACKGROUND canvas=1000
+<Stack as="ul" className="shr-mx-auto shr-w-full shr-max-w-[400px]">
   {/* カード全体（Panel）をドラッガブル領域にする。画像の破線枠にあたる */}
   <Panel as="li" padding={1} draggable className="shr-cursor-grab">
     <Text as="p" weight="bold">カードの見出し1</Text>
@@ -63,6 +64,8 @@ SmartHRに頻出する、ドラッグ&ドロップを使用するUIのパター�
 </Stack>
 ```
 
+</details>
+
 #### 注意点
 
 ドラッガブル領域内にアクションボタンやリンクなどのインタラクティブな要素を含まないでください。支援技術が内側のインタラクティブな要素にフォーカスできないなどの問題が起こります。
@@ -78,7 +81,8 @@ HTMLのインタラクティブな要素がカードの中にある場合は、�
     <div slot="img">
       <Image src={doUseHandle} alt="Do：グリップアイコン付きのカード4枚。各カード左のハンドルだけがピンクの破線枠で囲まれ、右側に上下に移動するボタンがある" />
 
-実装例：
+<details>
+<summary>実装例：</summary>
 
 ```tsx editable hideCode withStyled background=BACKGROUND canvas=400
 // ドラッグ中の見た目をハンドルだけでなくカード全体にする
@@ -163,6 +167,8 @@ render(
   </Stack>
 )
 ```
+
+</details>
     </div>
     <Text slot="label">カード全体ではなく、ハンドルのみがドラッガブル領域になっている</Text>
   </DoAndDont>
@@ -171,7 +177,8 @@ render(
     <div slot="img">
       <Image src={dontUseCard} alt="Dont：上下に移動するボタンを含むカード4枚。1枚目のカード全体がピンクの破線枠で囲まれている" />
 
-実装例：
+<details>
+<summary>実装例：</summary>
 
 ```tsx editable hideCode background=BACKGROUND canvas=400
 <Stack as="ul" className="shr-w-full">
@@ -226,6 +233,8 @@ render(
   </Panel>
 </Stack>
 ```
+
+</details>
     </div>
     <Text slot="label">カード全体がドラッガブル領域になっているのに、カードの中にインタラクティブな要素が含まれている</Text>
   </DoAndDont>
