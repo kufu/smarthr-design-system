@@ -229,6 +229,11 @@ const headings = getNestedHeadings({ contentHtml, ignoreH3Nav: data.ignoreH3Nav 
       }
     }
 
+    /* 折りたたみ */
+    > :global(details) {
+      margin-block: 20px 0;
+    }
+
     /* 表組み */
     :global(table) {
       margin-block: 20px 0;
