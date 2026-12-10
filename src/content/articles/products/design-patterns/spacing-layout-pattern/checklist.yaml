@@ -5,12 +5,12 @@ items:
     source_section: '基本的な考え方'
     note: '原文は「下記を参考に適切な余白を設定してください」。「適切な」は以降の節の値を指す'
 
-  - severity: should
+  - severity: must
     text: '基準を逸脱した余白を設定する場合は、その理由や効果を説明できるようにしておく'
     source_section: '基本的な考え方'
 
   # 基本的な考え方 > 基準サイズ
-  - severity: should
+  - severity: must
     text: '余白には、基準サイズの16pxを `1` としたプリミティブトークンを使う'
     source_section: '基本的な考え方 > 基準サイズ'
 
@@ -21,12 +21,12 @@ items:
     note: '小さくする範囲は「パディング（Padding）」の各表のモバイル列を参照'
 
   # 考慮する法則
-  - severity: should
+  - severity: must
     text: '余白は、ゲシュタルト原則における近接の法則と視線誘導の法則を考慮して設計する'
     source_section: '考慮する法則'
 
   # 考慮する法則 > ゲシュタルト原則における近接の法則
-  - severity: should
+  - severity: must
     text: '関連性の高い要素には小さな余白、関連性の低い要素には大きな余白を設定する'
     source_section: '考慮する法則 > ゲシュタルト原則における近接の法則'
 
@@ -36,7 +36,7 @@ items:
     source_section: '考慮する法則 > 視線誘導の法則'
 
   # マージン（Margin）
-  - severity: should
+  - severity: must
     text: 'マージンは次の基準で配置する'
     source_section: 'マージン（Margin）'
     sub_items:
@@ -53,7 +53,7 @@ items:
     source_section: 'マージン（Margin） > 垂直方向のマージン'
 
   # マージン（Margin） > 垂直方向のマージン > 代表的なページ内レイアウトのマージン
-  - severity: should
+  - severity: must
     text: 'ページ内の垂直方向のマージンは次の値にする'
     source_section: 'マージン（Margin） > 垂直方向のマージン > 代表的なページ内レイアウトのマージン'
     sub_items:
@@ -63,7 +63,7 @@ items:
     note: '`1.5（24px）` にする場合は「視覚的に余白が大きく見える場合のマージン」を参照'
 
   # マージン（Margin） > 垂直方向のマージン > 代表的なダイアログ内レイアウトのマージン
-  - severity: should
+  - severity: must
     text: 'ダイアログ内の垂直方向のマージンは次の値にする'
     source_section: 'マージン（Margin） > 垂直方向のマージン > 代表的なダイアログ内レイアウトのマージン'
     sub_items:
@@ -72,12 +72,12 @@ items:
       - 'フォーム要素内の説明テキストとフォームの間：`1（16px）`'
 
   # マージン（Margin） > 垂直方向のマージン > 見出しとコンテンツのマージン
-  - severity: should
+  - severity: must
     text: '各セクションの見出しとコンテンツの間は `1（16px）` にする'
     source_section: 'マージン（Margin） > 垂直方向のマージン > 見出しとコンテンツのマージン'
 
   # マージン（Margin） > 垂直方向のマージン > UpwardLinkと画面タイトルのマージン
-  - severity: should
+  - severity: must
     text: 'UpwardLink と画面タイトルの間は `1（16px）` にする'
     source_section: 'マージン（Margin） > 垂直方向のマージン > UpwardLinkと画面タイトルのマージン'
 
@@ -123,7 +123,7 @@ items:
       - 'Button 同士の間：`0.5（8px）` または `1（16px）`'
     note: '2つの値のどちらにするかの基準は本文にない'
 
-  - severity: must
+  - severity: should
     text: 'StatusLabel やアイコンなどの要素とテキストの組み合わせにコンポーネントが対応していない場合は、Cluster を使って余白を指定する'
     source_section: 'マージン（Margin） > 水平方向のマージン > アイコンやラベルなどの小さい要素間のマージン'
     sub_items:
@@ -134,7 +134,7 @@ items:
     source_section: 'マージン（Margin） > 水平方向のマージン > アイコンやラベルなどの小さい要素間のマージン'
 
   # パディング（Padding）
-  - severity: should
+  - severity: must
     text: 'パディングは次の基準で配置する'
     source_section: 'パディング（Padding）'
     sub_items:
@@ -142,7 +142,7 @@ items:
       - '同じ意味階層となる要素同士は、それぞれ同じ大きさのパディングを適用する'
 
   # パディング（Padding） > 代表的なページ内レイアウトのパディング
-  - severity: should
+  - severity: must
     text: 'メインコンテンツのパディングは、デスクトップで `2（32px）`、モバイルで上下 `1.5（24px）`・左右 `1（16px）` にする'
     source_section: 'パディング（Padding） > 代表的なページ内レイアウトのパディング'
     note: 'Container を使うと自動で適用される'
@@ -155,7 +155,7 @@ items:
     text: 'コンテンツエリアのパディングは、Panel の `padding` props にデスクトップで `1.5（24px）`、モバイルで `1（16px）` を指定する'
     source_section: 'パディング（Padding） > 代表的なページ内レイアウトのパディング'
 
-  - severity: should
+  - severity: must
     text: 'コンテンツエリア内のグループのパディングは、デスクトップ・モバイルとも `1（16px）` にする'
     source_section: 'パディング（Padding） > 代表的なページ内レイアウトのパディング'
     note: 'Groupbox を使うと自動で適用される'
@@ -172,7 +172,7 @@ items:
     note: 'Groupbox を使うと自動で適用される'
 
   # パディング（Padding） > UpwardLinkがある場合のパディング
-  - severity: should
+  - severity: must
     text: 'UpwardLink がある場合のメインコンテンツの padding-top は次の値にする'
     source_section: 'パディング（Padding） > UpwardLinkがある場合のパディング'
     sub_items:
