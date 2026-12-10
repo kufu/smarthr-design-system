@@ -50,6 +50,7 @@ order: 1
 - 重要な情報は、上部や左側に配置する
 - 優先度が高い情報は、上部に配置する
 - アクションは、左側あるいは「F」の視線上に配置する
+- フォームは、入力してほしい順に上から下に並べ、目的となるボタンはその後に配置する
 
 #### 「Z型」の視線移動を考慮する
 ユーザーの視線が画面上で「Z」の形を描くように移動するパターンです。  
@@ -78,7 +79,7 @@ HTMLのアウトライン構造に対して順に見出しを設定すること�
 [Headingコンポーネント](/products/components/heading/)は見出しレベルに合わせた5種類を定義しており、見出しレベルが下がるにつれ、フォントサイズ・ウェイト・色によって適度なジャンプ率を確保できるようになっています。
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ width: '100%' }}>
+<div className="shr-w-full shr-bg-background">
   <div className="shr-relative shr-z-1">
     <AppHeader
       tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
