@@ -67,7 +67,7 @@ SingleComboboxに`disabled`を適用すると、テキスト入力不可にな�
       { label: 'option 2', value: 'value-2' },
       { label: 'option 3', value: 'value-3' }
     ]}
-    selectedItem={{ label: 'option 1', value: 'value-1' }}
+    defaultSelectedItem={{ label: 'option 1', value: 'value-1' }}
     dropdownHelpMessage="テキスト入力で検索できます。"
     disabled
   />
@@ -82,23 +82,34 @@ SingleComboboxに`disabled`を適用すると、テキスト入力不可にな�
 
 ユーザーがその場で選択肢を追加できるようにしたい場合は、SingleComboboxに`creatable`を適用してコールバック関数`onAdd`を適切に実装してください。
 
-```tsx editable noIframe
-<FormControl label="ラベル">
-  <SingleCombobox
-    name="onAdd"
-    items={[
-      { label: 'option 1', value: 'value-1' },
-      { label: 'option 2', value: 'value-2' },
-      { label: 'option 3', value: 'value-3' }
-    ]}
-    selectedItem={{ label: 'option 1', value: 'value-1' }}
-    dropdownHelpMessage="テキスト入力で検索できます。"
-    creatable
-    onAdd={(label) => {
-      console.log(`Added: ${label}`)
-    }}
-  />
-</FormControl>
+```tsx editable noIframe withStyled
+const CreatableSingleComboboxExample = () => {
+  const [items, setItems] = React.useState([
+    { label: 'option 1', value: 'value-1' },
+    { label: 'option 2', value: 'value-2' },
+    { label: 'option 3', value: 'value-3' },
+  ])
+  const [selectedValue, setSelectedValue] = React.useState<string | null>('value-1')
+
+  return (
+    <FormControl label="ラベル">
+      <SingleCombobox
+        name="onAdd"
+        items={items}
+        selectedItem={items.find(({ value }) => value === selectedValue) ?? null}
+        dropdownHelpMessage="新しいアイテムを追加できます。"
+        creatable
+        onAdd={(label) => {
+          setItems((current) => [...current, { label, value: label }])
+          setSelectedValue(label)
+        }}
+        onSelect={(item) => setSelectedValue(item.value)}
+        onClearClick={() => setSelectedValue(null)}
+      />
+    </FormControl>
+  )
+}
+render(<CreatableSingleComboboxExample />)
 ```
 
 ## アクセシビリティ

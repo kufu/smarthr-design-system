@@ -10,7 +10,7 @@ import { Heading } from 'smarthr-ui'
 
 ## Props
 
-> ℹ️ この Props 情報は **smarthr-ui v103.1.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
+> ℹ️ この Props 情報は **smarthr-ui v104.0.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
 
 | Props 名 | 型 | デフォルト値 | 必須 | 説明 |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ Headingレベルの自動計算用のコンポーネントであるSectioningFra
 
 ### 使用上の注意
 - [must] Heading はコンテンツのアウトラインに沿って順に使用する
-  - ブロックタイトルの前にサブ・ブロックタイトルを使わない
+  - 見出しは `screenTitle` → `sectionTitle` → `blockTitle` → `subBlockTitle` → `subSubBlockTitle` の順に使う
 
 ### 種類 > 画面タイトル
 - [must] 画面のタイトルには PageHeading コンポーネントを使う

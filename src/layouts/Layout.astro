@@ -50,12 +50,13 @@ type Props = HeadProps;
     border-collapse: collapse;
   }
 
-  table tr {
+  /* 実装例のダイアログは親ページに開くので、smarthr-ui の Table には記事の表のスタイルを当てない */
+  table:not(.smarthr-ui-Table) tr {
     border-bottom: var(--border-shorthand);
   }
 
-  table th,
-  table td {
+  table:not(.smarthr-ui-Table) th,
+  table:not(.smarthr-ui-Table) td {
     box-sizing: border-box;
     padding: 0.5rem 1rem;
     min-width: 7em; /* 5em+padding */
