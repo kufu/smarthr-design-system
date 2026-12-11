@@ -171,20 +171,27 @@ const headings = getNestedHeadings({ contentHtml, ignoreH3Nav: data.ignoreH3Nav 
 
     /* Level3 */
     :global(h3) {
-      font-size: var(--font-size-26);
+      font-size: var(--font-size-32);
       line-height: 1.38;
       margin-block: 80px 0;
     }
 
     /* Level4 */
     :global(h4) {
-      font-size: var(--font-size-18);
+      font-size: var(--font-size-28);
       line-height: 1.56;
       margin-block: 60px 0;
     }
 
     /* Level5 */
     :global(h5) {
+      font-size: var(--font-size-24);
+      line-height: 1.76;
+      margin-block: 40px 0;
+    }
+
+    /* Level6 */
+    :global(h6) {
       font-size: var(--font-size-16);
       line-height: 1.76;
       margin-block: 40px 0;
@@ -196,7 +203,8 @@ const headings = getNestedHeadings({ contentHtml, ignoreH3Nav: data.ignoreH3Nav 
     }
 
     :global(h3 + h4),
-    :global(h4 + h5) {
+    :global(h4 + h5),
+    :global(h5 + h6) {
       margin-block: 16px 0;
     }
 

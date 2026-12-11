@@ -1,0 +1,256 @@
+---
+title: '詳細画面'
+description: 'アカウントの追加・編集・削除のダイアログの設計をまとめています。'
+order: 2
+---
+
+import Grid from '@/components/article/Grid.astro'
+import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
+
+RBACの独自権限パターンにおける詳細画面（アカウントの追加・編集・削除のダイアログ）の設計をまとめています。ロール、カスタム操作権限、独自設定の有無と、アカウントの追加か編集かによって画面の構成が異なります。
+
+アカウントや操作権限の一覧については、[一覧画面](/products/design-patterns/permissions-settings/rbac-standalone/collection/)を参照してください。
+
+## アカウントの追加
+
+アカウントの追加は、[一覧](/products/design-patterns/permissions-settings/rbac-standalone/collection/)の［追加］ボタンを押したときに、[モーダルダイアログ](/products/design-patterns/modal-ui/#h3-1)で表示します。
+
+ロール、カスタム操作権限、独自設定といった[アカウントに関連づける要素](/products/design-patterns/permissions-settings/rbac-standalone/#h2-2)の組み合わせに応じて、2つのパターンを使い分けます。
+
+- [ActionDialogパターン](#h3-0): 1つのダイアログにすべての項目を配置する
+- [StepFormDialogパターン](#h3-1): 要素ごとにステップを分ける
+
+### ActionDialogパターン
+
+[ActionDialog](/products/components/dialog/action-dialog/)を使用し、1つのダイアログにすべての項目を配置するパターンです。
+
+もっとも基本的な構成では、アカウントと操作権限のみ入力します。
+
+ロール・カスタム操作権限・独自設定をすべて利用する場合でもActionDialogパターンを採用できますが、含められる独自設定の項目は**原則2つまで**とします。独自設定の項目が3つ以上ある場合は、ユーザーの認知負荷が高くなることを防ぐため[StepFormDialogパターン](#h3-1)を採用してください。
+
+#### 画面構成
+
+<Grid size="calc((100% - 24px * 1) / 2)">
+  <ImgWithDesc description="もっとも基本的な構成の例（ロールなし・カスタム操作権限なし・独自設定なし）">
+  ![スクリーンショット:もっとも基本的な構成の例（ロールなし・カスタム操作権限なし・独自設定なし）。ダイアログタイトルが1、アカウントの選択が2、操作権限の選択が4、フッターが6で強調されている。](./images/rbac-standalone-single-action-dialog_annotation1.png)
+  </ImgWithDesc>
+  <ImgWithDesc description="ロールあり・カスタム操作権限あり・独自設定ありの例">
+  ![スクリーンショット:ロールあり・カスタム操作権限あり・独自設定ありの例。ダイアログタイトルが1、ロールの選択が3、操作権限の選択が4、独自設定が5、フッターが6で強調されている。](./images/rbac-standalone-single-action-dialog_annotation2.png)
+  </ImgWithDesc>
+</Grid>
+
+- [1. ダイアログタイトル](#h5-0)
+- [2. アカウントの選択](#h5-1)
+- [3. ロールの選択](#h5-2)
+- [4. 操作権限の選択](#h5-3)
+- [5. 独自設定の選択](#h5-4)
+- [6. フッター](#h5-5)
+
+##### 1. ダイアログタイトル
+
+ダイアログタイトルは`アカウントの追加`とします。
+
+##### 2. アカウントの選択
+
+権限を付与するSmartHRのアカウントを選択します。単一選択の場合は[SingleCombobox](/products/components/combobox/single-combobox/)を使用します。複数まとめて追加する場合は[MultiCombobox](/products/components/combobox/multi-combobox/)を使用してください。
+
+アカウントの検索対象は、プロダクトの仕様に応じて、Comboboxのパネル内に`{検索対象名1}、{検索対象名2}で検索できます。`のように明記してください。
+
+<ImgWithDesc description="アカウントのComboboxのパネル内に、検索できる項目を明記する">
+![スクリーンショット:アカウントのComboboxを開いたときのパネル内に「メールアドレス、氏名、社員番号で検索できます。」と表示する例。赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_account.png)
+</ImgWithDesc>
+
+##### 3. ロールの選択
+
+アカウントに対してロールを設定します。ロールを利用しないプロダクトでは表示しません。
+
+[SingleCombobox](/products/components/combobox/single-combobox/)を使い、ロールを選択します。ロールを選ぶと、そのロールで閲覧できる従業員の範囲の概要が展開されます。表示される内容はロールの設定に合わせて変更してください。
+
+<Grid size="calc((100% - 24px * 1) / 2)">
+  <ImgWithDesc description="ロールが未選択のとき、閲覧できる従業員の範囲は何も表示しない。">
+  ![スクリーンショット:ロールが未選択のときの例。閲覧できる従業員の範囲に何も表示されていない様子が、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_role1.png)
+  </ImgWithDesc>
+  <ImgWithDesc description="ロールを選択すると、そのロールで閲覧できる従業員の範囲の概要が展開される。">
+  ![スクリーンショット:ロールを選択して閲覧できる従業員の範囲の概要が展開された様子が、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_role2.png)
+  </ImgWithDesc>
+</Grid>
+
+##### 4. 操作権限の選択
+
+アカウントに対して操作権限を設定します。代表的なシステム標準操作権限は「**機能管理者**」と「**業務担当者**」です。
+
+- 機能管理者: すべての操作権限を持つ
+- 業務担当者: 業務に必要な操作権限を持つ
+
+カスタム操作権限を利用しない場合は、[RadioButtonPanel](/products/components/radio-button-panel/)を使用します。カスタム操作権限を利用する場合は、SingleComboboxを使用してください。
+
+<Grid size="calc((100% - 24px * 1) / 2)">
+  <ImgWithDesc description="カスタム操作権限を利用しない場合はRadioButtonPanelを使用する">
+  ![スクリーンショット:業務担当者と機能管理者の操作権限がRadioButtonPanelで表示され、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_authority1.png)
+  </ImgWithDesc>
+  <ImgWithDesc description="カスタム操作権限を利用する場合はSingleComboboxを使用する">
+  ![スクリーンショット:操作権限がComboboxで表示され、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_authority2.png)
+  </ImgWithDesc>
+</Grid>
+
+カスタム操作権限を利用するかどうかは、RBACの独自権限パターンの[操作権限](/products/design-patterns/permissions-settings/rbac-standalone/#h3-1)を参照してください。
+
+##### 5. 独自設定の選択
+
+アカウントに対してプロダクト独自の項目を設定します。独自設定を利用しないプロダクトでは表示しません。
+
+項目の性質や項目数に応じて、[Combobox](/products/components/combobox/)、[RadioButton](/products/components/radio-button/)、RadioButtonPanel、[Checkbox](/products/components/checkbox/)などのコンポーネントを使い分けてください。
+
+<ImgWithDesc description="独自設定はオブジェクトの性質に適したコンポーネントを使用する">
+![スクリーンショット:独自設定の選択にRadioButtonを使用した様子が、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_extra.png)
+</ImgWithDesc>
+
+独自設定を利用するかどうかは、RBACの独自権限パターンの[独自設定](/products/design-patterns/permissions-settings/rbac-standalone/#h3-3)を参照してください。
+
+##### 6. フッター
+
+Primaryボタンのラベルは`追加`とします。
+
+### StepFormDialogパターン
+
+[StepFormDialog](/products/components/dialog/step-form-dialog/)を使用し、ステップに分けて各要素の項目を設けるパターンです。主に次のような場合に採用します。
+
+- 独自設定の項目が3つ以上ある場合
+- アカウント選択時に、部署や役職などの従業員情報も確認しながら操作したい場合
+
+ステップ数は**原則4つまで**とし、項目が大量にあったりステップが5つ以上になる場合は[ページ全体を使ったウィザード](/products/design-patterns/wizard/#h3-6)の採用を検討してください。
+
+#### 画面構成
+
+<ImgWithDesc description="StepFormDialogを使う場合のもっとも基本的な構成例">
+![スクリーンショット:StepFormDialogを使ったアカウントの追加ダイアログのステップ2/3「ロールの選択」。ダイアログタイトルが1、ロールを選択する入力エリアが2、選択したアカウントやロールを表示する右側の確認エリアが3、フッターが4で強調されている。](./images/rbac-standalone-single-step-form-dialog_annotation1.png)
+</ImgWithDesc>
+
+- [1. ダイアログタイトル](#h5-6)
+- [2. 入力エリア](#h5-7)
+- [3. 確認エリア](#h5-8)
+- [4. フッター](#h5-9)
+
+##### 1. ダイアログタイトル
+
+ダイアログタイトルにはステップのタイトルを表示します。`アカウントの追加`とステップ数は、サブヘディングで表示します。
+
+##### 2. 入力エリア
+
+入力項目をステップごとに表示します。各ステップで何を入力するかの基本ルールは以下のとおりです。
+
+|ステップ|ステップのタイトル|表示する内容|
+|:---:|:---|:---|
+|1|<span style={{ whiteSpace: 'nowrap' }}>アカウントの選択</span>|複数アカウントを一覧で表示・選択できるように、[Table](/products/components/table/)を使用してください。テーブルに表示する項目はプロダクトの要件に応じて調整します。|
+|2|ロールの選択|ActionDialogの[ロール](#h5-2)と同様です。ロールを利用しない場合は表示せず、ステップを1つ詰めます。|
+|3|操作権限とその他の選択|ActionDialogの[操作権限](#h5-3)・[独自設定](#h5-4)と同様です。<br/>独自設定を利用しない場合はタイトルを`操作権限の選択`とし、操作権限のみ表示します。|
+
+<Grid size="calc((100% - 24px * 1) / 2)">
+  <ImgWithDesc description="ステップ1の例。選択できる「アカウント」の種類が複数ある場合は、画像のようにTabBarを使って一覧を分けてもよい。">
+  ![スクリーンショット:ステップ1/3「アカウントの選択」。「従業員アカウント」と「従業員情報に紐づかないアカウント」のタブがあり、アカウント名・部署・役職・雇用形態・入社年月日を表示したテーブルでアカウントを複数選択している。右側の確認エリアに選択した4件のアカウントが表示されている。](./images/rbac-standalone-single-step-form-dialog_step1.png)
+  </ImgWithDesc>
+  <ImgWithDesc description="ステップ2の例。ActionDialogのロールの選択と同じものを提供する。">
+  ![スクリーンショット:ステップ2/3「ロールの選択」。ロール名のComboboxでロールを選択し、閲覧できる従業員の範囲の概要が展開されている。右側の確認エリアに選択したアカウントとロールが表示されている。](./images/rbac-standalone-single-step-form-dialog_step2.png)
+  </ImgWithDesc>
+  <ImgWithDesc description="ステップ3の例。カスタム操作権限と独自設定を利用しない場合はシステム標準操作権限のみ表示する。">
+  ![スクリーンショット:ステップ3/3「操作権限の選択」。業務担当者と機能管理者の操作権限がRadioButtonPanelで表示されている。右側の確認エリアに選択したアカウント、ロール、操作権限が表示され、フッターには［戻る］、［キャンセル］、［追加］ボタンが並んでいる。](./images/rbac-standalone-single-step-form-dialog_step3a.png)
+  </ImgWithDesc>
+  <ImgWithDesc description="ステップ3の別例。カスタム操作権限を利用する場合はSingleComboboxを使用する。独自設定を利用する場合はオブジェクトの性質に適したコンポーネントを使用する。">
+  ![スクリーンショット:ステップ3/3の別例。操作権限をComboboxで選択し、その下に3つの独自設定をRadioButton、Checkbox、Comboboxで入力している。右側の確認エリアに選択したアカウント、ロール、操作権限、各独自設定の値が表示されている。](./images/rbac-standalone-single-step-form-dialog_step3b.png)
+  </ImgWithDesc>
+</Grid>
+
+###### 独自設定の個数と表示位置
+
+独自設定の項目はActionDialogでは原則2つまででしたが、**StepFormDialogでは制限は設けません**。コンテキストに応じて4つ目のステップに分けたり、[ページ全体を使ったウィザード](/products/design-patterns/wizard/#h3-6)の採用も検討してください。
+
+また、すべてをステップ3にまとめなくても問題ありません。オブジェクトの性質に合わせて、適切なステップに配置してください。
+
+例えば、キャリア台帳では`従業員情報の表示設定`がロールに強く関連しているため、ステップ2でロールと一緒に入力できるようにします。ダイアログタイトルも調整して構いません。
+
+ロールと関連が強くないタレントタグ表示の有無とメモ表示の有無は、基本ルールに従ってステップ3に表示します。
+
+<Grid size="calc((100% - 24px * 1) / 2)">
+  <ImgWithDesc description="キャリア台帳のステップ2。ロールに強く関連する「従業員情報の表示設定」を同じステップ2にまとめ、ダイアログタイトルと確認エリアの意匠も調整されている。">
+  ![スクリーンショット:キャリア台帳のステップ2/3「ロールの選択」。ロール名と閲覧できる従業員の範囲の下に、ロールに強く関連する「従業員情報の表示設定」の項目が同じステップにまとめられている。](./images/rbac-standalone-single-step-form-dialog_career-extra1.png)
+  </ImgWithDesc>
+  <ImgWithDesc description="キャリア台帳のステップ3。他の独自設定は、ステップ3の操作権限の後に表示している。">
+  ![スクリーンショット:キャリア台帳のステップ3/3「操作権限の選択」。操作権限の下に、タレントタグ表示の有無とメモ表示の有無が、それぞれ補足のヘルプメッセージつきで並んでいる。](./images/rbac-standalone-single-step-form-dialog_career-extra2.png)
+  </ImgWithDesc>
+</Grid>
+
+##### 3. 確認エリア
+
+各ステップで入力した内容を確認できるエリアです。各項目は[DefinitionList](/products/components/definition-list/)で表示し、入力エリアの内容を即座に反映させます。
+
+アカウントの表示は数が膨大になることがあるため、6件以上のアカウントを選択した場合はトグルボタンで表示を切り替えられるようにします。このときデフォルトは省略表示です。選択したアカウントが5件以内の場合はトグルボタンは表示しません。
+
+<ImgWithDesc description="確認エリアの「アカウント」が6件以上ある場合は、トグルボタンを提供する">
+![スクリーンショット:確認エリアのアカウント表示切り替えの様子。省略表示と全件表示のサンプルが表示されている。](./images/rbac-standalone-single-step-form-dialog_preview-account.png)
+</ImgWithDesc>
+
+**省略時**: アカウントの先頭の5件を表示し、`FaAngleDownIcon`を`prefix`に設定した[Tertiaryボタン](/products/components/button/#h3-3)でラベルは`全{n}件を表示`とします。`n`は選択したアカウントの合計件数です。
+
+**全件表示時**: すべてのアカウントを表示し、`FaAngleUpIcon`を`prefix`に設定したTertiaryボタンでラベルは`少なく表示`とします。
+
+##### 4. フッター
+
+ステップごとに表示するボタンとラベルを変更します。
+
+<ImgWithDesc description="フッターはステップによってボタンを変える">
+![スクリーンショット:フッターのボタンとラベルが異なる3つのパターンが赤枠でそれぞれ強調表示されている。](./images/rbac-standalone-single-step-form-dialog_footer.png)
+</ImgWithDesc>
+
+|ステップ|説明|
+|:---|:---|
+|<span style={{ whiteSpace: 'nowrap' }}>1. 最初のステップ</span>|［戻る］ボタンは省略し、[Primaryボタン](/products/components/button/#h3-1)のラベルは`次へ`とします。|
+|2. 途中のステップ|［戻る］・［次へ］両方のボタンを表示します。|
+|3. 最後のステップ|［戻る］ボタンを表示し、Primaryボタンのラベルは`追加`とします。|
+
+## アカウントの編集
+
+アカウントの[一覧](/products/design-patterns/permissions-settings/rbac-standalone/collection/)の［編集］ボタンから呼び出します。ここでは対象のアカウントは一意に定まっているので、ActionDialogコンポーネントを採用して1画面にまとめます。
+
+### 画面構成
+
+<Grid size="calc((100% - 24px * 1) / 2)">
+  <ImgWithDesc description="もっとも基本的な構成のアカウント編集ダイアログの例。">
+  ![スクリーンショット:もっとも基本的な構成のアカウント編集ダイアログの例。ダイアログタイトルが1、アカウントが2、操作権限が4、フッターが6で強調されている。](./images/rbac-standalone-single-edit_annotation1.png)
+  </ImgWithDesc>
+  <ImgWithDesc description="ロールと独自設定を利用する場合の例。">
+  ![スクリーンショット:ロールと独自設定を利用する場合の例。ダイアログタイトルが1、アカウントが2、ロールが3、操作権限が4、独自設定が5、フッターが6で強調されている。](./images/rbac-standalone-single-edit_annotation2.png)
+  </ImgWithDesc>
+</Grid>
+
+|要素|説明|
+|:---|:---|
+|1. ダイアログタイトル|ダイアログタイトルは`アカウントの編集`とします。|
+|<span style={{ whiteSpace: 'nowrap' }}>2. アカウント</span>|一意に定まり、かつ変更できないため[DefinitionList](/products/components/definition-list/)を使ってアカウントを表示します。|
+|3. ロール|SingleComboboxを使用して選択しているロールを表示します。ロールを変更すると、そのロールで閲覧できる従業員の範囲の概要が展開されます。表示される内容はロールの設定に合わせて変更してください。ロールを利用しない場合は表示しません。|
+|4. 操作権限|RadioButtonPanelを使用して選択している操作権限を表示します。カスタム操作権限を利用する場合は、SingleComboboxを使用してください。|
+|5. 独自設定|オブジェクトの性質に適したコンポーネントを使用して選択している独自設定を表示します。独自設定を利用しない場合は表示しません。|
+|6. フッター|Primaryボタンのラベルは`更新`とします。|
+
+## アカウントの削除
+
+アカウント一覧の［削除］ボタンから呼び出します。アカウントの編集と同様に対象のアカウントは一意に定まっているので、ActionDialogコンポーネントを使用してください。
+
+基本的な考え方は[削除ダイアログ](/products/design-patterns/delete-dialog/)を参照してください。
+
+### 画面構成
+
+<ImgWithDesc description="アカウントの削除ダイアログの例。">
+![スクリーンショット:アカウントの削除ダイアログの例。ダイアログタイトルが1、リード文が2、削除するアカウントが3、フッターが4で強調されている。](./images/rbac-standalone-single-delete.png)
+</ImgWithDesc>
+
+|要素|説明|
+|:---|:---|
+|1. ダイアログタイトル|ダイアログタイトルは`アカウントの削除`とします。|
+|<span style={{ whiteSpace: 'nowrap' }}>2. リード文</span>|取り消せない操作であることを説明します。|
+|3. 削除するアカウント|DefinitionListを使用して、削除するアカウントを表示します。|
+|4. フッター|Submitには[Dangerボタン](/products/components/button/#h3-4)を使用し、ラベルは`削除`とします。|
+
+## 関連リンク
+
+- [RBACの独自権限パターン](/products/design-patterns/permissions-settings/rbac-standalone/)
+- [一覧画面](/products/design-patterns/permissions-settings/rbac-standalone/collection/)
