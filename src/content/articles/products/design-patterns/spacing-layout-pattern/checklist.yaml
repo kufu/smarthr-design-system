@@ -1,0 +1,180 @@
+items:
+  # 基本的な考え方
+  - severity: must
+    text: 'Layoutコンポーネントを使う場合や、コンポーネントを組み合わせて画面に配置する場合は、このページの基準を参考に余白を設定する'
+    source_section: '基本的な考え方'
+    note: '原文は「下記を参考に適切な余白を設定してください」。「適切な」は以降の節の値を指す'
+
+  - severity: must
+    text: '基準を逸脱した余白を設定する場合は、その理由や効果を説明できるようにしておく'
+    source_section: '基本的な考え方'
+
+  # 基本的な考え方 > 基準サイズ
+  - severity: must
+    text: '余白には、基準サイズの16pxを `1` としたプリミティブトークンを使う'
+    source_section: '基本的な考え方 > 基準サイズ'
+
+  # 基本的な考え方 > モバイルにおける余白
+  - severity: should
+    text: 'モバイルではパディングの一部をデスクトップよりも小さく設定し、より多くのコンテンツを表示できるようにする'
+    source_section: '基本的な考え方 > モバイルにおける余白'
+    note: '小さくする範囲は「パディング（Padding）」の各表のモバイル列を参照'
+
+  # 考慮する法則
+  - severity: must
+    text: '余白は、ゲシュタルト原則における近接の法則と視線誘導の法則を考慮して設計する'
+    source_section: '考慮する法則'
+
+  # 考慮する法則 > ゲシュタルト原則における近接の法則
+  - severity: must
+    text: '関連性の高い要素には小さな余白、関連性の低い要素には大きな余白を設定する'
+    source_section: '考慮する法則 > ゲシュタルト原則における近接の法則'
+
+  # 考慮する法則 > 視線誘導の法則
+  - severity: should
+    text: '余白は外側から内側に向かうにつれて狭くし、外側の要素から内側の要素に視線を誘導する'
+    source_section: '考慮する法則 > 視線誘導の法則'
+
+  # マージン（Margin）
+  - severity: must
+    text: 'マージンは次の基準で配置する'
+    source_section: 'マージン（Margin）'
+    sub_items:
+      - 'セクションやブロックの見出しレベルや階層を下げるにつれて、段階的に適用する'
+      - '同じ意味階層となる要素同士は、それぞれ同じ大きさのマージンを適用する'
+
+  # マージン（Margin） > 垂直方向のマージン
+  - severity: must
+    text: '垂直方向に要素を配置する場合は Stack を使い、`gap` props にマージンを設定する'
+    source_section: 'マージン（Margin） > 垂直方向のマージン'
+
+  - severity: should
+    text: '垂直方向のマージンは、モバイルでもデスクトップと同じ値にする'
+    source_section: 'マージン（Margin） > 垂直方向のマージン'
+
+  # マージン（Margin） > 垂直方向のマージン > 代表的なページ内レイアウトのマージン
+  - severity: must
+    text: 'ページ内の垂直方向のマージンは次の値にする'
+    source_section: 'マージン（Margin） > 垂直方向のマージン > 代表的なページ内レイアウトのマージン'
+    sub_items:
+      - 'セクション同士の間：`2（32px）`（必要に応じて `1.5（24px）`）'
+      - 'セクション内の要素同士の間：`1.5（24px）`'
+      - 'セクション内の見出しとコンテンツの間：`1（16px）`'
+    note: '`1.5（24px）` にする場合は「視覚的に余白が大きく見える場合のマージン」を参照'
+
+  # マージン（Margin） > 垂直方向のマージン > 代表的なダイアログ内レイアウトのマージン
+  - severity: must
+    text: 'ダイアログ内の垂直方向のマージンは次の値にする'
+    source_section: 'マージン（Margin） > 垂直方向のマージン > 代表的なダイアログ内レイアウトのマージン'
+    sub_items:
+      - '説明テキストとフォーム要素のセクションの間：`2（32px）`'
+      - 'フォーム要素同士の間：`1.5（24px）`'
+      - 'フォーム要素内の説明テキストとフォームの間：`1（16px）`'
+
+  # マージン（Margin） > 垂直方向のマージン > 見出しとコンテンツのマージン
+  - severity: must
+    text: '各セクションの見出しとコンテンツの間は `1（16px）` にする'
+    source_section: 'マージン（Margin） > 垂直方向のマージン > 見出しとコンテンツのマージン'
+
+  # マージン（Margin） > 垂直方向のマージン > UpwardLinkと画面タイトルのマージン
+  - severity: must
+    text: 'UpwardLink と画面タイトルの間は `1（16px）` にする'
+    source_section: 'マージン（Margin） > 垂直方向のマージン > UpwardLinkと画面タイトルのマージン'
+
+  # マージン（Margin） > 垂直方向のマージン > 小さい要素間のマージン
+  - severity: should
+    text: 'ブロックの見出しや Input にラベルや説明テキストを複合的に組み合わせる場合は、間を `1（16px）` または `0.5（8px）` にする'
+    source_section: 'マージン（Margin） > 垂直方向のマージン > 小さい要素間のマージン'
+    note: 'どちらにするかの基準は本文にない。FormControl では 0.5、Fieldset では 1 が自動で適用され、Fieldset は `innerMargin` で 0.5 にもできる'
+
+  - severity: must
+    text: 'Checkbox や RadioButton を縦に並べる場合は、Stack を使って row-gap を `1（16px）` にする'
+    source_section: 'マージン（Margin） > 垂直方向のマージン > 小さい要素間のマージン'
+
+  # マージン（Margin） > 垂直方向のマージン > 視覚的に余白が大きく見える場合のマージン
+  - severity: should
+    text: '指定した値よりも視覚的に余白が大きく見える場合は、例外的に小さな余白を設定して視覚的な余白を調整する'
+    source_section: 'マージン（Margin） > 垂直方向のマージン > 視覚的に余白が大きく見える場合のマージン'
+    sub_items:
+      - 'Heading や Text の line-height によって、InformationPanel が配置されている場合と比べて余白が大きく見える場合'
+      - 'セクションの見出しとボタンが横に並び、見出しの高さをボタンの高さに合わせることでさらに余白が大きく見える場合'
+    note: '具体的な値は、次の項目のタイトルエリアの例だけが本文にある'
+
+  - severity: should
+    text: 'タイトルエリアに InformationPanel を配置しない場合は、タイトルエリアと最初のセクションの間を `1.5（24px）` にする'
+    source_section: 'マージン（Margin） > 垂直方向のマージン > 視覚的に余白が大きく見える場合のマージン'
+
+  # マージン（Margin） > 水平方向のマージン
+  - severity: must
+    text: '水平方向に要素を配置する場合は Cluster や Reel を使い、`gap` props にマージンを設定する'
+    source_section: 'マージン（Margin） > 水平方向のマージン'
+
+  - severity: should
+    text: '水平方向のマージンは、モバイルでもデスクトップと同じ値にする'
+    source_section: 'マージン（Margin） > 水平方向のマージン'
+
+  # マージン（Margin） > 水平方向のマージン > アイコンやラベルなどの小さい要素間のマージン
+  - severity: should
+    text: '水平方向の小さい要素間のマージンは次の値にする'
+    source_section: 'マージン（Margin） > 水平方向のマージン > アイコンやラベルなどの小さい要素間のマージン'
+    sub_items:
+      - 'StatusLabel やアイコンなどの要素をテキストと組み合わせる場合：`0.5（8px）` または `0.25（4px）`'
+      - 'フォームを水平方向に配置する場合：`1（16px）`'
+      - 'Button 同士の間：`0.5（8px）` または `1（16px）`'
+    note: '2つの値のどちらにするかの基準は本文にない'
+
+  - severity: should
+    text: 'StatusLabel やアイコンなどの要素とテキストの組み合わせにコンポーネントが対応していない場合は、Cluster を使って余白を指定する'
+    source_section: 'マージン（Margin） > 水平方向のマージン > アイコンやラベルなどの小さい要素間のマージン'
+    sub_items:
+      - 'Heading（`icon` props）、InformationPanel、FormControl、Fieldset、Text（`icon` props）、TextLink などは余白が自動で適用される'
+
+  - severity: must
+    text: 'Checkbox や RadioButton を横に並べる場合は、Cluster を使って column-gap を `1.5（24px）` にする'
+    source_section: 'マージン（Margin） > 水平方向のマージン > アイコンやラベルなどの小さい要素間のマージン'
+
+  # パディング（Padding）
+  - severity: must
+    text: 'パディングは次の基準で配置する'
+    source_section: 'パディング（Padding）'
+    sub_items:
+      - 'セクションやブロックの見出しレベルや階層を下げるにつれて、段階的に適用する'
+      - '同じ意味階層となる要素同士は、それぞれ同じ大きさのパディングを適用する'
+
+  # パディング（Padding） > 代表的なページ内レイアウトのパディング
+  - severity: must
+    text: 'メインコンテンツのパディングは、デスクトップで `2（32px）`、モバイルで上下 `1.5（24px）`・左右 `1（16px）` にする'
+    source_section: 'パディング（Padding） > 代表的なページ内レイアウトのパディング'
+    note: 'Container を使うと自動で適用される'
+
+  - severity: must
+    text: '基本機能の共通設定で UpwardLink がある場合は、「UpwardLinkがある場合のパディング」を参照して Container の `padding` props を指定する'
+    source_section: 'パディング（Padding） > 代表的なページ内レイアウトのパディング'
+
+  - severity: must
+    text: 'コンテンツエリアのパディングは、Panel の `padding` props にデスクトップで `1.5（24px）`、モバイルで `1（16px）` を指定する'
+    source_section: 'パディング（Padding） > 代表的なページ内レイアウトのパディング'
+
+  - severity: must
+    text: 'コンテンツエリア内のグループのパディングは、デスクトップ・モバイルとも `1（16px）` にする'
+    source_section: 'パディング（Padding） > 代表的なページ内レイアウトのパディング'
+    note: 'Groupbox を使うと自動で適用される'
+
+  # パディング（Padding） > 代表的なダイアログ内レイアウトのパディング
+  - severity: must
+    text: 'モバイルでは、ダイアログの `contentPadding` props に `1` を指定する'
+    source_section: 'パディング（Padding） > 代表的なダイアログ内レイアウトのパディング'
+    note: 'デスクトップの `1.5（24px）` は Dialog の各コンポーネントで自動で適用される'
+
+  - severity: must
+    text: 'ダイアログのコンテンツエリア内のグループのパディングは、デスクトップ・モバイルとも `1（16px）` にする'
+    source_section: 'パディング（Padding） > 代表的なダイアログ内レイアウトのパディング'
+    note: 'Groupbox を使うと自動で適用される'
+
+  # パディング（Padding） > UpwardLinkがある場合のパディング
+  - severity: must
+    text: 'UpwardLink がある場合のメインコンテンツの padding-top は次の値にする'
+    source_section: 'パディング（Padding） > UpwardLinkがある場合のパディング'
+    sub_items:
+      - '通常：デスクトップで `2（32px）`、モバイルで `1.5（24px）`'
+      - '基本機能の共通設定の場合：デスクトップ・モバイルとも `22px`'
