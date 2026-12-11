@@ -32,6 +32,8 @@ order: 1
 
 画面の構成内容に合わせ、以下の2つのパターンを踏まえた画面レイアウトを検討します。具体的な適用例は、[具体例](#h2-3)のセクションを参照してください。
 
+どちらのパターンを考慮するかは、画面の種類だけでなく、ユーザーがその画面をどのような状況で使うか（ユースケース）も合わせて判断します。画面のコードや見た目だけでは判断できないことがあります。
+
 #### 「F型」の視線移動を考慮する
 ユーザーの視線が画面上で「F」の形を描くように移動するパターンです。  
 テキストコンテンツが多い画面や、設定項目が並ぶ画面など、情報の固まりが上から下に並ぶ画面において、ユーザーが俯瞰的に把握しようとする際にみられます。（[必ずFの形になる、というわけではありません](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content-discovered/)）
@@ -50,6 +52,7 @@ order: 1
 - 重要な情報は、上部や左側に配置する
 - 優先度が高い情報は、上部に配置する
 - アクションは、左側あるいは「F」の視線上に配置する
+- フォームは、入力してほしい順に上から下に並べ、目的となるボタンはその後に配置する
 
 #### 「Z型」の視線移動を考慮する
 ユーザーの視線が画面上で「Z」の形を描くように移動するパターンです。  
@@ -78,7 +81,7 @@ HTMLのアウトライン構造に対して順に見出しを設定すること�
 [Headingコンポーネント](/products/components/heading/)は見出しレベルに合わせた5種類を定義しており、見出しレベルが下がるにつれ、フォントサイズ・ウェイト・色によって適度なジャンプ率を確保できるようになっています。
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ width: '100%' }}>
+<div className="shr-w-full shr-bg-background">
   <div className="shr-relative shr-z-1">
     <AppHeader
       tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
@@ -194,6 +197,7 @@ HTMLのアウトライン構造に対して順に見出しを設定すること�
 import { Cluster, Text } from 'smarthr-ui'
 import DoAndDont from '@/components/article/DoAndDont.astro'
 import List from './_components/List.astro'
+import Checklist from '@/components/article/Checklist/Checklist.astro'
 
 ### 例1
 
@@ -299,7 +303,7 @@ import List from './_components/List.astro'
 ```
     </div>
     <Text slot="label">
-      <a href="#h4-1">Z型の視線移動</a>を考慮した配置になっており、主要な情報とアクションが見逃されにくい
+      <a href="/products/components/float-area/">FloatArea</a>を採用し、<a href="#h4-1">Z型の視線移動</a>を考慮した配置になっており、主要な情報とアクションが見逃されにくい
     </Text>
   </DoAndDont>
 
@@ -492,3 +496,7 @@ import List from './_components/List.astro'
 ## 参考文献
 - [F-Shaped Pattern For Reading Web Content (original eyetracking research)](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content-discovered/)
 - [視線誘導 | UX TIMES](https://uxdaystokyo.com/articles/glossary/visualguidance/)
+
+## 使い方チェックリスト
+
+<Checklist name="VisualGuidance" title="視線誘導" />
