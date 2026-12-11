@@ -6,6 +6,7 @@ order: 2
 
 import { Text, Cluster } from 'smarthr-ui'
 import DoAndDont from '@/components/article/DoAndDont.astro'
+import Checklist from '@/components/article/Checklist/Checklist.astro'
 
 余白・矩形・罫線などを用いて、関連性のある複数の要素に視覚的なまとまりをもたせることを視覚的グルーピングと呼びます。
 SmartHRプロダクトの基本的な視覚的グルーピングのパターンをまとめています。
@@ -669,7 +670,7 @@ SmartHRの製品開発では、ゲシュタルト心理学におけるゲシュ�
 ## デザインパターン
 
 ### セクション
-見出し領域（[セクションタイトル](/products/components/heading/#h3-1)と操作）とコンテンツを内包する[Panel](/products/components/panel/)によって構成されるグループをセクションと呼びます。セクションについての説明はPanelの内部に含めます。[よくあるテーブル](/products/design-patterns/smarthr-table/)もセクションの一種です。
+見出し領域（[セクションタイトル](/products/components/heading/#h3-1)と操作）とコンテンツを内包する[Panel](/products/components/panel/)で構成するグループをセクションと呼びます。セクションについての説明はPanelの内部に含めます。[よくあるテーブル](/products/design-patterns/smarthr-table/)もセクションの一種です。
 
 ```tsx editable hideCode canvas=800 background=BACKGROUND
 <Container size="NARROW">
@@ -768,6 +769,7 @@ SmartHRの製品開発では、ゲシュタルト心理学におけるゲシュ�
 
 - 見出しは省略できます。（ただし、Headingの`visuallyHidden`propsを使うなどマシンリーダブルになるよう注意してください。）
 - 操作の対象がタブごとに異なる場合は[DropdownMenuButton](/products/components/dropdown/dropdown-menu-button/)で操作をまとめます。
+- Panelによって切り替えの影響範囲が明確なため、TabBarの下線は省略（`bordered={false}`）します。
 
 ```tsx editable hideCode canvas=1400 background=BACKGROUND
 <Container>
@@ -878,6 +880,8 @@ SmartHRの製品開発では、ゲシュタルト心理学におけるゲシュ�
 ##### SideNavを使う場合
 Panelを左右に2分割しSideNavとコンテンツを配置し、左のSideNavで右のコンテンツを切り替えます。
 
+左カラムのSideNavは背景色が`WHITE`の領域に置き、[影](/products/design-tokens/shadow/)（レイヤー順序`1`）をつけて右カラムと区別します。
+
 ```tsx editable hideCode canvas=1400 background=BACKGROUND
 <Container>
   <Stack>
@@ -939,7 +943,7 @@ Panelを左右に2分割しSideNavとコンテンツを配置し、左のSideNav
 ```
 
 ### ブロック（セクション内のグループ）
-見出し領域（[ブロックタイトル](/products/components/heading/#h3-2)と操作）とコンテンツによって構成される、セクション内の要素のグループをブロックと呼びます。
+見出し領域（[ブロックタイトル](/products/components/heading/#h3-2)と操作）とコンテンツで構成する、セクション内の要素のグループをブロックと呼びます。
 
 ![スクリーンショット:ブロックの例。セクション内の3つのブロック（見出しと説明テキスト、見出しと2つのテキストフィールド、見出しと2つのRadioButtonPanel）をそれぞれ赤枠で示している](./images/block-basic.png)
 
@@ -1147,6 +1151,8 @@ Panelを左右に2分割しSideNavとコンテンツを配置し、左のSideNav
 ### 複数のセクションを内包するグループ
 複数のセクションを[TabBar](/products/components/tab-bar/)や[SideNav](/products/components/side-nav/)で切り替える場合、複数のセクションを視覚的にグルーピングします。これによりユーザーが切り替えの影響範囲を明確に理解したうえで操作を行えます。
 
+グルーピングには、Panelの中に背景色が`OVER_BACKGROUND`の[Groupbox](/products/components/groupbox/)を置き、その上に複数のセクションを配置します。
+
 ただし、このパターンでは階層が深くなりやすいため、情報設計やページ構成の妥当性について検討したうえで注意して設計してください。
 
 #### TabBarを使う場合
@@ -1154,6 +1160,7 @@ TabBarを使う場合は以下のようなレイアウトを採用します。
 
 - TabBarの下に複数セクションを配置したPanelを配置する。
 - TabBarによって、Panelを切り替える。
+- Panelによって切り替えの影響範囲が明確なため、TabBarの下線は省略（`bordered={false}`）する。
 
 ```tsx editable hideCode canvas=1400 background=BACKGROUND
 <Container>
@@ -1228,6 +1235,7 @@ TabBarを使う場合は以下のようなレイアウトを採用します。
 SideNavを使う場合は以下のようなレイアウトを採用します。
 
 - Panelを左右に2分割しSideNavとコンテンツを配置する。
+- 左カラムのSideNavは背景色が`WHITE`の領域に置き、[影](/products/design-tokens/shadow/)（レイヤー順序`1`）をつけて右カラムと区別する。
 - 右カラムのコンテンツ内に複数のセクションを配置する。
 - 左カラムのSideNavによって、右カラムのコンテンツを切り替える。
 
@@ -1312,3 +1320,7 @@ SideNavを使う場合は以下のようなレイアウトを採用します。
 ### 関連ページ
 
 - [色のみで領域やグループを表現しない | 弱視・ロービジョンのユーザビリティチェックリスト](/accessibility/insight/low-vision/grouping/)
+
+## 使い方チェックリスト
+
+<Checklist name="VisualGrouping" title="視覚的グルーピング" />
