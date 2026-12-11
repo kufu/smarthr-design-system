@@ -477,7 +477,7 @@
 
 #### 構成 > 2. コンテンツエリア
 
-コンテンツエリアは、背景色に[`COLMUN`](https://smarthr.design/products/design-tokens/color/#h3-3)を指定して各項目の範囲を明示します。
+コンテンツエリアは、背景色に[`COLUMN`](https://smarthr.design/products/design-tokens/color/#h3-3)を指定して各項目の範囲を明示します。
 内容は、以下の要素で構成されています。
 
 ### 値がない項目の表示

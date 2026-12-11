@@ -107,7 +107,7 @@ CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連しま�
 
 | 場所 | デスクトップ・モバイル | 補足 |
 | :--- | :--- | :--- |
-| 1. ブロックの見出しや[Input](https://smarthr.design/products/components/input/)にラベルや説明テキストを複合的に組み合わせる場合 | `1（16px）`<br />または<br />`0.5（8px）` | [FormControl](https://smarthr.design/products/components/form-control/)や[Fieldset](https://smarthr.design/products/components/fieldset/)を利用することで、自動的に適用されます。 |
+| 1. ブロックの見出しや[Input](https://smarthr.design/products/components/input/)にラベルや説明テキストを複合的に組み合わせる場合 | `1（16px）`<br />または<br />`0.5（8px）` | [FormControl](https://smarthr.design/products/components/form-control/)では`0.5（8px）`が自動的に適用されます。<br />[Fieldset](https://smarthr.design/products/components/fieldset/)では`1（16px）`が自動的に適用され、`innerMargin`propsで`0.5（8px）`にもできます。 |
 | 2. [Checkbox](https://smarthr.design/products/components/checkbox/)や[RadioButton](https://smarthr.design/products/components/radio-button/)のrow-gap | `1（16px）` | [Stack](https://smarthr.design/products/components/layout/stack/)を使用して余白を指定してください。 |
 
 #### マージン（Margin） > 垂直方向のマージン > 視覚的に余白が大きく見える場合のマージン
@@ -147,7 +147,7 @@ CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連しま�
 
 | 場所 | デスクトップ | モバイル | 補足 |
 | :--- | :--- | :--- | :--- |
-| 1. メインコンテンツのパディング | `2（32px）` | 上下`1.5（24px）`<br />左右`1（16px）` | [Container](https://smarthr.design/products/components/layout/container/)を使用することで、自動的に適用されます。`padding`propsで値を指定できます。[UpwardLink](https://smarthr.design/products/components/text-link/upward-link/)がある場合は、<br />[UpwardLinkがある場合のパディング](https://smarthr.design/products/design-patterns/spacing-layout-pattern/#h3-8)を参照してContainerの`padding`propsを指定してください。 |
+| 1. メインコンテンツのパディング | `2（32px）` | 上下`1.5（24px）`<br />左右`1（16px）` | [Container](https://smarthr.design/products/components/layout/container/)を使用することで、自動的に適用されます。`padding`propsで値を指定できます。基本機能の共通設定で[UpwardLink](https://smarthr.design/products/components/text-link/upward-link/)がある場合は、<br />[UpwardLinkがある場合のパディング](https://smarthr.design/products/design-patterns/spacing-layout-pattern/#h3-8)を参照してContainerの`padding`propsを指定してください。 |
 | 2. コンテンツエリアのパディング | `1.5（24px）` | `1（16px）` | [Panel](https://smarthr.design/products/components/panel/)の`padding`propsに値を指定してください。 |
 | 3. コンテンツエリア内のグループのパディング | `1（16px）` | 同左 | [Groupbox](https://smarthr.design/products/components/groupbox/)を使用することで自動的に適用されます。 |
 
@@ -155,7 +155,7 @@ CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連しま�
 
 | 場所 | デスクトップ | モバイル | 補足 |
 | :--- | :--- | :--- | :--- |
-| 1. コンテンツエリアのパディング | `1.5（24px）` | `1（16px）` | [Dialog](https://smarthr.design/products/components/dialog/)の各コンポーネントを使用することで、自動的に適用されます。`contentPadding`propsで値を指定できます。 |
+| 1. コンテンツエリアのパディング | `1.5（24px）` | `1（16px）` | [Dialog](https://smarthr.design/products/components/dialog/)の各コンポーネントを使用すると、デスクトップの値が自動的に適用されます。モバイルでは`contentPadding`propsに`1`を指定してください。 |
 | 2. コンテンツエリア内のグループのパディング | `1（16px）` | 同左 | [Groupbox](https://smarthr.design/products/components/groupbox/)を使用することで自動的に適用されます。 |
 
 #### パディング（Padding） > UpwardLinkがある場合のパディング
