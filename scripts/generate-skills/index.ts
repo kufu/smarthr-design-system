@@ -22,6 +22,9 @@ import { renderRouterSkill, type RouterEntry } from './lib/render-router-skill.j
 import { collectPatternChecklists, renderPatternChecklist } from './lib/pattern-checklists.js';
 import { articlePathToUrl, collectPatternDocUrls, renderDocUrls, type DocUrlEntry } from './lib/render-doc-urls.js';
 import { validateCoverage, printCoverageReport, loadCoverageBaseline, applyCoverageBaseline } from './lib/validate-coverage.js';
+import { generateTokenGuides } from './lib/token-guides.js';
+import type { ColorTokenGroups } from './lib/token-docs.js';
+import * as colorTokenModule from '../../src/constants/colorTokens.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../..');
@@ -197,7 +200,24 @@ async function main() {
     `   ${docUrls.length} コンポーネント・${patternDocUrls.length} パターン → ${path.relative(REPO_ROOT, docUrlsPath)}`,
   );
 
+  console.log('🎨 デザイントークンのガイドを生成中…');
+  const tokensOutputDir = path.join(OUTPUT_DIR, 'design-token-guidelines/tokens');
+  const tokenGuides = generateTokenGuides({ articlesDir: ARTICLES_DIR, tokensOutputDir, colorTokens: loadColorTokens() });
+  for (const { file, referencedPages } of tokenGuides) {
+    console.log(`   ${file}（ほかのページから集めた基準: ${referencedPages} ページ）`);
+  }
+  console.log(`   → ${path.relative(REPO_ROOT, tokensOutputDir)}`);
+
   console.log('🎉 完了');
+}
+
+/** colorTokens.ts の定数のうち、色のグループ（トークン名 → 値のオブジェクト）だけを取り出す */
+function loadColorTokens(): ColorTokenGroups {
+  const groups: ColorTokenGroups = {};
+  for (const [name, value] of Object.entries(colorTokenModule)) {
+    if (value && typeof value === 'object') groups[name] = value as Record<string, string>;
+  }
+  return groups;
 }
 
 main().catch((err) => {
