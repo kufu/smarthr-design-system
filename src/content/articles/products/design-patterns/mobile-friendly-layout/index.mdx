@@ -173,10 +173,10 @@ const MobileUnsupportedPage = () => {
                       <thead>
                         <tr>
                           <ThCheckbox name="allRowCheckbox" />
-                          <Th>ステータス</Th>
+                          <Th contentWidth="1px">ステータス</Th>
                           <Th>社員番号</Th>
                           <Th>氏名</Th>
-                          <Th>操作</Th>
+                          <Th contentWidth="1px">操作</Th>
                         </tr>
                       </thead>
                       <tbody>
@@ -185,12 +185,12 @@ const MobileUnsupportedPage = () => {
                           return (
                             <tr key={id}>
                               <TdCheckbox name="tableCheckbox" aria-labelledby={ariaLabelledBy} />
-                              <Td contentWidth="1px">
+                              <Td>
                                 <StatusLabel>{status}</StatusLabel>
                               </Td>
                               <Td>{empCode}</Td>
                               <Td id={ariaLabelledBy}><TextLink href={href}>{name}</TextLink></Td>
-                              <Td contentWidth="1px">
+                              <Td>
                                 <Cluster inline className="shr-min-w-max">
                                   <Button size="S" prefix={<FaPenIcon />}>
                                     操作1
