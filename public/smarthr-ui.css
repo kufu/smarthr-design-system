@@ -446,6 +446,11 @@ a {
   margin-bottom: 16px;
 }
 
+.shr-my-\[calc\(\(theme\(lineHeight\.none\)-theme\(lineHeight\.tight\)\)\*0\.5em\)\] {
+  margin-top: calc((1 - 1.25) * 0.5em);
+  margin-bottom: calc((1 - 1.25) * 0.5em);
+}
+
 .shr-my-\[initial\] {
   margin-top: initial;
   margin-bottom: initial;
@@ -1603,6 +1608,14 @@ a {
           appearance: none;
 }
 
+.shr-auto-cols-\[1fr\] {
+  grid-auto-columns: 1fr;
+}
+
+.shr-grid-flow-col {
+  grid-auto-flow: column;
+}
+
 .shr-grid-cols-\[11rem_1fr\] {
   grid-template-columns: 11rem 1fr;
 }
@@ -2642,6 +2655,10 @@ a {
   padding-bottom: calc(0.25rem + 1px);
 }
 
+.shr-pb-0 {
+  padding-bottom: 0;
+}
+
 .shr-pb-0\.25 {
   padding-bottom: 4px;
 }
@@ -2680,6 +2697,14 @@ a {
 
 .shr-pe-0 {
   padding-inline-end: 0;
+}
+
+.shr-pe-0\.25 {
+  padding-inline-end: 4px;
+}
+
+.shr-pe-0\.5 {
+  padding-inline-end: 8px;
 }
 
 .shr-pe-1 {
@@ -2722,6 +2747,10 @@ a {
   padding-inline-start: 0;
 }
 
+.shr-ps-0\.25 {
+  padding-inline-start: 4px;
+}
+
 .shr-ps-0\.5 {
   padding-inline-start: 8px;
 }
@@ -2762,6 +2791,10 @@ a {
   padding-top: 16px;
 }
 
+.shr-pt-1\.5 {
+  padding-top: 24px;
+}
+
 .shr-pt-\[calc\(theme\(spacing\[1\.5\]\)\+env\(safe-area-inset-top\)\)\] {
   padding-top: calc(24px + env(safe-area-inset-top));
 }
@@ -2792,6 +2825,10 @@ a {
 
 .shr-align-baseline {
   vertical-align: baseline;
+}
+
+.shr-align-top {
+  vertical-align: top;
 }
 
 .shr-align-middle {
@@ -3176,6 +3213,14 @@ a {
   border-bottom-color: #d6d3d0;
 }
 
+.after\:shr-border-b-shorthand::after {
+  content: var(--tw-content);
+  border-width: 0;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: #d6d3d0;
+}
+
 :where(.focus-within\:shr-focus-indicator:focus-within) {
   isolation: isolate;
   box-shadow: inset 0 0 0 4px #fff;
@@ -3478,6 +3523,17 @@ a {
   border-top-width: 1px;
   border-top-style: solid;
   border-top-color: #d6d3d0;
+}
+
+:where(:focus-visible>.\[\:focus-visible\>\&\]\:shr-focus-indicator) {
+  isolation: isolate;
+  box-shadow: inset 0 0 0 4px #fff;
+  outline: 2px solid #0077c7;
+  outline-offset: -2px;
+}
+
+:where(:focus-visible>.\[\:focus-visible\>\&\]\:shr-focus-indicator).shr-border-shorthand:not(.shr-border-none) {
+  box-shadow: inset 0 0 0 calc(4px - 1px) #fff;
 }
 
 :where([data-current=true] .\[\[data-current\=true\]_\&\:focus-visible\]\:shr-focus-indicator:focus-visible) {
@@ -3993,9 +4049,64 @@ a {
   margin-right: 16px;
 }
 
+.after\:shr-me-0::after {
+  content: var(--tw-content);
+  margin-inline-end: 0;
+}
+
+.after\:shr-me-0\.25::after {
+  content: var(--tw-content);
+  margin-inline-end: 4px;
+}
+
+.after\:shr-me-0\.5::after {
+  content: var(--tw-content);
+  margin-inline-end: 8px;
+}
+
+.after\:shr-me-1::after {
+  content: var(--tw-content);
+  margin-inline-end: 16px;
+}
+
+.after\:shr-me-1\.5::after {
+  content: var(--tw-content);
+  margin-inline-end: 24px;
+}
+
+.after\:shr-ms-0::after {
+  content: var(--tw-content);
+  margin-inline-start: 0;
+}
+
+.after\:shr-ms-0\.25::after {
+  content: var(--tw-content);
+  margin-inline-start: 4px;
+}
+
+.after\:shr-ms-0\.5::after {
+  content: var(--tw-content);
+  margin-inline-start: 8px;
+}
+
+.after\:shr-ms-1::after {
+  content: var(--tw-content);
+  margin-inline-start: 16px;
+}
+
+.after\:shr-ms-1\.5::after {
+  content: var(--tw-content);
+  margin-inline-start: 24px;
+}
+
 .after\:shr-block::after {
   content: var(--tw-content);
   display: block;
+}
+
+.after\:shr-flex::after {
+  content: var(--tw-content);
+  display: flex;
 }
 
 .after\:shr-hidden::after {
@@ -4073,6 +4184,11 @@ a {
   content: var(--tw-content);
   --tw-translate-y: -5px;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.after\:shr-flex-col::after {
+  content: var(--tw-content);
+  flex-direction: column;
 }
 
 .after\:shr-bg-border::after {
@@ -4187,6 +4303,11 @@ a {
 
 .last\:shr-rounded-tr-m:last-child {
   border-top-right-radius: 6px;
+}
+
+.last\:after\:shr-hidden:last-child::after {
+  content: var(--tw-content);
+  display: none;
 }
 
 .empty\:shr-gap-0:empty {
@@ -5067,6 +5188,16 @@ a {
 .data-\[disabled\]\:shr-text-disabled[data-disabled] {
   --tw-text-opacity: 1;
   color: rgb(193 189 183 / var(--tw-text-opacity, 1));
+}
+
+.data-\[vertical\=bottom\]\:before\:shr-top-full[data-vertical="bottom"]::before {
+  content: var(--tw-content);
+  top: 100%;
+}
+
+.data-\[vertical\=top\]\:before\:shr-bottom-full[data-vertical="top"]::before {
+  content: var(--tw-content);
+  bottom: 100%;
 }
 
 .data-\[current\=true\]\:after\:shr-absolute[data-current="true"]::after {
@@ -6116,38 +6247,6 @@ a {
   }
 }
 
-.\[\&\>tbody\:last-child\>tr\:last-child\>td\:first-child\]\:shr-rounded-bl-l>tbody:last-child>tr:last-child>td:first-child {
-  border-bottom-left-radius: 8px;
-}
-
-.\[\&\>tbody\:last-child\>tr\:last-child\>td\:last-child\]\:shr-rounded-br-l>tbody:last-child>tr:last-child>td:last-child {
-  border-bottom-right-radius: 8px;
-}
-
-.\[\&\>tbody\:last-child\>tr\:last-child\>th\:first-child\]\:shr-rounded-bl-l>tbody:last-child>tr:last-child>th:first-child {
-  border-bottom-left-radius: 8px;
-}
-
-.\[\&\>tbody\:last-child\>tr\:last-child\>th\:last-child\]\:shr-rounded-br-l>tbody:last-child>tr:last-child>th:last-child {
-  border-bottom-right-radius: 8px;
-}
-
-.\[\&\>thead\:first-child\>tr\:first-child\>td\:first-child\]\:shr-rounded-tl-l>thead:first-child>tr:first-child>td:first-child {
-  border-top-left-radius: 8px;
-}
-
-.\[\&\>thead\:first-child\>tr\:first-child\>td\:last-child\]\:shr-rounded-tr-l>thead:first-child>tr:first-child>td:last-child {
-  border-top-right-radius: 8px;
-}
-
-.\[\&\>thead\:first-child\>tr\:first-child\>th\:first-child\]\:shr-rounded-tl-l>thead:first-child>tr:first-child>th:first-child {
-  border-top-left-radius: 8px;
-}
-
-.\[\&\>thead\:first-child\>tr\:first-child\>th\:last-child\]\:shr-rounded-tr-l>thead:first-child>tr:first-child>th:last-child {
-  border-top-right-radius: 8px;
-}
-
 .\[\&\[aria-expanded\=\"true\"\]_\.smarthr-ui-Icon\:last-child\]\:shr-rotate-180[aria-expanded="true"] .smarthr-ui-Icon:last-child {
   --tw-rotate: 180deg;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
@@ -6221,6 +6320,11 @@ a {
 
 .\[\&\[data-grow\=\"start\"\]_\>_\:first-child\]\:shr-basis-0[data-grow="start"] > :first-child {
   flex-basis: 0;
+}
+
+.\[\&\[href\]\:hover\]\:shr-bg-white-darken[href]:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(242 242 242 / var(--tw-bg-opacity, 1));
 }
 
 .\[\&\[type\=\"datetime-local\"\]\]\:shr-min-w-\[11em\][type="datetime-local"] {
@@ -6804,6 +6908,11 @@ a {
 [data-active="false"]>.\[\[data-active\=\"false\"\]\>\&\]\:shr-py-1 {
   padding-top: 16px;
   padding-bottom: 16px;
+}
+
+[data-bg-color=WHITE] .\[\[data-bg-color\=WHITE\]_\&\]\:data-\[current\=false\]\:hover\:shr-bg-white-darken:hover[data-current="false"] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(242 242 242 / var(--tw-bg-opacity, 1));
 }
 
 [data-clear-button-hidden=true] .\[\[data-clear-button-hidden\=true\]_\&\]\:shr-hidden {
