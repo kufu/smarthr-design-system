@@ -85,7 +85,7 @@ items:
   - severity: should
     text: 'ブロックの見出しや Input にラベルや説明テキストを複合的に組み合わせる場合は、間を `1（16px）` または `0.5（8px）` にする'
     source_section: 'マージン（Margin） > 垂直方向のマージン > 小さい要素間のマージン'
-    note: 'どちらにするかの基準は本文にない。FormControl では 0.5、Fieldset では 1 が自動で適用され、Fieldset は `innerMargin` で 0.5 にもできる'
+    note: 'どちらの値にするかは、組み合わせる要素や見え方に応じて判断する。FormControl では 0.5、Fieldset では 1 が自動で適用され、Fieldset は `innerMargin` で 0.5 にもできる'
 
   - severity: must
     text: 'Checkbox や RadioButton を縦に並べる場合は、Stack を使って row-gap を `1（16px）` にする'
@@ -121,7 +121,7 @@ items:
       - 'StatusLabel やアイコンなどの要素をテキストと組み合わせる場合：`0.5（8px）` または `0.25（4px）`'
       - 'フォームを水平方向に配置する場合：`1（16px）`'
       - 'Button 同士の間：`0.5（8px）` または `1（16px）`'
-    note: '2つの値のどちらにするかの基準は本文にない'
+    note: '2つの値がある場所は、組み合わせる要素や見え方に応じてどちらにするかを判断する'
 
   - severity: should
     text: 'StatusLabel やアイコンなどの要素とテキストの組み合わせにコンポーネントが対応していない場合は、Cluster を使って余白を指定する'
