@@ -1,5 +1,6 @@
 // ia-output-review: FigJam の図（概念モデル・オブジェクトモデル）の構造を読み取る。
 // use_figma の code にこのファイルの内容を渡す。読み取りだけで、ファイルには何も書き込まない。
+// 結果の mermaid が書き写し（references/mermaid-format.md の決まり）、checks が確認の項目。
 // 使う前に TARGET_ID を、レビューする SECTION（または FRAME）のノード ID に置き換える（例: '123:456'）。
 const TARGET_ID = '__TARGET_ID__';
 
@@ -7,6 +8,11 @@ const NOTE_GAP = 60; // 図形の下か右、この距離（px）以内のテキ
 const LEGEND_GAP = 80; // 凡例の候補をまとめる距離（px）
 const VIEW_TEXT = /^(コレクション|シングル)/; // ビューの図形は凡例とみなさない
 const LEGEND_SECTION = /凡例|legend|このボードについて/i;
+// 改行（Figma の Shift+Enter の改行 U+2028 を含む）。use_figma に渡すときにエスケープが文字に変わらないよう、文字コードから作る
+const LS = String.fromCharCode(0x2028);
+const LINE_BREAK = new RegExp('[\\n' + LS + ']');
+const LINE_BREAK_ALL = new RegExp('[\\n' + LS + ']', 'g');
+const LINE_BREAK_SPACED = new RegExp('\\s*[\\n' + LS + ']\\s*', 'g');
 
 const root = await figma.getNodeByIdAsync(TARGET_ID);
 if (!root) throw new Error('ノードが見つからない: ' + TARGET_ID);
@@ -34,7 +40,7 @@ const dashed = (n) => ('dashPattern' in n && n.dashPattern && n.dashPattern.leng
 
 const sections = [];
 const shapes = []; // { id, text, fill, dash, sec, box, parentIsTarget }
-const frames = []; // { id, name, fill, sec, box, texts }
+const frames = []; // { id, name, fill, sec, box, parts（枠ごとの行） }
 const connectors = [];
 const texts = [];
 const unclassified = [];
@@ -80,13 +86,30 @@ function walk(n, si) {
     return;
   }
   if (t === 'FRAME' || t === 'INSTANCE' || t === 'COMPONENT') {
-    const kids = n
-      .findAll((c) => c.type === 'TEXT' || c.type === 'SHAPE_WITH_TEXT')
-      .map((c) => ({ b: box(c), s: c.type === 'TEXT' ? c.characters : c.text.characters }))
-      .filter((k) => k.s.trim())
-      .sort((a, b) => (a.b && b.b ? a.b[1] - b.b[1] || a.b[0] - b.b[0] : 0))
-      .map((k) => k.s);
-    frames.push({ id: n.id, name: n.name, fill: hex(n.fills), sec: si, box: box(n), texts: kids });
+    const textsOf = (x) =>
+      (x.type === 'TEXT' || x.type === 'SHAPE_WITH_TEXT'
+        ? [x]
+        : 'findAll' in x
+          ? x.findAll((c) => c.type === 'TEXT' || c.type === 'SHAPE_WITH_TEXT')
+          : []
+      )
+        .map((c) => ({ b: box(c), s: c.type === 'TEXT' ? c.characters : c.text.characters }))
+        .filter((k) => k.s.trim())
+        .sort((a, b) => (a.b && b.b ? a.b[1] - b.b[1] || a.b[0] - b.b[0] : 0))
+        .map((k) => k.s);
+    // 枠: カードの直下の子。ふつうは「オブジェクト名」「プロパティ」「アクション」の 3 つで、
+    // 中身が空の枠（全角スペースだけ など）も枠として数える。各枠の文字は行に分け、空行は落とす
+    const parts = ('children' in n ? n.children : [])
+      .map((c) => ({
+        b: box(c),
+        lines: textsOf(c)
+          .flatMap((s) => s.split(LINE_BREAK))
+          .map((l) => l.trim())
+          .filter(Boolean),
+      }))
+      .sort((a, b) => (a.b && b.b ? a.b[1] - b.b[1] : 0))
+      .map((c) => c.lines);
+    frames.push({ id: n.id, name: n.name, fill: hex(n.fills), sec: si, box: box(n), parts });
     return;
   }
   if (t === 'STICKY') {
@@ -197,25 +220,159 @@ for (const t of texts) {
 const fillCount = {};
 for (const s of shapes) if (!legendIds.has(s.id)) fillCount[s.fill || 'none'] = (fillCount[s.fill || 'none'] || 0) + 1;
 
+// 書き写し: references/mermaid-format.md の決まりで Mermaid にする。描かれたとおりに書き、補わない。
+// 推測しないと書けないところは checks（確認の項目）に入れる
+const checks = [];
+const mid = (id) => 'n' + String(id).replace(/[^0-9A-Za-z]/g, '_');
+const q = (s) => String(s).replace(/"/g, '#quot;');
+// classDiagram では、メンバーと矢印のラベルの中の「:」を書けないので、Mermaid の文字コード #58; にする
+const cq = (s) => String(s).replace(/:/g, '#58;');
+const one = (s) => String(s).replace(LINE_BREAK_SPACED, ' ');
+const shapeList = shapes.filter((s) => !legendIds.has(s.id));
+const shapeIds = new Set(shapeList.map((s) => s.id));
+const frameIds = new Set(frames.map((f) => f.id));
+const secIds = new Set(sections.map((s) => s[0]));
+const nameOf = (id) => {
+  const s = shapeList.find((x) => x.id === id);
+  if (s) return '「' + one(s.text) + '」';
+  const f = frames.find((x) => x.id === id);
+  if (f) return '「' + one((f.parts[0] && f.parts[0][0]) || f.name) + '」';
+  const sec = sections.find((x) => x[0] === id);
+  return sec ? 'セクション「' + sec[1] + '」' : id;
+};
+const legendClass = {};
+legend.forEach((l, i) => {
+  if (l[2] && !legendClass[l[2]]) legendClass[l[2]] = 'L' + (i + 1);
+});
+const unknownFills = {};
+for (const s of shapeList) {
+  if (s.fill && !legendClass[s.fill]) unknownFills[s.fill] = (unknownFills[s.fill] || 0) + 1;
+}
+if (shapeList.length && !legend.length) checks.push('凡例が見つからない。色の意味を確かめる');
+for (const [fill, n] of Object.entries(unknownFills)) {
+  if (legend.length) checks.push('凡例に無い色 ' + fill + '（図形 ' + n + ' 個）の意味');
+}
+for (const c of connectors) {
+  if (!c.from || !c.to) checks.push('端がつながっていない矢印（' + c.id + '）: ' + nameOf(c.from || c.to) + ' から / へ');
+}
+for (const u of unclassified) checks.push('読み取れない要素（' + u[0] + '）: ' + u[1] + ' ' + u[2]);
+
+const arrow = (c, dotted, solidHead, dottedHead) => {
+  const [s, e] = c.caps.map((x) => x && x !== 'NONE');
+  const h = dotted ? dottedHead : solidHead;
+  return s && e ? h.both : e ? h.end : s ? h.start : h.none;
+};
+const comments = (ids) => {
+  const out = [];
+  for (const id of ids) for (const t of notes[id] || []) out.push('  %% 注記 ' + mid(id) + ': ' + one(t));
+  return out;
+};
+
+let conceptual = null;
+if (shapeList.length) {
+  const L = ['flowchart LR'];
+  legend.forEach((l) => {
+    if (legendClass[l[2]] && !L.some((x) => x.includes('classDef ' + legendClass[l[2]] + ' '))) {
+      L.push('  %% 凡例 ' + legendClass[l[2]] + ' = ' + one(l[1]) + '（' + l[2] + '）');
+      L.push('  classDef ' + legendClass[l[2]] + ' fill:' + l[2]);
+    }
+  });
+  Object.keys(unknownFills).forEach((fill, i) => {
+    legendClass[fill] = 'X' + (i + 1);
+    L.push('  %% 凡例に無い色 X' + (i + 1) + '（' + fill + '）');
+    L.push('  classDef X' + (i + 1) + ' fill:' + fill);
+  });
+  const node = (s, ind) => {
+    // 文字の無い図形は Mermaid に空の文字列で書けないので、空白 1 つにしてコメントを添える
+    const label = s.text.trim() ? q(s.text).replace(LINE_BREAK_ALL, '<br>') : ' ';
+    if (!s.text.trim()) L.push(ind + '%% 文字の無い図形 ' + mid(s.id));
+    L.push(ind + mid(s.id) + '["' + label + '"]' + (s.fill ? ':::' + legendClass[s.fill] : ''));
+    if (s.dash) L.push(ind + 'style ' + mid(s.id) + ' stroke-dasharray: 4 4');
+  };
+  const usedSecs = new Set();
+  const markSec = (i) => {
+    while (i >= 0 && !usedSecs.has(i)) {
+      usedSecs.add(i);
+      i = sections[i][2];
+    }
+  };
+  shapeList.forEach((s) => markSec(s.sec));
+  connectors.forEach((c) => [c.from, c.to].forEach((id) => secIds.has(id) && markSec(sections.findIndex((x) => x[0] === id))));
+  const emit = (parent, ind) => {
+    shapeList.filter((s) => s.sec === parent).forEach((s) => node(s, ind));
+    sections.forEach((sec, i) => {
+      if (sec[2] !== parent || !usedSecs.has(i)) return;
+      L.push(ind + 'subgraph ' + mid(sec[0]) + '["' + q(sec[1]) + '"]');
+      emit(i, ind + '  ');
+      L.push(ind + 'end');
+    });
+  };
+  emit(-1, '  ');
+  for (const c of connectors) {
+    const ok = (id) => shapeIds.has(id) || secIds.has(id);
+    if (!c.from || !c.to || !ok(c.from) || !ok(c.to)) continue;
+    const a = arrow(
+      c,
+      c.dash,
+      { both: '<-->', end: '-->', start: '<--', none: '---' },
+      { both: '<-.->', end: '-.->', start: '<-.-', none: '-.-' },
+    );
+    const [f, t] = a === '<--' || a === '<-.-' ? [c.to, c.from] : [c.from, c.to];
+    const a2 = a === '<--' ? '-->' : a === '<-.-' ? '-.->' : a;
+    L.push('  %% 矢印 ' + c.id);
+    L.push('  ' + mid(f) + ' ' + a2 + (c.label ? '|"' + q(one(c.label)) + '"|' : '') + ' ' + mid(t));
+  }
+  L.push(...comments(shapeList.map((s) => s.id)));
+  conceptual = L.join('\n');
+}
+
+let object = null;
+if (frames.length) {
+  const L = ['classDiagram'];
+  for (const f of frames) {
+    const [head, props, acts, ...rest] = f.parts;
+    const name = head && head.length ? head.join(' ') : f.name;
+    L.push('  class ' + mid(f.id) + '["' + q(name) + '"]');
+    // 「※」で始まる行は枠の中の注記として、プロパティやアクションにしない
+    const foot = [...(props || []), ...(acts || [])].filter((l) => l.startsWith('※'));
+    for (const p of props || []) if (!p.startsWith('※')) L.push('  ' + mid(f.id) + ' : ' + cq(p));
+    for (const a of acts || []) if (!a.startsWith('※')) L.push('  ' + mid(f.id) + ' : ' + cq(a) + '()');
+    for (const t of foot) L.push('  %% 注記 ' + mid(f.id) + ': ' + t);
+    if (f.parts.length !== 3) {
+      checks.push('枠の分け方が分からないカード ' + nameOf(f.id) + '（' + f.id + '）: 枠が ' + f.parts.length + ' つ');
+      if (rest.length) L.push('  %% 4 つめ以降の枠 ' + mid(f.id) + ': ' + rest.map((r) => r.join(' / ')).join(' | '));
+    }
+  }
+  for (const c of connectors) {
+    if (!c.from || !c.to || !frameIds.has(c.from) || !frameIds.has(c.to)) continue;
+    const a = arrow(
+      c,
+      c.dash,
+      { both: '<-->', end: '-->', start: '<--', none: '--' },
+      { both: '<..>', end: '..>', start: '<..', none: '..' },
+    );
+    L.push('  %% 矢印 ' + c.id);
+    L.push('  ' + mid(c.from) + ' ' + a + ' ' + mid(c.to) + (c.label ? ' : ' + cq(one(c.label)) : ''));
+  }
+  L.push(...comments(frames.map((f) => f.id)));
+  object = L.join('\n');
+}
+for (const c of connectors) {
+  const inS = (id) => shapeIds.has(id) || secIds.has(id);
+  if (c.from && c.to && !(inS(c.from) && inS(c.to)) && !(frameIds.has(c.from) && frameIds.has(c.to))) {
+    checks.push('書き写せない矢印（' + c.id + '）: ' + nameOf(c.from) + ' → ' + nameOf(c.to));
+  }
+}
+const tail = [...freeTexts.map((t) => '  %% 説明: ' + one(t[1])), ...checks.map((c) => '  %% 確認: ' + c)];
+// 図の種類ごとに 1 つの Mermaid。説明と確認の項目は最初の図の末尾に付ける
+const mermaid = [conceptual, object].filter(Boolean);
+if (mermaid.length && tail.length) mermaid[0] += '\n' + tail.join('\n');
+
 const out = {
   target: [root.id, root.type, root.name],
-  schema: {
-    sections: '[id, name, 親セクションの index（-1 は対象直下）]',
-    legend: '[id, text, fill, 点線なら1]',
-    shapes: '[id, text（改行は図形の中の改行）, fill, 点線なら1, セクションの index, [x,y,w,h], 注記]',
-    frames: '[id, name, fill, セクションの index, [x,y,w,h], 中のテキスト（上から順）, 注記]',
-    connectors: '[id, from, to, ラベル, 点線なら1, [始点の端, 終点の端]]',
-    freeTexts: '[id, text, セクションの index]（どの図形にも付かないテキスト）',
-    unclassified: '[id, type, name, [x,y,w,h]]（読み取れない要素）',
-  },
+  mermaid,
+  checks,
   legendSource,
-  legend,
-  sections,
-  shapes: shapes.filter((s) => !legendIds.has(s.id)).map((s) => [s.id, s.text, s.fill, s.dash, s.sec, s.box, notes[s.id] || []]),
-  frames: frames.map((f) => [f.id, f.name, f.fill, f.sec, f.box, f.texts, notes[f.id] || []]),
-  connectors: connectors.map((c) => [c.id, c.from, c.to, c.label, c.dash, c.caps]),
-  freeTexts,
-  unclassified,
   summary: {
     shapes: shapes.filter((s) => !legendIds.has(s.id)).length,
     frames: frames.length,
