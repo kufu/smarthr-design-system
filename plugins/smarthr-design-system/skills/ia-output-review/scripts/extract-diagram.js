@@ -364,9 +364,11 @@ for (const c of connectors) {
   }
 }
 const tail = [...freeTexts.map((t) => '  %% 説明: ' + one(t[1])), ...checks.map((c) => '  %% 確認: ' + c)];
-// 図の種類ごとに 1 つの Mermaid。説明と確認の項目は最初の図の末尾に付ける
+// 図の種類ごとに 1 つの Mermaid。説明と確認の項目は最初の図の末尾に付ける。
+// 図形もカードも無い対象（文字だけの業務の説明のセクション など）は、説明と確認の項目だけを返す
 const mermaid = [conceptual, object].filter(Boolean);
 if (mermaid.length && tail.length) mermaid[0] += '\n' + tail.join('\n');
+else if (tail.length) mermaid.push(['%% 図形や矢印は無い', ...tail.map((l) => l.trim())].join('\n'));
 
 const out = {
   target: [root.id, root.type, root.name],
