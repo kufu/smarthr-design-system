@@ -456,7 +456,7 @@ render(<MarginDialog />)
 
 ```tsx editable hideCode background=BACKGROUND
 <div className="shr-w-full">
-  <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }} innerMargin={1}>
+  <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }}>
     <Panel padding={1.5}>
       <Stack gap={1.5}>
         {/* 1. 見出しとラベル・説明テキストの間のマージンは、FormControlやFieldsetで自動的に適用される */}
@@ -736,7 +736,7 @@ render(<MarginDialog />)
         <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
         <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
       </Stack>
-      <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }} innerMargin={1}>
+      <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }}>
         {/* 2. コンテンツエリアのパディングはデスクトップ1.5（24px）、モバイル1（16px）。Panelのpadding propsで指定する */}
         <Panel padding={1.5}>
           <Stack gap={1.5}>
@@ -808,7 +808,7 @@ render(<MarginDialog />)
           <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
           <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
         </Stack>
-        <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }} innerMargin={1}>
+        <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }}>
           {/* 2. コンテンツエリアのパディングはモバイルでは1（16px）。Panelのpadding propsで指定する */}
           <Panel padding={1}>
             <Stack gap={1.5}>
@@ -878,7 +878,7 @@ render(<MarginDialog />)
           <PageHeading autoPageTitle={false}>画面タイトル</PageHeading>
           <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
         </Stack>
-        <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }} innerMargin={1}>
+        <Fieldset legend={{ text: 'セクションタイトル', styleType: 'sectionTitle' }}>
           {/* 2. Panelを画面の幅いっぱいに広げる場合は、Containerの左右のパディングを打ち消す。コンテンツエリアのパディングは1（16px） */}
           <Panel padding={1} className="-shr-mx-1 shr-rounded-none">
             <Stack gap={1.5}>
