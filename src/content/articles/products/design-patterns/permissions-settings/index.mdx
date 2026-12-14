@@ -8,36 +8,39 @@ SmartHRにおける「権限設定」のパターンをまとめています。
 
 ## 基本的な考え方
 
-プロダクトごとにアカウントの権限を管理するための画面です。権限に応じたコンテンツの表示変更については[権限による表示制御](/products/design-patterns/access-control-pattern/)を参照してください。
+権限設定は、プロダクトごとにアカウントの権限を管理するための画面です。
 
-基本機能については[「基本機能」の共通設定](/products/design-patterns/main-admin-core-features/)と[「基本機能」の共通設定の操作権限項目](/products/design-patterns/access-control-setting-pattern-core-features/)を参照してください。
+このガイドラインでいう「権限」とは、アカウントに付与するプロダクトの操作の許可のことです。書類や投稿などのオブジェクトを誰に公開・共有するかといった、オブジェクトへのアクセス制御（公開範囲や共有範囲）とは区別して扱います。
 
-## 権限の分類
+権限に応じたコンテンツの表示変更については[権限による表示制御](/products/design-patterns/access-control-pattern/)を参照してください。
 
-権限の設計方式は一般に、ユーザーに割り当てた役割（ロール）に基づいて操作の許可を制御するRBAC（Role-Based Access Control）と、ユーザーやリソースが持つ属性（部署、雇用形態、操作範囲など）に基づいて操作の許可を制御するABAC（Attribute-Based Access Control）に大別されます。分類によって、権限オブジェクトの考え方や画面設計が異なります。
+## SmartHR基本機能の共通設定との関係
 
-SmartHRにおける権限は現状すべてRBACで、現時点でABACを採用しているプロダクトはありません。新しくプロダクトを作る場合は、どの分類になるかを理解したうえで設計を進めてください。
+SmartHR基本機能の共通設定では、アカウントに付与する権限を管理しています。基本機能の権限の設定画面については、[「基本機能」の共通設定](/products/design-patterns/main-admin-core-features/)と[「基本機能」の共通設定の操作権限項目](/products/design-patterns/access-control-setting-pattern-core-features/)を参照してください。
 
-RBACでは、権限を共通設定から継承するか、プロダクト独自に管理するかで、さらに2つのパターンに分けられます。
+基本機能以外のプロダクトでは、この基本機能の権限を継承するか、プロダクトごとに権限を設定するかによって、権限設定のパターンが2つにわかれます。
 
-### 共通設定権限継承パターン
+## パターン
 
-共通設定で定義された権限をそのまま継承し、特定の行動（例：依頼と確認、書類のダウンロード）の許可を設定するパターンです。
+### 基本機能の権限を継承するパターン
+
+SmartHR基本機能の共通設定で定義された権限をそのまま継承し、プロダクトの特定の行動（例：依頼と確認、書類のダウンロード）の許可を設定するパターンです。アカウントに付与する権限そのものは、基本機能の共通設定で管理します。
 
 例えば、SmartHRにおいて対象となるプロダクトは以下のとおりです。
 
 - [文書配付](https://smarthr.jp/function/distribution/)
 - [年末調整](https://smarthr.jp/function/nc/)
 
-{/* 共通設定権限継承パターンで一覧や詳細のガイドラインを作成する場合は、独自権限パターンに合わせてディレクトリを分けてください（例えば `./rbac-inherit/`） */}
+{/* 基本機能の権限を継承するパターンで一覧や詳細のガイドラインを作成する場合は、機能ごとに権限を設定するパターンに合わせてディレクトリを分けてください（例えば `./rbac-inherit/`） */}
 
-### 独自権限パターン
+### 機能ごとに権限を設定するパターン
 
-共通設定の権限とは切り離し、プロダクト独自にアカウントごとに権限を付与するパターンです。アカウントに操作権限やロールなどを関連づけ、プロダクトでの操作の許可を設定します。
+SmartHR基本機能の権限とは切り離し、プロダクトの権限設定画面でアカウントごとに権限を付与するパターンです。アカウントに操作権限やロールなどを関連づけ、プロダクトでの操作の許可を設定します。
 
 例えば、SmartHRにおいて対象となるプロダクトは以下のとおりです。
 
-- &lt;ESP・情シスのプロダクト名&gt;
+- メッセージ管理
+- ログインパスワード管理
 - [従業員サーベイ](https://smarthr.jp/function/survey/)
 - [人事評価](https://smarthr.jp/function/evaluation/)
 - [配置シミュレーション](https://smarthr.jp/function/simulation/)
@@ -46,11 +49,18 @@ RBACでは、権限を共通設定から継承するか、プロダクト独自�
 - [HRアナリティクス](https://smarthr.jp/function/hr-analytics/)
 - [採用管理](https://smarthr.jp/function/ats/)
 
-独自権限パターンでは、アカウントに関連づける要素の組み合わせによって画面の構成が異なるため、プロダクトごとに画面設計が変わります。詳しくは[RBACの独自権限パターン](/products/design-patterns/permissions-settings/rbac-standalone/)を参照してください。
+プロダクトごとに異なるのは、アカウントに関連づける要素の組み合わせだけです。権限設定画面に登場する概念や画面の構成は、プロダクトをまたいで共通のものにします。要素の選び方と画面の設計は、[機能ごとに権限を設定するパターン](/products/design-patterns/permissions-settings/rbac-standalone/)を参照してください。
+
+### パターンの選び方
+
+プロダクトの権限を、SmartHR基本機能の権限とは別に管理する必要があるかどうかで判断します。
+
+- 基本機能の共通設定で付与した権限の範囲で、プロダクトの操作の許可を決められる場合は、基本機能の権限を継承するパターンを使います。
+- プロダクトを使うアカウントや、アカウントごとの操作の許可を、基本機能とは別に管理する必要がある場合は、機能ごとに権限を設定するパターンを使います。
 
 ## 関連リンク
 
-- [RBACの独自権限パターン](/products/design-patterns/permissions-settings/rbac-standalone/)
+- [機能ごとに権限を設定するパターン](/products/design-patterns/permissions-settings/rbac-standalone/)
 - [権限による表示制御](/products/design-patterns/access-control-pattern/)
 - [「基本機能」の共通設定](/products/design-patterns/main-admin-core-features/)
 - [「基本機能」の共通設定の操作権限項目](/products/design-patterns/access-control-setting-pattern-core-features/)
