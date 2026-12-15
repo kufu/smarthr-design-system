@@ -10,7 +10,7 @@ import { ModelessDialog } from 'smarthr-ui'
 
 ## Props
 
-> ℹ️ この Props 情報は **smarthr-ui v104.0.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
+> ℹ️ この Props 情報は **smarthr-ui v105.1.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
 
 | Props 名 | 型 | デフォルト値 | 必須 | 説明 |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ import { ModelessDialog } from 'smarthr-ui'
 | heading | ReactNode | - | ✓ | ダイアログのタイトルの内容 |
 | size | "XS" \| "S" \| "M" \| "L" \| "XL" \| "XXL" \| "FULL" | - | - | ダイアログの大きさ |
 | height | string \| number | - | - | ダイアログの高さ |
-| contentBgColor | "WHITE" \| "OVER_BACKGROUND" \| "BACKGROUND" \| "COLUMN" \| "BASE_GREY" \| ... 他8個 | - | - | コンテンツ部分の背景色 |
+| contentBgColor | "WHITE" \| "COLUMN" \| "OVER_BACKGROUND" \| "BACKGROUND" \| "BASE_GREY" \| ... 他8個 | - | - | コンテンツ部分の背景色 |
 | contentPadding | Gap \| { block?: Gap; inline?: Gap; } | - | - | - |
 | onPressEscape | (e: KeyboardEvent) => void | - | - | ダイアログが開いている状態で Escape キーを押下したときのハンドラ |
 | isOpen | boolean | - | ✓ | ダイアログが開かれているかどうかの真偽値 |
