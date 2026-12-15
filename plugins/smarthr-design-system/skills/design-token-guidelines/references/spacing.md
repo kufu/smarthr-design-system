@@ -217,6 +217,27 @@ SmartHRにおいては、**基準サイズの16pxを`1`** とした[プリミテ
 | 見出し・テーブル操作エリアと、一時操作エリアの間 | `1（16px）` |
 | テーブルと、テーブル下部の一時操作エリアの間 | `1.5（24px）` |
 
+## 「基本機能」の共通設定の操作権限項目
+
+出典：https://smarthr.design/products/design-patterns/access-control-setting-pattern-core-features/
+
+### レイアウト > 設定項目間の余白
+
+- 横並び時の要素間の余白は`1.5（24px）`
+- 縦並び時の要素間の余白は`1（16px）`
+
+また、操作権限項目の親要素（Panelなど）の幅が狭くなる状況では、設定項目に折り返しが発生します。
+折り返す際の余白も、それぞれ横方向は`1.5（24px）`、縦方向は`1（16px）`となります。
+
+## 「基本機能」の共通設定
+
+出典：https://smarthr.design/products/design-patterns/main-admin-core-features/
+
+### C. アクションビュー > レイアウト > フォーム送信エリアの位置
+
+フォーム送信エリアは、右側のコンテンツエリアに対して縦方向の中心位置に幅を左右に`0.5（8px）`ずつ広くとり、画面の描画領域の下辺から`1.5（24px）`上の位置で配置します。
+このとき、画面上の他のコンテンツの前面に表示されるよう[レイヤー順序](https://smarthr.design/products/design-tokens/z-index/)を参考に調節してください。
+
 ## よくあるリスト
 
 出典：https://smarthr.design/products/design-patterns/smarthr-list/
@@ -260,6 +281,18 @@ SmartHRにおいては、**基準サイズの16pxを`1`** とした[プリミテ
 - [must] スクロール固定中の FloatArea は、対象の領域の左右に 0.5（8px）ずつはみ出し、画面の下辺から 1.5（24px）の余白をとった位置に置く
 - [must] スクロール固定解除後の FloatArea は、対象の領域の下辺との間に 1.5（24px）の余白を取る
 
+## InformationPanel
+
+出典：https://smarthr.design/products/components/information-panel/
+
+### レイアウト > [WIP] モバイル > 余白
+
+コンポーネント内部の余白は[パディング](https://smarthr.design/products/design-patterns/spacing-layout-pattern/#h2-4)の通りに`1（16px）`に変更します。
+
+### チェックリスト
+
+- [must] モバイルではコンポーネント内部の余白を `1（16px）` に変更する
+
 ## Layout
 
 出典：https://smarthr.design/products/components/layout/
@@ -267,3 +300,11 @@ SmartHRにおいては、**基準サイズの16pxを`1`** とした[プリミテ
 ### 概要
 
 これらのコンポーネントは主に余白を管理しています。内部的には[余白のデザイントークン](https://smarthr.design/products/design-tokens/spacing/)を使用しています。
+
+## Container
+
+出典：https://smarthr.design/products/components/layout/container/
+
+### レイアウト > コンテナのパディング > モバイルでの表示
+
+デフォルトで上下`1.5（24px）`、左右`1（16px）`ずつのパディングが設定されます。`padding`propsの`narrowModeBlock`と`narrowModeInline`で上書き可能です。
