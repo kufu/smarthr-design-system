@@ -60,8 +60,8 @@ export function parseMarkdownTables(lines: string[]): Array<MdTable & { start: n
   return tables;
 }
 
-/** トークンページの表の1列目にあるトークン名と、`<ColorToken name>`・`<ColorPaletteList colors>` のトークン名 */
-export function extractTokenNames(mdxSource: string, colorTokens: Record<string, Record<string, string>> = {}): string[] {
+/** トークンページの表の1列目にあるトークン名と、`<ColorToken name>`・`<ColorPalette colorName>` のトークン名 */
+export function extractTokenNames(mdxSource: string): string[] {
   const { content } = matter(mdxSource);
   const names = new Set<string>();
   const textOnly = splitByCodeFence(content)
@@ -75,9 +75,8 @@ export function extractTokenNames(mdxSource: string, colorTokens: Record<string,
     }
   }
   for (const m of textOnly.matchAll(/<ColorToken\b[^>]*\bname="([^"]+)"/g)) names.add(m[1]);
-  for (const m of textOnly.matchAll(/<ColorPaletteList\b[^>]*\bcolors=\{\s*([A-Z_]+)\s*\}/g)) {
-    for (const name of Object.keys(colorTokens[m[1]] ?? {})) names.add(name);
-  }
+  // 新旧比較の「新」「旧」のような見出し用の名前は除き、トークン名の形のものだけを拾う
+  for (const m of textOnly.matchAll(/<ColorPalette\b[^>]*\bcolorName="([A-Z][A-Z0-9_]*)"/g)) names.add(m[1]);
   return [...names];
 }
 
@@ -502,14 +501,14 @@ export function collectTokenReferences(options: {
 const LEGEND =
   '> ℹ️ ここにあるのは、このトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているものです。各ページから `scripts/generate-skills` が自動で集めています。どれも SmartHR Design System の基準であり、守らなければならない規則ではありません。`[must]` は基本的に合わせる基準、`[should]` は状況に応じて判断する推奨、`[avoid]` は避けることを推奨する使い方です。合わせない場合は、理由を明示してください。';
 
-/** `tokens/<slug>.md` の末尾に足す「ほかのページにある基準」の節 */
-export function renderTokenReferences(refs: PageReference[]): string {
+/** `references/<slug>.md` の本文（トークンページの外にある、そのトークンの基準）。集めるものがなければ空文字 */
+export function renderTokenReferences(refs: PageReference[], tokenTitle: string): string {
   if (refs.length === 0) return '';
-  const parts: string[] = ['## ほかのページにある基準', '', LEGEND, ''];
+  const parts: string[] = [`# ${tokenTitle}：ほかのページにある基準`, '', LEGEND, ''];
   for (const { page, valueBlocks, proseBlocks, checklistItems } of refs) {
-    parts.push(`### ${page.title}`, '', `出典：${page.url}`, '');
+    parts.push(`## ${page.title}`, '', `出典：${page.url}`, '');
     for (const block of valueBlocks) {
-      parts.push(`#### ${block.path.map(stripInlineLinks).join(' > ')}`, '');
+      parts.push(`### ${block.path.map(stripInlineLinks).join(' > ')}`, '');
       if (block.prose.length) parts.push(...block.prose.map((l) => absolutizeLinks(l, page.url)), '');
       for (const table of block.tables) {
         if (table.prose.length) parts.push(...table.prose.map((l) => absolutizeLinks(l, page.url)), '');
@@ -517,11 +516,11 @@ export function renderTokenReferences(refs: PageReference[]): string {
       }
     }
     for (const block of proseBlocks) {
-      parts.push(`#### ${block.path.length ? block.path.map(stripInlineLinks).join(' > ') : '概要'}`, '');
+      parts.push(`### ${block.path.length ? block.path.map(stripInlineLinks).join(' > ') : '概要'}`, '');
       for (const paragraph of block.paragraphs) parts.push(...paragraph.map((l) => absolutizeLinks(l, page.url)), '');
     }
     if (checklistItems.length > 0) {
-      parts.push('#### チェックリスト', '');
+      parts.push('### チェックリスト', '');
       for (const { item, pages } of checklistItems) {
         const also = pages.slice(1).map((p) => p.title);
         parts.push(`- [${item.severity}] ${item.text}${also.length ? `（${also.join('・')} にも同じ基準）` : ''}`);

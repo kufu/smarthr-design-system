@@ -4,7 +4,7 @@
 
 あわせて、デザインパターンの `src/content/articles/products/design-patterns/<slug>/checklist.yaml` から、`plugins/smarthr-design-system/skills/design-pattern-guidelines/checklists/<slug>.md` を生成します（Layer 3 のみ）。
 
-さらに、デザイントークンのガイド（`plugins/smarthr-design-system/skills/design-token-guidelines/tokens/`）も生成します。詳しくは「[デザイントークンのガイド](#デザイントークンのガイド)」を参照してください。
+さらに、デザイントークンのガイド（`plugins/smarthr-design-system/skills/design-token-guidelines/` の `tokens/` と `references/`）も生成します。詳しくは「[デザイントークンのガイド](#デザイントークンのガイド)」を参照してください。
 
 ## セットアップ
 
@@ -27,7 +27,8 @@ pnpm --filter ./scripts/generate-skills generate
 - `plugins/smarthr-design-system/skills/component-guidelines/component-selector.md`（コンポーネント選定ガイド）
 - `plugins/smarthr-design-system/skills/design-pattern-guidelines/checklists/<slug>.md`（デザインパターンのチェックリスト）
 - `plugins/smarthr-design-system/skills/design-review/references/doc-urls.md`（ガイド → 公式ドキュメントの URL の対応表。design-review が指摘の根拠に URL を付けるために使う）
-- `plugins/smarthr-design-system/skills/design-token-guidelines/tokens/<slug>.md`（各デザイントークンのガイド）
+- `plugins/smarthr-design-system/skills/design-token-guidelines/tokens/<slug>.mdx`（各デザイントークンのページへのシンボリックリンク）
+- `plugins/smarthr-design-system/skills/design-token-guidelines/references/<slug>.md`（各デザイントークンについて、ほかのページから集めた基準）
 
 エントリポイントの `plugins/smarthr-design-system/skills/component-guidelines/SKILL.md` は手動管理であり、`pnpm generate` では上書きしません。`design-token-guidelines` の `SKILL.md` と `token-selector.md` も手動管理です。
 
@@ -45,8 +46,7 @@ pnpm --filter ./scripts/generate-skills generate
 
 | ソース | 使い方 |
 | --- | --- |
-| `src/content/articles/products/design-tokens/<slug>/index.mdx` | 本文を Markdown にする（`lib/token-docs.ts`） |
-| `src/constants/colorTokens.ts` | 色のページの `<ColorToken>`・`<ColorPaletteList>`・`<ColorPalette>` の値を展開する |
+| `src/content/articles/products/design-tokens/<slug>/index.mdx` | `tokens/<slug>.mdx` からシンボリックリンクで参照する。トークン名を読み取る |
 | `src/content/articles/products/{components,design-patterns}/**/index.mdx`・`_components/*.mdx` | 値を書いた表を集める（`lib/token-references.ts`） |
 | `src/content/articles/products/{components,design-patterns}/**/checklist.yaml` | トークン名を含む項目を集める（`lib/token-references.ts`） |
 
@@ -154,25 +154,18 @@ baseline 適用後の結果のみが表示されます。baseline で隠れて�
 
 ## デザイントークンのガイド
 
-`design-tokens/<slug>/index.mdx` ごとに `tokens/<slug>.md` を 1 つ生成します（トップの `design-tokens/index.mdx` は対象外）。LLM は使わず、mdx・yaml・定数の変換だけで作ります。
+`design-tokens/<slug>/index.mdx` ごとに、次の 2 つを作ります（トップの `design-tokens/index.mdx` は対象外）。LLM は使いません。
 
-トークンページには、コンポーネントやデザインパターンのページに書いてある基準（場所ごとの余白、Container の `size` の使い分けなど）を載せない方針です。そこで、ガイドの側で、それらのページから「そのトークンにかかわる基準」を集めて、末尾の「ほかのページにある基準」の節に載せます。何を集めるかは、トークンページとほかのページの書き方だけで決まり、手で管理する一覧は持ちません。ガイドラインを更新する人が、生成のために特別なことをする必要はありません。
+- `tokens/<slug>.mdx`：トークンページの mdx へのシンボリックリンク。デザインパターンの `patterns/` と同じく、本文は変換せずにそのまま読ませます。色の値も、`<ColorToken name="MAIN" value="#0077c7">`・`<ColorPalette colorName="GREY_5" colorValue="#f8f7f6" />` のように mdx に直接書いてあるので、そのまま読めます。トークンページの書き方を変えても、生成側の変更はいりません。
+- `references/<slug>.md`：コンポーネントやデザインパターンのページから集めた、そのトークンにかかわる基準。集めるものがなければ作りません（今は角丸がそう）。
 
-### 本文の変換（`lib/token-docs.ts`）
+トークンページを新しく足したときは、ローカルで `pnpm --filter ./scripts/generate-skills generate` を実行し、できたシンボリックリンクを同じ PR にコミットしてください。マージ後に CI で再生成する workflow は、安全のためシンボリックリンクを変更する差分を push しません。
 
-- frontmatter の `title` を見出しに、`description` を概要にする（本文の最初の段落と同じなら出さない）
-- `import` 文を落とす。コードブロックの中は変換しない
-- `<ColorToken name="X">` は、`colorTokens.ts` から値を引いて `#### \`X\`` と値の行にする（子要素の説明文は残す）。セマンティックトークンが参照しているプリミティブトークン名も添える
-- `<ColorPaletteList colors={GROUP} />` はトークン名と値の表に、`<ColorPalette colorValue=... colorName=... />` は値の行にする
-- smarthr-ui の `<Table>`（`<Th>`・`<Td>`）は Markdown の表にする。サンプルだけの列は落とす
-- `<ResponseMessage>` は引用にする。`<Groupbox>`・`<BaseColumn>`・`<TableWrapper>` などのラッパーはタグだけ落とす
-- 見た目だけのサンプル（`<ComponentPreview>`・`<ShadowSample>`・`<SampleText>`）は落とす
-- サイト内リンク（`/products/...`）とページ内リンク（`#h3-2`）は `https://smarthr.design/` の絶対 URL にする
-- 扱いを決めていない JSX コンポーネントが残っていたら、生成を止める。トークンページに新しいコンポーネントを使ったら、`lib/token-docs.ts` に扱いを足してください
+トークンページには、コンポーネントやデザインパターンのページに書いてある基準（場所ごとの余白、Container の `size` の使い分けなど）を載せない方針です。そこで、ガイドの側で、それらのページから「そのトークンにかかわる基準」を集めて `references/<slug>.md` に載せます。何を集めるかは、トークンページとほかのページの書き方だけで決まり、手で管理する一覧は持ちません。ガイドラインを更新する人が、生成のために特別なことをする必要はありません。
 
 ### ほかのページから集める基準（`lib/token-references.ts`）
 
-トークン名は、トークンページの表の 1 列目（バッククォートで囲んだもの）と、`<ColorToken>`・`<ColorPaletteList>` から集めます。トークン名ごとに、ほかのページでの探し方を決めます。
+トークン名は、トークンページの表の 1 列目（バッククォートで囲んだもの）と、`<ColorToken>` の `name`・`<ColorPalette>` の `colorName`（トークン名の形のものだけ）から集めます。トークン名ごとに、ほかのページでの探し方を決めます。
 
 | トークン名の形 | 例 | 探し方 |
 | --- | --- | --- |

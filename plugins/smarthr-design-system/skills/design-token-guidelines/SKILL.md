@@ -31,28 +31,29 @@ SmartHRプロダクトで使うデザイントークンの値を選ぶための�
 
 ## 対象のトークンが分かっているとき
 
-**`tokens/<token>.md` を読んでから**値を選ぶこと。
+**`tokens/<token>.mdx` と `references/<token>.md` の両方を読んでから**値を選ぶこと。
 
-| カテゴリ | ファイル | 主な用途 |
-|---------|---------|---------|
-| 余白 | `tokens/spacing.md` | `gap`、`padding`、`margin` の数値 |
-| 色 | `tokens/color.md` | `bgColor`、テキスト色、枠線色 |
-| タイポグラフィ | `tokens/typography.md` | フォントサイズ、テキストスタイル |
-| 行送り | `tokens/leading.md` | `Text` の `leading`、`line-height` |
-| 幅 | `tokens/width.md` | `Container` の `size`、`Dialog` の `size` |
-| 影 | `tokens/shadow.md` | `Panel`（`Base`）の `layer`、`shr-shadow-layer-1` などの Tailwind CSS のクラス名 |
-| 角丸 | `tokens/radius.md` | `Panel`（`Base`）の `radius`、`shr-rounded-m` などの Tailwind CSS のクラス名 |
-| レイヤー順序 | `tokens/z-index.md` | `z-index` |
-| メディアクエリ | `tokens/media-query.md` | ビューポート幅などに応じたスタイルの切り替え |
+| カテゴリ | トークンページ | ほかのページにある基準 | 主な用途 |
+|---------|---------|---------|---------|
+| 余白 | `tokens/spacing.mdx` | `references/spacing.md` | `gap`、`padding`、`margin` の数値 |
+| 色 | `tokens/color.mdx` | `references/color.md` | `bgColor`、テキスト色、枠線色 |
+| タイポグラフィ | `tokens/typography.mdx` | `references/typography.md` | フォントサイズ、テキストスタイル |
+| 行送り | `tokens/leading.mdx` | `references/leading.md` | `Text` の `leading`、`line-height` |
+| 幅 | `tokens/width.mdx` | `references/width.md` | `Container` の `size`、`Dialog` の `size` |
+| 影 | `tokens/shadow.mdx` | `references/shadow.md` | `Panel`（`Base`）の `layer`、`shr-shadow-layer-1` などの Tailwind CSS のクラス名 |
+| 角丸 | `tokens/radius.mdx` | なし | `Panel`（`Base`）の `radius`、`shr-rounded-m` などの Tailwind CSS のクラス名 |
+| レイヤー順序 | `tokens/z-index.mdx` | `references/z-index.md` | `z-index` |
+| メディアクエリ | `tokens/media-query.mdx` | `references/media-query.md` | ビューポート幅などに応じたスタイルの切り替え |
 
 ## ドキュメントの読み方
 
-`tokens/*.md` は、SmartHR Design System のトークンページから自動生成している。各ファイルは次の2つに分かれる。
-
-1. **トークンページの本文**：トークン一覧の表（名前と値）と、トークンごとの「利用用途」「使用上の注意」など。色の値は、サイトで色見本として表示しているものを文字にしてある。
-2. **「ほかのページにある基準」**：そのトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているもの。トークンページには載っていない、場所ごとの基準がここにある。
-   - 余白（`tokens/spacing.md`）は、「余白の取り方」パターンと「よくあるテーブル」パターンの余白の表がここにある。**余白の値は、トークンページの一覧ではなく、この表で場所から選ぶ**こと。
-   - 幅（`tokens/width.md`）は、`Container` の `size` と各 Dialog の `size` の使い分けがここにある。
+1. **`tokens/*.mdx`（トークンページ）**：SmartHR Design System のトークンページの MDX そのもの。トークン一覧の表（名前と値）と、トークンごとの「利用用途」「使用上の注意」などがある。
+   - 色のトークンは `<ColorToken name="MAIN" value="#0077c7">` の `name` と `value`、一覧は `<ColorPalette colorName="GREY_5" colorValue="#f8f7f6" />` の `colorName` と `colorValue` が、トークン名と値。
+   - 先頭の `import` 文や、`<ComponentPreview>`・`<ShadowSample>`・`<SampleText>` などの見本は、サイトでの表示のためのもの。基準ではないので読み飛ばしてよい。
+   - `/products/...` で始まるリンクは `https://smarthr.design/products/...` のページ。`#h3-2` のようなリンクは同じページ内の見出し。
+2. **`references/*.md`（ほかのページにある基準）**：そのトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているもの。トークンページには載っていない、場所ごとの基準がここにある。`scripts/generate-skills` が各ページから自動で集めている。
+   - 余白（`references/spacing.md`）は、「余白の取り方」パターンと「よくあるテーブル」パターンの余白の表がここにある。**余白の値は、トークンページの一覧ではなく、この表で場所から選ぶ**こと。
+   - 幅（`references/width.md`）は、`Container` の `size` と各 Dialog の `size` の使い分けがここにある。
    - `[must]` / `[should]` / `[avoid]` の付いた行は、各ページの checklist.yaml から集めた基準。
 
 「使用上の注意」には、取り違えやすい別のトークンへの案内（「〇〇には△△を使ってください」）がある。色では `BACKGROUND`・`COLUMN`・`OVER_BACKGROUND` のように、見た目が似ていても使い分けるものがあるので、特に確認すること。
@@ -61,7 +62,7 @@ SmartHRプロダクトで使うデザイントークンの値を選ぶための�
 
 レイヤー順序のトークンは、固定表示の要素・ポータルで表示するコンポーネント（Dialog・Dropdown・Tooltip など）・外部サービスのように、ページ全体で重なり合うもの同士の前後関係を決めるための値である。
 
-- `position: fixed` / `sticky` の要素や、ポータル・外部サービスと前後を競う要素の `z-index` は、`tokens/z-index.md` のトークンから選ぶ。
+- `position: fixed` / `sticky` の要素や、ポータル・外部サービスと前後を競う要素の `z-index` は、`tokens/z-index.mdx` のトークンから選ぶ。
 - 親要素の中に閉じたスタッキングコンテキストで、隣り合う要素の前後を入れ替えるだけの小さな値（`shr-z-1 shr-relative` など）は、トークンの対象外として扱い、トークンにない値として指摘しない。
 
 ## コンポーネントやパターンと合わせて使う

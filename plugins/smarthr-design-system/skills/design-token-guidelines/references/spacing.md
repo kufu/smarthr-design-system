@@ -1,57 +1,14 @@
-<!-- このファイルは scripts/generate-skills が src/content/articles/products/design-tokens/spacing/index.mdx などから生成しています。直接編集しないでください。 -->
+<!-- このファイルは scripts/generate-skills が src/content/articles/products/design-tokens/spacing/index.mdx のトークンをもとに、ほかのページから集めて生成しています。直接編集しないでください。 -->
 
-# 余白
-
-余白トークンは、主にレイアウトで使われるトークンです。
-
-CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連します。
-
-## 基準値
-ベースの基準サイズは`16px`です。
-
-## プリミティブトークン
-
-| トークン名 | 値（rem） | 値（px） |
-| :--- | :--- | :--- |
-| `0`    | 0       | 0    |
-| `0.25` | 0.25rem | 4px  |
-| `0.5`  | 0.5rem  | 8px  |
-| `0.75` | 0.75rem | 12px |
-| `1`    | 1rem    | 16px |
-| `1.25` | 1.25rem | 20px |
-| `1.5`  | 1.5rem  | 24px |
-| `2`    | 2rem    | 32px |
-| `2.5`  | 2.5rem  | 40px |
-| `3`    | 3rem    | 48px |
-| `4`    | 4rem    | 64px |
-
-## セマンティックトークン（非推奨）
-
-| トークン名 | 値（rem） | 値（px） |
-| :--- | :--- | :--- |
-| `X3S`  | 0.25rem | 4px  |
-| `XXS`  | 0.5rem  | 8px  |
-| `XS`   | 1rem    | 16px |
-| `S`    | 1.5rem  | 24px |
-| `M`    | 2rem    | 32px |
-| `L`    | 2.5rem  | 40px |
-| `XL`   | 3rem    | 48px |
-| `XXL`  | 4rem    | 64px |
-| `NONE` | 0       | 0    |
-
-## ［WIP］コード
-
-出典：https://smarthr.design/products/design-tokens/spacing/
-
-## ほかのページにある基準
+# 余白：ほかのページにある基準
 
 > ℹ️ ここにあるのは、このトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているものです。各ページから `scripts/generate-skills` が自動で集めています。どれも SmartHR Design System の基準であり、守らなければならない規則ではありません。`[must]` は基本的に合わせる基準、`[should]` は状況に応じて判断する推奨、`[avoid]` は避けることを推奨する使い方です。合わせない場合は、理由を明示してください。
 
-### 余白の取り方
+## 余白の取り方
 
 出典：https://smarthr.design/products/design-patterns/spacing-layout-pattern/
 
-#### マージン（Margin）
+### マージン（Margin）
 
 マージンとは、要素と要素の間に設定する余白のことです。
 具体的な配置の基準は次のとおりです。
@@ -68,12 +25,12 @@ CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連しま�
 - 水平方向のマージン
   - [アイコンやラベルなどの小さい要素間のマージン](https://smarthr.design/products/design-patterns/spacing-layout-pattern/#h4-6)
 
-#### マージン（Margin） > 垂直方向のマージン
+### マージン（Margin） > 垂直方向のマージン
 
 垂直方向に要素を配置する場合は[Stack](https://smarthr.design/products/components/layout/stack/)を使用し、`gap` propsにマージンを設定してください。
 モバイルでも、デスクトップと同一の余白設定を基本とします。
 
-#### マージン（Margin） > 垂直方向のマージン > 代表的なページ内レイアウトのマージン
+### マージン（Margin） > 垂直方向のマージン > 代表的なページ内レイアウトのマージン
 
 | 場所 | デスクトップ・モバイル | 補足 |
 | :--- | :--- | :--- |
@@ -81,7 +38,7 @@ CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連しま�
 | 2. セクション内の要素同士の間 | `1.5（24px）` |  |
 | 3. セクション内の見出しとコンテンツの間 | `1（16px）` |  |
 
-#### マージン（Margin） > 垂直方向のマージン > 代表的なダイアログ内レイアウトのマージン
+### マージン（Margin） > 垂直方向のマージン > 代表的なダイアログ内レイアウトのマージン
 
 | 場所 | デスクトップ・モバイル |
 | :--- | :--- |
@@ -89,19 +46,19 @@ CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連しま�
 | 2. フォーム要素同士の間 | `1.5（24px）` |
 | 3. フォーム要素内の説明テキストとフォームの間 | `1（16px）` |
 
-#### マージン（Margin） > 垂直方向のマージン > 見出しとコンテンツのマージン
+### マージン（Margin） > 垂直方向のマージン > 見出しとコンテンツのマージン
 
 | 場所 | デスクトップ・モバイル |
 | :--- | :--- |
 | 各セクションの見出しとコンテンツの間 | `1（16px）` |
 
-#### マージン（Margin） > 垂直方向のマージン > UpwardLinkと画面タイトルのマージン
+### マージン（Margin） > 垂直方向のマージン > UpwardLinkと画面タイトルのマージン
 
 | 場所 | デスクトップ・モバイル |
 | :--- | :--- |
 | [UpwardLink](https://smarthr.design/products/components/text-link/upward-link/)と画面タイトルの間 | `1（16px）` |
 
-#### マージン（Margin） > 垂直方向のマージン > 小さい要素間のマージン
+### マージン（Margin） > 垂直方向のマージン > 小さい要素間のマージン
 
 コンポーネント内で確保されているものと、個別で指定する必要のあるものがあります。
 
@@ -110,7 +67,7 @@ CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連しま�
 | 1. ブロックの見出しや[Input](https://smarthr.design/products/components/input/)にラベルや説明テキストを複合的に組み合わせる場合 | `1（16px）`<br />または<br />`0.5（8px）` | [FormControl](https://smarthr.design/products/components/form-control/)では`0.5（8px）`が自動的に適用されます。<br />[Fieldset](https://smarthr.design/products/components/fieldset/)では`1（16px）`が自動的に適用され、`innerMargin`propsで`0.5（8px）`にもできます。 |
 | 2. [Checkbox](https://smarthr.design/products/components/checkbox/)や[RadioButton](https://smarthr.design/products/components/radio-button/)のrow-gap | `1（16px）` | [Stack](https://smarthr.design/products/components/layout/stack/)を使用して余白を指定してください。 |
 
-#### マージン（Margin） > 垂直方向のマージン > 視覚的に余白が大きく見える場合のマージン
+### マージン（Margin） > 垂直方向のマージン > 視覚的に余白が大きく見える場合のマージン
 
 配置するコンポーネントによっては、実際に指定した余白の値よりも**視覚的に余白が大きく見える**場合があります。以下のような場合に例外的に小さな余白を設定することで、視覚的な余白を調整します。
 - [Heading](https://smarthr.design/products/components/heading/)や[Text](https://smarthr.design/products/components/text/)にはline-heightが設定されており、InformationPanelが配置されている場合と比べて余白が大きく見える場合
@@ -120,12 +77,12 @@ CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連しま�
 | :--- | :--- |
 | タイトルエリアに[InformationPanel](https://smarthr.design/products/components/information-panel/)を**配置しない**場合のタイトルエリアと最初のセクションの間 | `1.5（24px）` |
 
-#### マージン（Margin） > 水平方向のマージン
+### マージン（Margin） > 水平方向のマージン
 
 水平方向に要素を配置する場合は[Cluster](https://smarthr.design/products/components/layout/cluster/)や[Reel](https://smarthr.design/products/components/layout/reel/)を使用し、`gap` propsにマージンを設定してください。
 モバイルでも、デスクトップと同一の余白設定を基本とします。
 
-#### マージン（Margin） > 水平方向のマージン > アイコンやラベルなどの小さい要素間のマージン
+### マージン（Margin） > 水平方向のマージン > アイコンやラベルなどの小さい要素間のマージン
 
 コンポーネント内で確保されているものと、個別で指定する必要のあるものがあります。
 
@@ -136,14 +93,14 @@ CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連しま�
 | 3. [Checkbox](https://smarthr.design/products/components/checkbox/)や[RadioButton](https://smarthr.design/products/components/radio-button/)のcolumn-gap | `1.5（24px）` | [Cluster](https://smarthr.design/products/components/layout/cluster/)を使用して余白を指定してください。 |
 | 4. [Button](https://smarthr.design/products/components/button/)同士の間 | `0.5（8px）`<br />または<br />`1（16px）` |  |
 
-#### パディング（Padding）
+### パディング（Padding）
 
 パディングとは、要素の内側に設定する余白のことです。
 具体的な配置の基準は次のとおりです。
 - セクションやブロックの見出しレベルや階層を下げるにつれて、段階的に適用する。
 - 同じ意味階層となる要素同士は、ぞれぞれ同じ大きさのパディングを適用する。
 
-#### パディング（Padding） > 代表的なページ内レイアウトのパディング
+### パディング（Padding） > 代表的なページ内レイアウトのパディング
 
 | 場所 | デスクトップ | モバイル | 補足 |
 | :--- | :--- | :--- | :--- |
@@ -151,29 +108,29 @@ CSSでは`margin`や`padding`, `top`, `left`, `bottom`, `right`が関連しま�
 | 2. コンテンツエリアのパディング | `1.5（24px）` | `1（16px）` | [Panel](https://smarthr.design/products/components/panel/)の`padding`propsに値を指定してください。 |
 | 3. コンテンツエリア内のグループのパディング | `1（16px）` | 同左 | [Groupbox](https://smarthr.design/products/components/groupbox/)を使用することで自動的に適用されます。 |
 
-#### パディング（Padding） > 代表的なダイアログ内レイアウトのパディング
+### パディング（Padding） > 代表的なダイアログ内レイアウトのパディング
 
 | 場所 | デスクトップ | モバイル | 補足 |
 | :--- | :--- | :--- | :--- |
 | 1. コンテンツエリアのパディング | `1.5（24px）` | `1（16px）` | [Dialog](https://smarthr.design/products/components/dialog/)の各コンポーネントを使用すると、デスクトップの値が自動的に適用されます。モバイルでは`contentPadding`propsに`1`を指定してください。 |
 | 2. コンテンツエリア内のグループのパディング | `1（16px）` | 同左 | [Groupbox](https://smarthr.design/products/components/groupbox/)を使用することで自動的に適用されます。 |
 
-#### パディング（Padding） > UpwardLinkがある場合のパディング
+### パディング（Padding） > UpwardLinkがある場合のパディング
 
 | 場所 | デスクトップ | モバイル | 補足 |
 | :--- | :--- | :--- | :--- |
 | 1. [UpwardLink](https://smarthr.design/products/components/text-link/upward-link/)がある場合のpadding-top | `2（32px）` | `1.5（24px）` | （[代表的なページ内レイアウトのパディング](https://smarthr.design/products/design-patterns/spacing-layout-pattern/#h3-6)の一部） |
 | 2. 基本機能の共通設定において[UpwardLink](https://smarthr.design/products/components/text-link/upward-link/)がある場合のpadding-top | `22px` | 同左 | 基本機能のサイドナビゲーションとヘッダーの余白と揃えるため、この値としています。 |
 
-#### 基本的な考え方 > 基準サイズ
+### 基本的な考え方 > 基準サイズ
 
 SmartHRにおいては、**基準サイズの16pxを`1`** とした[プリミティブトークン](https://smarthr.design/products/design-tokens/spacing/#h2-1)を使用します。
 
-### よくあるテーブル
+## よくあるテーブル
 
 出典：https://smarthr.design/products/design-patterns/smarthr-table/
 
-#### 構成
+### 構成
 
 `よくあるテーブル`は、次の要素で構成されています。必須項目以外は任意の表示項目です。
 1. テーブル
@@ -184,14 +141,14 @@ SmartHRにおいては、**基準サイズの16pxを`1`** とした[プリミテ
 3. テーブル操作エリア
 4. 一時操作エリア
 
-#### 構成 > 3. テーブル操作エリア
+### 構成 > 3. テーブル操作エリア
 
 テーブルにオブジェクト（行）を追加したり、オブジェクト全体を一括で変更するなどの、**データの追加・一括変更などに関わる操作をまとめたエリア**です。
 このエリアは、テーブルを含む[Panel](https://smarthr.design/products/components/panel/)外の右上（見出しの右側）に配置します。
 - アクションボタンとして、[Secondaryボタン](https://smarthr.design/products/components/button/#h3-2)や、類似する操作をまとめた[ドロップダウンメニューボタン](https://smarthr.design/products/components/dropdown/dropdown-menu-button/)を配置できます。
 - ユーザーが操作に迷わないように、ボタンは**最大3つを上限とします**。
 
-#### 構成 > 3. テーブル操作エリア > アクションボタンの例
+### 構成 > 3. テーブル操作エリア > アクションボタンの例
 
 ここに配置される典型的なアクションボタンの例は以下のとおりです。
 以下に限らず、扱う機能やユースケースによって、データの追加・一括変更などに関わるアクションボタンを配置できます。
@@ -202,12 +159,12 @@ SmartHRにおいては、**基準サイズの16pxを`1`** とした[プリミテ
 | オブジェクトの並べ替え | `並べ替え` | オブジェクト（行）の並べ替えをするためのボタンです。<br />クリックすると、`よくあるテーブル`が`並べ替え状態`に切り替わります。 |
 | オブジェクトの一括操作 | `一括追加（CSV）`, `一括更新（CSV）` | CSVファイル等によるオブジェクトの追加・更新を一括で行う操作をするためのボタンです。<br />クリックすると、CSVファイルを追加する一括操作ダイアログを表示するほか、複数の一括操作を`ドロップダウンメニューボタン`の[「同一の操作」パターン](https://smarthr.design/products/components/dropdown/dropdown-menu-button/#h3-4)でまとめた`一括操作`ボタンとすることもあります。 |
 
-#### 構成 > 4. 一時操作エリア
+### 構成 > 4. 一時操作エリア
 
 テーブルの検索やフィルタリングなど、**テーブルのデータには影響しない一時的な操作をするためのボタンやフォームをまとめたエリア**です。
 このエリアは、テーブルを含む[Panel](https://smarthr.design/products/components/panel/)内の上部、および[Panel](https://smarthr.design/products/components/panel/)外の下部に配置します。
 
-#### 構成 > 4. 一時操作エリア > Panel内の上部に配置する操作の例
+### 構成 > 4. 一時操作エリア > Panel内の上部に配置する操作の例
 
 このエリアに配置される典型的な操作の例は以下のとおりです。
 以下に限らず、扱う機能やユースケースによって、一時的な操作に関するボタンやフォームを配置できます。
@@ -220,17 +177,17 @@ SmartHRにおいては、**基準サイズの16pxを`1`** とした[プリミテ
 | ページ番号、テーブルのページ数 | `1-50 / 5,000` | [PageCounter](https://smarthr.design/products/components/page-counter/)を配置します。<br />多くの場合、「`{表示している順番の範囲}` / `{総件数}` 」のように、現在表示しているテーブル内容の現在位置を示します。<br />1ページあたり20件〜50件とすることが多いですが、ユースケースや表示速度を考慮して適切な件数を設定します。<br />コンテンツの横幅に応じて、表示する内容の量を検討してください。 |
 | テーブルのページ送り | - | テーブルのオブジェクトの量（行数）が多くなる場合に、複数のページに分けて[Pagination](https://smarthr.design/products/components/pagination/)（`withoutNumbers = true`）を配置します。<br />コンテンツの横幅が狭い場合は省略することがあります。（[省略した例](https://smarthr.design/products/design-patterns/smarthr-table/#h3-9)） |
 
-#### 構成 > 4. 一時操作エリア > Panel外の下部に配置する操作の例
+### 構成 > 4. 一時操作エリア > Panel外の下部に配置する操作の例
 
 | 操作名 | ボタンのラベル例 | 役割・動作 |
 | :--- | :--- | :--- |
 | テーブルのページ送り | - | テーブルのオブジェクトの量（行数）が多くなる場合に、複数のページに分けて[Pagination](https://smarthr.design/products/components/pagination/)を配置します。<br />コンテンツの横幅に応じて、表示する内容の量を検討してください。 |
 
-#### レイアウト
+### レイアウト
 
 `よくあるテーブル`のレイアウトは2パターンあります。
 
-#### レイアウト > デフォルトのレイアウト
+### レイアウト > デフォルトのレイアウト
 
 基本的に[余白の取り方](https://smarthr.design/products/design-patterns/spacing-layout-pattern/)に従って配置します。
 要素間の余白は以下のとおりです。（コンポーネント内の余白は省略）
@@ -244,7 +201,7 @@ SmartHRにおいては、**基準サイズの16pxを`1`** とした[プリミテ
 | Panel内の上部の一時操作エリアの操作同士の間 | `1（16px）` |
 | テーブルを含むPanelと、Panel外の下部の一時操作エリアの間 | `1.5（24px）` |
 
-#### レイアウト > フルスクリーンレイアウト
+### レイアウト > フルスクリーンレイアウト
 
 画面幅いっぱいにテーブル、一時操作エリアを配置するレイアウトです。
 表示項目が多く、テーブルを閲覧・操作することが主たる業務となりうるときに使用します。
@@ -260,53 +217,53 @@ SmartHRにおいては、**基準サイズの16pxを`1`** とした[プリミテ
 | 見出し・テーブル操作エリアと、一時操作エリアの間 | `1（16px）` |
 | テーブルと、テーブル下部の一時操作エリアの間 | `1.5（24px）` |
 
-### よくあるリスト
+## よくあるリスト
 
 出典：https://smarthr.design/products/design-patterns/smarthr-list/
 
-#### レイアウト > モバイル > 要素間の余白
+### レイアウト > モバイル > 要素間の余白
 
 基本的に[余白の取り方/モバイル](https://smarthr.design/products/design-patterns/spacing-layout-pattern/)に従って配置しますが、オブジェクトが詳細ビューを持つ場合のリスト項目の右側のPaddingは`0.5（8px）`とします。
 
-### Dialog
+## Dialog
 
 出典：https://smarthr.design/products/components/dialog/
 
-#### 概要
+### 概要
 
 拡大したダイアログの画面や、コンポーネント内の余白は以下のとおりです。
 基本的には、[代表的なダイアログ内レイアウトのパディング](https://smarthr.design/products/design-patterns/spacing-layout-pattern/#h3-7)に従って配置しますが、ダイアログの左右と裏側の領域（スクリムで隠されている領域）のパディングは`0（0px）`とします。
 
-### StepFormDialog
+## StepFormDialog
 
 出典：https://smarthr.design/products/components/dialog/step-form-dialog/
 
-#### チェックリスト
+### チェックリスト
 
 - [must] 拡大したダイアログの左右と裏側の領域（スクリムで隠されている領域）のパディングは `0（0px）` とする
   - 基本的には代表的なダイアログ内レイアウトのパディングに従って配置する
 
-### FloatArea
+## FloatArea
 
 出典：https://smarthr.design/products/components/float-area/
 
-#### レイアウト > レイアウト例 > スクロール固定中
+### レイアウト > レイアウト例 > スクロール固定中
 
 対象の領域の左右に`0.5（8px）`ずつはみ出し、画面の下辺から`1.5（24px）`の余白をとった位置に置きます。
 
-#### レイアウト > レイアウト例 > スクロール固定解除後
+### レイアウト > レイアウト例 > スクロール固定解除後
 
 対象の領域の下辺との間に `1.5（24px）` の余白を取ります。
 
-#### チェックリスト
+### チェックリスト
 
 - [must] スクロール固定中の FloatArea は、対象の領域の左右に 0.5（8px）ずつはみ出し、画面の下辺から 1.5（24px）の余白をとった位置に置く
 - [must] スクロール固定解除後の FloatArea は、対象の領域の下辺との間に 1.5（24px）の余白を取る
 
-### Layout
+## Layout
 
 出典：https://smarthr.design/products/components/layout/
 
-#### 概要
+### 概要
 
 これらのコンポーネントは主に余白を管理しています。内部的には[余白のデザイントークン](https://smarthr.design/products/design-tokens/spacing/)を使用しています。

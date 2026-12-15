@@ -36,7 +36,7 @@ describe('parseMarkdownTables', () => {
 });
 
 describe('extractTokenNames', () => {
-  it('表の1列目のトークン名と ColorToken の名前を集める', () => {
+  it('表の1列目のトークン名と、ColorToken・ColorPalette のトークン名を集める', () => {
     const mdx = `---
 title: 't'
 ---
@@ -45,10 +45,15 @@ title: 't'
 | \`NORMAL\`（標準） | 1.5 |
 | *chatplus* | 9999 |
 
-<ColorToken name="MAIN">
+<ColorToken name="MAIN" value="#0077c7">
 </ColorToken>
+
+<ColorPalettesWrapper>
+  <ColorPalette colorName="GREY_5" colorValue="#f8f7f6" />
+  <ColorPalette colorValue="#00a5ab" colorName="旧" />
+</ColorPalettesWrapper>
 `;
-    assert.deepEqual(extractTokenNames(mdx).sort(), ['MAIN', 'NORMAL']);
+    assert.deepEqual(extractTokenNames(mdx).sort(), ['GREY_5', 'MAIN', 'NORMAL']);
   });
 });
 
@@ -277,8 +282,9 @@ describe('collectTokenReferences', () => {
       ],
     });
     assert.equal(refs.length, 1);
-    const out = renderTokenReferences(refs);
-    assert.match(out, /### ActionDialog\n\n出典：https:\/\/smarthr\.design\/products\/components\/dialog\/action-dialog\//);
+    const out = renderTokenReferences(refs, 'ダミー');
+    assert.match(out, /^# ダミー：ほかのページにある基準\n/);
+    assert.match(out, /## ActionDialog\n\n出典：https:\/\/smarthr\.design\/products\/components\/dialog\/action-dialog\//);
     assert.match(out, /- \[should\] ダイアログには `S` を使う\n/);
     assert.match(out, /- \[should\] ダイアログには `FULL` を使う（MessageDialog にも同じ基準）/);
     assert.doesNotMatch(out, /関係のない項目/);
@@ -300,6 +306,6 @@ describe('collectTokenReferences', () => {
   });
 
   it('集めるものがなければ空文字を返す', () => {
-    assert.equal(renderTokenReferences([]), '');
+    assert.equal(renderTokenReferences([], 'ダミー'), '');
   });
 });
