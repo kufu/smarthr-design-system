@@ -1,0 +1,27 @@
+---
+title: 'List'
+description: '見出しと説明を持つアイテムを縦に並べて表示するためのコンポーネントです。お知らせや申請などの一覧を、1件ずつ見出しと説明でまとめて見せるときに使います。'
+relatedComponents:
+  - name: ListItem
+    description: 'Listに並べる1件分のアイテムです。見出し・説明に加えて、ステータスと操作を配置できます。'
+  - name: ListItemAnchor
+    description: 'アイテム全体をリンクにしたListのアイテムです。詳細画面などへ移動させるときに使います。'
+---
+import ComponentPropsTable from '@/components/article/ComponentPropsTable.astro'
+import ComponentStory from '@/components/article/ComponentStory.astro'
+
+<ComponentStory name="List" />
+
+## Props
+
+### List
+
+<ComponentPropsTable name="List" />
+
+### ListItem
+
+<ComponentPropsTable name="ListItem" />
+
+### ListItemAnchor
+
+<ComponentPropsTable name="ListItemAnchor" />
