@@ -113,6 +113,8 @@ AccordionPanelItemに触れている状態（hover状態）のスタイルです
 
 ### 使用上の注意 > 白背景の中に配置しない
 
+InformationPanelの背景色は白（[`WHITE`](https://smarthr.design/products/design-tokens/color/#WHITE)）のため、[Panel](https://smarthr.design/products/components/panel/)やダイアログコンテンツなど背景が白い要素の中にそのまま配置しないでください。
+
 [Groupbox](https://smarthr.design/products/components/groupbox/)のなかや、背景色を[`COLUMN`や`OVER_BACKGROUND`](https://smarthr.design/products/design-tokens/color/#h3-3)などの白以外に変更したPanelやダイアログコンテンツのなかであれば配置できます。
 
 ## Input
