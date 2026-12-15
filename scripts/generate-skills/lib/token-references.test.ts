@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, it } from 'node:test';
 
 import {
@@ -9,22 +12,17 @@ import {
   collectTokenReferences,
   extractLinkedPages,
   extractTokenNames,
+  inlineMdxImports,
   matchesRules,
   parseMarkdownTables,
   renderTokenReferences,
 } from './token-references.js';
 
-const page = (
-  dir: string,
-  title: string,
-  items: Array<{ severity: 'must' | 'should' | 'avoid'; text: string }>,
-  mdx = '',
-): ArticlePage => ({
+const page = (dir: string, title: string, mdx = ''): ArticlePage => ({
   dir,
   title,
   url: `https://smarthr.design/${dir}/`,
   mdxFiles: mdx ? [{ file: `${dir}/index.mdx`, source: mdx }] : [],
-  checklist: items.length ? [{ category: 'カテゴリ', items }] : null,
 });
 
 describe('parseMarkdownTables', () => {
@@ -263,31 +261,42 @@ import { Foo } from './foo'
   });
 });
 
+describe('inlineMdxImports', () => {
+  it('取り込んでいる mdx を、置いている行に展開する', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'inline-mdx-'));
+    fs.mkdirSync(path.join(dir, '_components'));
+    fs.mkdirSync(path.join(dir, 'step'));
+    fs.writeFileSync(
+      path.join(dir, '_components', 'Padding.mdx'),
+      "import Foo from 'foo'\n\n左右のパディングは`0（0px）`とします。\n",
+    );
+    const file = path.join(dir, 'step', 'index.mdx');
+    const src = "---\ntitle: 't'\n---\nimport Padding from '../_components/Padding.mdx'\n\n## 余白\n\n<Padding />\n";
+    const out = inlineMdxImports(src, file);
+    assert.match(out, /## 余白\n\n左右のパディングは`0（0px）`とします。\n/);
+    assert.doesNotMatch(out, /<Padding \/>|import Foo/);
+  });
+});
+
 describe('collectTokenReferences', () => {
-  it('同じ文の項目は1つにまとめ、ほかのページ名を添える', () => {
+  it('同じ段落は最初のページにだけ載せ、ほかのページ名を添える', () => {
     const rules = buildNameRules(['FULL', 'S'], new Set());
+    const mdx = "---\ntitle: 't'\n---\n## 余白\n\n横幅には `FULL` を使います。\n";
     const refs = collectTokenReferences({
       rules,
-      linkedPages: ['products/components/dialog/action-dialog'],
+      linkedPages: [],
       pages: [
-        page('products/components/dialog/action-dialog', 'ActionDialog', [
-          { severity: 'should', text: 'ダイアログには `S` を使う' },
-          { severity: 'should', text: 'ダイアログには `FULL` を使う' },
-        ]),
-        page('products/components/dialog/message-dialog', 'MessageDialog', [
-          { severity: 'should', text: 'ダイアログには `S` を使う' },
-          { severity: 'should', text: 'ダイアログには `FULL` を使う' },
-        ]),
-        page('products/components/button', 'Button', [{ severity: 'must', text: '関係のない項目' }]),
+        page('products/components/dialog/action-dialog', 'ActionDialog', mdx),
+        page('products/components/dialog/message-dialog', 'MessageDialog', mdx),
+        page('products/components/button', 'Button', "---\ntitle: 't'\n---\n## 概要\n\n関係のない段落です。\n"),
       ],
     });
     assert.equal(refs.length, 1);
     const out = renderTokenReferences(refs, 'ダミー');
     assert.match(out, /^# ダミー：ほかのページにある基準\n/);
     assert.match(out, /## ActionDialog\n\n出典：https:\/\/smarthr\.design\/products\/components\/dialog\/action-dialog\//);
-    assert.match(out, /- \[should\] ダイアログには `S` を使う\n/);
-    assert.match(out, /- \[should\] ダイアログには `FULL` を使う（MessageDialog にも同じ基準）/);
-    assert.doesNotMatch(out, /関係のない項目/);
+    assert.match(out, /横幅には `FULL` を使います。\n（MessageDialog にも同じ記述）\n/);
+    assert.doesNotMatch(out, /## MessageDialog|関係のない段落|チェックリスト|\[must\]/);
   });
 
   it('値の表が多いページを先に並べる', () => {
@@ -295,8 +304,12 @@ describe('collectTokenReferences', () => {
       rules: buildNameRules(['1.5'], new Set()),
       linkedPages: [],
       pages: [
-        page('products/components/float-area', 'FloatArea', [{ severity: 'must', text: '下辺から 1.5（24px）の余白を取る' }]),
-        page('products/design-patterns/smarthr-table', 'よくあるテーブル', [], spacingMdx),
+        page(
+          'products/components/float-area',
+          'FloatArea',
+          "---\ntitle: 't'\n---\n## 余白\n\n下辺から 1.5（24px）の余白を取ります。\n",
+        ),
+        page('products/design-patterns/smarthr-table', 'よくあるテーブル', spacingMdx),
       ],
     });
     assert.deepEqual(

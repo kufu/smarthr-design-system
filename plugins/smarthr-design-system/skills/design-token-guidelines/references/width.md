@@ -2,7 +2,7 @@
 
 # 幅：ほかのページにある基準
 
-> ℹ️ ここにあるのは、このトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているものです。各ページから `scripts/generate-skills` が自動で集めています。どれも SmartHR Design System の基準であり、守らなければならない規則ではありません。`[must]` は基本的に合わせる基準、`[should]` は状況に応じて判断する推奨、`[avoid]` は避けることを推奨する使い方です。合わせない場合は、理由を明示してください。
+> ℹ️ ここにあるのは、このトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているものです。各ページから `scripts/generate-skills` が自動で集めています。どれも SmartHR Design System の基準であり、守らなければならない規則ではありません。合わせない場合は、理由を明示してください。
 
 ## ActionDialog
 
@@ -40,16 +40,6 @@ SmartHR UIでは、ダイアログの横幅をサイズ（`size`props）で指�
 
 テーブルを表示したり、ダイアログを複数カラムに分割するなど、広い横幅が必要なダイアログに使います。`XXL`ではどうしてもコンテンツが収まりきらない場合に使います。
 
-### チェックリスト
-
-- [should] 入力要素を 1 つだけ持つなど、内容が極めて少ないダイアログには `XS` を使う
-- [should] 要素が少なく、要素が垂直方向に並ぶ、広い横幅を必要としないダイアログには `S` を使う
-- [should] 数行に渡るテキストの表示や、水平方向に要素を並べて表示する標準的なダイアログには `M` を使う
-- [should] テーブルの表示やダイアログを複数カラムに分割するなど、広い横幅が必要なダイアログには `L` を使う
-- [should] 広い横幅が必要で、`L` ではコンテンツが収まりきらないダイアログには `XL` を使う
-- [should] 広い横幅が必要で、`XL` ではコンテンツが収まりきらないダイアログには `XXL` を使う
-- [should] 広い横幅が必要で、`XXL` ではコンテンツが収まりきらないダイアログには `FULL` を使う（MessageDialog・ModelessDialog にも同じ基準）
-
 ## Container
 
 出典：https://smarthr.design/products/components/layout/container/
@@ -82,13 +72,6 @@ SmartHR UIでは、ダイアログの横幅をサイズ（`size`props）で指�
 
 横スクロールを必須とするような大量のデータを表示する画面に使います。
 
-### チェックリスト
-
-- [should] フォーム要素が中心で `DEFAULT` では余白が大きくなりすぎる画面の場合は `NARROW` を検討する
-- [should] コレクションやシングルの標準的な画面や、特に理由がない場合は `DEFAULT` を使う
-- [should] 複数カラムのレイアウトで 1 つのカラムに 1 ページ相当の情報を表示する場合は `WIDE` を検討する
-- [should] 横スクロールを必須とするような大量のデータを表示する場合は `FULL` を検討する
-
 ## MessageDialog
 
 出典：https://smarthr.design/products/components/dialog/message-dialog/
@@ -96,11 +79,4 @@ SmartHR UIでは、ダイアログの横幅をサイズ（`size`props）で指�
 ### レイアウト > 基準サイズ
 
 SmartHR UIでは、ダイアログの横幅をサイズ（`size`props）で指定できます。各サイズの基準値は[幅のセマンティックトークン](https://smarthr.design/products/design-tokens/width/#h3-2)を参照しています。
-
-## ModelessDialog
-
-出典：https://smarthr.design/products/components/dialog/modeless-dialog/
-
-### レイアウト > 基準サイズ
-
-SmartHR UIでは、ダイアログの横幅をサイズ（`size`props）で指定できます。各サイズの基準値は[幅のセマンティックトークン](https://smarthr.design/products/design-tokens/width/#h3-2)を参照しています。
+（ModelessDialog にも同じ記述）

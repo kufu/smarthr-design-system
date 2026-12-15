@@ -2,7 +2,7 @@
 
 # 色：ほかのページにある基準
 
-> ℹ️ ここにあるのは、このトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているものです。各ページから `scripts/generate-skills` が自動で集めています。どれも SmartHR Design System の基準であり、守らなければならない規則ではありません。`[must]` は基本的に合わせる基準、`[should]` は状況に応じて判断する推奨、`[avoid]` は避けることを推奨する使い方です。合わせない場合は、理由を明示してください。
+> ℹ️ ここにあるのは、このトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているものです。各ページから `scripts/generate-skills` が自動で集めています。どれも SmartHR Design System の基準であり、守らなければならない規則ではありません。合わせない場合は、理由を明示してください。
 
 ## 権限による表示制御
 
@@ -38,10 +38,6 @@
 ### 種類 > シングル（1カラム） > モバイル > セクションが1つの場合のレイアウト
 
 セクションが1つの場合、コンテンツ領域にPanelを使わずレイアウトできます。Panelの代わりに、コンテンツ領域の背景色が`WHITE`になるよう領域を区切ります。Panelに関連する余白がなくなるため、横幅を広く使いたいケースで特に有効です。
-
-### チェックリスト
-
-- [should] セクションが1つで横幅を広く使いたい場合は、Panel を使わずにコンテンツ領域の背景色が WHITE になるよう領域を区切ることを検討してよい
 
 ## よくあるリスト
 
@@ -90,10 +86,6 @@ AccordionPanelItemに触れている状態（hover状態）のスタイルです
 マウスポインタでボタンに触れている状態（hover状態）のスタイルです。
 マウスオーバーを認知できるように、標準時の背景色に[`OVERLAY`](https://smarthr.design/products/design-tokens/color/#h3-3)を重ねて表現します。
 
-### チェックリスト
-
-- [should] 警告色（DANGER）に頼らず、ボタン配置のコンテキストやラベルテキストだけでもユーザーに伝わるよう検討する
-
 ## Groupbox
 
 出典：https://smarthr.design/products/components/groupbox/
@@ -101,11 +93,6 @@ AccordionPanelItemに触れている状態（hover状態）のスタイルです
 ### デザインパターン > メッセージを表示するパターン
 
 注意事項や補足事項などを見出しと内容のセットで伝えるパターンです。Panelや各種Dialog（`contentBgColor`が`WHITE`の場合）の内側など、[InformationPanel](https://smarthr.design/products/components/information-panel/)が配置できない場合に主に使います。
-
-### チェックリスト
-
-- [should] Panel や各種 Dialog（`contentBgColor` が `WHITE` の場合）の内側など、InformationPanel が配置できない場合に、見出しと内容のセットで注意事項や補足事項を表示するために使う
-  - Panel の内側では InformationPanel の代わりに Groupbox で注意事項を表示する
 
 ## InformationPanel
 
@@ -127,11 +114,6 @@ InformationPanelの背景色は白（[`WHITE`](https://smarthr.design/products/d
 
 このような場合は、`bgColor`に`HEAD`を指定して下地と区別できるようにしてください。`WHITE`のような明るい色は編集できる入力欄に見えてしまうため、`readOnly`のInputには使用しません（Inputの`bgColor`に`WHITE`は用意していません）。
 
-### チェックリスト
-
-- [must] `readOnly` の Input を Groupbox の中など `COLUMN` と同じ色の下地に置く場合は、`bgColor` に `HEAD` を指定して下地と区別できるようにする
-  - `WHITE` のような明るい色は編集できる入力欄に見えてしまうため `readOnly` の Input には使用しない
-
 ## Panel
 
 出典：https://smarthr.design/products/components/panel/
@@ -139,10 +121,6 @@ InformationPanelの背景色は白（[`WHITE`](https://smarthr.design/products/d
 ### 使用上の注意 > レイヤー順序に注意する
 
 レイアウト上Panelを重ねる必要がある場合は、背景色が同色（`WHITE`）にならないように[`OVER_BACKGROUND`](https://smarthr.design/products/design-tokens/color/#h3-3)などに変更してレイヤー順序を表現してください。（例：[複数のセクションを内包するグループ](https://smarthr.design/products/design-patterns/visual-grouping/#h3-7)）
-
-### チェックリスト
-
-- [must] レイアウト上 Panel を重ねる必要がある場合は、背景色が同色（WHITE）にならないよう OVER_BACKGROUND などに変更してレイヤー順序を表現する
 
 ## Text
 
@@ -178,9 +156,3 @@ InformationPanelの背景色は白（[`WHITE`](https://smarthr.design/products/d
 
 トリガーとなるのはアイコンのみで、タイトルや[よくあるテーブルのオブジェクト名](https://smarthr.design/products/design-patterns/smarthr-table/#h4-0)のテキストとあわせて使います。
 アイコンの色には[`TEXT_GREY`](https://smarthr.design/products/design-tokens/color/#h3-2)を使います。
-
-### チェックリスト
-
-- [must] テキスト＋アイコンパターンのアイコンの色には `TEXT_GREY` を使う
-- [must] アイコン単体でテキストなど他の要素と合わせず配置する場合は、リンク色（`TEXT_LINK`）を使う
-- [must] テキストとあわせて使うアイコンの色には `TEXT_GREY` を使う

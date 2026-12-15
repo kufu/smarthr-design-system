@@ -2,7 +2,7 @@
 
 # 余白：ほかのページにある基準
 
-> ℹ️ ここにあるのは、このトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているものです。各ページから `scripts/generate-skills` が自動で集めています。どれも SmartHR Design System の基準であり、守らなければならない規則ではありません。`[must]` は基本的に合わせる基準、`[should]` は状況に応じて判断する推奨、`[avoid]` は避けることを推奨する使い方です。合わせない場合は、理由を明示してください。
+> ℹ️ ここにあるのは、このトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているものです。各ページから `scripts/generate-skills` が自動で集めています。どれも SmartHR Design System の基準であり、守らなければならない規則ではありません。合わせない場合は、理由を明示してください。
 
 ## 余白の取り方
 
@@ -246,23 +246,15 @@ SmartHRにおいては、**基準サイズの16pxを`1`** とした[プリミテ
 
 基本的に[余白の取り方/モバイル](https://smarthr.design/products/design-patterns/spacing-layout-pattern/)に従って配置しますが、オブジェクトが詳細ビューを持つ場合のリスト項目の右側のPaddingは`0.5（8px）`とします。
 
-## Dialog
+## ActionDialog
 
-出典：https://smarthr.design/products/components/dialog/
+出典：https://smarthr.design/products/components/dialog/action-dialog/
 
-### 概要
+### モバイル > レイアウト > 余白
 
 拡大したダイアログの画面や、コンポーネント内の余白は以下のとおりです。
 基本的には、[代表的なダイアログ内レイアウトのパディング](https://smarthr.design/products/design-patterns/spacing-layout-pattern/#h3-7)に従って配置しますが、ダイアログの左右と裏側の領域（スクリムで隠されている領域）のパディングは`0（0px）`とします。
-
-## StepFormDialog
-
-出典：https://smarthr.design/products/components/dialog/step-form-dialog/
-
-### チェックリスト
-
-- [must] 拡大したダイアログの左右と裏側の領域（スクリムで隠されている領域）のパディングは `0（0px）` とする
-  - 基本的には代表的なダイアログ内レイアウトのパディングに従って配置する
+（MessageDialog・StepFormDialog にも同じ記述）
 
 ## FloatArea
 
@@ -276,11 +268,6 @@ SmartHRにおいては、**基準サイズの16pxを`1`** とした[プリミテ
 
 対象の領域の下辺との間に `1.5（24px）` の余白を取ります。
 
-### チェックリスト
-
-- [must] スクロール固定中の FloatArea は、対象の領域の左右に 0.5（8px）ずつはみ出し、画面の下辺から 1.5（24px）の余白をとった位置に置く
-- [must] スクロール固定解除後の FloatArea は、対象の領域の下辺との間に 1.5（24px）の余白を取る
-
 ## InformationPanel
 
 出典：https://smarthr.design/products/components/information-panel/
@@ -288,10 +275,6 @@ SmartHRにおいては、**基準サイズの16pxを`1`** とした[プリミテ
 ### レイアウト > [WIP] モバイル > 余白
 
 コンポーネント内部の余白は[パディング](https://smarthr.design/products/design-patterns/spacing-layout-pattern/#h2-4)の通りに`1（16px）`に変更します。
-
-### チェックリスト
-
-- [must] モバイルではコンポーネント内部の余白を `1（16px）` に変更する
 
 ## Layout
 

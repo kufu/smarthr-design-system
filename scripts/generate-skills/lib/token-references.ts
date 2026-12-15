@@ -3,7 +3,6 @@ import path from 'node:path';
 
 import matter from 'gray-matter';
 
-import { type ChecklistItem, parseChecklist } from './parse-checklist.js';
 import { articlePathToUrl } from './render-doc-urls.js';
 import { absolutizeLinks, splitByCodeFence, stripImports } from './token-docs.js';
 
@@ -14,12 +13,14 @@ import { absolutizeLinks, splitByCodeFence, stripImports } from './token-docs.js
  * スキルの側で、それらのページから「そのトークンにかかわる基準」を機械的に集めて添える。
  * 何を集めるかはトークンページ（トークン名・リンク先）とほかのページの書き方だけで決まり、手で管理する一覧は持たない。
  *
- * 集めるもの
- * 1. checklist.yaml の項目のうち、トークン名を含むもの
- * 2. 余白のように値が数字のトークンは、`1.5（24px）` の形で値を書いている Markdown の表（とその節の説明文）
- * 3. 2 の表の「場所」の列に出てくる用語が、同じページの見出しになっている場合は、その節（用語の説明と表）
- * 4. トークンページからリンクしているページで、見出しがトークン名そのものの節（Container の `WIDE` の説明など）
- * 5. 本文の段落・リストの項目のうち、トークンページへのリンクか、トークン名を含むもの（Tooltip の「アイコンの色には `TEXT_GREY`」など）
+ * 集めるもの（どれも mdx の本文から。checklist.yaml は本文の言い換えなので読まない）
+ * 1. 余白のように値が数字のトークンは、`1.5（24px）` の形で値を書いている Markdown の表（とその節の説明文）
+ * 2. 1 の表の「場所」の列に出てくる用語が、同じページの見出しになっている場合は、その節（用語の説明と表）
+ * 3. トークンページからリンクしているページで、見出しがトークン名そのものの節（Container の `WIDE` の説明など）
+ * 4. 本文の段落・リストの項目のうち、トークンページへのリンクか、トークン名を含むもの（Tooltip の「アイコンの色には `TEXT_GREY`」など）
+ *
+ * ほかの mdx を取り込んでいるページ（Dialog の `_components/ExpandedDialogPadding.mdx` など）は、
+ * 取り込んでいる場所に中身を展開してから読む。同じ段落が複数のページに出てくる場合は、最初のページにだけ載せる。
  */
 
 export type MdTable = { header: string[]; rows: string[][]; lines: string[] };
@@ -135,9 +136,8 @@ export type ArticlePage = {
   dir: string;
   title: string;
   url: string;
-  /** ページの mdx（index.mdx と、取り込まれている _components/*.mdx） */
+  /** ページの mdx（index.mdx に、取り込んでいるほかの mdx を展開したもの） */
   mdxFiles: Array<{ file: string; source: string }>;
-  checklist: ReturnType<typeof parseChecklist>;
 };
 
 function walk(dir: string, out: string[] = []): string[] {
@@ -147,6 +147,25 @@ function walk(dir: string, out: string[] = []): string[] {
     else out.push(p);
   }
   return out;
+}
+
+const MDX_IMPORT = /^import\s+([A-Z][A-Za-z0-9]*)\s+from\s+['"](\.{1,2}\/[^'"]+\.mdx)['"];?\s*$/gm;
+
+/**
+ * `import Foo from '../_components/Foo.mdx'` で取り込んでいる mdx を、`<Foo />` を置いている行に展開する。
+ * 取り込んだ側の見出しの下に入るので、節の見出しのパスも取り込んだ側のものになる
+ */
+export function inlineMdxImports(source: string, file: string, depth = 0): string {
+  if (depth > 3) return source;
+  const partials = new Map<string, string>();
+  for (const [, name, rel] of source.matchAll(MDX_IMPORT)) {
+    const target = path.resolve(path.dirname(file), rel);
+    if (!fs.existsSync(target)) continue;
+    const partial = matter(fs.readFileSync(target, 'utf-8')).content;
+    partials.set(name, stripImports(inlineMdxImports(partial, target, depth + 1)).trim());
+  }
+  if (partials.size === 0) return source;
+  return source.replace(/^[ \t]*<([A-Z][A-Za-z0-9]*)\s*\/>[ \t]*$/gm, (line, name: string) => partials.get(name) ?? line);
 }
 
 /** コンポーネントとデザインパターンのページを読み込む（トークンページは含めない） */
@@ -159,19 +178,11 @@ export function loadArticlePages(articlesDir: string): ArticlePage[] {
       if (!file.endsWith('index.mdx')) continue;
       const dir = path.relative(articlesDir, path.dirname(file)).split(path.sep).join('/');
       const source = fs.readFileSync(file, 'utf-8');
-      const mdxFiles = [{ file, source }];
-      const componentsDir = path.join(path.dirname(file), '_components');
-      if (fs.existsSync(componentsDir)) {
-        for (const f of walk(componentsDir).sort()) {
-          if (f.endsWith('.mdx')) mdxFiles.push({ file: f, source: fs.readFileSync(f, 'utf-8') });
-        }
-      }
       pages.set(dir, {
         dir,
         title: String(matter(source).data.title ?? dir),
         url: articlePathToUrl(dir),
-        mdxFiles,
-        checklist: parseChecklist(path.join(path.dirname(file), 'checklist.yaml')),
+        mdxFiles: [{ file, source: inlineMdxImports(source, file) }],
       });
     }
   }
@@ -329,6 +340,8 @@ export type ProseBlock = {
   path: string[];
   /** 段落ごとの行 */
   paragraphs: string[][];
+  /** 段落ごとの、同じ段落があるほかのページの名前（collectTokenReferences が埋める） */
+  alsoIn?: string[][];
 };
 
 const LIST_ITEM = /^(?:[-*]|\d+\.)\s/;
@@ -429,13 +442,10 @@ export function collectProseBlocks(
 // ---------------------------------------------------------------------------
 // まとめ
 
-export type ChecklistReference = { item: ChecklistItem; pages: ArticlePage[] };
-
 export type PageReference = {
   page: ArticlePage;
   valueBlocks: ValueTableBlock[];
   proseBlocks: ProseBlock[];
-  checklistItems: ChecklistReference[];
 };
 
 export function collectTokenReferences(options: {
@@ -447,10 +457,11 @@ export function collectTokenReferences(options: {
 }): PageReference[] {
   const { rules, pages } = options;
   const linked = new Set(options.linkedPages);
-  const byText = new Map<string, ChecklistReference>();
+  // 段落の本文 → その段落がほかに出てくるページの名前（最初に出てきたページの alsoIn と同じ配列）
+  const seenParagraphs = new Map<string, string[]>();
   const refs = new Map<string, PageReference>();
   const refOf = (page: ArticlePage) => {
-    if (!refs.has(page.dir)) refs.set(page.dir, { page, valueBlocks: [], proseBlocks: [], checklistItems: [] });
+    if (!refs.has(page.dir)) refs.set(page.dir, { page, valueBlocks: [], proseBlocks: [] });
     return refs.get(page.dir)!;
   };
 
@@ -473,39 +484,41 @@ export function collectTokenReferences(options: {
       .flatMap(({ source }) =>
         collectProseBlocks(source, rules, { linked: linked.has(page.dir), tokenPagePath: options.tokenPagePath }),
       )
-      .map((b) => ({ ...b, paragraphs: b.paragraphs.filter((p) => !p.every((l) => collectedLines.has(l.trim()))) }))
+      .map((b) => {
+        const paragraphs: string[][] = [];
+        const alsoIn: string[][] = [];
+        for (const p of b.paragraphs) {
+          if (p.every((l) => collectedLines.has(l.trim()))) continue;
+          const key = p.map((l) => l.trim()).join('\n');
+          const seen = seenParagraphs.get(key);
+          if (seen) {
+            if (!seen.includes(page.title)) seen.push(page.title);
+            continue;
+          }
+          const also: string[] = [];
+          seenParagraphs.set(key, also);
+          paragraphs.push(p);
+          alsoIn.push(also);
+        }
+        return { ...b, paragraphs, alsoIn };
+      })
       .filter((b) => b.paragraphs.length > 0);
     if (proseBlocks.length > 0) refOf(page).proseBlocks.push(...proseBlocks);
-
-    for (const section of page.checklist ?? []) {
-      for (const item of section.items) {
-        const texts = [item.text, ...(item.sub_items ?? [])];
-        if (!texts.some((t) => matchesRules(t, rules, linked.has(page.dir)))) continue;
-        const existing = byText.get(item.text);
-        if (existing) {
-          existing.pages.push(page);
-          continue;
-        }
-        const ref: ChecklistReference = { item, pages: [page] };
-        byText.set(item.text, ref);
-        refOf(page).checklistItems.push(ref);
-      }
-    }
   }
-  // 値の表が多いページ（余白なら「余白の取り方」）を先に、次に本文やチェックリストだけのページを並べる
+  // 値の表が多いページ（余白なら「余白の取り方」）を先に、次に本文だけのページを並べる
   return [...refs.values()].sort(
     (a, b) => b.valueBlocks.length - a.valueBlocks.length || ordered.indexOf(a.page) - ordered.indexOf(b.page),
   );
 }
 
 const LEGEND =
-  '> ℹ️ ここにあるのは、このトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているものです。各ページから `scripts/generate-skills` が自動で集めています。どれも SmartHR Design System の基準であり、守らなければならない規則ではありません。`[must]` は基本的に合わせる基準、`[should]` は状況に応じて判断する推奨、`[avoid]` は避けることを推奨する使い方です。合わせない場合は、理由を明示してください。';
+  '> ℹ️ ここにあるのは、このトークンにかかわる基準のうち、コンポーネントやデザインパターンのページに書かれているものです。各ページから `scripts/generate-skills` が自動で集めています。どれも SmartHR Design System の基準であり、守らなければならない規則ではありません。合わせない場合は、理由を明示してください。';
 
 /** `references/<slug>.md` の本文（トークンページの外にある、そのトークンの基準）。集めるものがなければ空文字 */
 export function renderTokenReferences(refs: PageReference[], tokenTitle: string): string {
   if (refs.length === 0) return '';
   const parts: string[] = [`# ${tokenTitle}：ほかのページにある基準`, '', LEGEND, ''];
-  for (const { page, valueBlocks, proseBlocks, checklistItems } of refs) {
+  for (const { page, valueBlocks, proseBlocks } of refs) {
     parts.push(`## ${page.title}`, '', `出典：${page.url}`, '');
     for (const block of valueBlocks) {
       parts.push(`### ${block.path.map(stripInlineLinks).join(' > ')}`, '');
@@ -517,16 +530,12 @@ export function renderTokenReferences(refs: PageReference[], tokenTitle: string)
     }
     for (const block of proseBlocks) {
       parts.push(`### ${block.path.length ? block.path.map(stripInlineLinks).join(' > ') : '概要'}`, '');
-      for (const paragraph of block.paragraphs) parts.push(...paragraph.map((l) => absolutizeLinks(l, page.url)), '');
-    }
-    if (checklistItems.length > 0) {
-      parts.push('### チェックリスト', '');
-      for (const { item, pages } of checklistItems) {
-        const also = pages.slice(1).map((p) => p.title);
-        parts.push(`- [${item.severity}] ${item.text}${also.length ? `（${also.join('・')} にも同じ基準）` : ''}`);
-        for (const sub of item.sub_items ?? []) parts.push(`  - ${sub}`);
-      }
-      parts.push('');
+      block.paragraphs.forEach((paragraph, i) => {
+        parts.push(...paragraph.map((l) => absolutizeLinks(l, page.url)));
+        const also = block.alsoIn?.[i] ?? [];
+        if (also.length) parts.push(`（${also.join('・')} にも同じ記述）`);
+        parts.push('');
+      });
     }
   }
   return parts.join('\n');
