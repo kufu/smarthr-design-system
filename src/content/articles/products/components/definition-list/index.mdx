@@ -92,8 +92,8 @@ DefinitionListItemの `maxColumns` propsを指定することで、最大列数�
 ```tsx editable noIframe
 <div className="shr-bg-background shr-p-1.5">
   <Stack>
-    <Heading type="sectionTitle">従業員情報</Heading>
-    <Base padding={1.5}>
+    <Heading>従業員情報</Heading>
+    <Panel padding={1.5}>
       <DefinitionList>
         <DefinitionListItem maxColumns={2} term={{ styleType: 'blockTitle', text: '氏名' }}>
           須磨 英子
@@ -104,7 +104,7 @@ DefinitionListItemの `maxColumns` propsを指定することで、最大列数�
         <DefinitionListItem maxColumns={2} term={{ styleType: 'blockTitle', text: 'ビジネスネーム' }} />
         <DefinitionListItem maxColumns={2} term={{ styleType: 'blockTitle', text: 'ビジネスネーム（ヨミガナ）' }} />
       </DefinitionList>
-    </Base>
+    </Panel>
   </Stack>
 </div>
 ```

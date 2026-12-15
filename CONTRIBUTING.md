@@ -10,7 +10,7 @@ Astroの機能や導入しているプラグインの概要です。
 
 ### Astro本体
 
-バージョン4系を使っています。
+バージョン7系を使っています。
 
 ### ページとルーティング
 
@@ -35,20 +35,29 @@ Astroの機能や導入しているプラグインの概要です。
 #### ArticleLayout.astro でやっていること
 
 - 左サイドバーに表示するメニューの生成
-- 右サイドバーに表示する目次の生成
-- 各ページ最後にある「前へ」「次へ」リンクの生成
+- ページ全体（ヘッダー・サイドバー・フッター）のレイアウト
+- 記事本文まわり（目次・本文・前後リンク）は`ArticleBody.astro`に委譲
 
 詳しくはテンプレート内のコメントもあわせて参照してください。
 
+#### ArticleBody.astro でやっていること
+
+- 記事本文のレンダリング
+- 右サイドバーに表示する目次の生成
+- 各ページ最後にある「前へ」「次へ」リンクの生成
+
+目次にはMDX内に埋め込まれたコンポーネントが生成する見出しも含める必要があるため、`Astro.slots.render()`で本文を一度だけHTML文字列にレンダリングし、
+そのHTMLから見出しを抽出（`src/lib/getNestedHeadings.ts`）しつつ、同じHTMLを本文としても出力しています。
+本文をレイアウト側ではなくこのコンポーネントで文字列化しているのは、ドキュメント上の出現順どおりにレンダリングさせるためです（詳細はファイル内のコメントを参照）。
+
 #### [...slug].astro でやっていること
 
-- 目次のための見出し情報の生成
 - タグ変換時のカスタムコンポーネントの適用
 - MDXのレンダリング
 
 #### remarkプラグイン
 
-以下のプラグインで、マークダウン変換時に絵文字の変換やマークアップに必要なデータの生成などを行なっています。
+以下のプラグインで、マークダウン変換時に絵文字の変換やマークアップに必要なデータの生成などをしています。
 
 - remark-emoji
 - remark-code-block (独自)
@@ -63,11 +72,31 @@ Astroの機能や導入しているプラグインの概要です。
 また、コードの表示・ライブエディタやSmartHR UIのStorybookを表示しているコンポーネントなどは、Reactで実装されています。
 詳しくはそれぞれの階層以下にあるREADME.mdを参照してください。
 
+#### importしたSmartHR UIコンポーネントを直接アイランドにせずにラップする
+
+MDXや`.astro`で`client:load`などのクライアントディレクティブを付ける場合、`smarthr-ui`から直接importしたコンポーネントに付けないでください。
+
+```jsx
+// NG: smarthr-uiのbarrel自体がクライアントエントリーになり、smarthr-ui全体（pdfjsなども含む）が全ページ共通のチャンクに入ってしまう
+import { CurrencyInput } from 'smarthr-ui';
+
+<CurrencyInput name="example" client:load />
+```
+
+`_components/`以下にラッパーとなるReactコンポーネントを作り、そちらにクライアントディレクティブを付けてください。
+
+```jsx
+// OK: ラッパーがエントリーになるため、使っているコンポーネントだけがバンドルされる
+import { SampleInputWithPrefixText } from './_components';
+
+<SampleInputWithPrefixText client:load />
+```
+
 ### キャッシュ
 
-ビルド時に`scripts/fetch-ui-data.ts`を実行してSmartHR UIのデータを取得し、`src/cache/`以下に保存しています。
+ビルド時に`scripts/fetch-ui-data.ts`を実行してSmartHR UIのデータを取得し、`node_modules/.cache/smarthr-ui@v<バージョン>/data.json`に保存しています。同じバージョンのキャッシュがあれば再取得しません。
 
-このディレクトリは`.gitignore`に登録されているため、リポジトリには含まれません。
+キャッシュは`node_modules`配下にあるため、リポジトリには含まれません。
 
 ## SDS独自の機能
 
@@ -87,7 +116,7 @@ Astroと直接関連しない、独自の機能もいくつかあります。
 
 検索機能にAlgoliaを利用しています。Algoliaのインデックスは、mainブランチのビルド時に更新されます。
 
-インデックスの登録には`scripts/update-algoliasearch.ts`を、検索UIには[algloliasearch](https://www.npmjs.com/package/algoliasearch)と[react-instantsearch-dom](https://www.npmjs.com/package/react-instantsearch-dom)を使っています。
+インデックスの登録には`scripts/update-algoliasearch.ts`を、検索UIには[algoliasearch](https://www.npmjs.com/package/algoliasearch)と[react-instantsearch](https://www.npmjs.com/package/react-instantsearch)を使っています。
 
 ### Cloudinary
 
@@ -102,9 +131,9 @@ smarthr-uiを使うAIエージェント（Claude Code / Cursorなど）向けに
 
 - Layer 1: `metadata.json`（コンポーネント基本情報）
 - Layer 2: `eslint-plugin-smarthr`のルールREADME（自動検出可能なルール）
-- Layer 3: `checklist.yaml`（このリポジトリで管理する人手作成ルール）
+- Layer 3: `checklist.yaml`（このリポジトリで管理する、人手で作成する使い方の基準）
 
-このうちLayer 3の`checklist.yaml`は、`index.mdx`から「AIエージェントに伝えたいルール」を抜き出したファイルです。AIアシスタントに依頼すれば自動で作成・更新できるため、YAMLを手書きする必要はありません。あわせて`index.mdx`のfrontmatterで宣言する`relatedComponents`の運用についても本セクションで説明します。
+このうちLayer 3の`checklist.yaml`は、`index.mdx`から「AIエージェントに伝えたい使い方の基準」を抜き出したファイルです。各項目の`severity`（`must` / `should` / `avoid`）は基準の強さを表すもので、守らなければならない規則であることを意味しません（[ガイドラインとの向き合いかた](https://smarthr.design/products/#h2-2)）。AIアシスタントに依頼すれば自動で作成・更新できるため、YAMLを手書きする必要はありません。あわせて`index.mdx`のfrontmatterで宣言する`relatedComponents`の運用についても本セクションで説明します。
 
 ### 事前準備
 
@@ -129,7 +158,7 @@ pnpm install
    Button と Dialog の checklist.yaml を作って
    ```
 
-   依頼すると`generate-checklist` SKILLが自動で読み込まれ、`index.mdx`と`_components/*.mdx`からルールを抽出します。Cursorでも同じSKILLが動作します。
+   依頼すると`generate-checklist` SKILLが自動で読み込まれ、`index.mdx`と`_components/*.mdx`から基準を抽出します。Cursorでも同じSKILLが動作します。
 
 3. バリデーションを実行し、形式エラーがないことを確認します。
 
@@ -141,7 +170,7 @@ pnpm install
 
 4. `checklist.yaml`の内容を確認します。以下の観点でチェックし、必要に応じて修正します。
    - **`severity`の妥当性**: 各項目の`severity`（`must` / `should` / `avoid`）が`index.mdx`の語気と一致しているか
-   - **項目の網羅性**: `index.mdx`に書かれているルールが漏れなく抽出されているか
+   - **項目の網羅性**: `index.mdx`に書かれている基準が漏れなく抽出されているか
    - **不要項目の混入**: 自動挙動の説明やprops規約のみの項目など、AIエージェント向けの判断材料にならない項目が含まれていないか
    - **`text`の表現**: Do/Don't形・終止形になっているか（「〜してください」など強い指示の言い回しが残っていないか）
 5. `checklist.yaml`をコミットしてPRを出します。**コミット対象は`checklist.yaml`のみ**です。
@@ -168,7 +197,7 @@ pnpm install
 
 3. 差分の内容を確認します。AIアシスタントは追加・削除・更新の差分をレポートするため、以下の観点でチェックし、必要に応じて修正します。
    - **追加項目**: 提案された`severity`（`must` / `should` / `avoid`）が`index.mdx`の語気と一致しているか
-   - **削除項目**: 該当ルールが`index.mdx`から本当に削除されているか（誤削除でないか）
+   - **削除項目**: 該当する基準が`index.mdx`から本当に削除されているか（誤削除でないか）
    - **更新項目**: 変更前後のdiffが`index.mdx`の変更意図と一致しているか
    - **無変更項目**: 既存のレビュー済み項目が誤って書き換わっていないか
 4. `checklist.yaml`をコミットしてPRを出します。新規作成と同じく**コミット対象は`checklist.yaml`のみ**で、コンポーネントガイドへの反映はマージ後にCIが自動実行します。
@@ -191,7 +220,7 @@ PRを出すと、GitHub Actionsで以下が自動実行されます。
 
 **スキップ判定の典型例**（`generate-checklist` SKILLが自動判定します）:
 
-- Every Layout の外部委譲（`Stack` / `Cluster` / `Center` / `Sidebar` / `Reel`）
+- Every Layout の外部委譲（`Stack` / `Cluster` / `Center` / `Reel`）
 - 索引のみの親ページ（`Combobox` 親、`Dropdown` 親）
 - 機能説明のみで指示文がないコンポーネント
 - 自動挙動・props 規約のみ（`AppHeader` 等）
@@ -213,7 +242,7 @@ PRを出すと、GitHub Actionsで以下が自動実行されます。
 
 ### マージ後の自動再生成（`generate-skills` ワークフロー）
 
-`main`にマージされると、コンポーネントガイド（`plugins/smarthr-design-system/skills/component-guidelines/`配下）が自動再生成され、差分があれば `github-actions[bot]` が自動コミット&pushします。手動で`pnpm --filter ./scripts/generate-skills generate`を実行する必要はありません。
+`main`にマージされると、コンポーネントガイド（`plugins/smarthr-design-system/skills/component-guidelines/`配下）とデザインパターンのチェックリスト（`plugins/smarthr-design-system/skills/design-pattern-guidelines/checklists/`配下）が自動再生成され、差分があれば `github-actions[bot]` が自動コミット&pushします。手動で`pnpm --filter ./scripts/generate-skills generate`を実行する必要はありません。
 
 ### バリデーション出力の見方
 
@@ -249,6 +278,17 @@ relatedComponents:
 | 内部部品 | `Th` / `Td`など | なし | 必須 |
 | カテゴリメンバー | `Dialog` / `ErrorScreen` / `Picker`配下 | あり | 省略可 |
 
+### デザインパターンのchecklist.yaml
+
+デザインパターン（`src/content/articles/products/design-patterns/`配下）でも、コンポーネントと同じ手順で`checklist.yaml`を作成・更新できます。段階導入中のため、現在はページレイアウト（`page-layout`）のみ整備しています。
+
+- **依頼例**: 「ページレイアウトの checklist.yaml を作って」「page-layout の checklist.yaml を更新して」。`generate-checklist` / `update-checklist` SKILLがパターン用の手順で処理します
+- **置き場所**: `design-patterns/<slug>/checklist.yaml`（`index.mdx`と同じディレクトリ）
+- **反映先**: マージ後にCIが`plugins/smarthr-design-system/skills/design-pattern-guidelines/checklists/<slug>.md`を生成し、`design-pattern-guidelines`スキルがパターンのmdxと併せて読みます。コンポーネントのLayer 1・Layer 2に当たる情報はありません
+- **CIでのチェック**: `validate`の対象です。`checklist-sync`の対象外のため、パターンの`index.mdx`を変更したときは自主的に`update-checklist` SKILLを実行してください
+- **本文にない基準の候補**: `checklist.yaml`は本文だけを出典にするため、実装例のコードにしか書かれていない構成や配置（例：2カラムで、副情報を左カラム、主情報を右カラムに置く）は入りません。コンポーネントのLayer 1・Layer 2のような受け皿もないため、SKILLはこうした内容を「本文にない基準の候補」として報告します。使っているコンポーネントのページや、本文がリンクしているパターンのページにすでに書かれている内容は、候補から外します。実装例が既存の基準と食い違っている場合は、「実装例の修正候補」として報告します。報告はPRの説明欄に転記し、基準として採用するかをレビューで判断してください。採用する場合は`index.mdx`の本文に書き足し、`update-checklist` SKILLで`checklist.yaml`に反映します
+- **サイトでの表示**: コンポーネントページと同様に、`index.mdx`の末尾に`## 使い方チェックリスト`節を置き、`<Checklist name="PageLayout" title="ページレイアウト" />`のように書くとページに表示されます（`name`はディレクトリ名のPascalCase、`title`はページのタイトル）
+
 ### 関連ファイル（参考）
 
 仕組みを詳しく知りたい開発者向けの参照先です。通常の運用では触りません。
@@ -260,4 +300,4 @@ relatedComponents:
 | `.github/prompts/generate-checklist.md` | 抽出ルールの詳細仕様 |
 | `.github/prompts/update-checklist.md` | 差分更新プロンプトの詳細仕様 |
 | `scripts/generate-skills/validate.ts` | バリデーションスクリプト |
-| `scripts/generate-skills/index.ts` | `SKILL.md`再生成スクリプト |
+| `scripts/generate-skills/index.ts` | コンポーネントガイド（`components/*.md`・`component-selector.md`）とデザインパターンのチェックリスト（`checklists/*.md`）の再生成スクリプト |

@@ -1,14 +1,4 @@
-import {
-  Cluster,
-  FaAngleRightIcon,
-  FaArrowUpIcon,
-  Stack,
-  StatusLabel,
-  Text,
-  TextLink,
-  defaultBorder,
-  defaultSpacing,
-} from 'smarthr-ui';
+import { Cluster, FaAngleRightIcon, FaArrowUpIcon, Stack, StatusLabel, Text, TextLink, defaultBorder } from 'smarthr-ui';
 
 import styles from './ChecklistPanel.module.scss';
 
@@ -94,12 +84,13 @@ const GroupedView = ({ groups }: { groups: ChecklistGroup[] }) => (
           gap={0.75}
           style={{
             listStyle: 'none',
+            marginBlockStart: 0,
             paddingInline: 0,
           }}
         >
           {group.items.map((item, ii) => (
             <li key={ii}>
-              <Cluster gap={0.75} align="baseline" className={styles.severity}>
+              <Cluster grow="end" gap={0.75} align="baseline" className={styles.severity}>
                 <Badge severity={item.severity} />
                 <Stack gap={0.5}>
                   <Text leading="NORMAL" style={{ overflowWrap: 'anywhere' }}>
@@ -134,9 +125,7 @@ export const ChecklistPanel = ({ groups, id, title, headingTag }: Props) => {
           as={headingTag}
           id={id}
           weight="bold"
-          icon={{
-            prefix: <FaAngleRightIcon className={styles.caret} />,
-          }}
+          icon={<FaAngleRightIcon className={styles.caret} />}
           style={{
             margin: 0,
             fontSize: 'var(--font-size-26)',

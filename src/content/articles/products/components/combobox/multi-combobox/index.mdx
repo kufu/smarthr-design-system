@@ -3,7 +3,8 @@ title: 'MultiCombobox'
 description: '選択肢から複数の値を選択しつつテキスト入力での絞り込みや値追加もできる選択コンポーネントです。6個以上の選択肢から検索しながら複数を選択するときに使います。'
 ---
 import { Image } from 'astro:assets'
-import { Text, MultiCombobox, Cluster, BaseColumn, ResponseMessage } from 'smarthr-ui'
+import { ResponseMessage } from '@/components/ResponseMessage'
+import { Text, Cluster, Groupbox } from 'smarthr-ui'
 import ComponentStory from '@/components/article/ComponentStory.astro'
 import ComponentPropsTable from '@/components/article/ComponentPropsTable.astro'
 import Checklist from '@/components/article/Checklist/Checklist.astro'
@@ -26,7 +27,7 @@ import multiComboboxDont from '../images/multi-combo-box-dont.png'
 
 #### 選択肢が6個以上の場合に使用する
 
-一般的に人は4±1個の情報のまとまりまでしか短期的に記憶できないと言われています。選択肢が5個以下であれば、初期状態で選択肢が一覧できる[Checkbox](/products/components/check-box/)を使用してください。
+一般的に人は4±1個の情報のまとまりまでしか短期的に記憶できないと言われています。選択肢が5個以下であれば、初期状態で選択肢が一覧できる[Checkbox](/products/components/checkbox/)を使用してください。
 ただし、Checkboxを配置する十分なスペースがない場合は、MultiComboboxの使用を検討します。
 
 選択肢の数が6個以上で、ユーザーにテキスト入力で値を追加させたり、値を絞り込んで選択させたい場合はMultiComboboxを使用します。
@@ -65,7 +66,7 @@ MultiComboboxに`disabled`を適用すると、テキスト入力不可になり
       { label: 'option 2', value: 'value-2' },
       { label: 'option 3', value: 'value-3' }
     ]}
-    selectedItems={[
+    defaultSelectedItems={[
       { label: 'option 1', value: 'value-1' }
     ]}
     dropdownHelpMessage="Disabled なコンボボックス"
@@ -82,26 +83,36 @@ MultiComboboxに`disabled`を適用すると、テキスト入力不可になり
 
 ユーザーがその場で選択肢を追加できるようにしたい場合は、MultiComboboxに`creatable`を適用してコールバック関数`onAdd`を適切に実装してください。
 
-```tsx editable noIframe
-<FormControl label="ラベル">
-  <MultiCombobox
-    name="onAdd"
-    items={[
-      { label: 'option 1', value: 'value-1' },
-      { label: 'option 2', value: 'value-2' },
-      { label: 'option 3', value: 'value-3' }
-    ]}
-    selectedItems={[
-      { label: 'option 1', value: 'value-1' }
-    ]}
-    dropdownHelpMessage="新しいアイテムを追加できます。"
-    creatable
-    onAdd={(label) => {
-      console.log(`Added: ${label}`)
-    }}
-    data-test="multi-combobox-creatable"
-  />
-</FormControl>
+```tsx editable noIframe withStyled
+const CreatableMultiComboboxExample = () => {
+  const [items, setItems] = React.useState([
+    { label: 'option 1', value: 'value-1' },
+    { label: 'option 2', value: 'value-2' },
+    { label: 'option 3', value: 'value-3' },
+  ])
+  const [selectedValues, setSelectedValues] = React.useState(['value-1'])
+
+  return (
+    <FormControl label="ラベル">
+      <MultiCombobox
+        name="onAdd"
+        items={items}
+        selectedItems={items.filter(({ value }) => selectedValues.includes(value))}
+        dropdownHelpMessage="新しいアイテムを追加できます。"
+        creatable
+        onAdd={(label) => {
+          setItems((current) => [...current, { label, value: label }])
+          setSelectedValues((current) => [...current, label])
+        }}
+        onSelect={(item) => setSelectedValues((current) => [...current, item.value])}
+        onDelete={(item) =>
+          setSelectedValues((current) => current.filter((value) => value !== item.value))
+        }
+      />
+    </FormControl>
+  )
+}
+render(<CreatableMultiComboboxExample />)
 ```
 
 ## アクセシビリティ
@@ -133,9 +144,9 @@ eslint-plugin-smarthrの[smarthr/a11y-input-in-form-control](https://github.com/
 
 ## [WIP] モバイル
 
-<BaseColumn className="shr-mt-2">
+<Groupbox className="shr-mt-2">
 <ResponseMessage>モバイルに適したMultiComboboxを提供予定です。</ResponseMessage>
-</BaseColumn>
+</Groupbox>
 
 ## 使い方チェックリスト
 

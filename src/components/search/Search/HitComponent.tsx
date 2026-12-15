@@ -36,7 +36,7 @@ export default function HitComponent(props: Props) {
   return (
     <div className={styles.wrapper}>
       <a href={`/${props.hit.path}`}>
-        {props.hit.title}&nbsp;{categories[categoryKey] ? `|${'\u00A0'}${categories[categoryKey]}` : ''}
+        {props.hit.title}&nbsp;{categories[categoryKey] && <span>|&nbsp;{categories[categoryKey]}</span>}
       </a>
       {props.hit.description && <p className={styles.paragraph}>{props.hit.description}</p>}
     </div>

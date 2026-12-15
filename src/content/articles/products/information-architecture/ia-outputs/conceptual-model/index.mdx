@@ -8,13 +8,13 @@ import Grid from '@/components/article/Grid.astro'
 import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 import NumberedTable from '../_components/NumberedTable.astro'
 import { ConceptualModelNote } from './_components/ConceptualModelNote'
-import { BaseColumn } from 'smarthr-ui'
+import { Groupbox } from 'smarthr-ui'
 
 概念モデルは、プロダクトの利用を通してユーザーが認知する、業務上重要な概念とその関係性を可視化した図です。ユーザーが認知するメンタルモデルや、プロダクトがカバーする業務の範囲を可視化できます。[UIデザイン使用性チェックリストの#2](/products/usability/usability-checklist/#h2-2)に基づく、情報設計のアウトプットの1つです。
 
-<BaseColumn className='shr-mt-2'>
+<Groupbox className='shr-mt-2'>
   <ConceptualModelNote />
-</BaseColumn>
+</Groupbox>
 
 ![概念モデルの例](./images/conceptual-model_example.png)
 
@@ -29,21 +29,6 @@ import { BaseColumn } from 'smarthr-ui'
 新規機能開発の際は、既存のDBの構造や、機能への要望をそのまま描き起こすことは期待されません。業務の目的の達成に必要であれば、既存の業務にはない新たな概念を提案することもあります。
 
 また、プロダクトの現在地を整理する目的で、既存機能や既存業務のメンタルモデルの可視化にも使えます。
-
-## 概念モデルのバリエーション
-
-主要な概念が多い場合や、登場人物ごとに扱う概念が大きくが異なる場合は、1つの概念モデルにまとめると複雑でわかりにくくなります。
-
-こうした場合は特に重要な概念のみを記載した簡易版を書いたり、登場人物ごとに概念モデルを書くこともできます。また、具体的なデザインの前の企画段階では、概念の境界や用語を議論するのに十分な簡易版の概念モデルから設計を始めることも有効です。
-
-<Grid>
-  <ImgWithDesc description="簡易版の概念モデル">
-  ![簡易版の概念モデルの例](./images/conceptual-model_simplified.png)
-  </ImgWithDesc>
-  <ImgWithDesc description="登場人物ごとの概念モデル">
-  ![登場人物ごとの概念モデルの例](./images/conceptual-model_per-character.png)
-  </ImgWithDesc>
-</Grid>
 
 ## 他の図との違い
 
@@ -96,6 +81,20 @@ import { BaseColumn } from 'smarthr-ui'
     - 「0..1」のように2つの数を..で繋げて表記することで、「0または1を取る」というように値の範囲を表せます。
 - 矢印の方向は、親→子、参照→被参照とします。
 
+## 概念モデルのバリエーション
+
+主要な概念が多い場合や、登場人物ごとに扱う概念が大きくが異なる場合は、1つの概念モデルにまとめると複雑でわかりにくくなります。
+
+こうした場合は特に重要な概念のみを記載した簡易版を書いたり、登場人物ごとに概念モデルを書くこともできます。また、具体的なデザインの前の企画段階では、概念の境界や用語を議論するのに十分な簡易版の概念モデルから設計を始めることも有効です。
+
+<Grid>
+  <ImgWithDesc description="簡易版の概念モデル">
+  ![簡易版の概念モデルの例](./images/conceptual-model_simplified.png)
+  </ImgWithDesc>
+  <ImgWithDesc description="登場人物ごとの概念モデル">
+  ![登場人物ごとの概念モデルの例](./images/conceptual-model_per-character.png)
+  </ImgWithDesc>
+</Grid>
 
 ## 作成手順
 

@@ -8,7 +8,7 @@ type Props = {
   dirName?: string;
 } & Pick<ComponentStoryProps, 'noMargin'>;
 
-const { name, dirName, ...props } = Astro.props;
+const { name, dirName, ...rest } = Astro.props;
 
 // Propsから該当するStoryを探す
 const stories = getUIStories(name, dirName);
@@ -21,7 +21,7 @@ const code = await fetchStoryCode(UI_VERSION, stories.filePath);
 ---
 
 <ReactComponentStory
-  {...props}
+  {...rest}
   stories={stories}
   code={code}
   uiVersion={UI_VERSION}

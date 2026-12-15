@@ -7,8 +7,10 @@ order: 3
 import DoAndDont from '@/components/article/DoAndDont.astro'
 import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 import Grid from '@/components/article/Grid.astro'
+import Checklist from '@/components/article/Checklist/Checklist.astro'
 import Caption from './_components/Caption.astro'
-import { Base, BaseColumn, Button, Cluster, FormControl, Heading, Input, NotificationBar, Stack, Text, ResponseMessage } from 'smarthr-ui'
+import { ResponseMessage } from '@/components/ResponseMessage'
+import { Groupbox, Cluster, Text } from 'smarthr-ui'
 
 ビューポート内にどのような要素をどのような順序で配置するかをページレイアウトと呼びます。
 SmartHRプロダクトの基本的なページレイアウトのパターンをまとめています。
@@ -44,11 +46,11 @@ SmartHRで提供するページでは、リード文を見出し領域に表示�
 
 <Grid>
   <ImgWithDesc description="テキストを省略した場合の初期表示">
-    ![Base上に見出しと3行のテキストとターシャリボタン「すべてを表示」が表示されている。](./images/text-with-disclosure-closed.png)
+    ![Panel上に見出しと3行のテキストとターシャリボタン「すべてを表示」が表示されている。](./images/text-with-disclosure-closed.png)
   </ImgWithDesc>
 
   <ImgWithDesc description="省略されたテキストを展開した場合の表示">
-    ![Base上に見出しと8行のテキストとターシャリボタン「折りたたむ」が表示されている。](./images/text-with-disclosure-opened.png)
+    ![Panel上に見出しと8行のテキストとターシャリボタン「折りたたむ」が表示されている。](./images/text-with-disclosure-opened.png)
   </ImgWithDesc>
 </Grid>
 
@@ -71,20 +73,20 @@ TabBarやSideNavを使った例は、[視覚的グルーピング](/products/des
     <Text slot="label">コンテンツが読みにくく、構造を把握しにくい。</Text>
     <div slot="img">
 ```tsx editable hideCode background=BACKGROUND
-<Sidebar>
-  <Base padding={1} style={{ width: '1rem' }}>
+<Cluster grow="end" gap={1}>
+  <Panel padding={1} className="shr-w-[1rem] shr-grow">
     <Stack gap={0.5}>
       <Heading type="blockTitle">複数カラムのレイアウトを避ける</Heading>
       <p>折り返しの多すぎるコンテンツの理解は難しいです。</p>
     </Stack>
-  </Base>
-  <Base padding={1} style={{ flexGrow: 1 }}>
+  </Panel>
+  <Panel padding={1} className="[&&&&]:shr-grow">
     <Stack>
       <p>構造関係の理解も難しくなります。</p>
       <p>DOMはそのままに、適切な幅で折り返し垂直方向に積み上げるなど代替レイアウトを検討してください。</p>
     </Stack>
-  </Base>
-</Sidebar>
+  </Panel>
+</Cluster>
 ```
     </div>
   </DoAndDont>
@@ -94,18 +96,18 @@ TabBarやSideNavを使った例は、[視覚的グルーピング](/products/des
     <div slot="img">
 ```tsx editable hideCode background=BACKGROUND
 <Stack>
-  <Base padding={1}>
+  <Panel padding={1}>
     <Stack gap={0.5}>
       <Heading type="blockTitle">複数カラムのレイアウトを避ける</Heading>
       <p>折り返しの多すぎるコンテンツの理解は難しいです。</p>
     </Stack>
-  </Base>
-  <Base padding={1}>
+  </Panel>
+  <Panel padding={1}>
     <Stack>
       <p>構造関係の理解も難しくなります。</p>
       <p>DOMはそのままに、適切な幅で折り返し垂直方向に積み上げるなど代替レイアウトを検討してください。</p>
     </Stack>
-  </Base>
+  </Panel>
 </Stack>
 ```
     </div>
@@ -120,7 +122,7 @@ TabBarやSideNavを使った例は、[視覚的グルーピング](/products/des
 
 ## 構成
 
-エラー画面を除き、SmartHRのページは以下の要素と領域によって構成されます。
+エラー画面を除き、SmartHRのページは、以下の要素と領域で構成します。
 
 - ヘッダー（[AppHeader](/products/components/app-header/)）
 - コンテナ領域（[Container](/products/components/layout/container/)）
@@ -144,15 +146,27 @@ TabBarやSideNavを使った例は、[視覚的グルーピング](/products/des
 
 ナビゲーションを表示する場合のレイアウトは、[サイドナビゲーションとコンテンツの2カラム](#h3-12)や、[コレクションとシングルの2カラム](#h3-13)、また、[視覚的グルーピング](/products/design-patterns/visual-grouping/#h3-7)を参照してください。
 
+ナビゲーションとその内容を2カラムで並べる場合は、コレクションを左カラムに、シングルを右カラムに置きます。左カラムで選んだ項目によって、右カラムの内容が決まるためです。
+
+[視線誘導](/products/design-patterns/visual-guidance/)では重要な情報を左側に配置するとしていますが、ここで左カラムに置くのは情報の重要度による配置ではなく、情報の階層構造を反映するためです。
+
 #### 見出し領域
 
 見出し領域には画面タイトル（[PageHeading](/products/components/heading/page-heading/)）とリード文、それに関連する情報や操作を表示します。
 
 基本的な考え方「[リード文を適切に設定する](#h3-0)」も参照してください。
 
+オブジェクトの詳細を表示するシングルのページでは、見出し領域の先頭に[UpwardLink](/products/components/text-link/upward-link/)を置き、「一覧に戻る」のように一覧のページへ戻れるようにします。
+
+処理中であることなど、ページ全体の状態を伝える[InformationPanel](/products/components/information-panel/)は、リード文の下に置きます。
+
+見出しのサイズは、ページ内の情報の階層に合わせて選びます。[FormControl](/products/components/form-control/)や[Fieldset](/products/components/fieldset/)のタイトル（`label`や`legend`）は、基本的に[Heading](/products/components/heading/)の`blockTitle`以下の階層として扱い、それより上の階層の見出しがタイトルより大きく表示されるようにします。セクションの上に見出しの段が足りないときは、PageHeadingのサイズを`XXL`にして、見出しの段を確保します。例えば、[コレクションとシングルの2カラム](#h3-13)では、PageHeadingを`XXL`、シングル領域の見出しを`XL`にしています。
+
 #### コンテンツ領域
 
 コンテンツ領域には、ページの内容となる伝えたい情報や操作を表示します。主に[セクション](/products/design-patterns/visual-grouping/#h3-5)を表示します。
+
+セクションに対する操作（項目の追加や編集など）は、セクションタイトルと同じ行の右端に置きます。
 
 ## レイアウト
 
@@ -169,7 +183,7 @@ TabBarやSideNavを使った例は、[視覚的グルーピング](/products/des
 - コレクション（リスト）
 - シングル（1カラム）
 - シングル（2カラム）
-- シングル（ベースのある見出し領域）
+- シングル（Panelのある見出し領域）
 - サイドナビゲーションとコンテンツの2カラム
 - コレクションとシングルの2カラム
 
@@ -179,7 +193,7 @@ TabBarやSideNavを使った例は、[視覚的グルーピング](/products/des
 
 オブジェクトを一覧表示するページで利用します。オブジェクト同士を属性情報で比較するユースケースがある場合に有効です。
 
-見出し領域とよくあるテーブルで構成されます。
+見出し領域とよくあるテーブルで構成します。
 
 ![イメージ画像：ヘッダー・見出し領域・よくあるテーブルが垂直方向に積み重なっている](./images/collection.png)
 
@@ -206,7 +220,7 @@ const CollectionTableLayout = () => {
   const hasNoSearchResult = totalCount === 0
 
   return (
-    <div className="shr-bg-background" style={{ minHeight: '100svh', width: '100%' }}>
+    <div className="shr-min-h-[100svh] shr-w-full shr-bg-background">
       <div className="shr-z-1 shr-relative">
         <AppHeader
           appName="すごいプロダクト"
@@ -219,7 +233,7 @@ const CollectionTableLayout = () => {
           ]}
         />
       </div>
-      <NotificationBar type="success" bold onClose={() => {}} className="shr-sticky shr-top-0 shr-z-1">
+      <NotificationBar type="success" bold animate onClose={() => {}} className="shr-sticky shr-top-0 shr-z-1">
         オブジェクトの作成に成功しました。
       </NotificationBar>
       <Container>
@@ -230,7 +244,8 @@ const CollectionTableLayout = () => {
                 { /* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */ }
                 <PageHeading autoPageTitle={false}>ページタイトル</PageHeading>
                 <DropdownMenuButton trigger="操作">
-                  <Button>オブジェクトの削除</Button>
+                  <Button>操作1</Button>
+                  <Button>操作2</Button>
                 </DropdownMenuButton>
               </Cluster>
               <p>ページの説明。詳しくは<HelpLink href="/" target="_blank">ヘルプページ</HelpLink>を参照してください。</p>
@@ -240,19 +255,19 @@ const CollectionTableLayout = () => {
             </InformationPanel>
           </Stack>
           <Section>
-            <Stack gap={1}>
-              <Cluster align="center" justify="space-between" gap={0.5}>
-                <Heading>オブジェクト一覧</Heading>
+            <Stack>
+              <Cluster inline align="center" justify="space-between">
+                <Heading>オブジェクト</Heading>
                 <Button prefix={<FaCirclePlusIcon />}>オブジェクトを追加</Button>
               </Cluster>
 
               <Stack gap={1.5}>
-                <Base>
+                <Panel>
                   {!isInitialState && (
                     <Cluster justify="space-between" align="center" className="shr-p-1">
                       <form onSubmit={(e) => e.preventDefault()}>
                         <Cluster align="center" gap={1}>
-                          <Cluster gap={0.5}>
+                          <Cluster inline>
                             <SearchInput tooltipMessage="オブジェクト名で検索できます。" name="search" />
                             <Button type="submit">検索</Button>
                           </Cluster>
@@ -263,7 +278,7 @@ const CollectionTableLayout = () => {
                         </Cluster>
                       </form>
                       {totalCount > 0 && (
-                        <Cluster gap={1} align="center">
+                        <Cluster inline gap={1} align="center">
                           <PageCounter start={1 + (currentPage - 1) * limitValue} end={currentPage * limitValue} total={totalCount} />
                           <Pagination current={currentPage} total={totalPages} withoutNumbers onClick={() => null} />
                         </Cluster>
@@ -271,7 +286,7 @@ const CollectionTableLayout = () => {
                     </Cluster>
                   )}
 
-                  <Table reel rounded="bottom">
+                  <Table rounded="bottom">
                     <thead>
                       <tr>
                         <ThCheckbox name="allRowCheckbox" disabled={isInitialState || hasNoSearchResult} />
@@ -330,7 +345,7 @@ const CollectionTableLayout = () => {
                       </tbody>
                   )}
                   </Table>
-                </Base>
+                </Panel>
                 {totalPages > 1 && !isInitialState && !hasNoSearchResult && (
                   <Center>
                     <Pagination current={currentPage} total={totalPages} onClick={() => null} />
@@ -359,7 +374,7 @@ render(<CollectionTableLayout />)
 
 オブジェクトを一覧表示するページで利用します。狭い領域（主にモバイル）でオブジェクトを一覧表示する場合に有効です。
 
-見出し領域とよくあるリストで構成されます。
+見出し領域とよくあるリストで構成します。
 
 ![イメージ画像：ヘッダー・見出し領域・よくあるリストが垂直方向に積み重なっている](./images/collection-list.png)
 
@@ -371,9 +386,9 @@ render(<CollectionTableLayout />)
 
 オブジェクトの情報を「任意のまとまり（セクション）」に分類し、1カラムで表示するパターンです。
 
-オブジェクトを詳細表示するページで利用します。オブジェクトの情報がすべて並列な関係にある場合に利用してください。
+オブジェクトを詳細表示するページで利用します。オブジェクトの情報がすべて並列な関係にある場合に有効です。
 
-見出し領域と複数のセクションで構成されます。
+見出し領域と複数のセクションで構成します。
 
 ![イメージ画像：ヘッダー・見出し領域・複数のセクションが垂直方向に積み重なっている](./images/single-1column.png)
 
@@ -403,7 +418,7 @@ const SingleOneColumnLayout = () => {
   const isInitialState = totalCount === 0
   const hasNoSearchResult = totalCount === 0
   return (
-    <div className="shr-bg-background" style={{ minHeight: '100svh', width: '100%' }}>
+    <div className="shr-min-h-[100svh] shr-w-full shr-bg-background">
       <div className="shr-z-1 shr-relative">
         <AppHeader
           appName="機能名"
@@ -441,15 +456,15 @@ const SingleOneColumnLayout = () => {
           }}
         />
       </div>
-      <NotificationBar type="success" bold onClose={() => {}} className="shr-sticky shr-top-0 shr-z-1">
+      <NotificationBar type="success" bold animate onClose={() => {}} className="shr-sticky shr-top-0 shr-z-1">
         オブジェクトの作成に成功しました。
       </NotificationBar>
       <Container>
-        <Stack gap={2}>
-          <Stack gap={1}>
+        <Stack gap={1.5}>
+          <Stack>
             <UpwardLink href="#">一覧に戻る</UpwardLink>
-            <Cluster align="center" justify="space-between">
-              <div className="shr-inline-black">
+            <Cluster inline align="center" justify="space-between">
+              <div className="shr-inline-block">
                 <StatusLabel style={{ verticalAlign: 'text-bottom', marginInlineEnd: '0.5rem' }}>ステータス</StatusLabel>
                 { /* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */ }
                 <PageHeading autoPageTitle={false} className="shr-inline">ページタイトル</PageHeading>
@@ -462,120 +477,126 @@ const SingleOneColumnLayout = () => {
             </Cluster>
             <p>ページの説明。詳しくは<HelpLink href="/" target="_blank">ヘルプページ</HelpLink>を参照してください。</p>
           </Stack>
-          <Stack gap={1} className="shr-mt-1.5">
-            <Cluster align="center" justify="space-between" gap={0.5}>
-              <Heading>セクションタイトル</Heading>
-              <Button>ボタン</Button>
-            </Cluster>
-            <Base padding={1.5}>
-              <Stack gap={1.5}>
-                <Stack gap={1}>
-                  <Heading type="blockTitle">ブロックタイトル</Heading>
-                  <DefinitionList>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                  </DefinitionList>
-                </Stack>
-                <Stack gap={1}>
-                  <Heading type="blockTitle">ブロックタイトル</Heading>
-                  <DefinitionList>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                    <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                  </DefinitionList>
-                </Stack>
+          <Stack gap={2}>
+            <Section>
+              <Stack>
+                <Cluster inline align="center" justify="space-between">
+                  <Heading>セクションタイトル</Heading>
+                  <Button>ボタン</Button>
+                </Cluster>
+                <Panel padding={1.5}>
+                  <Stack gap={1.5}>
+                    <Stack>
+                      <Heading type="blockTitle">ブロックタイトル</Heading>
+                      <DefinitionList>
+                        <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                        <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                        <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                        <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                        <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                        <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                      </DefinitionList>
+                    </Stack>
+                    <Stack>
+                      <Heading type="blockTitle">ブロックタイトル</Heading>
+                      <DefinitionList>
+                        <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                        <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                        <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                      </DefinitionList>
+                    </Stack>
+                  </Stack>
+                </Panel>
               </Stack>
-            </Base>
-          </Stack>
-          <Stack gap={1}>
-            <Cluster align="center" justify="space-between" gap={0.5}>
-              <Heading>セクションタイトル</Heading>
-              <Button prefix={<FaCirclePlusIcon />}>追加</Button>
-            </Cluster>
+            </Section>
+            <Section>
+              <Stack>
+                <Cluster inline align="center" justify="space-between">
+                  <Heading>セクションタイトル</Heading>
+                  <Button prefix={<FaCirclePlusIcon />}>追加</Button>
+                </Cluster>
             
-            <Stack gap={1.5}>
-              <Base>
-                {!isInitialState && (
-                  <Cluster justify="space-between" align="center" className="shr-p-1">
-                    <form onSubmit={(e) => e.preventDefault()}>
-                      <Cluster align="center" gap={1}>
-                        <Cluster gap={0.5}>
-                          <SearchInput tooltipMessage="社員番号、氏名で検索できます。" name="search" />
-                          <Button type="submit">検索</Button>
-                        </Cluster>
-                        <FilterDropdown onApply={() => null}>絞り込みの中身</FilterDropdown>
-                        <Button type="submit" prefix={<FaCloudArrowDownIcon />}>ダウンロード</Button>
-                      </Cluster>
-                    </form>
-                    {totalCount > 0 && (
-                      <Cluster gap={1} align="center">
-                        <PageCounter start={1 + (currentPage - 1) * limitValue} end={currentPage * limitValue} total={totalCount} />
-                        <Pagination current={currentPage} total={totalPages} withoutNumbers onClick={() => null} />
+                <Stack gap={1.5}>
+                  <Panel>
+                    {!isInitialState && (
+                      <Cluster justify="space-between" align="center" className="shr-p-1">
+                        <form onSubmit={(e) => e.preventDefault()}>
+                          <Cluster align="center" gap={1}>
+                            <Cluster inline>
+                              <SearchInput tooltipMessage="社員番号、氏名で検索できます。" name="search" />
+                              <Button type="submit">検索</Button>
+                            </Cluster>
+                            <FilterDropdown onApply={() => null}>絞り込みの中身</FilterDropdown>
+                            <Button type="submit" prefix={<FaCloudArrowDownIcon />}>ダウンロード</Button>
+                          </Cluster>
+                        </form>
+                        {totalCount > 0 && (
+                          <Cluster inline gap={1} align="center">
+                            <PageCounter start={1 + (currentPage - 1) * limitValue} end={currentPage * limitValue} total={totalCount} />
+                            <Pagination current={currentPage} total={totalPages} withoutNumbers onClick={() => null} />
+                          </Cluster>
+                        )}
                       </Cluster>
                     )}
-                  </Cluster>
-                )}
 
-                <Table reel rounded="bottom">
-                  <thead>
-                    <tr>
-                      <ThCheckbox name="allRowCheckbox" disabled={isInitialState || hasNoSearchResult} />
-                      <Th>ステータス</Th>
-                      <Th>社員番号</Th>
-                      <Th>氏名</Th>
-                      <Th>部署</Th>
-                      <Th>役職</Th>
-                      <Th>雇用形態</Th>
-                      <Th>入社日</Th>
-                    </tr>
-                  </thead>
-                  {isInitialState ? (
-                    <EmptyTableBody>
-                      <Stack align="center">
-                        <span>社員はまだ登録されていません。</span>
-                        <Button size="S" prefix={<FaCirclePlusIcon />}>項目を追加</Button>
-                      </Stack>
-                    </EmptyTableBody>
-                  ) : hasNoSearchResult ? (
-                    <EmptyTableBody>
-                      <p>
-                        <span>条件に該当する従業員はいません。</span>
-                        <br />
-                        <span>別の条件をお探し下さい。</span>
-                      </p>
-                    </EmptyTableBody>
-                  ) : (
-                    <tbody>
-                      {sampleObjects.map(({ id, status, href, empCode, name, department, position, employmentType, hireDate }) => {
-                        const ariaLabelledBy = `name-${id}`
-                        return (
-                          <tr key={id}>
-                            <TdCheckbox name="tableCheckbox" aria-labelledby={ariaLabelledBy} />
-                            <Td contentWidth="1px">
-                              <StatusLabel>{status}</StatusLabel>
-                            </Td>
-                            <Td>{empCode}</Td>
-                            <Td id={ariaLabelledBy}><TextLink href={href}>{name}</TextLink></Td>
-                            <Td>{department}</Td>
-                            <Td>{position}</Td>
-                            <Td>{employmentType}</Td>
-                            <Td>{hireDate}</Td>
-                          </tr>
-                        )})}
-                    </tbody>
+                    <Table rounded="bottom">
+                      <thead>
+                        <tr>
+                          <ThCheckbox name="allRowCheckbox" disabled={isInitialState || hasNoSearchResult} />
+                          <Th>ステータス</Th>
+                          <Th>社員番号</Th>
+                          <Th>氏名</Th>
+                          <Th>部署</Th>
+                          <Th>役職</Th>
+                          <Th>雇用形態</Th>
+                          <Th>入社日</Th>
+                        </tr>
+                      </thead>
+                      {isInitialState ? (
+                        <EmptyTableBody>
+                          <Stack align="center">
+                            <span>社員はまだ登録されていません。</span>
+                            <Button size="S" prefix={<FaCirclePlusIcon />}>項目を追加</Button>
+                          </Stack>
+                        </EmptyTableBody>
+                      ) : hasNoSearchResult ? (
+                        <EmptyTableBody>
+                          <p>
+                            <span>条件に該当する従業員はいません。</span>
+                            <br />
+                            <span>別の条件をお探し下さい。</span>
+                          </p>
+                        </EmptyTableBody>
+                      ) : (
+                        <tbody>
+                          {sampleObjects.map(({ id, status, href, empCode, name, department, position, employmentType, hireDate }) => {
+                            const ariaLabelledBy = `name-${id}`
+                            return (
+                              <tr key={id}>
+                                <TdCheckbox name="tableCheckbox" aria-labelledby={ariaLabelledBy} />
+                                <Td contentWidth="1px">
+                                  <StatusLabel>{status}</StatusLabel>
+                                </Td>
+                                <Td>{empCode}</Td>
+                                <Td id={ariaLabelledBy}><TextLink href={href}>{name}</TextLink></Td>
+                                <Td>{department}</Td>
+                                <Td>{position}</Td>
+                                <Td>{employmentType}</Td>
+                                <Td>{hireDate}</Td>
+                              </tr>
+                            )})}
+                        </tbody>
+                      )}
+                    </Table>
+                  </Panel>
+                  {totalPages > 1 && !isInitialState && !hasNoSearchResult && (
+                    <Center>
+                      <Pagination current={currentPage} total={totalPages} onClick={() => null} />
+                    </Center>
                   )}
-                </Table>
-              </Base>
-              {totalPages > 1 && !isInitialState && !hasNoSearchResult && (
-                <Center>
-                  <Pagination current={currentPage} total={totalPages} onClick={() => null} />
-                </Center>
-              )}
-            </Stack>
+                </Stack>
+              </Stack>
+            </Section>
           </Stack>
         </Stack>
       </Container>
@@ -591,7 +612,7 @@ render(<SingleOneColumnLayout />)
 
 ##### セクションが1つの場合のレイアウト
 
-セクションが1つの場合、コンテンツ領域にBaseを使わずレイアウトできます。Baseの代わりに、コンテンツ領域の背景色が`WHITE`になるよう領域を区切ります。Baseに関連する余白がなくなるため、横幅を広く使いたいケースで特に有効です。
+セクションが1つの場合、コンテンツ領域にPanelを使わずレイアウトできます。Panelの代わりに、コンテンツ領域の背景色が`WHITE`になるよう領域を区切ります。Panelに関連する余白がなくなるため、横幅を広く使いたいケースで特に有効です。
 
 このレイアウトにおける余白の取り方は、[余白の取り方](/products/design-patterns/spacing-layout-pattern/#h3-6)を参照してください。
 
@@ -612,14 +633,14 @@ render(<SingleOneColumnLayout />)
 - ID・更新日時・登録者を確認しながら、書類を閲覧・操作したい
 - 従業員の基本的な情報（名前や部署など）を閲覧しながら、蓄積された過去の情報（経歴やスキル情報など）を閲覧したい
 
-見出し領域と副情報のセクション、主情報のセクションで構成されます。**主情報を表示する領域の横幅は副情報を表示する領域の横幅の2倍以上の幅としてください。**
+見出し領域と副情報のセクション、主情報のセクションで構成します。**主情報を表示する領域の横幅は副情報を表示する領域の横幅の2倍以上の幅としてください。**
 
 ![イメージ画像：ヘッダー・見出し領域が垂直方向に積み重なっている。その下に、左側に副情報、右側に主情報が並んでいる。](./images/single-2column.png)
 
 実装例：
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ minHeight: '100svh', width: '100%' }}>
+<div className="shr-min-h-[100svh] shr-w-full shr-bg-background">
   <div className="shr-z-1 shr-relative">
     <AppHeader
       appName="すごいプロダクト"
@@ -632,7 +653,7 @@ render(<SingleOneColumnLayout />)
       ]}
     />
   </div>
-  <NotificationBar type="success" bold onClose={() => {}} className="shr-sticky shr-top-0 shr-z-1">
+  <NotificationBar type="success" bold animate onClose={() => {}} className="shr-sticky shr-top-0 shr-z-1">
     オブジェクトの作成に成功しました。
   </NotificationBar>
   <Container>
@@ -640,30 +661,30 @@ render(<SingleOneColumnLayout />)
       <Stack gap={1.5}>
         <Stack>
           <UpwardLink href="#">一覧に戻る</UpwardLink>
-          <Sidebar align="center" right>
+          <Cluster grow="start" gap={1} align="center">
             <div className="shr-inline-block">
               <StatusLabel style={{ verticalAlign: 'text-bottom', marginInlineEnd: '0.5rem' }}>ステータス</StatusLabel>
               { /* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */ }
               <PageHeading autoPageTitle={false} className="shr-inline">ページタイトル</PageHeading>
             </div>
-            <Cluster>
+            <Cluster className="shr-grow">
               <Button>操作</Button>
               <Button>操作</Button>
               <Button>操作</Button>
             </Cluster>
-          </Sidebar>
+          </Cluster>
           <p>ページの説明。詳しくは<HelpLink href="/" target="_blank">ヘルプページ</HelpLink>を参照してください。</p>
         </Stack>
         <InformationPanel heading="オブジェクトの処理中です" type="sync">
           オブジェクトをバックグラウンド処理で処理中です。
         </InformationPanel>
       </Stack>
-      <Sidebar gap={2}>
-        <Stack gap={2} style={{ flexBasis: '1em' }}>
+      <Cluster grow="end" gap={2}>
+        <Stack gap={2} className="shr-grow shr-basis-[1em]">
           <Section>
             <Stack>
               <Heading>セクションタイトル</Heading>
-              <Base padding={1.5}>
+              <Panel padding={1.5}>
                 <Stack gap={2}>
                   <Stack gap={1.5}>
                     <Heading type="blockTitle">見出し</Heading>
@@ -679,13 +700,13 @@ render(<SingleOneColumnLayout />)
                     </DefinitionList>
                   </Stack>
                 </Stack>
-              </Base>
+              </Panel>
             </Stack>
           </Section>
           <Section>
             <Stack>
               <Heading>セクションタイトル</Heading>
-              <Base padding={1.5}>
+              <Panel padding={1.5}>
                 <Stack gap={2}>
                   <Stack gap={1.5}>
                     <Heading type="blockTitle">見出し</Heading>
@@ -700,14 +721,14 @@ render(<SingleOneColumnLayout />)
                     </DefinitionList>
                   </Stack>
                 </Stack>
-              </Base>
+              </Panel>
             </Stack>
           </Section>
         </Stack>
         <Section>
           <Stack>
             <Heading>セクションタイトル</Heading>
-            <Base padding={1.5}>
+            <Panel padding={1.5}>
               <Stack gap={2}>
                 <Stack gap={1.5}>
                   <Heading type="blockTitle">見出し</Heading>
@@ -732,10 +753,10 @@ render(<SingleOneColumnLayout />)
                   </DefinitionList>
                 </Stack>
               </Stack>
-            </Base>
+            </Panel>
           </Stack>
         </Section>
-      </Sidebar>
+      </Cluster>
     </Stack>
   </Container>
 </div>
@@ -745,9 +766,9 @@ render(<SingleOneColumnLayout />)
 
 シングル（2カラム）は広い横幅を必要とするため、画面の横幅が狭いモバイルには適していません。代わりに、[シングル（1カラム）](#h3-9)として表示してください。副情報と主情報のうち、ユーザーが先に確認する必要のある情報から順番にセクションを表示します。
 
-### シングル（ベースのある見出し領域）
+### シングル（Panelのある見出し領域）
 
-ベースのある見出し領域でコンテンツ領域との境界を明確に示すパターンです。
+Panelのある見出し領域でコンテンツ領域との境界を明確に示すパターンです。
 
 オブジェクトを詳細表示するページで利用します。見出し領域とコンテンツ領域で、領域の幅が異なる場合に有効です。例えば次のような場合です。
 
@@ -756,13 +777,13 @@ render(<SingleOneColumnLayout />)
     - マトリクス表
     - グラフ
 
-見出し領域とコンテンツ領域で構成されます。
+見出し領域とコンテンツ領域で構成します。
 
 ![イメージ画像：ヘッダー・見出し領域・コンテンツ領域が垂直方向に積み重なっている](./images/single-custom-view.png)
 
 #### モバイル
 
-デスクトップに比べてモバイルでは二次元スクロールを伴う領域の操作がしづらい傾向にあります。シングル（ベースのある見出し領域）のコンテンツが二次元スクロールを伴う場合、モバイルでも同様のレイアウトが適しているか、モバイルに適した他のレイアウトはないか検討してください。  
+デスクトップに比べてモバイルでは二次元スクロールを伴う領域の操作がしづらい傾向にあります。シングル（Panelのある見出し領域）のコンテンツが二次元スクロールを伴う場合、モバイルでも同様のレイアウトが適しているか、モバイルに適した他のレイアウトはないか検討してください。  
 例えば、リストのような垂直方向のスクロールで操作できるレイアウトを使うと、モバイルでの操作性を高めることができます。
 
 関連：[モバイルレイアウト/水平方向のスクロールや2次元（垂直・水平方向）スクロールを避ける](https://smarthr.design/products/design-patterns/mobile-friendly-layout/#h3-3)
@@ -789,14 +810,14 @@ render(<SingleOneColumnLayout />)
 - ナビゲーション同士を頻繁に行き来する場合
 - ナビゲーションが階層構造になっている場合
 
-サイドナビゲーション領域とコンテンツ領域で構成されます。サイドナビゲーションには[SideMenu](/products/components/side-menu/)を使います。コンテンツ領域はコレクションかシングルのレイアウトをとります。
+サイドナビゲーション領域とコンテンツ領域で構成します。サイドナビゲーションには[SideMenu](/products/components/side-menu/)を使います。コンテンツ領域はコレクションかシングルのレイアウトをとります。
 
 ![イメージ画像：ヘッダーが最上部にある。その下に、左側にサイドナビゲーション、右側にコンテンツが並んでいる。](./images/side-nav-with-contents.png)
 
 実装例：
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ minHeight: '100svh', width: '100%' }}>
+<div className="shr-min-h-[100svh] shr-w-full shr-bg-background">
   <div className="shr-z-1 shr-relative">
     <AppHeader
       appName="すごいプロダクト"
@@ -810,8 +831,8 @@ render(<SingleOneColumnLayout />)
     />
   </div>
   <Container>
-    <Sidebar gap={2}>
-      <div style={{ flexBasis: '15em' }}>
+    <Cluster grow="end" gap={2}>
+      <div className="shr-grow shr-basis-[15em]">
         <SideMenu>
           <SideMenuGroup heading="グループ1">
             <SideMenuItem current>項目1</SideMenuItem>
@@ -830,44 +851,46 @@ render(<SingleOneColumnLayout />)
         </SideMenu>
       </div>
 
-      <Stack gap={2}>
+      <Stack gap={1.5}>
         <Stack>
           { /* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */ }
           <PageHeading autoPageTitle={false}>ページタイトル</PageHeading>
           <p>ページの説明。詳しくは<HelpLink href="/" target="_blank">ヘルプページ</HelpLink>を参照してください。</p>
         </Stack>
-        <Section>
-          <Stack>
-            <Heading>見出し</Heading>
-            <Base padding={1.5}>
-              <DefinitionList>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-              </DefinitionList>
-            </Base>
-          </Stack>
-        </Section>
-        <Section>
-          <Stack>
-            <Heading>見出し</Heading>
-            <Base padding={1.5}>
-              <DefinitionList>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-                <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
-              </DefinitionList>
-            </Base>
-          </Stack>
-        </Section>
+        <Stack gap={2}>
+          <Section>
+            <Stack>
+              <Heading>見出し</Heading>
+              <Panel padding={1.5}>
+                <DefinitionList>
+                  <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                  <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                  <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                  <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                  <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                  <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                </DefinitionList>
+              </Panel>
+            </Stack>
+          </Section>
+          <Section>
+            <Stack>
+              <Heading>見出し</Heading>
+              <Panel padding={1.5}>
+                <DefinitionList>
+                  <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                  <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                  <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                  <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                  <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                  <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
+                </DefinitionList>
+              </Panel>
+            </Stack>
+          </Section>
+        </Stack>
       </Stack>
-    </Sidebar>
+    </Cluster>
   </Container>
 </div>
 ```
@@ -886,14 +909,16 @@ render(<SingleOneColumnLayout />)
 
 - オブジェクトを頻繁に切り替える場合
 
-オブジェクトの見出し領域とコレクション領域、シングル領域で構成されます。コレクション領域には[SideNav](/products/components/side-nav/)を使います。シングル領域はシングルのレイアウトを取ります。
+オブジェクトの見出し領域とコレクション領域、シングル領域で構成します。コレクション領域には[SideNav](/products/components/side-nav/)を使います。シングル領域はシングルのレイアウトを取ります。
+
+コレクション領域が左カラム、シングル領域が右カラムになるのは、コレクション領域で選んだ項目がシングル領域の内容を決めるという、情報の階層構造を反映するためです（[ナビゲーション](#h4-4)）。見出しもこの階層構造に合わせ、シングル領域の見出しには、コレクション領域で選んでいる項目の名前を表示します。
 
 ![イメージ画像：ヘッダーと見出し領域が垂直方向に積み重なっている。その下に、左側にコレクション、右側にシングルが並んでいる。](./images/single-with-collection.png)
 
 実装例：
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ minHeight: '100svh', width: '100%' }}>
+<div className="shr-min-h-[100svh] shr-w-full shr-bg-background">
   <div className="shr-z-1 shr-relative">
     <AppHeader
       appName="すごいプロダクト"
@@ -907,29 +932,29 @@ render(<SingleOneColumnLayout />)
     />
   </div>
   <Container>
-    <Stack gap={2}>
-      <Stack gap={1.5}>
+    <Stack gap={1.5}>
+      <Stack>
         <UpwardLink href="#">一覧に戻る</UpwardLink>
         <Stack>
-          <Sidebar align="center" right>
+          <Cluster grow="start" gap={1} align="center">
             <div className="shr-inline-block">
               <StatusLabel style={{ verticalAlign: 'text-bottom', marginInlineEnd: '0.5rem' }}>ステータス</StatusLabel>
               { /* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */ }
               <PageHeading autoPageTitle={false} size="XXL" className="shr-inline">ページタイトル</PageHeading>
             </div>
-            <Cluster>
+            <Cluster className="shr-grow">
               <Button>操作</Button>
               <Button>操作</Button>
               <Button>操作</Button>
             </Cluster>
-          </Sidebar>
+          </Cluster>
           <p>ページの説明。詳しくは<HelpLink href="/" target="_blank">ヘルプページ</HelpLink>を参照してください。</p>
         </Stack>
       </Stack>
-      <Base>
-        <BaseColumn rounded bgColor="OVER_BACKGROUND" padding={0}>
-          <Sidebar gap={0}>
-            <BaseColumn style={{ flexBasis: '15em' }} padding={{ block: 0.5, inline: 0 }} rounded="left" className="shr-shadow-layer-1" bgColor="WHITE">
+      <Panel>
+        <Groupbox rounded bgColor="OVER_BACKGROUND" padding={0} overflow="clip">
+          <Cluster grow="end" gap={0}>
+            <Groupbox padding={{ block: 0.5, inline: 0 }} rounded="left" className="shr-shadow-layer-2 shr-grow shr-basis-[15em]" bgColor="WHITE">
               <SideNav className="shr-bg-white">
                 <SideNavItemAnchor id="nav-1" href="#" current>項目1</SideNavItemAnchor>
                 <SideNavItemAnchor id="nav-2" href="#" >項目2</SideNavItemAnchor>
@@ -942,22 +967,22 @@ render(<SingleOneColumnLayout />)
                 <SideNavItemAnchor id="nav-9" href="#" >項目9</SideNavItemAnchor>
                 <SideNavItemAnchor id="nav-10" href="#">項目10</SideNavItemAnchor>
               </SideNav>
-            </BaseColumn>
+            </Groupbox>
             <Section className="shr-p-1.5">
               <Stack gap={2}>
-                <Heading size="XL">見出し</Heading>
+                <Heading size="XL">項目1</Heading>
                 <Section>
                   <Stack>
-                    <Sidebar right align="center">
+                    <Cluster grow="start" gap={1} align="center">
                       <Heading>見出し</Heading>
-                      <Button>操作</Button>
-                    </Sidebar>
-                    <Base padding={1.5}>
+                      <Button className="shr-grow">操作</Button>
+                    </Cluster>
+                    <Panel padding={1.5}>
                       <Stack gap={1.5}>
                         <p>説明テキスト。</p>
                         <Stack gap={0.5}>
                           <Heading type="blockTitle">タイトル</Heading>
-                          <BaseColumn>
+                          <Groupbox>
                             <Stack>
                               <p>説明テキスト。</p>
                               <DefinitionList>
@@ -965,24 +990,24 @@ render(<SingleOneColumnLayout />)
                                 <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
                               </DefinitionList>
                             </Stack>
-                          </BaseColumn>
+                          </Groupbox>
                         </Stack>
                       </Stack>
-                    </Base>
+                    </Panel>
                   </Stack>
                 </Section>
                 <Section>
                   <Stack>
-                    <Sidebar right align="center">
+                    <Cluster grow="start" gap={1} align="center">
                       <Heading>見出し</Heading>
-                      <Button>操作</Button>
-                    </Sidebar>
-                    <Base padding={1.5}>
+                      <Button className="shr-grow">操作</Button>
+                    </Cluster>
+                    <Panel padding={1.5}>
                       <Stack gap={1.5}>
                         <p>説明テキスト。</p>
                         <Stack gap={0.5}>
                           <Heading type="blockTitle">タイトル</Heading>
-                          <BaseColumn>
+                          <Groupbox>
                             <Stack>
                               <p>説明テキスト。</p>
                               <DefinitionList>
@@ -990,18 +1015,18 @@ render(<SingleOneColumnLayout />)
                                 <DefinitionListItem maxColumns={3} term="項目">内容</DefinitionListItem>
                               </DefinitionList>
                             </Stack>
-                          </BaseColumn>
+                          </Groupbox>
                         </Stack>
                       </Stack>
-                    </Base>
+                    </Panel>
                   </Stack>
                 </Section>
 
               </Stack>
             </Section>
-          </Sidebar>
-        </BaseColumn>
-      </Base>
+          </Cluster>
+        </Groupbox>
+      </Panel>
     </Stack>
   </Container>
 </div>
@@ -1027,19 +1052,23 @@ render(<SingleOneColumnLayout />)
 
 ##### [WIP] SideNavをドロワーで表示する
 
-<BaseColumn className="shr-mt-1">
+<Groupbox className="shr-mt-1">
     <ResponseMessage status="info">SideNavをドロワーで表示できるよう、smarthr-uiでの対応を検討中です。</ResponseMessage>
-</BaseColumn>
+</Groupbox>
 
 [SideNav](/products/components/side-nav/)を使ったコレクションをドロワーで表示します。コレクションがなくなるため、ページレイアウトは[シングル（1カラム）](#h3-9)の形を取ります。ドロワーは該当のセクション内で開閉できます。ドロワーを開くボタンをセクション内に表示してください。
 
 
 <Grid>
     <ImgWithDesc description="ドロワーが閉じている初期状態">
-    ![実例画像：縦長の画面に、ヘッダー・見出し領域・Baseが垂直方向に積み重なっている。Base内に、メニューと書かれたボタンと複数のセクションが垂直方向に積み重なっている。](./images/collection-and-single-2column-mobile-drawer-1.png)
+    ![実例画像：縦長の画面に、ヘッダー・見出し領域・Panelが垂直方向に積み重なっている。Panel内に、メニューと書かれたボタンと複数のセクションが垂直方向に積み重なっている。](./images/collection-and-single-2column-mobile-drawer-1.png)
     </ImgWithDesc>
 
     <ImgWithDesc description="ドロワーが開いた状態">
-    ![実例画像：縦長の画面に、ヘッダー・見出し領域・Baseが垂直方向に積み重なっている。Base上に、ナビゲーションのリストが表示されている。](./images/collection-and-single-2column-mobile-drawer-2.png)
+    ![実例画像：縦長の画面に、ヘッダー・見出し領域・Panelが垂直方向に積み重なっている。Panel上に、ナビゲーションのリストが表示されている。](./images/collection-and-single-2column-mobile-drawer-2.png)
     </ImgWithDesc>
 </Grid>
+
+## 使い方チェックリスト
+
+<Checklist name="PageLayout" title="ページレイアウト" />
