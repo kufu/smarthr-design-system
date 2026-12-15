@@ -30,11 +30,22 @@ export default function ComponentPreview({ background = 'WHITE', canvas, childre
     if (!canvas) {
       return;
     }
-    if (!ref.current) {
+    const element = ref.current;
+    if (!element) {
       return;
     }
-    const { width } = ref.current.getBoundingClientRect();
-    setScale(width / canvas);
+    const updateScale = () => {
+      const { width } = element.getBoundingClientRect();
+      // 閉じた details の中などで幅が 0 のときは、表示されてから計算する
+      if (width > 0) {
+        setScale(width / canvas);
+      }
+    };
+    updateScale();
+    // 幅が変わったとき（details を開いたとき、ウィンドウの幅を変えたときなど）に計算し直す
+    const resizeObserver = new ResizeObserver(updateScale);
+    resizeObserver.observe(element);
+    return () => resizeObserver.disconnect();
   }, [canvas]);
 
   return (

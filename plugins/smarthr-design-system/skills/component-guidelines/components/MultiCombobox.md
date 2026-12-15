@@ -10,7 +10,7 @@ import { MultiCombobox, MultiCombobox } from 'smarthr-ui'
 
 ## Props
 
-> ℹ️ この Props 情報は **smarthr-ui v103.1.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
+> ℹ️ この Props 情報は **smarthr-ui v104.0.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
 
 ### MultiCombobox
 | Props 名 | 型 | デフォルト値 | 必須 | 説明 |
@@ -26,16 +26,17 @@ import { MultiCombobox, MultiCombobox } from 'smarthr-ui'
 | required | boolean | false | - | input 要素の `required` 属性の値 |
 | width | string \| number | - | - | input 要素の `width` スタイルに適用する値 |
 | items | ComboboxItem<T>[] | - | ✓ | 選択可能なアイテムのリスト |
-| creatable | boolean | false | - | `true` のとき、 `items` 内に存在しないアイテムを新しく追加できるようになる |
+| creatable | boolean | false | - | `true` のとき、 `items` 内に存在しないアイテムを新しく追加できるようになる  新規追加したアイテムは選択状態に自動では反映されないため、 `selectedItem` / `selectedItems` による制御（`onAdd` で `items` に追加した上で選択状態を更新する）と組み合わせて使用すること。 `defaultSelectedItem` / `defaultSelectedItems` のみを指定した非制御の使用方法では、新規追加したアイテムは選択されない。 |
 | disableFiltering | boolean | - | - | `true` のとき、`inputValue` による絞り込みを無効化する。 サーバーサイド検索と組み合わせるなど、`items` が既に絞り込み済みの場合に指定する |
 | isLoading | boolean | - | - | `true` のとき、ドロップダウンリスト内にローダーを表示する |
 | dropdownHelpMessage | ReactNode | - | - | ドロップダウンリスト内に表示するヘルプメッセージ |
 | dropdownWidth | string \| number | auto | - | ドロップダウンリストの `width` スタイルに適用する値 |
 | onChangeInput | (e: ChangeEvent<HTMLInputElement, Element>) => void | - | - | input 要素の `value` が変わった時に発火するコールバック関数 |
-| onAdd | (label: string) => void | - | - | `items` 内に存在しないアイテムが追加されたときに発火するコールバック関数 |
+| onAdd | (label: string) => void | - | - | `items` 内に存在しないアイテムが追加されたときに発火するコールバック関数  このコールバックは追加の通知のみを行い、選択状態の更新は行わない。 `items` への追加と選択状態の更新（`selectedItem` / `selectedItems` と `onChangeSelected` 等）は呼び出し側で行うこと。 |
 | onChangeSelected | (selectedItems: ComboboxItem<T>[]) => void | - | - | 選択されているアイテムのリストが変わった時に発火するコールバック関数 |
 | noResultText | ReactNode | - | - | 検索結果が0件の時に表示するコンテンツ |
-| selectedItems | (ComboboxItem<T> & { deletable?: boolean; })[] | - | ✓ | 選択されているアイテムのリスト |
+| selectedItems | DeletableComboboxItem<T>[] | - | - | 選択されているアイテムのリスト |
+| defaultSelectedItems | DeletableComboboxItem<T>[] | - | - | デフォルトで選択するアイテムのリスト |
 | selectedItemEllipsis | boolean | - | - | 選択されているアイテムのラベルを省略表示するかどうか |
 | inputValue | string | - | - | テキストボックスの `value` 属性の値。 `onChangeInput` と併せて設定することで、テキストボックスの挙動が制御可能になる。 |
 | onDelete | (item: ComboboxItem<T>) => void | - | - | 選択されているアイテムの削除ボタンがクリックされた時に発火するコールバック関数 |
@@ -55,16 +56,17 @@ import { MultiCombobox, MultiCombobox } from 'smarthr-ui'
 | required | boolean | false | - | input 要素の `required` 属性の値 |
 | width | string \| number | - | - | input 要素の `width` スタイルに適用する値 |
 | items | ComboboxItem<T>[] | - | ✓ | 選択可能なアイテムのリスト |
-| creatable | boolean | false | - | `true` のとき、 `items` 内に存在しないアイテムを新しく追加できるようになる |
+| creatable | boolean | false | - | `true` のとき、 `items` 内に存在しないアイテムを新しく追加できるようになる  新規追加したアイテムは選択状態に自動では反映されないため、 `selectedItem` / `selectedItems` による制御（`onAdd` で `items` に追加した上で選択状態を更新する）と組み合わせて使用すること。 `defaultSelectedItem` / `defaultSelectedItems` のみを指定した非制御の使用方法では、新規追加したアイテムは選択されない。 |
 | disableFiltering | boolean | - | - | `true` のとき、`inputValue` による絞り込みを無効化する。 サーバーサイド検索と組み合わせるなど、`items` が既に絞り込み済みの場合に指定する |
 | isLoading | boolean | - | - | `true` のとき、ドロップダウンリスト内にローダーを表示する |
 | dropdownHelpMessage | ReactNode | - | - | ドロップダウンリスト内に表示するヘルプメッセージ |
 | dropdownWidth | string \| number | auto | - | ドロップダウンリストの `width` スタイルに適用する値 |
 | onChangeInput | (e: ChangeEvent<HTMLInputElement, Element>) => void | - | - | input 要素の `value` が変わった時に発火するコールバック関数 |
-| onAdd | (label: string) => void | - | - | `items` 内に存在しないアイテムが追加されたときに発火するコールバック関数 |
+| onAdd | (label: string) => void | - | - | `items` 内に存在しないアイテムが追加されたときに発火するコールバック関数  このコールバックは追加の通知のみを行い、選択状態の更新は行わない。 `items` への追加と選択状態の更新（`selectedItem` / `selectedItems` と `onChangeSelected` 等）は呼び出し側で行うこと。 |
 | onChangeSelected | (selectedItems: ComboboxItem<T>[]) => void | - | - | 選択されているアイテムのリストが変わった時に発火するコールバック関数 |
 | noResultText | ReactNode | - | - | 検索結果が0件の時に表示するコンテンツ |
-| selectedItems | (ComboboxItem<T> & { deletable?: boolean; })[] | - | ✓ | 選択されているアイテムのリスト |
+| selectedItems | DeletableComboboxItem<T>[] | - | - | 選択されているアイテムのリスト |
+| defaultSelectedItems | DeletableComboboxItem<T>[] | - | - | デフォルトで選択するアイテムのリスト |
 | selectedItemEllipsis | boolean | - | - | 選択されているアイテムのラベルを省略表示するかどうか |
 | inputValue | string | - | - | テキストボックスの `value` 属性の値。 `onChangeInput` と併せて設定することで、テキストボックスの挙動が制御可能になる。 |
 | onDelete | (item: ComboboxItem<T>) => void | - | - | 選択されているアイテムの削除ボタンがクリックされた時に発火するコールバック関数 |

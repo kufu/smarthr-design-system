@@ -10,7 +10,7 @@ import { SingleCombobox } from 'smarthr-ui'
 
 ## Props
 
-> ℹ️ この Props 情報は **smarthr-ui v103.1.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
+> ℹ️ この Props 情報は **smarthr-ui v104.0.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
 
 | Props 名 | 型 | デフォルト値 | 必須 | 説明 |
 |---|---|---|---|---|
@@ -26,14 +26,15 @@ import { SingleCombobox } from 'smarthr-ui'
 | required | boolean | - | - | input 要素の `required` 属性の値 |
 | width | string \| number | - | - | input 要素の `width` スタイルに適用する値 |
 | items | ComboboxItem<T>[] | - | ✓ | 選択可能なアイテムのリスト |
-| creatable | boolean | - | - | `true` のとき、 `items` 内に存在しないアイテムを新しく追加できるようになる |
+| creatable | boolean | - | - | `true` のとき、 `items` 内に存在しないアイテムを新しく追加できるようになる  新規追加したアイテムは選択状態に自動では反映されないため、 `selectedItem` / `selectedItems` による制御（`onAdd` で `items` に追加した上で選択状態を更新する）と組み合わせて使用すること。 `defaultSelectedItem` / `defaultSelectedItems` のみを指定した非制御の使用方法では、新規追加したアイテムは選択されない。 |
 | disableFiltering | boolean | - | - | `true` のとき、`inputValue` による絞り込みを無効化する。 サーバーサイド検索と組み合わせるなど、`items` が既に絞り込み済みの場合に指定する |
 | isLoading | boolean | - | - | `true` のとき、ドロップダウンリスト内にローダーを表示する |
 | dropdownHelpMessage | ReactNode | - | - | ドロップダウンリスト内に表示するヘルプメッセージ |
 | dropdownWidth | string \| number | auto | - | ドロップダウンリストの `width` スタイルに適用する値 |
 | onChangeInput | (e: ChangeEvent<HTMLInputElement, Element>) => void | - | - | input 要素の `value` が変わった時に発火するコールバック関数 |
-| onAdd | (label: string) => void | - | - | `items` 内に存在しないアイテムが追加されたときに発火するコールバック関数 |
-| selectedItem | ComboboxItem<T> | - | ✓ | 選択されているアイテム |
+| onAdd | (label: string) => void | - | - | `items` 内に存在しないアイテムが追加されたときに発火するコールバック関数  このコールバックは追加の通知のみを行い、選択状態の更新は行わない。 `items` への追加と選択状態の更新（`selectedItem` / `selectedItems` と `onChangeSelected` 等）は呼び出し側で行うこと。 |
+| selectedItem | ComboboxItem<T> | - | - | 選択されているアイテム |
+| defaultSelectedItem | ComboboxItem<T> | - | - | 非制御(uncontrolled)コンポーネントとして使う場合の初期値。`selectedItem` を指定した場合は無視される |
 | emptySelectionFallbackItem | ComboboxItem<T> | - | - | フォーカスが外れた際、selectedItemが未選択の場合に自動選択されるアイテム |
 | onClear | () => void | - | - | 選択されているアイテムがクリアされた時に発火するコールバック関数 |
 | onClearClick | (e: MouseEvent<Element, MouseEvent>) => void | - | - | 選択されているアイテムがクリアされた時に発火するコールバック関数 指定している場合、クリア時にonClickを実行せずにonClearClickのみ実行する |

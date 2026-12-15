@@ -1,0 +1,7 @@
+/*
+ * コード例のプレビュー（iframe）用のユーティリティクラス。
+ * iframe は親ページの CSS を引き継がず、smarthr-ui.css には smarthr-ui 自身が使うクラスしか入っていない。
+ * そのため記事のコード例に書いた shr-basis-col2 や shr-basis-[15em] などは、ここで生成して読み込ませる。
+ * content は tailwind.config.mjs と同じ（記事の mdx を含む）。
+ */
+@tailwind utilities;

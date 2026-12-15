@@ -54,20 +54,163 @@ import imageUrlAccessibilityDont from './images/danger-buttons-in-smarthr-table.
 
 ![確認ダイアログ](./images/confirmation-dialog.png)
 
+実装例：
+
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="bulk-send-dialog">
+    <Button prefix={<FaPaperPlaneIcon />}>一括送信</Button>
+  </RemoteDialogTrigger>
+  <ActionDialog
+    id="bulk-send-dialog"
+    heading="給与明細の一括送信"
+    actionButton="一括送信"
+    onClickAction={(e, { close }) => {
+      close()
+    }}
+    size="S"
+  >
+    {/* 対象となる件数と、操作の実行で何が起こるかを表示する */}
+    <p>
+      選択した給与明細<strong>50件</strong>を一括送信しますか？{'　'}この操作は元に戻せません。
+    </p>
+  </ActionDialog>
+</>
+```
+
 CSVダウンロード実行の確認ダイアログでは、操作の実行により何が起こるかを表示します。
 
 ![CSVダウンロード実行の確認ダイアログ](./images/dwonload-dialog.png)
+
+実装例：
+
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="csv-download-dialog">
+    <Button prefix={<FaCloudArrowDownIcon />}>CSVダウンロード</Button>
+  </RemoteDialogTrigger>
+  <ActionDialog
+    id="csv-download-dialog"
+    heading="給与明細のCSVダウンロード"
+    actionButton="書き出し"
+    onClickAction={(e, { close }) => {
+      close()
+    }}
+    size="S"
+  >
+    <p>［書き出し］を押すと、バックグラウンド処理を受け付けます。</p>
+  </ActionDialog>
+</>
+```
 
 #### 削除ダイアログ
 [削除ダイアログ](/products/design-patterns/delete-dialog/)の基準に従い削除する対象や注意事項を表示します。
 
 ![削除ダイアログ](./images/delete-dialog.png)
 
+実装例：
+
+```tsx editable hideCode
+<>
+  <RemoteDialogTrigger targetId="delete-employee-dialog">
+    <Button prefix={<FaTrashCanIcon />}>削除</Button>
+  </RemoteDialogTrigger>
+  <FormDialog
+    id="delete-employee-dialog"
+    heading="従業員の削除"
+    actionButton={{ text: '削除', theme: 'danger' }}
+    onSubmit={(e, { close }) => {
+      close()
+    }}
+    size="S"
+  >
+    <Stack gap={1.5}>
+      <p>{'以下の従業員を削除しますか？　この操作は元に戻せません。'}</p>
+      <DefinitionList>
+        <DefinitionListItem term={{ text: '削除する従業員', styleType: 'blockTitle' }}>草野 栄一郎</DefinitionListItem>
+      </DefinitionList>
+      <Stack gap={0.5}>
+        <Groupbox>
+          <Stack>
+            <Heading type="blockTitle" icon={<WarningIcon />}>注意事項</Heading>
+            <ul className="shr-list-disc shr-ps-1.5">
+              <li>従業員に紐づいた手続きや書類、給与明細、マイナンバーも削除されます。</li>
+              <li>草野 栄一郎さんの従業員情報に含まれる家族情報も削除されます。</li>
+            </ul>
+          </Stack>
+        </Groupbox>
+        {/* 削除に伴う影響が大きいため、確認のチェックボックスを設ける。チェックを入れずに［削除］を押すとエラーになる */}
+        <Groupbox>
+          <Checkbox name="delete_confirm" required>注意事項を確認しました。</Checkbox>
+        </Groupbox>
+      </Stack>
+    </Stack>
+  </FormDialog>
+</>
+```
+
 ### 説明をはさむ
 
 多くのユーザーを対象とした情報の一括更新を実行する際には、更新するために必要な手順の説明と何が起こるかを伝える必要があります。伝えるべき情報量を考慮してページを採用する場合もあるでしょう。
 
-![説明をはさむ](./images/bulk_update.png)
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+  </div>
+  <Container>
+    <Stack gap={2}>
+      {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+      <PageHeading autoPageTitle={false}>従業員情報の一括更新</PageHeading>
+      <form onSubmit={(e) => e.preventDefault()}>
+        <Fieldset legend={{ text: 'ファイルの取り込み', styleType: 'sectionTitle' }} innerMargin={1}>
+          <Panel padding={1.5}>
+            <Stack gap={1.5} align="flex-start">
+              <p>準備したファイルを選択し、［取り込む］を押してください。</p>
+              <FormControl label="取り込むファイル">
+                <InputFile name="import_file" label="ファイルを選択" />
+              </FormControl>
+              <Button type="submit" variant="primary">取り込む</Button>
+            </Stack>
+          </Panel>
+        </Fieldset>
+      </form>
+      <Section>
+        <Stack>
+          <Heading>ファイルの作り方</Heading>
+          <Panel padding={1.5}>
+            <Stack gap={1.5}>
+              <p>一括更新する従業員情報を入力したファイルを作ります。</p>
+              <Section>
+                <Stack gap={0.5} align="flex-start">
+                  <Heading type="blockTitle">ファイルのダウンロード</Heading>
+                  <Button prefix={<FaCloudArrowDownIcon />}>従業員の一覧をダウンロード</Button>
+                </Stack>
+              </Section>
+              <Section>
+                <Stack gap={0.5}>
+                  <Heading type="blockTitle">ファイルの編集</Heading>
+                  {/* 実行すると何が起こるかを、手順の説明の中で伝える */}
+                  <Groupbox>
+                    <ul className="shr-list-disc shr-ps-1.5">
+                      <li>
+                        <strong>更新しない項目は列ごと削除してください。セルが空欄になっていると、空欄として項目が更新されます。</strong>
+                      </li>
+                      <li>ファイルの1行目に、SmartHR上の項目名を入力してください。</li>
+                      <li>ファイルのA列に、社員番号を入力してください。</li>
+                      <li>セルの書式設定は「文字列」にしてください。</li>
+                    </ul>
+                  </Groupbox>
+                </Stack>
+              </Section>
+            </Stack>
+          </Panel>
+        </Stack>
+      </Section>
+    </Stack>
+  </Container>
+</div>
+```
 
 
 ### 視覚的表現で目立ちにくくする
@@ -78,6 +221,48 @@ CSVダウンロード実行の確認ダイアログでは、操作の実行に�
 
 ![視覚的表現のレイアウトで目立ちにくくする](./images/button-layout.png)
 
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+  </div>
+  <Container>
+    <Stack gap={1.5}>
+      <Stack>
+        <UpwardLink href="#">一覧に戻る</UpwardLink>
+        <Cluster align="center" grow="start">
+          <Cluster align="center">
+            {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+            <PageHeading autoPageTitle={false}>草野 栄一郎</PageHeading>
+            <DropdownMenuButton trigger="操作">
+              <Button>通常の操作1</Button>
+              <Button>通常の操作2</Button>
+              <Button>通常の操作3</Button>
+              {/* 2. 領域を区切って置く */}
+              <DropdownMenuGroup>
+                <Button>ワンクッション必要な操作</Button>
+              </DropdownMenuGroup>
+            </DropdownMenuButton>
+          </Cluster>
+          {/* 1. その他の操作ボタンから距離を取って置く */}
+          <Button variant="text" prefix={<FaCircleExclamationIcon />}>ワンクッション必要な操作</Button>
+        </Cluster>
+      </Stack>
+      <Panel padding={1.5}>
+        <DefinitionList>
+          <DefinitionListItem term="社員番号">SHR0001</DefinitionListItem>
+          <DefinitionListItem term="部署">営業一課</DefinitionListItem>
+          <DefinitionListItem term="役職">課長</DefinitionListItem>
+          <DefinitionListItem term="雇用形態">正社員</DefinitionListItem>
+        </DefinitionList>
+      </Panel>
+    </Stack>
+  </Container>
+</div>
+```
+
 #### 装飾でコントロールする
 
 メインの操作領域にあるが、ユーザーの誤操作を防ぐためにボタンの装飾（1）を省くことで視覚的優先度を下げます。
@@ -87,12 +272,118 @@ CSVダウンロード実行の確認ダイアログでは、操作の実行に�
 
 ![視覚的表現の装飾で目立ちにくくする](./images/button-decoration.png)
 
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+  </div>
+  <Container>
+    <Stack gap={2}>
+      {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+      <PageHeading autoPageTitle={false}>SHR001 須磨 英子さんの給与振込口座申請</PageHeading>
+      <Section>
+        <Stack>
+          <Heading>申請者</Heading>
+          <Panel padding={1.5}>
+            <DefinitionList>
+              <DefinitionListItem term="氏名">SHR001 須磨 英子</DefinitionListItem>
+              <DefinitionListItem term="部署">営業一課</DefinitionListItem>
+            </DefinitionList>
+          </Panel>
+        </Stack>
+      </Section>
+      <Section>
+        <Stack>
+          <Heading>申請内容</Heading>
+          <Panel padding={1.5}>
+            <DefinitionList>
+              <DefinitionListItem term="銀行コード">英子銀行（BBBB）</DefinitionListItem>
+              <DefinitionListItem term="支店コード">六本木一丁目（111）</DefinitionListItem>
+              <DefinitionListItem term="預金種別">普通</DefinitionListItem>
+              <DefinitionListItem term="口座番号">7654321</DefinitionListItem>
+            </DefinitionList>
+          </Panel>
+        </Stack>
+      </Section>
+      {/* 1. ［申請を取り消す］はボタンの装飾を省き、サイズ小のTextボタンにする */}
+      <FloatArea
+        tertiaryButton={
+          <Button variant="text" size="S" prefix={<FaCircleXmarkIcon />}>
+            申請を取り消す
+          </Button>
+        }
+        secondaryButton={<Button>差し戻し</Button>}
+        primaryButton={<Button variant="primary">承認</Button>}
+      />
+    </Stack>
+  </Container>
+</div>
+```
+
 
 ### 例外：ワンクッションはさめない
 
-「[視覚的表現で目立ちにくくする](#h3-0)」例のようにレイアウトの差をどうしてもつけられず、ダイアログなどでワンクッションはさめない場合は、**例外として**Dangerボタン（1）などのユーザーへ警告を伝えるボタンを設置してください。
+「[視覚的表現で目立ちにくくする](#h3-3)」例のようにレイアウトの差をどうしてもつけられず、ダイアログなどでワンクッションはさめない場合は、**例外として**Dangerボタン（1）などのユーザーへ警告を伝えるボタンを設置してください。
 
 <DoAndDont type="dont">
-    <Image slot="img" src={imageUrlAccessibilityDont} alt="Dont" />
+    <div slot="img">
+      <Image src={imageUrlAccessibilityDont} alt="Dont" />
+
+実装例：
+
+```tsx editable hideCode background=DOT canvas=1400
+<div className="shr-w-full shr-bg-background">
+  <div className="shr-relative shr-z-1">
+    <AppHeader tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]} currentTenantId="smarthr" />
+  </div>
+  <Container>
+    <Stack gap={1.5}>
+      {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+      <PageHeading autoPageTitle={false}>従業員リスト</PageHeading>
+      <Panel>
+        <Table rounded>
+          <thead>
+            <tr>
+              <ThCheckbox name="all_employees" />
+              <Th>社員番号</Th>
+              <Th>氏名</Th>
+              <Th>部署</Th>
+              <Th contentWidth="1px">操作</Th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              { id: 'SHR0001', name: '草野 栄一郎', department: '営業部一課' },
+              { id: 'SHR0002', name: '岩下 香澄', department: '営業部二課' },
+              { id: 'SHR0003', name: '島袋 月代', department: '営業部三課' },
+              { id: 'SHR0004', name: '永山 侑太郎', department: '人事部' },
+              { id: 'SHR0005', name: '上原 玲子', department: '人事部' },
+            ].map(({ id, name, department }) => (
+              <tr key={id}>
+                <TdCheckbox name="employee" aria-labelledby={`name-${id}`} />
+                <Td>{id}</Td>
+                <Td>
+                  <TextLink href="#" id={`name-${id}`}>{name}</TextLink>
+                </Td>
+                <Td>{department}</Td>
+                <Td>
+                  <Cluster className="shr-flex-nowrap">
+                    <Button size="S">編集</Button>
+                    {/* 1. ファーストビューですぐに触れる操作列に、Dangerボタンが連続して並んでいる */}
+                    <Button size="S" variant="danger">削除</Button>
+                  </Cluster>
+                </Td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </Panel>
+    </Stack>
+  </Container>
+</div>
+```
+    </div>
     <Text slot="label">一覧の操作列などのファーストビューですぐに触れる領域への「ワンクションはさめない操作」の設置や、Dangerボタンを連続して設置することは通常**推奨しません。**</Text>
 </DoAndDont>
