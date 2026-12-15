@@ -91,16 +91,6 @@ items:
     text: 'ページ全体の状態を伝える InformationPanel は、リード文の下に置く'
     source_section: '構成 > コンテナ領域 > 見出し領域'
 
-  - severity: should
-    text: 'ページ全体に対する操作は、PageHeading と同じ行の右端に置く'
-    source_section: '構成 > コンテナ領域 > 見出し領域'
-    sub_items:
-      - '画面幅が狭くて同じ行に収まらないときは、PageHeading の下に折り返す'
-
-  - severity: should
-    text: 'ページ全体に対する操作のうち、主な操作以外は DropdownMenuButton にまとめて、PageHeading の横幅を確保することを検討してよい'
-    source_section: '構成 > コンテナ領域 > 見出し領域'
-
   - severity: must
     text: '見出しのサイズは、ページ内の情報の階層に合わせて選ぶ'
     source_section: '構成 > コンテナ領域 > 見出し領域'
@@ -116,6 +106,12 @@ items:
   - severity: must
     text: 'セクションに対する操作は、セクションタイトルと同じ行の右端に置く'
     source_section: '構成 > コンテナ領域 > コンテンツ領域'
+
+  - severity: should
+    text: 'セクションに対する操作には、通常サイズのボタンを使う'
+    source_section: '構成 > コンテナ領域 > コンテンツ領域'
+    sub_items:
+      - '画面幅が狭くて同じ行に収まらないときは、セクションタイトルの下に折り返す'
 
   - severity: should
     text: 'ブロックに対する操作は、ブロックタイトルと同じ行の右端に置く'
