@@ -160,6 +160,10 @@ TabBarやSideNavを使った例は、[視覚的グルーピング](/products/des
 
 処理中であることなど、ページ全体の状態を伝える[InformationPanel](/products/components/information-panel/)は、リード文の下に置きます。
 
+ページ全体に対する操作（編集や削除など）は、PageHeadingと同じ行の右端に置きます。[セクションに対する操作](#h4-6)と置き方を揃えると、どの見出しに対する操作なのかを見分けやすくなります。画面幅が狭くて同じ行に収まらないときは、PageHeadingの下に折り返します。
+
+主な操作以外は[DropdownMenuButton](/products/components/dropdown/dropdown-menu-button/)にまとめると、PageHeadingの横幅を確保できます。
+
 見出しのサイズは、ページ内の情報の階層に合わせて選びます。[FormControl](/products/components/form-control/)や[Fieldset](/products/components/fieldset/)のタイトル（`label`や`legend`）は、基本的に[Heading](/products/components/heading/)の`blockTitle`以下の階層として扱い、それより上の階層の見出しがタイトルより大きく表示されるようにします。セクションの上に見出しの段が足りないときは、PageHeadingのサイズを`XXL`にして、見出しの段を確保します。例えば、[コレクションとシングルの2カラム](#h3-13)では、PageHeadingを`XXL`、シングル領域の見出しを`XL`にしています。
 
 #### コンテンツ領域
@@ -167,6 +171,8 @@ TabBarやSideNavを使った例は、[視覚的グルーピング](/products/des
 コンテンツ領域には、ページの内容となる伝えたい情報や操作を表示します。主に[セクション](/products/design-patterns/visual-grouping/#h3-5)を表示します。
 
 セクションに対する操作（項目の追加や編集など）は、セクションタイトルと同じ行の右端に置きます。
+
+[ブロック](/products/design-patterns/visual-grouping/#h3-6)に対する操作は、ブロックタイトルと同じ行の右端に、サイズ小のボタンで置きます。見出しの大きさに合わせてボタンも小さくすると、セクションに対する操作と見分けやすくなります。モバイルでのボタンの大きさは、[Button/通常サイズのボタンを使う](/products/components/button/#h4-6)を参照してください。
 
 ## レイアウト
 
