@@ -348,7 +348,7 @@ render(<ValidateOnSubmitForm />)
 </div>
 ```
 
-複数行のテキストなど多くの情報を表示する場合は、成功時には`success`状態、失敗時には`error`状態で[InformationPanel](/products/components/information-panel/)を表示します。InformationPanelで入力内容の不備を一覧で表示する場合は、各項目に、該当する入力要素へ移動できるリンクを置きます。
+複数行のテキストなど多くの情報を表示する場合は、成功時には`success`状態、失敗時には`error`状態で[InformationPanel](/products/components/information-panel/)を表示します。InformationPanelで入力内容の不備を一覧で表示する場合は、各項目に、該当する入力要素へ移動できるリンクを置きます。この場合も、入力要素と送信ボタンにエラーメッセージを表示します。
 
 ```tsx editable hideCode background=DOT canvas=1400 withStyled
 type ApprovalStep = {
