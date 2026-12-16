@@ -3,6 +3,8 @@ title: 'SafeBrowserTranslation'
 description: 'ブラウザの自動翻訳を使っている画面で、条件によって表示・非表示が切り替わるテキストが原因で、画面全体がクラッシュ（エラーで表示されなくなること）するのを防ぐためのコンポーネントです。見た目や意味は持たず、テキストを要素で囲むためだけに使います。'
 ---
 
+import Checklist from '@/components/article/Checklist/Checklist.astro'
+
 ブラウザの自動翻訳を使っている画面で、条件によって表示・非表示が切り替わるテキストが原因で、画面全体がクラッシュ（エラーで表示されなくなること）するのを防ぐためのコンポーネントです。見た目や意味は持たず、テキストを要素で囲むためだけに使います。
 
 ## なぜ必要なのか
@@ -36,7 +38,7 @@ Google翻訳などのブラウザの自動翻訳機能は、ページ内のテ�
 )}
 ```
 
-## 使い方
+## 使用上の注意
 
 ### まずマークアップを見直す
 
@@ -77,3 +79,7 @@ Google翻訳などのブラウザの自動翻訳機能は、ページ内のテ�
 `eslint-plugin-smarthr`の[`smarthr/require-safe-browser-translation`](https://github.com/kufu/tamatebako/tree/master/packages/eslint-plugin-smarthr/rules/require-safe-browser-translation)で、`SafeBrowserTranslation`で囲む必要があるテキストや、使い方が適切でない箇所を検知できます。`eslint-config-smarthr`を使っている場合は有効になっています。
 
 内容が動的に変わる場合の`key`や、出入りする要素の直後にあるテキストなど、ESLintルールでは検知できないケースもあります。
+
+## 使い方チェックリスト
+
+<Checklist name="SafeBrowserTranslation" />

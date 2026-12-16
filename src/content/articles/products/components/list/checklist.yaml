@@ -1,15 +1,31 @@
 items:
+  # 使用上の注意 > オブジェクト同士を比較したい場合はTableを使う
+  - severity: avoid
+    text: 'オブジェクトの情報をもとにオブジェクト同士を比較したい一覧には List を使わず、Table を使う'
+    source_section: '使用上の注意 > オブジェクト同士を比較したい場合はTableを使う'
+
+  # 使用上の注意 > 1つのオブジェクトの情報をラベルと値で見せる場合はDefinitionListを使う
+  - severity: must
+    text: '1つのオブジェクトの情報をラベルと値のペアで並べて見せる場合は、DefinitionList を使う'
+    source_section: '使用上の注意 > 1つのオブジェクトの情報をラベルと値で見せる場合はDefinitionListを使う'
+
   # 構成
   - severity: must
     text: '`List` の中には、アイテムとして `ListItem` または `ListItemAnchor` を並べる'
     source_section: '構成'
+    sub_items:
+      - '1つの `List` のなかでは、`ListItem` と `ListItemAnchor` のどちらかに統一する'
 
   # 構成 > ListItemAnchor
   - severity: should
     text: 'アイテム全体をリンクにして詳細画面などへ移動させたいときは `ListItemAnchor` を使う'
     source_section: '構成 > ListItemAnchor'
 
-  # 区切り線（divider）
+  - severity: must
+    text: '`ListItemAnchor` を使う場合、リンク以外の操作は移動先の詳細画面に表示する'
+    source_section: '構成 > ListItemAnchor'
+
+  # レイアウト > 区切り線（divider）
   - severity: must
     text: 'スクロール領域に配置する場合など、リストの終わりを示したいときは `divider` に `last: true` を指定する'
-    source_section: '区切り線（divider）'
+    source_section: 'レイアウト > 区切り線（divider）'

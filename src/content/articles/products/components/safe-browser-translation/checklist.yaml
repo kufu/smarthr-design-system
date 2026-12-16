@@ -1,15 +1,15 @@
 items:
-  # 使い方 > まずマークアップを見直す
+  # 使用上の注意 > まずマークアップを見直す
   - severity: must
     text: '意味づけやスタイルのために要素で囲むべきテキストは、`SafeBrowserTranslation` ではなく `span` などの適切な要素で囲む'
-    source_section: '使い方 > まずマークアップを見直す'
+    source_section: '使用上の注意 > まずマークアップを見直す'
 
-  # 使い方 > 出入りする要素の直後にある、常に表示されるテキストも囲む
+  # 使用上の注意 > 出入りする要素の直後にある、常に表示されるテキストも囲む
   - severity: must
     text: '出入りする要素の直後にある、常に表示されるテキストを `SafeBrowserTranslation` で囲む'
-    source_section: '使い方 > 出入りする要素の直後にある、常に表示されるテキストも囲む'
+    source_section: '使用上の注意 > 出入りする要素の直後にある、常に表示されるテキストも囲む'
 
-  # 使い方 > 内容が動的に変わる場合はkeyを指定する
+  # 使用上の注意 > 内容が動的に変わる場合はkeyを指定する
   - severity: must
     text: '`useState` などで中身が動的に変わる場合は、`SafeBrowserTranslation` 自体に内容を一意に表す `key` を指定する'
-    source_section: '使い方 > 内容が動的に変わる場合はkeyを指定する'
+    source_section: '使用上の注意 > 内容が動的に変わる場合はkeyを指定する'

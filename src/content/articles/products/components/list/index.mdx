@@ -8,19 +8,32 @@ relatedComponents:
     description: 'アイテム全体をリンクにしたListのアイテムです。詳細画面などへ移動させるときに使います。'
 ---
 import ComponentPropsTable from '@/components/article/ComponentPropsTable.astro'
+import Checklist from '@/components/article/Checklist/Checklist.astro'
 import ComponentStory from '@/components/article/ComponentStory.astro'
 
 見出しと説明を持つアイテムを縦に並べて表示するためのコンポーネントです。お知らせや申請などの一覧を、1件ずつ見出しと説明でまとめて見せるときに使います。
 
+見出しや操作エリアと組み合わせた画面での使い方は、[よくあるリスト](/products/design-patterns/smarthr-list/)を参照してください。
+
 <ComponentStory name="List" />
+
+## 使用上の注意
+
+### オブジェクト同士を比較したい場合はTableを使う
+
+一覧でオブジェクトの情報をもとにオブジェクト同士を比較したい場合、Listは適していません。[Table](/products/components/table/)を使ってください。画面での使い方は[よくあるテーブル](/products/design-patterns/smarthr-table/)を参照してください。
+
+### 1つのオブジェクトの情報をラベルと値で見せる場合はDefinitionListを使う
+
+1つのオブジェクトの情報を、ラベルと値のペアで並べて見せたい場合は、[DefinitionList](/products/components/definition-list/)を使ってください。
 
 ## 構成
 
-`List`の中に、アイテムとして`ListItem`または`ListItemAnchor`を並べます。
+`List`の中に、アイテムとして`ListItem`または`ListItemAnchor`を並べます。1つの`List`のなかでは、`ListItem`と`ListItemAnchor`のどちらかに統一してください。
 
 ### ListItem
 
-`heading`に見出し、`children`に説明を指定します。説明を省略した場合は、説明の領域ごと表示されません。
+`heading`に見出し、`children`に説明を指定します。見出しは`Heading`として表示され、見出しレベルは周囲のセクションから自動で決まります。説明を省略した場合は、説明の領域ごと表示されません。
 
 見出しの上には`status`で`StatusLabel`などのステータスを、アイテムの右端には`action`で`Button`などの操作を配置できます。
 
@@ -45,9 +58,9 @@ import ComponentStory from '@/components/article/ComponentStory.astro'
 
 ### ListItemAnchor
 
-詳細画面などへ移動させるために、アイテム全体をリンクにしたいときは`ListItemAnchor`を使います。リンク先は`href`に指定します。
+詳細画面などへ移動させるために、アイテム全体をリンクにしたいときは`ListItemAnchor`を使います。リンク先は`href`に指定します。ルーティングライブラリの`Link`コンポーネントなどを使う場合は、`slot.renderer`に指定します。
 
-ルーティングライブラリの`Link`コンポーネントなどを使う場合は、`slot.renderer`に指定します。
+アイテム全体がリンクになるため、`ListItemAnchor`には`action`で操作を配置できません。リンク以外の操作は、移動先の詳細画面に表示してください。
 
 ```tsx editable
 <List>
@@ -60,7 +73,9 @@ import ComponentStory from '@/components/article/ComponentStory.astro'
 </List>
 ```
 
-## 区切り線（divider）
+## レイアウト
+
+### 区切り線（divider）
 
 `divider`で、各アイテムの下に引く区切り線を指定できます。デフォルト値は`'full'`で、アイテムの幅いっぱいに引きます。
 
@@ -78,9 +93,11 @@ import ComponentStory from '@/components/article/ComponentStory.astro'
 </List>
 ```
 
-## 余白（padding）
+### 余白（padding）
 
 `ListItem`と`ListItemAnchor`の`padding`で、アイテム内側の余白を指定できます。数値で上下左右をまとめて指定するほか、`block`（上下）と`inline`（左右）を分けて指定したり、`start`と`end`で各辺を個別に指定したりできます。
+
+デフォルト値は上下左右とも`1`です。`ListItemAnchor`は、右側だけ`0.5`になります。
 
 ```tsx editable
 <List>
@@ -92,6 +109,10 @@ import ComponentStory from '@/components/article/ComponentStory.astro'
   </ListItem>
 </List>
 ```
+
+## 使い方チェックリスト
+
+<Checklist name="List" />
 
 ## Props
 
