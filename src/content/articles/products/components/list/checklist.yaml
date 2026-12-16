@@ -1,0 +1,15 @@
+items:
+  # 構成
+  - severity: must
+    text: '`List` の中には、アイテムとして `ListItem` または `ListItemAnchor` を並べる'
+    source_section: '構成'
+
+  # 構成 > ListItemAnchor
+  - severity: should
+    text: 'アイテム全体をリンクにして詳細画面などへ移動させたいときは `ListItemAnchor` を使う'
+    source_section: '構成 > ListItemAnchor'
+
+  # 区切り線（divider）
+  - severity: must
+    text: 'スクロール領域に配置する場合など、リストの終わりを示したいときは `divider` に `last: true` を指定する'
+    source_section: '区切り線（divider）'

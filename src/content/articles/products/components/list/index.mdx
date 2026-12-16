@@ -1,0 +1,108 @@
+---
+title: 'List'
+description: '見出しと説明を持つアイテムを縦に並べて表示するためのコンポーネントです。お知らせや申請などの一覧を、1件ずつ見出しと説明でまとめて見せるときに使います。'
+relatedComponents:
+  - name: ListItem
+    description: 'Listに並べる1件分のアイテムです。見出し・説明に加えて、ステータスと操作を配置できます。'
+  - name: ListItemAnchor
+    description: 'アイテム全体をリンクにしたListのアイテムです。詳細画面などへ移動させるときに使います。'
+---
+import ComponentPropsTable from '@/components/article/ComponentPropsTable.astro'
+import ComponentStory from '@/components/article/ComponentStory.astro'
+
+見出しと説明を持つアイテムを縦に並べて表示するためのコンポーネントです。お知らせや申請などの一覧を、1件ずつ見出しと説明でまとめて見せるときに使います。
+
+<ComponentStory name="List" />
+
+## 構成
+
+`List`の中に、アイテムとして`ListItem`または`ListItemAnchor`を並べます。
+
+### ListItem
+
+`heading`に見出し、`children`に説明を指定します。説明を省略した場合は、説明の領域ごと表示されません。
+
+見出しの上には`status`で`StatusLabel`などのステータスを、アイテムの右端には`action`で`Button`などの操作を配置できます。
+
+```tsx editable
+<List>
+  <ListItem
+    heading="住所変更の申請"
+    status={<StatusLabel type="green">完了</StatusLabel>}
+    action={
+      <Button>
+        <FaPencilIcon alt="編集" />
+      </Button>
+    }
+  >
+    2024年4月1日に申請しました。
+  </ListItem>
+  <ListItem heading="扶養家族の追加の申請" status={<StatusLabel>未完了</StatusLabel>}>
+    2024年4月3日に申請しました。
+  </ListItem>
+</List>
+```
+
+### ListItemAnchor
+
+アイテム全体をリンクにしたいときは`ListItemAnchor`を使い、`href`にリンク先を指定します。詳細画面などへ移動させるときに使います。
+
+ルーティングライブラリの`Link`コンポーネントなどを使う場合は、`slot.renderer`に指定します。
+
+```tsx editable
+<List>
+  <ListItemAnchor href="#" heading="住所変更の申請" status={<StatusLabel type="green">完了</StatusLabel>}>
+    2024年4月1日に申請しました。
+  </ListItemAnchor>
+  <ListItemAnchor href="#" heading="扶養家族の追加の申請" status={<StatusLabel>未完了</StatusLabel>}>
+    2024年4月3日に申請しました。
+  </ListItemAnchor>
+</List>
+```
+
+## 区切り線（divider）
+
+`divider`で、各アイテムの下に引く区切り線を指定できます。初期値は`'full'`で、アイテムの幅いっぱいに引きます。
+
+- `'full'`：アイテムの幅いっぱいに引きます。
+- `'content'`：アイテムの左右の余白を除いた、内容と同じ幅で引きます。
+- `{ width, last: true }`：最後のアイテムの下にも引きます。`width`には`'full'`か`'content'`を指定します。
+- `false`：引きません。
+
+`'full'`と`'content'`の場合、最後のアイテムの下には引きません。スクロール領域に配置する場合など、リストの終わりを示したいときは`last: true`を指定してください。
+
+```tsx editable
+<List divider={{ width: 'content', last: true }}>
+  <ListItem heading="住所変更の申請">2024年4月1日に申請しました。</ListItem>
+  <ListItem heading="扶養家族の追加の申請">2024年4月3日に申請しました。</ListItem>
+</List>
+```
+
+## 余白（padding）
+
+`ListItem`と`ListItemAnchor`の`padding`で、アイテム内側の余白を指定できます。数値で上下左右をまとめて指定するほか、`block`（上下）と`inline`（左右）を分けて指定したり、`start`と`end`で各辺を個別に指定したりできます。
+
+```tsx editable
+<List>
+  <ListItem heading="住所変更の申請" padding={{ block: 0.5, inline: 1 }}>
+    2024年4月1日に申請しました。
+  </ListItem>
+  <ListItem heading="扶養家族の追加の申請" padding={{ block: 0.5, inline: 1 }}>
+    2024年4月3日に申請しました。
+  </ListItem>
+</List>
+```
+
+## Props
+
+### List
+
+<ComponentPropsTable name="List" />
+
+### ListItem
+
+<ComponentPropsTable name="ListItem" />
+
+### ListItemAnchor
+
+<ComponentPropsTable name="ListItemAnchor" />
