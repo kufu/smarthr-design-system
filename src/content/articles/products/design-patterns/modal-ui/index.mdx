@@ -6,6 +6,7 @@ order: 7
 
 import { Image } from 'astro:assets'
 import { Text } from 'smarthr-ui'
+import Checklist from '@/components/article/Checklist/Checklist.astro'
 import DoAndDont from '@/components/article/DoAndDont.astro'
 
 import imageUrlUpwardDont from './images/modal-ui_upward-navigation.png'
@@ -540,6 +541,10 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
   </div>
   <Text slot="label">必須条件を満たさない限り完了ボタンが無効化され押せない。</Text>
 </DoAndDont>
+
+## 使い方チェックリスト
+
+<Checklist name="ModalUi" title="モーダルなUI" />
 
 ## 参考文献
 
