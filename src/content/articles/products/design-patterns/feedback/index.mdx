@@ -4,6 +4,8 @@ description: 'ユーザーに操作の結果を伝えるUIの基準を定義し�
 order: 6
 ---
 
+import Checklist from '@/components/article/Checklist/Checklist.astro'
+
 ユーザーに操作の結果を伝えるUIの基準を定義します。
 
 ユーザーが行った操作へのシステムからの応答をフィードバックと呼びます。メッセージを画面上に表示したり、コンポーネントの意匠を変更するなどの方法が取られます。
@@ -604,3 +606,7 @@ render(<InformationPanelErrorLayout />)
   </Container>
 </div>
 ```
+
+## 使い方チェックリスト
+
+<Checklist name="Feedback" title="フィードバック" />
