@@ -41,8 +41,8 @@ SmartHRにおいて、従業員のモバイルからの利用は全体の7割以
 ## 設計基準
 
 ### 余白の取り方
-モバイルでは画面の幅が小さいことから、[パディング](/products/design-patterns/spacing-layout-pattern/#h2-4)の一部を小さく設定することで、より多くのコンテンツを表示できるようにします。
-[余白の取り方](/products/design-patterns/spacing-layout-pattern/)を参照してください。
+モバイルでは画面の幅が小さいことから、パディングの一部をデスクトップよりも小さく設定し、より多くのコンテンツを表示できるようにします。
+どの場所をどの値にするかは、[余白の取り方のパディング](/products/design-patterns/spacing-layout-pattern/#h2-4)の表を参照してください。
 
 ## コンポーネントごとの使い方
 
@@ -78,6 +78,8 @@ export const YourComponent = () => {
 ### モバイルからの利用を推奨しない管理者向けの画面にはNotificationBarを表示する
 
 モバイルからの利用を推奨しない管理者向けの画面には、デスクトップでの利用を促す[NotificationBar](/products/components/notification-bar/)を表示します。モバイルレイアウトが十分に適用されていないことで、ユーザーのページの理解や操作が妨げられる可能性があるためです。
+
+どの画面をモバイルからの利用を推奨しない画面とするかは、プロダクトで想定する利用者と利用場面に応じて判断してください。
 
 [NotificationBar](/products/components/notification-bar/)（`info`タイプ）で`管理者・担当者向け画面はスマートフォンで正しく表示されない場合があります。`と表示します。
 
