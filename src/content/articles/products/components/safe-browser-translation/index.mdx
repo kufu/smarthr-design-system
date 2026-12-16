@@ -19,7 +19,7 @@ Google翻訳などのブラウザの自動翻訳機能は、ページ内のテ�
 </div>
 ```
 
-`SafeBrowserTranslation`でテキストを囲むと、条件によって出入りする（表示・非表示が切り替わる）対象が、翻訳の影響を受けない要素ノードになります。そのため、画面が表示されなくなることを防げます。
+SafeBrowserTranslationでテキストを囲むと、条件によって出入りする（表示・非表示が切り替わる）対象が、翻訳の影響を受けない要素ノードになります。そのため、画面が表示されなくなることを防げます。
 
 ```tsx
 <div>
@@ -28,7 +28,7 @@ Google翻訳などのブラウザの自動翻訳機能は、ページ内のテ�
 </div>
 ```
 
-`Localizer`のように、実体としてテキストノードしか生成しないコンポーネントも同じです。親要素の唯一の子であっても安全にはなりません。
+Localizerのように、実体としてテキストノードしか生成しないコンポーネントも同じです。親要素の唯一の子であっても安全にはなりません。
 
 ```tsx
 {loading && (
@@ -42,23 +42,23 @@ Google翻訳などのブラウザの自動翻訳機能は、ページ内のテ�
 
 ### 使う前にマークアップを見直す
 
-意味づけやスタイルのために要素で囲むべきテキストであれば、`span`などの適切な要素で囲んでください。テキストと一緒に出入りする要素で囲まれていれば、`SafeBrowserTranslation`は必要ありません。
+意味づけやスタイルのために要素で囲むべきテキストであれば、spanなどの適切な要素で囲んでください。テキストと一緒に出入りする要素で囲まれていれば、SafeBrowserTranslationは必要ありません。
 
-見直した結果、マークアップが正しい場合にだけ`SafeBrowserTranslation`で囲みます。
+見直した結果、マークアップが正しい場合にだけSafeBrowserTranslationで囲みます。
 
 ### 出入りするテキストを直接囲む
 
-`SafeBrowserTranslation`は、条件分岐（`&&`や三項演算子など）や`map`の内側に置いてください。`<span>{loading && <Localizer ... />}</span>`のように条件分岐の外側を囲んでも、テキストノード自体が出入りすることは変わらないため解決しません。
+SafeBrowserTranslationは、条件分岐や繰り返し処理の内側に置いてください。条件分岐の外側を囲んでも、テキストノード自体が出入りすることは変わらないため解決しません。
 
 テキストが出入りしない場合や、親の要素と一緒に出入りする場合は不要です。
 
 ### 出入りする要素の直後にある、常に表示されるテキストも囲む
 
-`<Button>{icon && <Icon />}保存</Button>`のような場合、Reactは`Icon`を「保存」のテキストノードの手前に挿入しようとしますが、そのテキストノードが翻訳で置き換えられていると、エラーが発生して画面が表示されなくなります。この場合は、常に表示されるテキストの側を`SafeBrowserTranslation`で囲みます。
+ボタンのなかでアイコンが条件によって出入りし、その直後に「保存」のような常に表示されるテキストがある場合、Reactはアイコンをテキストノードの手前に挿入しようとします。そのテキストノードが翻訳で置き換えられていると、エラーが発生して画面が表示されなくなります。この場合は、常に表示されるテキストの側をSafeBrowserTranslationで囲みます。
 
 ### 内容が動的に変わる場合はkeyを指定する
 
-`useState`などで中身が動的に変わる場合、`SafeBrowserTranslation`自体に、内容を一意に表す`key`を指定してください。内容が変わるたびに要素ごと作り直されます。`key`がないと、翻訳で書き換えられたテキストの更新が反映されないことがあります。
+状態に応じて中身が動的に変わる場合、SafeBrowserTranslation自体に、内容を一意に表す`key`を指定してください。内容が変わるたびに要素ごと作り直されます。`key`がないと、翻訳で書き換えられたテキストの更新が反映されないことがあります。
 
 ```tsx
 <SafeBrowserTranslation key={`${top}:${left}`}>
@@ -68,17 +68,17 @@ Google翻訳などのブラウザの自動翻訳機能は、ページ内のテ�
 
 ### key以外の属性は指定しない
 
-`SafeBrowserTranslation`は「意味づけやスタイルのための要素ではない」ことを明確にするためのコンポーネントです。`className`や`aria-*`などが必要な場合は、`span`などの適切な要素を使ってください。
+SafeBrowserTranslationは「意味づけやスタイルのための要素ではない」ことを明確にするためのコンポーネントです。ほかの属性が必要な場合は、spanなどの適切な要素を使ってください。
 
 ### 確実に要素になるコンポーネントは囲まない
 
-`Icon`のように確実に要素になるコンポーネントは、`SafeBrowserTranslation`で囲む必要はありません。条件によって出入りしても、要素ごと追加・削除されるだけで安全なためです。
+Iconのように確実に要素になるコンポーネントは、SafeBrowserTranslationで囲む必要はありません。条件によって出入りしても、要素ごと追加・削除されるだけで安全なためです。
 
 ## ESLintルール
 
-`eslint-plugin-smarthr`の[`smarthr/require-safe-browser-translation`](https://github.com/kufu/tamatebako/tree/master/packages/eslint-plugin-smarthr/rules/require-safe-browser-translation)で、`SafeBrowserTranslation`で囲む必要があるテキストや、使い方が適切でない箇所を検知できます。`eslint-config-smarthr`を使っている場合は有効になっています。
+eslint-plugin-smarthrのルール[smarthr/require-safe-browser-translation](https://github.com/kufu/tamatebako/tree/master/packages/eslint-plugin-smarthr/rules/require-safe-browser-translation)で、SafeBrowserTranslationで囲む必要があるテキストや、使い方が適切でない箇所を検知できます。eslint-config-smarthrを使っている場合は有効になっています。
 
-内容が動的に変わる場合の`key`や、出入りする要素の直後にあるテキストなど、ESLintルールでは検知できないケースもあります。
+内容が動的に変わる場合のkeyや、出入りする要素の直後にあるテキストなど、ESLintルールでは検知できないケースもあります。
 
 ## 使い方チェックリスト
 

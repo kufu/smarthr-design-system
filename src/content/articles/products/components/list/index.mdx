@@ -29,13 +29,11 @@ import ComponentStory from '@/components/article/ComponentStory.astro'
 
 ## 構成
 
-`List`の中に、アイテムとして`ListItem`または`ListItemAnchor`を並べます。1つの`List`のなかでは、`ListItem`と`ListItemAnchor`のどちらかに統一してください。
+Listの中に、アイテムとしてListItemまたはListItemAnchorを並べます。1つのListのなかでは、ListItemとListItemAnchorのどちらかに統一してください。
 
 ### ListItem
 
-`heading`に見出し、`children`に説明を指定します。見出しは`Heading`として表示され、見出しレベルは周囲のセクションから自動で決まります。説明を省略した場合は、説明の領域ごと表示されません。
-
-見出しの上には`status`で`StatusLabel`などのステータスを、アイテムの右端には`action`で`Button`などの操作を配置できます。
+各アイテムには、見出しと説明を表示します。見出しの上にはStatusLabelなどのステータスを、アイテムの右端にはButtonなどの操作を配置できます。
 
 ```tsx editable
 <List>
@@ -58,9 +56,9 @@ import ComponentStory from '@/components/article/ComponentStory.astro'
 
 ### ListItemAnchor
 
-詳細画面などへ移動させるために、アイテム全体をリンクにしたいときは`ListItemAnchor`を使います。リンク先は`href`に指定します。ルーティングライブラリの`Link`コンポーネントなどを使う場合は、`slot.renderer`に指定します。
+詳細画面などへ移動させるために、アイテム全体をリンクにしたいときはListItemAnchorを使います。
 
-アイテム全体がリンクになるため、`ListItemAnchor`には`action`で操作を配置できません。リンク以外の操作は、移動先の詳細画面に表示してください。
+アイテム全体がリンクになるため、ListItemAnchorには操作を配置できません。リンク以外の操作は、移動先の詳細画面に表示してください。
 
 ```tsx editable
 <List>
@@ -75,38 +73,16 @@ import ComponentStory from '@/components/article/ComponentStory.astro'
 
 ## レイアウト
 
-### 区切り線（divider）
+### 区切り線
 
-`divider`で、各アイテムの下に引く区切り線を指定できます。デフォルト値は`'full'`で、アイテムの幅いっぱいに引きます。
+各アイテムの下には区切り線が引かれます。最後のアイテムの下には引かれません。
 
-- `'full'`：アイテムの幅いっぱいに引きます。
-- `'content'`：アイテムの左右の余白を除いた、内容と同じ幅で引きます。
-- `{ width, last: true }`：最後のアイテムの下にも引きます。`width`には`'full'`か`'content'`を指定します。
-- `false`：引きません。
-
-`'full'`と`'content'`では、最後のアイテムの下に区切り線を引きません。スクロール領域に配置する場合など、リストの終わりを示したいときは`last: true`を指定してください。
+スクロール領域に配置する場合など、リストの終わりを示したいときは、`divider` propsで最後のアイテムの下にも区切り線を引いてください。
 
 ```tsx editable
-<List divider={{ width: 'content', last: true }}>
+<List divider={{ width: 'full', last: true }}>
   <ListItem heading="住所変更の申請">2024/04/01に申請しました。</ListItem>
   <ListItem heading="口座情報の変更の申請">2024/04/03に申請しました。</ListItem>
-</List>
-```
-
-### 余白（padding）
-
-`ListItem`と`ListItemAnchor`の`padding`で、アイテム内側の余白を指定できます。数値で上下左右をまとめて指定するほか、`block`（上下）と`inline`（左右）を分けて指定したり、`start`と`end`で各辺を個別に指定したりできます。
-
-デフォルト値は上下左右とも`1`です。`ListItemAnchor`は、右側だけ`0.5`になります。
-
-```tsx editable
-<List>
-  <ListItem heading="住所変更の申請" padding={{ block: 0.5, inline: 1 }}>
-    2024/04/01に申請しました。
-  </ListItem>
-  <ListItem heading="口座情報の変更の申請" padding={{ block: 0.5, inline: 1 }}>
-    2024/04/03に申請しました。
-  </ListItem>
 </List>
 ```
 
