@@ -1,13 +1,13 @@
 ---
 title: 'SafeBrowserTranslation'
-description: 'ブラウザの自動翻訳を使っている画面で、条件によって表示・非表示が切り替わるテキストが原因で画面がクラッシュするのを防ぐためのコンポーネントです。見た目や意味は持たず、テキストを要素で包むためだけに使います。'
+description: 'ブラウザの自動翻訳を使っている画面で、条件によって表示・非表示が切り替わるテキストが原因で、画面全体がクラッシュ（エラーで表示されなくなること）するのを防ぐためのコンポーネントです。見た目や意味は持たず、テキストを要素で囲むためだけに使います。'
 ---
 
-ブラウザの自動翻訳を使っている画面で、条件によって表示・非表示が切り替わるテキストが原因で画面がクラッシュするのを防ぐためのコンポーネントです。見た目や意味は持たず、テキストを要素で包むためだけに使います。
+ブラウザの自動翻訳を使っている画面で、条件によって表示・非表示が切り替わるテキストが原因で、画面全体がクラッシュ（エラーで表示されなくなること）するのを防ぐためのコンポーネントです。見た目や意味は持たず、テキストを要素で囲むためだけに使います。
 
 ## なぜ必要なのか
 
-Google翻訳などのブラウザの自動翻訳機能は、ページ内のテキストノードを別の要素に置き換えます。その後、条件によってそのテキストを消そうとすると、Reactはもう存在しないテキストノードを操作しようとして例外を起こし、画面全体がクラッシュします（[facebook/react#11538](https://github.com/facebook/react/issues/11538)）。
+Google翻訳などのブラウザの自動翻訳機能は、ページ内のテキストノードを別の要素に置き換えます。その後、条件によってそのテキストを表示しなくなると、Reactはもう存在しないテキストノードを操作しようとして例外を起こし、画面全体がクラッシュします（[facebook/react#11538](https://github.com/facebook/react/issues/11538)）。
 
 ```tsx
 // loadingがfalseに切り替わるとき、翻訳で置き換えられた「処理中」のテキストノードを削除できずクラッシュする
@@ -17,7 +17,7 @@ Google翻訳などのブラウザの自動翻訳機能は、ページ内のテ�
 </div>
 ```
 
-`SafeBrowserTranslation`でテキストを包むと、Reactが出し入れする対象が翻訳の影響を受けない要素ノードになるため、クラッシュしなくなります。
+`SafeBrowserTranslation`でテキストを囲むと、条件によって出入りする（表示・非表示が切り替わる）対象が、翻訳の影響を受けない要素ノードになります。そのため、クラッシュしなくなります。
 
 ```tsx
 <div>
@@ -36,13 +36,13 @@ Google翻訳などのブラウザの自動翻訳機能は、ページ内のテ�
 )}
 ```
 
-## 使いかた
+## 使い方
 
 ### まずマークアップを見直す
 
 意味づけやスタイルのために要素で囲むべきテキストであれば、`span`などの適切な要素で囲んでください。テキストと一緒に出入りする要素で囲まれていれば、`SafeBrowserTranslation`は必要ありません。
 
-マークアップが今のままで正しい場合に、`SafeBrowserTranslation`で包みます。
+マークアップが今のままで正しい場合に、`SafeBrowserTranslation`で囲みます。
 
 ### 出入りするテキストを直接囲む
 
@@ -50,13 +50,13 @@ Google翻訳などのブラウザの自動翻訳機能は、ページ内のテ�
 
 テキストが出入りしない場合や、親の要素と一緒に出入りする場合は不要です。
 
-### 出入りする要素の直後にある、常に表示されるテキストも包む
+### 出入りする要素の直後にある、常に表示されるテキストも囲む
 
-`<Button>{icon && <Icon />}保存</Button>`のような場合、Reactは`Icon`を「保存」のテキストノードの手前に挿入しようとしますが、そのテキストノードが翻訳で置き換えられているとクラッシュします。この場合は、常に表示されるテキストの側を`SafeBrowserTranslation`で包みます。
+`<Button>{icon && <Icon />}保存</Button>`のような場合、Reactは`Icon`を「保存」のテキストノードの手前に挿入しようとしますが、そのテキストノードが翻訳で置き換えられているとクラッシュします。この場合は、常に表示されるテキストの側を`SafeBrowserTranslation`で囲みます。
 
 ### 内容が動的に変わる場合はkeyを指定する
 
-`useState`などで中身が動的に変わる場合、`SafeBrowserTranslation`自体に内容を一意に表す`key`を指定し、要素ごと作り直させてください。`key`がないと、翻訳で書き換えられたテキストの更新が反映されないことがあります。
+`useState`などで中身が動的に変わる場合、`SafeBrowserTranslation`自体に、内容を一意に表す`key`を指定してください。内容が変わるたびに要素ごと作り直されます。`key`がないと、翻訳で書き換えられたテキストの更新が反映されないことがあります。
 
 ```tsx
 <SafeBrowserTranslation key={`${top}:${left}`}>
@@ -68,12 +68,12 @@ Google翻訳などのブラウザの自動翻訳機能は、ページ内のテ�
 
 `SafeBrowserTranslation`は「意味づけやスタイルのための要素ではない」ことを明確にするためのコンポーネントです。`className`や`aria-*`などが必要な場合は、`span`などの適切な要素を使ってください。
 
-### 確実に要素になるコンポーネントは包まない
+### 確実に要素になるコンポーネントは囲まない
 
-`Icon`のように確実に要素になるコンポーネントは、条件によって出入りしても要素ごとマウント・アンマウントされるだけで安全なため、`SafeBrowserTranslation`で包む必要はありません。
+`Icon`のように確実に要素になるコンポーネントは、`SafeBrowserTranslation`で囲む必要はありません。条件によって出入りしても、要素ごと追加・削除されるだけで安全なためです。
 
 ## ESLintルール
 
-`eslint-plugin-smarthr`の[`smarthr/require-safe-browser-translation`](https://github.com/kufu/tamatebako/tree/master/packages/eslint-plugin-smarthr/rules/require-safe-browser-translation)で、`SafeBrowserTranslation`で包む必要があるテキストや、使いかたが適切でない箇所を検知できます。`eslint-config-smarthr`を使っている場合は有効になっています。
+`eslint-plugin-smarthr`の[`smarthr/require-safe-browser-translation`](https://github.com/kufu/tamatebako/tree/master/packages/eslint-plugin-smarthr/rules/require-safe-browser-translation)で、`SafeBrowserTranslation`で囲む必要があるテキストや、使い方が適切でない箇所を検知できます。`eslint-config-smarthr`を使っている場合は有効になっています。
 
 内容が動的に変わる場合の`key`や、出入りする要素の直後にあるテキストなど、ESLintルールでは検知できないケースもあります。

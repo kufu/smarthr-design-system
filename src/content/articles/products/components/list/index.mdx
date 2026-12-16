@@ -35,46 +35,46 @@ import ComponentStory from '@/components/article/ComponentStory.astro'
       </Button>
     }
   >
-    2024年4月1日に申請しました。
+    2024/04/01に申請しました。
   </ListItem>
-  <ListItem heading="扶養家族の追加の申請" status={<StatusLabel>未完了</StatusLabel>}>
-    2024年4月3日に申請しました。
+  <ListItem heading="口座情報の変更の申請" status={<StatusLabel>未完了</StatusLabel>}>
+    2024/04/03に申請しました。
   </ListItem>
 </List>
 ```
 
 ### ListItemAnchor
 
-アイテム全体をリンクにしたいときは`ListItemAnchor`を使い、`href`にリンク先を指定します。詳細画面などへ移動させるときに使います。
+詳細画面などへ移動させるために、アイテム全体をリンクにしたいときは`ListItemAnchor`を使います。リンク先は`href`に指定します。
 
 ルーティングライブラリの`Link`コンポーネントなどを使う場合は、`slot.renderer`に指定します。
 
 ```tsx editable
 <List>
   <ListItemAnchor href="#" heading="住所変更の申請" status={<StatusLabel type="green">完了</StatusLabel>}>
-    2024年4月1日に申請しました。
+    2024/04/01に申請しました。
   </ListItemAnchor>
-  <ListItemAnchor href="#" heading="扶養家族の追加の申請" status={<StatusLabel>未完了</StatusLabel>}>
-    2024年4月3日に申請しました。
+  <ListItemAnchor href="#" heading="口座情報の変更の申請" status={<StatusLabel>未完了</StatusLabel>}>
+    2024/04/03に申請しました。
   </ListItemAnchor>
 </List>
 ```
 
 ## 区切り線（divider）
 
-`divider`で、各アイテムの下に引く区切り線を指定できます。初期値は`'full'`で、アイテムの幅いっぱいに引きます。
+`divider`で、各アイテムの下に引く区切り線を指定できます。デフォルト値は`'full'`で、アイテムの幅いっぱいに引きます。
 
 - `'full'`：アイテムの幅いっぱいに引きます。
 - `'content'`：アイテムの左右の余白を除いた、内容と同じ幅で引きます。
 - `{ width, last: true }`：最後のアイテムの下にも引きます。`width`には`'full'`か`'content'`を指定します。
 - `false`：引きません。
 
-`'full'`と`'content'`の場合、最後のアイテムの下には引きません。スクロール領域に配置する場合など、リストの終わりを示したいときは`last: true`を指定してください。
+`'full'`と`'content'`では、最後のアイテムの下に区切り線を引きません。スクロール領域に配置する場合など、リストの終わりを示したいときは`last: true`を指定してください。
 
 ```tsx editable
 <List divider={{ width: 'content', last: true }}>
-  <ListItem heading="住所変更の申請">2024年4月1日に申請しました。</ListItem>
-  <ListItem heading="扶養家族の追加の申請">2024年4月3日に申請しました。</ListItem>
+  <ListItem heading="住所変更の申請">2024/04/01に申請しました。</ListItem>
+  <ListItem heading="口座情報の変更の申請">2024/04/03に申請しました。</ListItem>
 </List>
 ```
 
@@ -85,10 +85,10 @@ import ComponentStory from '@/components/article/ComponentStory.astro'
 ```tsx editable
 <List>
   <ListItem heading="住所変更の申請" padding={{ block: 0.5, inline: 1 }}>
-    2024年4月1日に申請しました。
+    2024/04/01に申請しました。
   </ListItem>
-  <ListItem heading="扶養家族の追加の申請" padding={{ block: 0.5, inline: 1 }}>
-    2024年4月3日に申請しました。
+  <ListItem heading="口座情報の変更の申請" padding={{ block: 0.5, inline: 1 }}>
+    2024/04/03に申請しました。
   </ListItem>
 </List>
 ```
