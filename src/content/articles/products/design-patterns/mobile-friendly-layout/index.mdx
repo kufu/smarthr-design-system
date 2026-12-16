@@ -99,8 +99,6 @@ const MobileUnsupportedPage = () => {
   }))
 
   const { totalPages, currentPage, totalCount, limitValue } = pagination
-  const isInitialState = totalCount === 0
-  const hasNoSearchResult = totalCount === 0
 
   return (
     <EnvironmentProvider environment={{ mobile: true }}>
@@ -200,7 +198,7 @@ const MobileUnsupportedPage = () => {
                                   <Button size="S" prefix={<FaCopyIcon />}>
                                     操作2
                                   </Button>
-                                  <Button size="S" prefix={<FaTrashCanIcon/>}>
+                                  <Button size="S" prefix={<FaTrashCanIcon />}>
                                     操作3
                                   </Button>
                                 </Cluster>
