@@ -405,11 +405,18 @@ const InformationPanelErrorLayout = () => (
   <div className="shr-bg-background shr-w-full">
     <div className="shr-z-1 shr-relative">
       <AppHeader
+        appName="機能名"
         tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
         currentTenantId="smarthr"
         helpPageUrl="#"
+        locale={{ onSelectLocale: () => null }}
         features={[{ id: 'app', name: 'アプリ', url: '#', favorite: true }]}
         userInfo={{ empCode: '001', email: 'info@example.com', firstName: '須磨', lastName: '栄子' }}
+        navigations={[
+          { children: 'ナビゲーション', href: '#', current: true },
+          { children: 'ナビゲーション', href: '#' },
+        ]}
+        releaseNote={{ indexUrl: '#', links: [{ title: 'リリースノート', url: '#' }] }}
       />
     </div>
     <Container>
