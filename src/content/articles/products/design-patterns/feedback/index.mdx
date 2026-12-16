@@ -183,7 +183,7 @@ render(<ValidateOnSubmitForm />)
 
 #### Buttonの状態変化で伝えることが難しい場合
 
-操作後に画面全体の切り替えが発生する場合など、処理を実行したButtonの状態変化で伝えることが難しい場合は、`sync`状態の[NotificationBar](/products/components/notification-bar/)を表示します。
+操作後に画面全体の切り替えが発生する場合など、処理を実行したButtonの状態変化で伝えることが難しい場合は、`sync`状態の[NotificationBar](/products/components/notification-bar/)を表示します。どちらで伝えるかは、操作後の画面の変化や、操作した要素とメッセージの位置関係に応じて判断してください。
 
 処理が完了したら表示を切り替え、[同期的な処理が完了したとき](#h3-6)のフィードバックを表示します。
 
@@ -237,7 +237,7 @@ render(<ValidateOnSubmitForm />)
 
 #### Buttonの近くに表示するのが難しい場合
 
-操作後に画面全体の切り替えが発生する場合など、ユーザーが直前に操作していたButtonの近くに表示することが難しい場合は、成功時には`success`状態、失敗時には`error`状態で[NotificationBar[bold]](/products/components/notification-bar/)を表示します。
+操作後に画面全体の切り替えが発生する場合など、ユーザーが直前に操作していたButtonの近くに表示することが難しい場合は、成功時には`success`状態、失敗時には`error`状態で[NotificationBar[bold]](/products/components/notification-bar/)を表示します。どちらで伝えるかは、操作後の画面の変化や、操作した要素とメッセージの位置関係に応じて判断してください。
 
 ```tsx editable hideCode background=DOT canvas=1400
 <div className="shr-bg-background shr-w-full">
