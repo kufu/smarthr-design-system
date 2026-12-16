@@ -2,7 +2,7 @@
 
 UI 要件から該当するコンポーネントを特定するためのインデックスです。コンポーネントの詳細な使い方は、対応するガイドファイルを参照してください。
 
-> ℹ️ 各ガイドの Props・型情報は **smarthr-ui v104.0.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合は、実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
+> ℹ️ 各ガイドの Props・型情報は **smarthr-ui v105.1.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合は、実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
 
 ## コンポーネント一覧
 
@@ -56,6 +56,7 @@ UI 要件から該当するコンポーネントを特定するためのイン�
 | Input | input[type='text']やinput[type='number']などの代替としてテキストや数値を1行で入力させるコンポーネントです。テキスト・数値を1行で入力させるとき、フォームに入力欄を追加するときに使います。 | [components/Input.md](components/Input.md) |
 | InputFile | input[type='file']要素の代替としてファイルを選択させるコンポーネントです。ファイルをアップロードさせるときに使います。 | [components/InputFile.md](components/InputFile.md) |
 | LanguageSwitcher | 表示言語を切り替えるためのコンポーネントです。多言語対応したアプリケーションで利用者に言語選択UIを提供するときに使います。 | [components/LanguageSwitcher.md](components/LanguageSwitcher.md) |
+| List | List コンポーネント | [components/List.md](components/List.md) |
 | Loader | 読み込み中や処理中であることを伝えるためのコンポーネントです。 | [components/Loader.md](components/Loader.md) |
 | MessageDialog | ユーザーに情報を提示するためのダイアログコンポーネントです。入力などの操作を伴わずにメッセージや情報をダイアログで提示するときに使います。 | [components/MessageDialog.md](components/MessageDialog.md) |
 | ModelessDialog | 背面の画面操作を妨げないモードレスダイアログコンポーネントです。ダイアログと背面の画面を同時並行で閲覧・操作するときに使います。 | [components/ModelessDialog.md](components/ModelessDialog.md) |
@@ -73,6 +74,7 @@ UI 要件から該当するコンポーネントを特定するためのイン�
 | RemoteDialogTrigger | 別コンポーネント階層から離れた位置のダイアログを開くためのトリガーコンポーネントです。ボタン配置とダイアログ定義を分離して管理するときに使います。 | [components/RemoteDialogTrigger.md](components/RemoteDialogTrigger.md) |
 | RequiredLabel | FormControlやFieldsetで入力必須を表すためのラベルコンポーネントです。フォーム項目に必須アイコンをつけるときに使います。 | [components/RequiredLabel.md](components/RequiredLabel.md) |
 | ResponseMessage | システムからの通知を表示するためのアイコン付きテキストコンポーネントです。要素の状態や操作結果のフィードバックを要素の近くに表示するときに使います。 | [components/ResponseMessage.md](components/ResponseMessage.md) |
+| SafeBrowserTranslation | SafeBrowserTranslation コンポーネント | [components/SafeBrowserTranslation.md](components/SafeBrowserTranslation.md) |
 | Scroller | コンテンツをスクロール可能な領域に収めるためのコンポーネントです。広いテーブルや要素群を限られた領域に収めて任意方向にスクロール表示するときに使います。 | [components/Scroller.md](components/Scroller.md) |
 | SearchInput | 検索キーワードを入力させるためのコンポーネントです。検索フォームで検索語句を入力させるときに使います。 | [components/SearchInput.md](components/SearchInput.md) |
 | SectioningContent | header、footer、section、articleなどのセクショニング要素を表現するためのコンポーネントです。Headingと組み合わせて見出しレベルを自動計算するときに使います。 | [components/SectioningContent.md](components/SectioningContent.md) |
