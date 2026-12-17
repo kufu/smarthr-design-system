@@ -1,3 +1,5 @@
+import { type Block, type RichText, inline, markdownToBlocks } from './markdown.ts';
+
 import type { PullRequestInfo } from './judge.ts';
 
 const API = 'https://api.notion.com/v1';
@@ -40,8 +42,6 @@ const request = async <T>({ token }: NotionContext, path: string, body: unknown)
 export const truncate = (value: string, max = MAX_TEXT_LENGTH): string =>
   value.length <= max ? value : `${value.slice(0, max - 1)}…`;
 
-type RichText = { type: 'text'; text: { content: string; link?: { url: string } | null } };
-
 const text = (content: string): RichText[] => (content === '' ? [] : [{ type: 'text', text: { content: truncate(content) } }]);
 
 const links = (urls: string[]): RichText[] =>
@@ -68,22 +68,16 @@ export type DigestEntry = {
 };
 
 // プロパティに入りきらない PR 本文の全文と変更ファイルを、ページ本文に残す
-const buildChildren = ({ pr }: DigestEntry) => {
-  const heading = (content: string) => ({ object: 'block', type: 'heading_2', heading_2: { rich_text: text(content) } });
-  const paragraphs = pr.body
-    .replace(/\r\n/g, '\n')
-    .split(/\n{2,}/)
-    .map((chunk) => chunk.trim())
-    .filter((chunk) => chunk !== '')
-    .map((chunk) => ({ object: 'block', type: 'paragraph', paragraph: { rich_text: text(chunk) } }));
+export const buildChildren = ({ pr }: Pick<DigestEntry, 'pr'>): Block[] => {
+  const heading = (content: string): Block => ({ object: 'block', type: 'heading_2', heading_2: { rich_text: text(content) } });
 
-  const files = pr.files.map(({ filename, status }) => ({
+  const files: Block[] = pr.files.map(({ filename, status }) => ({
     object: 'block',
     type: 'bulleted_list_item',
     bulleted_list_item: { rich_text: text(`${filename}（${status}）`) },
   }));
 
-  const bodyBlocks = paragraphs.slice(0, 60);
+  const bodyBlocks = markdownToBlocks(pr.body).slice(0, 60);
   const fileBlocks = files.slice(0, MAX_CHILDREN - 2 - bodyBlocks.length - 1);
   const omitted = files.length - fileBlocks.length;
 
@@ -109,8 +103,8 @@ export const createPage = async (context: NotionContext, entry: DigestEntry): Pr
       マージ日: pr.mergedAt ? { date: { start: pr.mergedAt } } : { date: null },
       作者: { rich_text: text(pr.authorLogin) },
       対象ページ: { rich_text: links(entry.pageUrls) },
-      '課題・背景': { rich_text: text(entry.background) },
-      やったこと: { rich_text: text(entry.changes) },
+      '課題・背景': { rich_text: inline(truncate(entry.background)) },
+      やったこと: { rich_text: inline(truncate(entry.changes)) },
       状態: { status: { name: '判断待ち' } },
     },
     children: buildChildren(entry),
