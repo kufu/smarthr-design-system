@@ -5,19 +5,10 @@ order: 1
 ---
 
 import ColorPalette from '@/components/article/ColorPalette.astro'
-import ColorPaletteList from '@/components/article/ColorPaletteList.astro'
 import ColorPalettesWrapper from '@/components/article/ColorPaletteWrapper.astro'
 import ColorToken from '@/components/article/ColorToken/ColorToken'
 import { Groupbox } from 'smarthr-ui'
 import { ResponseMessage } from '@/components/ResponseMessage'
-import {
-  BASE_COLORS,
-  CHART_COLORS,
-  GREY_SCALE,
-  SEMANTIC_COLORS,
-  SINGLE_CHART_COLORS,
-  TRANSPARENCY_SCALE,
-} from '@/constants/colorTokens'
 
 プロダクトを構成するために必要な最低限の色を定義しています。
 
@@ -33,7 +24,7 @@ import {
 
 プライマリーカラーは、プロダクトの印象を司る箇所に使います。具体的な使用箇所は、各コンポーネントを参照してください。
 
-<ColorToken name="MAIN">
+<ColorToken name="MAIN" value="#0077c7">
 
 ##### 利用用途
 
@@ -45,9 +36,14 @@ import {
 - variant propsが`primary`の[Button](/products/components/button) の背景色
 - 選択状態の[Checkbox](/products/components/checkbox/)の背景色
 
+##### 使用上の注意
+
+- テキストの色には使わない
+  - リンクや操作できる要素の文字色には`TEXT_LINK`を使ってください。
+
 </ColorToken>
 
-<ColorToken name="WHITE">
+<ColorToken name="WHITE" value="#ffffff">
 
 ##### 利用用途
 
@@ -74,7 +70,7 @@ import {
 
 具体的な使用箇所は、各コンポーネントを参照してください。
 
-<ColorToken name="DANGER">
+<ColorToken name="DANGER" value="#e01e5a">
 
 ##### 利用用途
 
@@ -87,7 +83,7 @@ import {
 
 </ColorToken>
 
-<ColorToken name="WARNING_YELLOW">
+<ColorToken name="WARNING_YELLOW" value="#ffcc17">
 
 ##### 利用用途
 
@@ -105,7 +101,7 @@ import {
 
 強調などの文字スタイルは、[タイポグラフィ](/products/design-tokens/typography/)を参照してください。
 
-<ColorToken name="TEXT_BLACK">
+<ColorToken name="TEXT_BLACK" value="#23221e">
 
 ##### 利用用途
 
@@ -118,7 +114,7 @@ import {
 
 </ColorToken>
 
-<ColorToken name="TEXT_GREY">
+<ColorToken name="TEXT_GREY" value="#706d65">
 
 ##### 利用用途
 
@@ -130,9 +126,14 @@ import {
 - [DefinitionList](/products/components/definition-list/)の文字色
 - [Heading](/products/components/heading/)の文字色
 
+##### 使用上の注意
+
+- 本文の文字色には使わない
+  - 本文には基本的に`TEXT_BLACK`を使ってください。
+
 </ColorToken>
 
-<ColorToken name="TEXT_LINK">
+<ColorToken name="TEXT_LINK" value="#0071c1">
 
 ##### 利用用途
 
@@ -144,9 +145,14 @@ import {
 - [TextLink](/products/components/text-link/)
 - variant propsが`tertiary`の[Button](/products/components/button/)の文字色
 
+##### 使用上の注意
+
+- 文字や下線以外の塗りや線には使わない
+  - 背景色や線には`MAIN`を使ってください。
+
 </ColorToken>
 
-<ColorToken name="TEXT_DISABLED">
+<ColorToken name="TEXT_DISABLED" value="#c1bdb7">
 
 ##### 利用用途
 
@@ -164,7 +170,7 @@ import {
 
 </ColorToken>
 
-<ColorToken name="TEXT_WHITE">
+<ColorToken name="TEXT_WHITE" value="#ffffff">
 
 ##### 利用用途
 
@@ -185,7 +191,7 @@ import {
 線の色を定めています。
 具体的な使用箇所は、各コンポーネントを参照してください。
 
-<ColorToken name="BORDER">
+<ColorToken name="BORDER" value="#d6d3d0">
 
 ##### 利用用途
 
@@ -197,7 +203,7 @@ import {
 
 </ColorToken>
 
-<ColorToken name="TRANSPARENT">
+<ColorToken name="TRANSPARENT" value="rgba(255,255,255,0)">
 
 ##### 利用用途
 
@@ -210,7 +216,7 @@ import {
 背景の色を定めています。
 具体的な使用箇所は、各コンポーネントを参照してください。
 
-<ColorToken name="ACTION_BACKGROUND">
+<ColorToken name="ACTION_BACKGROUND" value="#d6d3d0">
 
 ##### 利用用途
 
@@ -226,7 +232,7 @@ import {
 
 </ColorToken>
 
-<ColorToken name="HEAD">
+<ColorToken name="HEAD" value="#edebe8">
 
 ##### 利用用途
 
@@ -243,7 +249,7 @@ import {
 
 </ColorToken>
 
-<ColorToken name="OVER_BACKGROUND">
+<ColorToken name="OVER_BACKGROUND" value="#f2f1f0">
 
 ##### 利用用途
 
@@ -258,7 +264,7 @@ import {
 
 </ColorToken>
 
-<ColorToken name="COLUMN">
+<ColorToken name="COLUMN" value="#f8f7f6">
 
 ##### 利用用途
 
@@ -279,7 +285,7 @@ import {
 
 </ColorToken>
 
-<ColorToken name="BACKGROUND">
+<ColorToken name="BACKGROUND" value="#f8f7f6">
 
 ##### 利用用途
 
@@ -291,7 +297,7 @@ import {
 
 </ColorToken>
 
-<ColorToken name="OVERLAY">
+<ColorToken name="OVERLAY" value="rgba(3,3,2,0.15)">
 
 ##### 利用用途
 
@@ -303,7 +309,7 @@ import {
 
 </ColorToken>
 
-<ColorToken name="SCRIM">
+<ColorToken name="SCRIM" value="rgba(3,3,2,0.5)">
 
 ##### 利用用途
 
@@ -317,23 +323,64 @@ import {
 
 #### 多色チャート
 
-<ColorPaletteList colors={CHART_COLORS} />
+<ColorPalettesWrapper>
+  <ColorPalette colorName="CHART_COLOR_1" colorValue="#00c4cc" />
+  <ColorPalette colorName="CHART_COLOR_2" colorValue="#ffcd00" />
+  <ColorPalette colorName="CHART_COLOR_3" colorValue="#ff9100" />
+  <ColorPalette colorName="CHART_COLOR_4" colorValue="#e65537" />
+  <ColorPalette colorName="CHART_COLOR_5" colorValue="#2d4b9b" />
+  <ColorPalette colorName="CHART_COLOR_6" colorValue="#2d7df0" />
+  <ColorPalette colorName="CHART_COLOR_7" colorValue="#69d7ff" />
+  <ColorPalette colorName="CHART_COLOR_8" colorValue="#4bb47d" />
+  <ColorPalette colorName="CHART_COLOR_9" colorValue="#05878c" />
+  <ColorPalette colorName="CHART_COLOR_10" colorValue="#005a64" />
+</ColorPalettesWrapper>
 
 #### 単色チャート
 
-<ColorPaletteList colors={SINGLE_CHART_COLORS} />
+<ColorPalettesWrapper>
+  <ColorPalette colorName="SINGLE_CHART_COLOR_1" colorValue="#a1e3e6" />
+  <ColorPalette colorName="SINGLE_CHART_COLOR_2" colorValue="#00c4cc" />
+  <ColorPalette colorName="SINGLE_CHART_COLOR_3" colorValue="#00acb3" />
+  <ColorPalette colorName="SINGLE_CHART_COLOR_4" colorValue="#05868b" />
+  <ColorPalette colorName="SINGLE_CHART_COLOR_5" colorValue="#055659" />
+  <ColorPalette colorName="SINGLE_CHART_COLOR_6" colorValue="#033033" />
+</ColorPalettesWrapper>
 
 ## プリミティブトークン
 **セマンティックトークンだけで視覚設計を十分に行えない場合のみ**、プリミティブトークンから色を使用できます。
 
 ### 基本色
-<ColorPaletteList colors={BASE_COLORS} />
+<ColorPalettesWrapper>
+  <ColorPalette colorName="BLACK" colorValue="#030302" />
+  <ColorPalette colorName="WHITE" colorValue="#ffffff" />
+  <ColorPalette colorName="BLUE_100" colorValue="#0077c7" />
+  <ColorPalette colorName="BLUE_101" colorValue="#0071c1" />
+  <ColorPalette colorName="GREEN_100" colorValue="#0f7f85" />
+  <ColorPalette colorName="ORANGE_100" colorValue="#f56121" />
+  <ColorPalette colorName="RED_100" colorValue="#e01e5a" />
+  <ColorPalette colorName="YELLOW_100" colorValue="#ffcc17" />
+  <ColorPalette colorName="SMARTHR_BLUE" colorValue="#00c4cc" />
+</ColorPalettesWrapper>
 
 ### グレースケール
-<ColorPaletteList colors={GREY_SCALE} />
+<ColorPalettesWrapper>
+  <ColorPalette colorName="GREY_5" colorValue="#f8f7f6" />
+  <ColorPalette colorName="GREY_6" colorValue="#f5f4f3" />
+  <ColorPalette colorName="GREY_7" colorValue="#f2f1f0" />
+  <ColorPalette colorName="GREY_9" colorValue="#edebe8" />
+  <ColorPalette colorName="GREY_20" colorValue="#d6d3d0" />
+  <ColorPalette colorName="GREY_30" colorValue="#c1bdb7" />
+  <ColorPalette colorName="GREY_65" colorValue="#706d65" />
+  <ColorPalette colorName="GREY_100" colorValue="#23221e" />
+</ColorPalettesWrapper>
 
 ### 透明色
-<ColorPaletteList colors={TRANSPARENCY_SCALE} />
+<ColorPalettesWrapper>
+  <ColorPalette colorName="TRANSPARENCY_15" colorValue="rgba(3,3,2,0.15)" />
+  <ColorPalette colorName="TRANSPARENCY_30" colorValue="rgba(3,3,2,0.3)" />
+  <ColorPalette colorName="TRANSPARENCY_50" colorValue="rgba(3,3,2,0.5)" />
+</ColorPalettesWrapper>
 
 ## 色の新旧比較
 2021年2月にプロダクトの色をアップデートしました。
@@ -344,14 +391,14 @@ import {
 #### MAIN
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.MAIN} colorName="新" />
+  <ColorPalette colorValue="#0077c7" colorName="新" />
   <ColorPalette colorValue="#00a5ab" colorName="旧" />
 </ColorPalettesWrapper>
 
 #### WHITE
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.WHITE} colorName="新 ※変更なし" />
+  <ColorPalette colorValue="#ffffff" colorName="新 ※変更なし" />
   <ColorPalette colorValue="#fff" colorName="旧" />
 </ColorPalettesWrapper>
 
@@ -359,14 +406,14 @@ import {
 #### DANGER
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.DANGER} colorName="新" />
+  <ColorPalette colorValue="#e01e5a" colorName="新" />
   <ColorPalette colorValue="#ef475b" colorName="旧" />
 </ColorPalettesWrapper>
 
 #### WARNING（WARNING_YELLOW）
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.WARNING_YELLOW} colorName="新" />
+  <ColorPalette colorValue="#ffcc17" colorName="新" />
   <ColorPalette colorValue="#ff8800" colorName="旧" />
 </ColorPalettesWrapper>
 
@@ -374,49 +421,49 @@ import {
 #### TEXT_BLACK
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.TEXT_BLACK} colorName="新" />
+  <ColorPalette colorValue="#23221e" colorName="新" />
   <ColorPalette colorValue="#333333" colorName="旧" />
 </ColorPalettesWrapper>
 
 #### TEXT_GREY
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.TEXT_GREY} colorName="新" />
+  <ColorPalette colorValue="#706d65" colorName="新" />
   <ColorPalette colorValue="#767676" colorName="旧" />
 </ColorPalettesWrapper>
 
 #### TEXT_LINK
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.TEXT_LINK} colorName="新" />
+  <ColorPalette colorValue="#0071c1" colorName="新" />
   <ColorPalette colorValue="#007bc2" colorName="旧" />
 </ColorPalettesWrapper>
 
 #### TEXT_DISABLED
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.TEXT_DISABLED} colorName="新" />
+  <ColorPalette colorValue="#c1bdb7" colorName="新" />
   <ColorPalette colorValue="#c1c1c1" colorName="旧" />
 </ColorPalettesWrapper>
 
 #### TEXT_WHITE（新のみ）
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.TEXT_WHITE} colorName="新" />
+  <ColorPalette colorValue="#ffffff" colorName="新" />
 </ColorPalettesWrapper>
 
 ### 線
 #### BORDER
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.BORDER} colorName="新" />
+  <ColorPalette colorValue="#d6d3d0" colorName="新" />
   <ColorPalette colorValue="#d6d6d6" colorName="旧" />
 </ColorPalettesWrapper>
 
 #### TRANSPARENT
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.TRANSPARENT} colorName="新 ※変更なし" />
+  <ColorPalette colorValue="rgba(255,255,255,0)" colorName="新 ※変更なし" />
   <ColorPalette colorValue="rgba(255,255,255,0)" colorName="旧" />
 </ColorPalettesWrapper>
 
@@ -424,45 +471,45 @@ import {
 #### ACTION_BACKGROUND（新のみ）
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.ACTION_BACKGROUND} colorName="新" />
+  <ColorPalette colorValue="#d6d3d0" colorName="新" />
 </ColorPalettesWrapper>
 
 #### HEAD（新のみ）
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.HEAD} colorName="新" />
+  <ColorPalette colorValue="#edebe8" colorName="新" />
 </ColorPalettesWrapper>
 
 #### OVER_BACKGROUND（新のみ）
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.OVER_BACKGROUND} colorName="新" />
+  <ColorPalette colorValue="#f2f1f0" colorName="新" />
 </ColorPalettesWrapper>
 
 #### COLUMN
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.COLUMN} colorName="新" />
+  <ColorPalette colorValue="#f8f7f6" colorName="新" />
   <ColorPalette colorValue="#f9f9f9" colorName="旧" />
 </ColorPalettesWrapper>
 
 #### BACKGROUND
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.BACKGROUND} colorName="新" />
+  <ColorPalette colorValue="#f8f7f6" colorName="新" />
   <ColorPalette colorValue="#f5f6fa" colorName="旧" />
 </ColorPalettesWrapper>
 
 #### OVERLAY
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.OVERLAY} colorName="新" />
+  <ColorPalette colorValue="rgba(3,3,2,0.15)" colorName="新" />
   <ColorPalette colorValue="rgba(0,0,0,0.15)" colorName="旧" />
 </ColorPalettesWrapper>
 
 #### SCRIM
 
 <ColorPalettesWrapper>
-  <ColorPalette colorValue={SEMANTIC_COLORS.SCRIM} colorName="新" />
+  <ColorPalette colorValue="rgba(3,3,2,0.5)" colorName="新" />
   <ColorPalette colorValue="rgba(0,0,0,0.5)" colorName="旧" />
 </ColorPalettesWrapper>

@@ -22,6 +22,7 @@ import { renderRouterSkill, type RouterEntry } from './lib/render-router-skill.j
 import { collectPatternChecklists, renderPatternChecklist } from './lib/pattern-checklists.js';
 import { articlePathToUrl, collectPatternDocUrls, renderDocUrls, type DocUrlEntry } from './lib/render-doc-urls.js';
 import { validateCoverage, printCoverageReport, loadCoverageBaseline, applyCoverageBaseline } from './lib/validate-coverage.js';
+import { generateTokenGuides } from './lib/token-guides.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../..');
@@ -196,6 +197,19 @@ async function main() {
   console.log(
     `   ${docUrls.length} コンポーネント・${patternDocUrls.length} パターン → ${path.relative(REPO_ROOT, docUrlsPath)}`,
   );
+
+  console.log('🎨 デザイントークンのガイドを生成中…');
+  const tokensOutputDir = path.join(OUTPUT_DIR, 'design-token-guidelines/tokens');
+  const tokenReferencesOutputDir = path.join(OUTPUT_DIR, 'design-token-guidelines/references');
+  const tokenGuides = generateTokenGuides({
+    articlesDir: ARTICLES_DIR,
+    tokensOutputDir,
+    referencesOutputDir: tokenReferencesOutputDir,
+  });
+  for (const { page, references, referencedPages } of tokenGuides) {
+    console.log(`   ${page}${references ? ` ＋ ${references}（ほかのページから集めた基準: ${referencedPages} ページ）` : ''}`);
+  }
+  console.log(`   → ${path.relative(REPO_ROOT, tokensOutputDir)}、${path.relative(REPO_ROOT, tokenReferencesOutputDir)}`);
 
   console.log('🎉 完了');
 }
