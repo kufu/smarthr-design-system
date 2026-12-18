@@ -27,6 +27,43 @@ import ComponentStory from '@/components/article/ComponentStory.astro'
 
 <ComponentStory name="Table" />
 
+## 列の幅を指定する
+
+ステータス列や操作列など、中身が短い列の幅を中身に合わせて縮めたいときは、`Th`に`contentWidth="1px"`を指定します。
+
+列の幅は列ごとの性質なので、列見出しの`Th`で1回だけ指定すると、行ごとに同じ指定を繰り返さずに済みます。また、`Th`での指定は、行が0件で`EmptyTableBody`を表示しているときにも効きます。
+
+```tsx editable
+<Table>
+  <thead>
+    <tr>
+      <Th>氏名</Th>
+      <Th contentWidth="1px">ステータス</Th>
+      <Th contentWidth="1px">操作</Th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <Td>山田 太郎</Td>
+      <Td>完了</Td>
+      <Td>
+        <Button size="S">編集</Button>
+      </Td>
+    </tr>
+  </tbody>
+</Table>
+```
+
+`layout`が初期値（`auto`）のときは、`Td`に`contentWidth`を指定しても列の幅に反映されます。ただし、`Table`に`layout="fixed"`（CSSの`table-layout: fixed`）を指定すると、列の幅は最初の行、つまり`thead`内の`Th`の指定で決まるため、`tbody`内の`Td`に指定した`contentWidth`は列の幅に反映されません。どちらの`layout`でも同じように効くよう、列の幅は`Th`で指定しておくのがおすすめです。
+
+なお、`layout="fixed"`では列の幅が中身に合わせて広がらないため、`contentWidth="1px"`を指定すると列がほぼ1pxまで縮み、中身がはみ出します。`layout="fixed"`で列を狭くしたいときは、`contentWidth={8}`のように中身が収まる幅を指定してください。
+
+### `Td`の`contentWidth`
+
+`Td`の`contentWidth`は、数値や文字列のほかに`{ base, min, max }`の形で幅・最小幅・最大幅を指定できます。列全体の幅ではなく、特定のセルの中身の幅を制御したいときに使います。
+
+`contentWidth`に数値を渡したときの単位は、`Th`では`rem`、`Td`では`em`として扱われます。単位をそろえたいときは、`"8rem"`のように単位つきの文字列で指定してください。
+
 ## アクセシビリティ
 
 ### 開発時の考慮点
