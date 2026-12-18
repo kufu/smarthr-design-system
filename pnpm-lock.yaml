@@ -281,8 +281,8 @@ importers:
         specifier: ^9.39.5
         version: 9.39.5(jiti@1.21.7)(supports-color@9.4.0)
       eslint-config-smarthr:
-        specifier: ^14.22.0
-        version: 14.22.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(react@19.3.1)(supports-color@9.4.0)(typescript@6.0.3)
+        specifier: ^14.22.1
+        version: 14.23.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(react@19.3.1)(supports-color@9.4.0)(typescript@6.0.3)
       eslint-plugin-astro:
         specifier: ^3.2.3
         version: 3.2.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint-plugin-jsx-a11y@6.10.2(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0)))(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(supports-color@9.4.0)(typescript-eslint@8.64.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))
@@ -3094,14 +3094,14 @@ packages:
     resolution: {integrity: sha512-/veY75JbMK4j1yjvuUxuVsiS/hr/4iHs9FTT6cgTexxdE0Ly/glccBAkloH/DofkjRbZU3bnoj38mOmhkZ0lHw==}
     engines: {node: '>=12'}
 
-  eslint-config-prettier@10.1.8:
-    resolution: {integrity: sha512-82GZUjRS0p/jganf6q1rEO25VSoHH0hKPCTrgillPjdI/3bgBhAE1QzHrHTizjpRvy6pGAvKjDJtk2pF9NDq8w==}
+  eslint-config-prettier@10.2.0:
+    resolution: {integrity: sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA==}
     hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
 
-  eslint-config-smarthr@14.22.0:
-    resolution: {integrity: sha512-Q3KjIApnyAyG+zUoBqpr61bmWIay6QIPvY1BTW189jrBYU31K56K55tVnGoxkXMzAVPZ84SIML47cUXvQJvtfQ==}
+  eslint-config-smarthr@14.23.0:
+    resolution: {integrity: sha512-AY6hY9KrJ4ddocypjolpzT5iCQj/g6V3oCkBfYRSBCLe60AoEspqzA7q8/BpRPLp1vcOxHcHlwzIiTUH8HXADQ==}
     peerDependencies:
       eslint: ^9.0.0
       react: ^16.8.6 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -3194,8 +3194,8 @@ packages:
     peerDependencies:
       eslint: ^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7
 
-  eslint-plugin-smarthr@6.36.0:
-    resolution: {integrity: sha512-2SQZmLjoLPyxqzOBSJT+4aa6BdxpTunLSbBi1QLQnjQuXmj2cAn34w8wYcYZ4kxgGcY3oqsELda/rM533UrmSA==}
+  eslint-plugin-smarthr@6.37.0:
+    resolution: {integrity: sha512-eKq1AAxpEbfi3Gk+GSQhkmH1sGqZsOgWJjoRqF7FUZ4NNlIGK5oWtno8zqqh8FQPAD+V1q3J9GgeMY5zugxQvw==}
     peerDependencies:
       eslint: ^9
 
@@ -3472,6 +3472,10 @@ packages:
 
   globals@17.14.0:
     resolution: {integrity: sha512-UtdkTVyAJePQv0J2M9Xe4L0ruNSDV314XiIJsADI2Zf40bcdAonE/D/OhAU8AT99oij9mhLByb+NvA3QWZYgCg==}
+    engines: {node: '>=18'}
+
+  globals@17.15.0:
+    resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
     engines: {node: '>=18'}
 
   globalthis@1.0.4:
@@ -9301,23 +9305,23 @@ snapshots:
 
   escape-string-regexp@5.0.0: {}
 
-  eslint-config-prettier@10.1.8(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0)):
+  eslint-config-prettier@10.2.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0)):
     dependencies:
       eslint: 9.39.5(jiti@1.21.7)(supports-color@9.4.0)
 
-  eslint-config-smarthr@14.22.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(react@19.3.1)(supports-color@9.4.0)(typescript@6.0.3):
+  eslint-config-smarthr@14.23.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(react@19.3.1)(supports-color@9.4.0)(typescript@6.0.3):
     dependencies:
       '@eslint/js': 9.39.5
       '@typescript-eslint/eslint-plugin': 8.64.0(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
       '@typescript-eslint/parser': 8.75.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
       eslint: 9.39.5(jiti@1.21.7)(supports-color@9.4.0)
-      eslint-config-prettier: 10.1.8(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))
+      eslint-config-prettier: 10.2.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))
       eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(supports-color@9.4.0)
       eslint-plugin-jsx-a11y: 6.10.2(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))
       eslint-plugin-react: 7.37.5(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))
       eslint-plugin-react-hooks: 7.1.1(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(supports-color@9.4.0)
-      eslint-plugin-smarthr: 6.36.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))
-      globals: 17.14.0
+      eslint-plugin-smarthr: 6.37.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))
+      globals: 17.15.0
       react: 19.3.1
       typescript: 6.0.3
       typescript-eslint: 8.64.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
@@ -9488,7 +9492,7 @@ snapshots:
       string.prototype.matchall: 4.0.12
       string.prototype.repeat: 1.0.0
 
-  eslint-plugin-smarthr@6.36.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0)):
+  eslint-plugin-smarthr@6.37.0(eslint@9.39.5(jiti@1.21.7)(supports-color@9.4.0)):
     dependencies:
       eslint: 9.39.5(jiti@1.21.7)(supports-color@9.4.0)
       json5: 2.2.3
@@ -9808,6 +9812,8 @@ snapshots:
   globals@14.0.0: {}
 
   globals@17.14.0: {}
+
+  globals@17.15.0: {}
 
   globalthis@1.0.4:
     dependencies:
