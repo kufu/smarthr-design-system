@@ -1,0 +1,68 @@
+name: pr-digest
+
+# main にマージされた PR のうち、ガイドラインや基準に関わるものを Notion の「DS更新ログ」に追加する。
+# - 判定ルールは scripts/pr-digest/lib/judge.ts を参照。誤判定は PR に `digest` / `no-digest` ラベルを付けて直す。
+# - LLM は使わない。判定も転記もスクリプトで行う。
+# - 共有するかどうかは Notion 側で人が判断する（スクリプトは「判断待ち」として追加するだけ）。
+#
+# 【pull_request_target について】
+# フォークからの PR でも NOTION_TOKEN を使えるように pull_request_target を使う。
+# チェックアウトするのはベースブランチ（main）で、PR のコードは取得も実行もしない。
+# 依存パッケージも入れず、main にある scripts/pr-digest を Node.js でそのまま実行する。
+# pull_request_target は main にあるワークフローが使われるので、このファイルを追加した PR のマージでは動かない。
+#
+# 【手動実行】
+# workflow_dispatch で PR 番号を指定すると、過去の PR で判定と書き込みを試せる（dry_run が既定）。
+# NOTION_TOKEN か NOTION_DATABASE_ID が無いときは、判定結果だけを表示して成功する。
+
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: '対象の PR 番号'
+        required: true
+        type: number
+      dry_run:
+        description: 'Notion に書き込まず、書き込む内容だけを表示する'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: pr-digest-${{ github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    if: >-
+      github.repository == 'kufu/smarthr-design-system' &&
+      (github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          # pull_request_target ではベースブランチ（main）が取得される。PR のコードは取得しない。
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: '.node-version'
+
+      - name: Add merged PR to Notion
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATABASE_ID: ${{ vars.NOTION_DATABASE_ID }}
+        run: node scripts/pr-digest/index.ts
