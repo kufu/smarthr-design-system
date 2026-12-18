@@ -50,6 +50,55 @@ const nextSidebarItem = currentPageIndex < sidebarItemLength ? (flatArticleMetaI
   </div>
 </Layout>
 
+<script>
+  // コード例（client:only の React コンポーネント）は読み込み後に描画され、iframe の高さも後から決まる。
+  // そのため、見出しへのリンク（`#h3-6` など）でページを開いたとき、ブラウザが見出しまでスクロールした後に
+  // 上にあるコード例の高さが変わり、見出しが画面の上端からずれることがある。
+  // ユーザーがスクロールなどの操作を始めるまでは、ページの高さが変わるたびに見出しの位置を合わせ直す。
+  const getHashTarget = () => {
+    if (!location.hash) {
+      return null;
+    }
+    try {
+      return document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    } catch {
+      // 不正なエスケープを含む場合
+      return null;
+    }
+  };
+
+  const keepHashTargetInView = () => {
+    const target = getHashTarget();
+    const main = document.querySelector('main');
+    if (!target || !main) {
+      return;
+    }
+
+    const controller = new AbortController();
+    const observer = new ResizeObserver(() => {
+      target.scrollIntoView();
+    });
+    const stop = () => {
+      observer.disconnect();
+      controller.abort();
+    };
+
+    // body は画面の高さで固定されているため、記事を含む main の高さの変化を監視する
+    observer.observe(main);
+
+    // ユーザーが操作したら、それ以降は位置を合わせない
+    for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown', 'hashchange']) {
+      window.addEventListener(type, stop, { capture: true, passive: true, signal: controller.signal });
+    }
+    // コード例の iframe 内の操作は親ページのイベントにならないため、フォーカスが iframe に移ったとき（window の blur）も止める
+    window.addEventListener('blur', stop, { signal: controller.signal });
+    // ページの描画が終わった後に、ほかの操作で高さが変わったときまで追従しないよう、一定時間で止める
+    setTimeout(stop, 10000);
+  };
+
+  keepHashTargetInView();
+</script>
+
 <style lang="scss">
   .wrapper {
     display: flex;
