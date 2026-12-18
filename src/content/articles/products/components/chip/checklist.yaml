@@ -23,3 +23,15 @@ items:
   - severity: should
     text: 'Chip にアクションの要素を含めず、アクション要素を持たせたい場合は Button などの使用を検討する'
     source_section: '使用上の注意 > アクションの要素を含めない'
+
+  # 使用上の注意 > 長いテキストを入れない
+  - severity: should
+    text: 'Chip には折り返すほど長いテキストを入れず、タグやカテゴリー名のような短いテキストを入れる'
+    source_section: '使用上の注意 > 長いテキストを入れない'
+
+  - severity: should
+    text: '翻訳や画面の幅・文字の大きさによって Chip のテキストが折り返す場合の扱いは、プロダクトごとに検討する'
+    source_section: '使用上の注意 > 長いテキストを入れない'
+    sub_items:
+      - '行送りを TIGHT にして、折り返しても行が重ならないようにする'
+      - 'テキストを省略し、Tooltip で全文を表示する'
