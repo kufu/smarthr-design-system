@@ -6,24 +6,24 @@ order: 1
 
 import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
-機能ごとに権限を設定するパターンにおける一覧画面の設計をまとめています。ロール、カスタム操作権限、独自設定の有無によって画面の構成が異なります。
+機能ごとに権限を設定するパターンにおける一覧画面の設計をまとめています。ロール、カスタム操作権限、独自設定の有無によって画面レイアウトが異なります。
 
 アカウントの追加や編集のダイアログについては、[詳細画面](/products/design-patterns/permissions-settings/rbac-standalone/single/)を参照してください。
 
-## 画面構成
+## 画面レイアウト
 
 一覧画面では、アカウントのコレクションを[よくあるテーブル](/products/design-patterns/smarthr-table/)で表示します。テーブルにはアカウントの`アカウント名`と`操作権限`などを表示し、編集や削除のための操作列を設けます。
 
-画面の構成は次のとおりです。
+画面レイアウトのパーツは次のとおりです。
 
 - [1. 画面タイトル](#h3-0)
 - [2. リード文](#h3-1)
 - [3. テーブルタイトルとアクション](#h3-2)
 - [4. テーブル](#h3-3)
 
-[アカウントに関連づける要素](/products/design-patterns/permissions-settings/rbac-standalone/#h2-2)の有無によって画面のレイアウトが変わりますが、ロールなし・カスタム操作権限なし・独自設定なしの組み合わせがもっとも基本的な構成です。
+[アカウントに関連づける要素](/products/design-patterns/permissions-settings/rbac-standalone/#h2-2)の構成によって画面のレイアウトが変わります。もっとも基本的な画面レイアウトはアカウントと操作権限のみで、ロール・カスタム操作権限・独自設定を含みません。
 
-<ImgWithDesc description="もっとも基本的な構成の例（ロールなし・カスタム操作権限なし・独自設定なし）">
+<ImgWithDesc description="もっとも基本的な画面レイアウトの例（ロールなし・カスタム操作権限なし・独自設定なし）">
 ![スクリーンショット:画面タイトルが1、リード文が2、テーブルタイトルとアクションが3、テーブルが4で強調表示されている](./images/rbac-standalone-collection_annotation.png)
 </ImgWithDesc>
 
@@ -62,7 +62,7 @@ CSVを用いた一括操作がある場合は[DropdownMenuButton](/products/comp
 | 1 | <span style={{ whiteSpace: 'nowrap' }}>アカウント名</span> | 権限を付与するアカウントです。形式は[アカウントの表記方法ガイドライン](/products/contents/ui-text/crew-account/#account-display-format)を参照してください。 |
 | 2 | <span style={{ whiteSpace: 'nowrap' }}>ロール</span> | ロール名を表示します。ロールを利用しないプロダクトでは、この列は表示しません。 |
 | 3 | <span style={{ whiteSpace: 'nowrap' }}>操作権限</span> | 操作権限名を表示します。カスタム操作権限を利用するプロダクトでは、[Chip](/products/components/chip/)を使ってシステム標準操作権限であることも表示します。 |
-| 4 | <span style={{ whiteSpace: 'nowrap' }}>`{プロダクトの固有値}設定`</span> | 列名は独自設定名とし、アカウントに設定した値を表示します。独自設定が複数ある場合は列を分けます。独自設定を利用しないプロダクトでは、この列は表示しません。 |
+| 4 | <span style={{ whiteSpace: 'nowrap' }}>`{独自設定}`</span> | アカウントに設定した値を表示します。独自設定が複数ある場合は列を分けます。独自設定を利用しないプロダクトでは、この列は表示しません。 |
 | 5 | <span style={{ whiteSpace: 'nowrap' }}>操作</span> | アカウントの権限を操作するボタンを置きます。必要に応じて、［編集］と［削除］以外のボタンを置いても問題ありません。コンポーネントは[Secondaryボタン](/products/components/button/#h3-2)のサイズ小を使います。 |
 
 <ImgWithDesc description="ロールなし・カスタム操作権限なし・独自設定なしの例">
@@ -89,9 +89,9 @@ CSVを用いた一括操作がある場合は[DropdownMenuButton](/products/comp
 ![スクリーンショット:アカウントと操作権限をタブで分けた例](./images/rbac-standalone-collection_tab1.png)
 </ImgWithDesc>
 
-### 画面構成
+### 画面レイアウト
 
-画面タイトルとリード文は[基本的な構成](#h2-0)のものと同様です。
+画面タイトルとリード文はカスタム操作権限を利用しない場合の[画面レイアウト](#h2-0)のものと同様です。
 
 - [1. 画面タイトル](#h3-0)
 - [2. リード文](#h3-1)
@@ -134,9 +134,9 @@ CSVを用いた一括操作がある場合は[DropdownMenuButton](/products/comp
 ![スクリーンショット:アカウントと独自設定をタブで分けた例](./images/rbac-standalone-collection_tab2.png)
 </ImgWithDesc>
 
-### 画面構成
+### 画面レイアウト
 
-画面タイトルとリード文は[基本的な構成](#h2-0)のものと同様です。
+画面タイトルとリード文はカスタム操作権限を利用しない場合の[画面レイアウト](#h2-0)のものと同様です。
 
 - [1. 画面タイトル](#h3-0)
 - [2. リード文](#h3-1)

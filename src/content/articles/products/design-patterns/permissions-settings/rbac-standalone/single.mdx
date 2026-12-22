@@ -7,7 +7,7 @@ order: 2
 import Grid from '@/components/article/Grid.astro'
 import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
-機能ごとに権限を設定するパターンにおける詳細画面（アカウントの追加・編集・削除のダイアログ）の設計をまとめています。ロール、カスタム操作権限、独自設定の有無と、アカウントの追加か編集かによって画面の構成が異なります。
+機能ごとに権限を設定するパターンにおける詳細画面（アカウントの追加・編集・削除のダイアログ）の設計をまとめています。ロール、カスタム操作権限、独自設定の有無と、アカウントの追加か編集かによって画面レイアウトが異なります。
 
 アカウントや操作権限の一覧については、[一覧画面](/products/design-patterns/permissions-settings/rbac-standalone/collection/)を参照してください。
 
@@ -24,18 +24,18 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 [FormDialog](/products/components/dialog/form-dialog/)を使用し、1つのダイアログにすべての項目を配置するパターンです。
 
-もっとも基本的な構成では、アカウントと操作権限のみ入力します。
+[アカウントに関連づける要素](/products/design-patterns/permissions-settings/rbac-standalone/#h2-2)の構成がもっとも基本的な組み合わせの場合では、アカウントと操作権限のみ入力します。
 
 ロール・カスタム操作権限・独自設定をすべて利用する場合でもFormDialogパターンを採用できますが、含める独自設定の項目は**2つ程度**を目安とします。独自設定の項目が3つ以上ある場合は、ユーザーの認知負荷が高くなることを防ぐため[StepFormDialogパターン](#h3-1)の採用を検討してください。
 
-#### 画面構成
+#### 画面レイアウト
 
 <Grid size="calc((100% - 24px * 1) / 2)">
-  <ImgWithDesc description="もっとも基本的な構成の例（ロールなし・カスタム操作権限なし・独自設定なし）">
-  ![スクリーンショット:もっとも基本的な構成の例（ロールなし・カスタム操作権限なし・独自設定なし）。ダイアログタイトルが1、アカウントの選択が2、操作権限の選択が4、フッターが6で強調されている。](./images/rbac-standalone-single-form-dialog_annotation1.png)
+  <ImgWithDesc description="もっとも基本的な画面レイアウトの例（ロールなし・カスタム操作権限なし・独自設定なし）">
+  ![スクリーンショット:ダイアログタイトルが1、アカウントの選択が2、操作権限の選択が4、フッターが6で強調されている。](./images/rbac-standalone-single-form-dialog_annotation1.png)
   </ImgWithDesc>
   <ImgWithDesc description="ロールあり・カスタム操作権限あり・独自設定ありの例">
-  ![スクリーンショット:ロールあり・カスタム操作権限あり・独自設定ありの例。ダイアログタイトルが1、ロールの選択が3、操作権限の選択が4、独自設定が5、フッターが6で強調されている。](./images/rbac-standalone-single-form-dialog_annotation2.png)
+  ![スクリーンショット:ロールあり・カスタム操作権限あり・独自設定ありの画面レイアウトの例。ダイアログタイトルが1、ロールの選択が3、操作権限の選択が4、独自設定が5、フッターが6で強調されている。](./images/rbac-standalone-single-form-dialog_annotation2.png)
   </ImgWithDesc>
 </Grid>
 
@@ -120,9 +120,9 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 ステップ数は**4つ程度**を目安とし、項目が大量にあったりステップが5つ以上になる場合は[ページ全体を使ったウィザード](/products/design-patterns/wizard/#h3-6)の採用を検討してください。
 
-#### 画面構成
+#### 画面レイアウト
 
-<ImgWithDesc description="StepFormDialogを使う場合のもっとも基本的な構成例">
+<ImgWithDesc description="StepFormDialogを使う場合のもっとも基本的な画面レイアウト例">
 ![スクリーンショット:StepFormDialogを使ったアカウントの追加ダイアログのステップ2/3「ロールの選択」。ダイアログタイトルが1、ロールを選択する入力エリアが2、選択したアカウントやロールを表示する右側の確認エリアが3、フッターが4で強調されている。](./images/rbac-standalone-single-step-form-dialog_annotation1.png)
 </ImgWithDesc>
 
@@ -137,7 +137,7 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 ##### 2. 入力エリア
 
-入力項目をステップごとに表示します。各ステップで何を入力するかの基本的な構成は以下のとおりです。
+入力項目をステップごとに表示します。各ステップで何を入力するかの要素は以下のとおりです。
 
 |ステップ|ステップのタイトル|表示する内容|
 |:---:|:---|:---|
@@ -168,8 +168,6 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 例えば、キャリア台帳では`従業員情報の表示設定`がロールに強く関連しているため、ステップ2でロールと一緒に入力できるようにします。ダイアログタイトルも調整して構いません。
 
-ロールと関連が強くないタレントタグ表示の有無とメモ表示の有無は、基本的な構成のとおりステップ3に表示します。
-
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="キャリア台帳のステップ2。ロールに強く関連する「従業員情報の表示設定」を同じステップ2にまとめ、ダイアログタイトルと確認エリアの意匠も調整されている。">
   ![スクリーンショット:キャリア台帳のステップ2/3「ロールの選択」。ロール名と閲覧できる従業員の範囲の下に、ロールに強く関連する「従業員情報の表示設定」の項目が同じステップにまとめられている。](./images/rbac-standalone-single-step-form-dialog_career-extra1.png)
@@ -180,6 +178,8 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 </Grid>
 
 ##### 3. 確認エリア
+
+ダイアログコンテンツを2カラムに分けた右側を確認エリアとし、タイトルは「`入力内容の確認`」とします。
 
 各ステップで入力した内容を確認できるエリアです。各項目は[DefinitionList](/products/components/definition-list/)で表示し、入力エリアの内容を即座に反映させます。
 
@@ -197,22 +197,18 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 ボタンの配置やステップ間の移動は[StepFormDialog](/products/components/dialog/step-form-dialog/)の仕様に従います。最後のステップの[Primaryボタン](/products/components/button/#h3-1)のラベルは`追加`とします。
 
-<ImgWithDesc description="フッターはステップによってボタンを変える">
-![スクリーンショット:フッターのボタンとラベルが異なる3つのパターンが赤枠でそれぞれ強調表示されている。](./images/rbac-standalone-single-step-form-dialog_footer.png)
-</ImgWithDesc>
-
 ## アカウントの編集
 
 アカウントの[一覧](/products/design-patterns/permissions-settings/rbac-standalone/collection/)の［編集］ボタンから呼び出します。ここでは対象のアカウントは一意に定まっているので、[FormDialog](/products/components/dialog/form-dialog/)コンポーネントを採用して1画面にまとめます。
 
-### 画面構成
+### 画面レイアウト
 
 <Grid size="calc((100% - 24px * 1) / 2)">
-  <ImgWithDesc description="もっとも基本的な構成のアカウント編集ダイアログの例。">
-  ![スクリーンショット:もっとも基本的な構成のアカウント編集ダイアログの例。ダイアログタイトルが1、アカウントが2、操作権限が4、フッターが6で強調されている。](./images/rbac-standalone-single-edit_annotation1.png)
+  <ImgWithDesc description="もっとも基本的な画面レイアウトのアカウント編集ダイアログの例。">
+  ![スクリーンショット:ダイアログタイトルが1、アカウントが2、操作権限が4、フッターが6で強調されている。](./images/rbac-standalone-single-edit_annotation1.png)
   </ImgWithDesc>
   <ImgWithDesc description="ロールと独自設定を利用する場合の例。">
-  ![スクリーンショット:ロールと独自設定を利用する場合の例。ダイアログタイトルが1、アカウントが2、ロールが3、操作権限が4、独自設定が5、フッターが6で強調されている。](./images/rbac-standalone-single-edit_annotation2.png)
+  ![スクリーンショット:ダイアログタイトルが1、アカウントが2、ロールが3、操作権限が4、独自設定が5、フッターが6で強調されている。](./images/rbac-standalone-single-edit_annotation2.png)
   </ImgWithDesc>
 </Grid>
 
@@ -231,7 +227,7 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 基本的な考え方は[削除ダイアログ](/products/design-patterns/delete-dialog/)を参照してください。
 
-### 画面構成
+### 画面レイアウト
 
 <ImgWithDesc description="アカウントの削除ダイアログの例。">
 ![スクリーンショット:アカウントの削除ダイアログの例。ダイアログタイトルが1、リード文が2、削除するアカウントが3、フッターが4で強調されている。](./images/rbac-standalone-single-delete.png)
