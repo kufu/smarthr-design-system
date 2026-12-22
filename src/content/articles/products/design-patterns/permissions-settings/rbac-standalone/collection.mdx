@@ -41,7 +41,7 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 テーブルのタイトルは`アカウント`とします。アクションにはオブジェクトの追加ボタンを配置し、ラベルは`追加`としてください。
 
-テナントの従業員全員ではなく一部の管理者にだけ権限を付与するようなプロダクトでは、管理者権限を持つことを明確に認知させるため、テーブルのタイトルを`管理アカウント`としても構いません。
+テナントの従業員全員が使用するが一部の管理者のみに対して権限設定をするようなプロダクトでは、管理者権限を持つことを明確に認知させるため、テーブルのタイトルを`管理アカウント`としても構いません。
 
 <ImgWithDesc description="ユーザーの性質に合わせてテーブルタイトルを変更してもよい。">
 ![スクリーンショット:テーブルタイトルが「管理アカウント」になっている例](./images/rbac-standalone-collection_title1.png)
@@ -62,7 +62,7 @@ CSVを用いた一括操作がある場合は[DropdownMenuButton](/products/comp
 | 1 | <span style={{ whiteSpace: 'nowrap' }}>アカウント名</span> | 権限を付与するアカウントです。形式は[アカウントの表記方法ガイドライン](/products/contents/ui-text/crew-account/#account-display-format)を参照してください。 |
 | 2 | <span style={{ whiteSpace: 'nowrap' }}>ロール</span> | ロール名を表示します。ロールを利用しないプロダクトでは、この列は表示しません。 |
 | 3 | <span style={{ whiteSpace: 'nowrap' }}>操作権限</span> | 操作権限名を表示します。カスタム操作権限を利用するプロダクトでは、[Chip](/products/components/chip/)を使ってシステム標準操作権限であることも表示します。 |
-| 4 | <span style={{ whiteSpace: 'nowrap' }}>独自設定</span> | 列名は独自設定名とし、アカウントに設定した値を表示します。独自設定が複数ある場合は列を分けます。独自設定を利用しないプロダクトでは、この列は表示しません。 |
+| 4 | <span style={{ whiteSpace: 'nowrap' }}>`{プロダクトの固有値}設定`</span> | 列名は独自設定名とし、アカウントに設定した値を表示します。独自設定が複数ある場合は列を分けます。独自設定を利用しないプロダクトでは、この列は表示しません。 |
 | 5 | <span style={{ whiteSpace: 'nowrap' }}>操作</span> | アカウントの権限を操作するボタンを置きます。必要に応じて、［編集］と［削除］以外のボタンを置いても問題ありません。コンポーネントは[Secondaryボタン](/products/components/button/#h3-2)のサイズ小を使います。 |
 
 <ImgWithDesc description="ロールなし・カスタム操作権限なし・独自設定なしの例">
@@ -75,7 +75,7 @@ CSVを用いた一括操作がある場合は[DropdownMenuButton](/products/comp
 
 #### 初期表示
 
-[よくあるテーブルの初期表示](/products/design-patterns/smarthr-table/#h3-7)のパターンに従いますが、メッセージ部分は、`{機能名}の権限を持つアカウントはまだ登録されていません。`とします。
+[よくあるテーブルの初期表示](/products/design-patterns/smarthr-table/#h3-7)のパターンに従いますが、メッセージ部分は、`{機能名}の権限を持つアカウントは登録されていません。`とします。
 
 <ImgWithDesc description="初期表示の例">
 ![スクリーンショット:権限の一覧でよくあるテーブルを使った初期表示。メッセージ部分が強調されている](./images/rbac-standalone-collection_table-empty.png)
@@ -161,7 +161,7 @@ CSVを用いた一括操作がある場合は[DropdownMenuButton](/products/comp
 
 #### 初期表示
 
-[よくあるテーブルの初期表示](/products/design-patterns/smarthr-table/#h3-7)のパターンに従いますが、メッセージ部分は、`{独自設定}はまだ登録されていません。`とします。
+[よくあるテーブルの初期表示](/products/design-patterns/smarthr-table/#h3-7)のパターンに従いますが、メッセージ部分は、`{独自設定}は登録されていません。`とします。
 
 <ImgWithDesc description="独自設定一覧の初期表示の例">
 ![スクリーンショット:独自設定の一覧でよくあるテーブルを使った初期表示。メッセージ部分が強調されている](./images/rbac-standalone-collection_tab2-empty.png)
