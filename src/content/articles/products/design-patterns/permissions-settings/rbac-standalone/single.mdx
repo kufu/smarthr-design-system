@@ -7,7 +7,7 @@ order: 2
 import Grid from '@/components/article/Grid.astro'
 import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
-RBACの独自権限パターンにおける詳細画面（アカウントの追加・編集・削除のダイアログ）の設計をまとめています。ロール、カスタム操作権限、独自設定の有無と、アカウントの追加か編集かによって画面の構成が異なります。
+機能ごとに権限を設定するパターンにおける詳細画面（アカウントの追加・編集・削除のダイアログ）の設計をまとめています。ロール、カスタム操作権限、独自設定の有無と、アカウントの追加か編集かによって画面の構成が異なります。
 
 アカウントや操作権限の一覧については、[一覧画面](/products/design-patterns/permissions-settings/rbac-standalone/collection/)を参照してください。
 
@@ -93,7 +93,7 @@ RBACの独自権限パターンにおける詳細画面（アカウントの追�
   </ImgWithDesc>
 </Grid>
 
-カスタム操作権限を利用するかどうかは、RBACの独自権限パターンの[操作権限](/products/design-patterns/permissions-settings/rbac-standalone/#h3-1)を参照してください。
+カスタム操作権限を利用するかどうかは、機能ごとに権限を設定するパターンの[操作権限](/products/design-patterns/permissions-settings/rbac-standalone/#h3-1)を参照してください。
 
 ##### 5. 独自設定の選択
 
@@ -105,7 +105,7 @@ RBACの独自権限パターンにおける詳細画面（アカウントの追�
 ![スクリーンショット:独自設定の選択にRadioButtonを使用した様子が、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_extra.png)
 </ImgWithDesc>
 
-独自設定を利用するかどうかは、RBACの独自権限パターンの[独自設定](/products/design-patterns/permissions-settings/rbac-standalone/#h3-3)を参照してください。
+独自設定を利用するかどうかは、機能ごとに権限を設定するパターンの[独自設定](/products/design-patterns/permissions-settings/rbac-standalone/#h3-3)を参照してください。
 
 ##### 6. フッター
 
@@ -252,5 +252,5 @@ Primaryボタンのラベルは`追加`とします。
 
 ## 関連リンク
 
-- [RBACの独自権限パターン](/products/design-patterns/permissions-settings/rbac-standalone/)
+- [機能ごとに権限を設定するパターン](/products/design-patterns/permissions-settings/rbac-standalone/)
 - [一覧画面](/products/design-patterns/permissions-settings/rbac-standalone/collection/)
