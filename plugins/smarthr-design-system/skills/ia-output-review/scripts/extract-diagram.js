@@ -71,6 +71,11 @@ function walk(n, si) {
     return;
   }
   if (t === 'CONNECTOR') {
+    // 両端が対象そのものにつながった線は、描きかけの残りで図の関係ではないので読まない
+    if (n.connectorStart.endpointNodeId === root.id && n.connectorEnd.endpointNodeId === root.id) {
+      dropped[t] = (dropped[t] || 0) + 1;
+      return;
+    }
     connectors.push({
       id: n.id,
       from: n.connectorStart.endpointNodeId || null,
@@ -112,8 +117,8 @@ function walk(n, si) {
     frames.push({ id: n.id, name: n.name, fill: hex(n.fills), sec: si, box: box(n), parts });
     return;
   }
-  if (t === 'STICKY') {
-    // 付箋は議論のメモなので読まない（数だけ数える）
+  if (t === 'STICKY' || t === 'STAMP') {
+    // 付箋は議論のメモ、スタンプはリアクションなので読まない（数だけ数える）
     dropped[t] = (dropped[t] || 0) + 1;
     return;
   }
@@ -252,6 +257,9 @@ if (shapeList.length && !legend.length) checks.push('凡例が見つからない
 for (const [fill, n] of Object.entries(unknownFills)) {
   if (legend.length) checks.push('凡例に無い色 ' + fill + '（図形 ' + n + ' 個）の意味');
 }
+// 点線の図形があるのに、凡例に点線の項目が無いときは、点線の意味が分からない
+const dashedShapes = shapeList.filter((s) => s.dash).length;
+if (dashedShapes && !legend.some((l) => l[3])) checks.push('凡例に無い点線の図形（図形 ' + dashedShapes + ' 個）の意味');
 for (const c of connectors) {
   if (!c.from || !c.to) checks.push('端がつながっていない矢印（' + c.id + '）: ' + nameOf(c.from || c.to) + ' から / へ');
 }
