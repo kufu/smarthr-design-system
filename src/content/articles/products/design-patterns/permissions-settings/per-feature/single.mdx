@@ -9,13 +9,13 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 機能ごとに権限を設定するパターンにおける詳細画面（アカウントの追加・編集・削除のダイアログ）の設計をまとめています。ロール、カスタム操作権限、独自設定の有無と、アカウントの追加か編集かによって画面レイアウトが異なります。
 
-アカウントや操作権限の一覧については、[一覧画面](/products/design-patterns/permissions-settings/rbac-standalone/collection/)を参照してください。
+アカウントや操作権限の一覧については、[一覧画面](/products/design-patterns/permissions-settings/per-feature/collection/)を参照してください。
 
 ## アカウントの追加
 
-アカウントの追加は、[一覧](/products/design-patterns/permissions-settings/rbac-standalone/collection/)の［追加］ボタンを押したときに、[モーダルダイアログ](/products/design-patterns/modal-ui/#h3-1)で表示します。
+アカウントの追加は、[一覧](/products/design-patterns/permissions-settings/per-feature/collection/)の［追加］ボタンを押したときに、[モーダルダイアログ](/products/design-patterns/modal-ui/#h3-1)で表示します。
 
-ロール、カスタム操作権限、独自設定といった[アカウントに関連づける要素](/products/design-patterns/permissions-settings/rbac-standalone/#h2-2)の組み合わせに応じて、2つのパターンを使い分けます。
+ロール、カスタム操作権限、独自設定といった[アカウントに関連づける要素](/products/design-patterns/permissions-settings/per-feature/#h2-2)の組み合わせに応じて、2つのパターンを使い分けます。
 
 - [FormDialogパターン](#h3-0): 1つのダイアログにすべての項目を配置する
 - [StepFormDialogパターン](#h3-1): 要素ごとにステップを分ける
@@ -24,7 +24,7 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 [FormDialog](/products/components/dialog/form-dialog/)を使用し、1つのダイアログにすべての項目を配置するパターンです。
 
-[アカウントに関連づける要素](/products/design-patterns/permissions-settings/rbac-standalone/#h2-2)の構成がもっとも基本的な組み合わせの場合では、アカウントと操作権限のみ入力します。
+[アカウントに関連づける要素](/products/design-patterns/permissions-settings/per-feature/#h2-2)の構成がもっとも基本的な組み合わせの場合では、アカウントと操作権限のみ入力します。
 
 ロール・カスタム操作権限・独自設定をすべて利用する場合でもFormDialogパターンを採用できますが、含める独自設定の項目は**2つ程度**を目安とします。独自設定の項目が3つ以上ある場合は、ユーザーの認知負荷が高くなることを防ぐため[StepFormDialogパターン](#h3-1)の採用を検討してください。
 
@@ -32,10 +32,10 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="もっとも基本的な画面レイアウトの例（ロールなし・カスタム操作権限なし・独自設定なし）">
-  ![スクリーンショット:ダイアログタイトルが1、アカウントの選択が2、操作権限の選択が4、フッターが6で強調されている。](./images/rbac-standalone-single-form-dialog_annotation1.png)
+  ![スクリーンショット:ダイアログタイトルが1、アカウントの選択が2、操作権限の選択が4、フッターが6で強調されている。](./images/per-feature-single-form-dialog_annotation1.png)
   </ImgWithDesc>
   <ImgWithDesc description="ロールあり・カスタム操作権限あり・独自設定ありの例">
-  ![スクリーンショット:ロールあり・カスタム操作権限あり・独自設定ありの画面レイアウトの例。ダイアログタイトルが1、ロールの選択が3、操作権限の選択が4、独自設定が5、フッターが6で強調されている。](./images/rbac-standalone-single-form-dialog_annotation2.png)
+  ![スクリーンショット:ロールあり・カスタム操作権限あり・独自設定ありの画面レイアウトの例。ダイアログタイトルが1、ロールの選択が3、操作権限の選択が4、独自設定が5、フッターが6で強調されている。](./images/per-feature-single-form-dialog_annotation2.png)
   </ImgWithDesc>
 </Grid>
 
@@ -57,7 +57,7 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 アカウントの検索対象は、プロダクトの仕様に応じて、[Combobox](/products/components/combobox/)のパネル内に`{検索対象名1}、{検索対象名2}で検索できます。`のように明記してください。
 
 <ImgWithDesc description="アカウントのComboboxのパネル内に、検索できる項目を明記する">
-![スクリーンショット:アカウントのComboboxを開いたときのパネル内に「メールアドレス、氏名、社員番号で検索できます。」と表示する例。赤枠で強調されている。](./images/rbac-standalone-single-form-dialog_account.png)
+![スクリーンショット:アカウントのComboboxを開いたときのパネル内に「メールアドレス、氏名、社員番号で検索できます。」と表示する例。赤枠で強調されている。](./images/per-feature-single-form-dialog_account.png)
 </ImgWithDesc>
 
 ##### 3. ロールの選択
@@ -68,10 +68,10 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="ロールが未選択のとき、閲覧できる従業員の範囲は何も表示しない。">
-  ![スクリーンショット:ロールが未選択のときの例。閲覧できる従業員の範囲に何も表示されていない様子が、赤枠で強調されている。](./images/rbac-standalone-single-form-dialog_role1.png)
+  ![スクリーンショット:ロールが未選択のときの例。閲覧できる従業員の範囲に何も表示されていない様子が、赤枠で強調されている。](./images/per-feature-single-form-dialog_role1.png)
   </ImgWithDesc>
   <ImgWithDesc description="ロールを選択すると、そのロールで閲覧できる従業員の範囲の概要が展開される。">
-  ![スクリーンショット:ロールを選択して閲覧できる従業員の範囲の概要が展開された様子が、赤枠で強調されている。](./images/rbac-standalone-single-form-dialog_role2.png)
+  ![スクリーンショット:ロールを選択して閲覧できる従業員の範囲の概要が展開された様子が、赤枠で強調されている。](./images/per-feature-single-form-dialog_role2.png)
   </ImgWithDesc>
 </Grid>
 
@@ -86,14 +86,14 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="カスタム操作権限を利用しない場合はRadioButtonPanelを使用する">
-  ![スクリーンショット:業務担当者と機能管理者の操作権限がRadioButtonPanelで表示され、赤枠で強調されている。](./images/rbac-standalone-single-form-dialog_authority1.png)
+  ![スクリーンショット:業務担当者と機能管理者の操作権限がRadioButtonPanelで表示され、赤枠で強調されている。](./images/per-feature-single-form-dialog_authority1.png)
   </ImgWithDesc>
   <ImgWithDesc description="カスタム操作権限を利用する場合はSingleComboboxを使用する">
-  ![スクリーンショット:操作権限がComboboxで表示され、赤枠で強調されている。](./images/rbac-standalone-single-form-dialog_authority2.png)
+  ![スクリーンショット:操作権限がComboboxで表示され、赤枠で強調されている。](./images/per-feature-single-form-dialog_authority2.png)
   </ImgWithDesc>
 </Grid>
 
-カスタム操作権限を利用するかどうかは、機能ごとに権限を設定するパターンの[操作権限](/products/design-patterns/permissions-settings/rbac-standalone/#h3-1)を参照してください。
+カスタム操作権限を利用するかどうかは、機能ごとに権限を設定するパターンの[操作権限](/products/design-patterns/permissions-settings/per-feature/#h3-1)を参照してください。
 
 ##### 5. 独自設定の選択
 
@@ -102,10 +102,10 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 項目の性質や項目数に応じて、[Combobox](/products/components/combobox/)、[RadioButton](/products/components/radio-button/)、RadioButtonPanel、[Checkbox](/products/components/checkbox/)などのコンポーネントを使い分けてください。
 
 <ImgWithDesc description="独自設定は項目の性質に適したコンポーネントを使用する">
-![スクリーンショット:独自設定の選択にRadioButtonを使用した様子が、赤枠で強調されている。](./images/rbac-standalone-single-form-dialog_extra.png)
+![スクリーンショット:独自設定の選択にRadioButtonを使用した様子が、赤枠で強調されている。](./images/per-feature-single-form-dialog_extra.png)
 </ImgWithDesc>
 
-独自設定を利用するかどうかは、機能ごとに権限を設定するパターンの[独自設定](/products/design-patterns/permissions-settings/rbac-standalone/#h3-3)を参照してください。
+独自設定を利用するかどうかは、機能ごとに権限を設定するパターンの[独自設定](/products/design-patterns/permissions-settings/per-feature/#h3-3)を参照してください。
 
 ##### 6. フッター
 
@@ -123,7 +123,7 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 #### 画面レイアウト
 
 <ImgWithDesc description="StepFormDialogを使う場合のもっとも基本的な画面レイアウト例">
-![スクリーンショット:StepFormDialogを使ったアカウントの追加ダイアログのステップ2/3「ロールの選択」。ダイアログタイトルが1、ロールを選択する入力エリアが2、選択したアカウントやロールを表示する右側の確認エリアが3、フッターが4で強調されている。](./images/rbac-standalone-single-step-form-dialog_annotation1.png)
+![スクリーンショット:StepFormDialogを使ったアカウントの追加ダイアログのステップ2/3「ロールの選択」。ダイアログタイトルが1、ロールを選択する入力エリアが2、選択したアカウントやロールを表示する右側の確認エリアが3、フッターが4で強調されている。](./images/per-feature-single-step-form-dialog_annotation1.png)
 </ImgWithDesc>
 
 - [1. ダイアログタイトル](#h5-6)
@@ -147,16 +147,16 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="ステップ1の例。選択できる「アカウント」の種類が複数ある場合は、画像のようにTabBarを使って一覧を分けてもよい。">
-  ![スクリーンショット:ステップ1/3「アカウントの選択」。「従業員アカウント」と「従業員情報に紐づかないアカウント」のタブがあり、アカウント名・部署・役職・雇用形態・入社年月日を表示したテーブルでアカウントを複数選択している。右側の確認エリアに選択した4件のアカウントが表示されている。](./images/rbac-standalone-single-step-form-dialog_step1.png)
+  ![スクリーンショット:ステップ1/3「アカウントの選択」。「従業員アカウント」と「従業員情報に紐づかないアカウント」のタブがあり、アカウント名・部署・役職・雇用形態・入社年月日を表示したテーブルでアカウントを複数選択している。右側の確認エリアに選択した4件のアカウントが表示されている。](./images/per-feature-single-step-form-dialog_step1.png)
   </ImgWithDesc>
   <ImgWithDesc description="ステップ2の例。FormDialogのロールの選択と同じものを提供する。">
-  ![スクリーンショット:ステップ2/3「ロールの選択」。ロール名のComboboxでロールを選択し、閲覧できる従業員の範囲の概要が展開されている。右側の確認エリアに選択したアカウントとロールが表示されている。](./images/rbac-standalone-single-step-form-dialog_step2.png)
+  ![スクリーンショット:ステップ2/3「ロールの選択」。ロール名のComboboxでロールを選択し、閲覧できる従業員の範囲の概要が展開されている。右側の確認エリアに選択したアカウントとロールが表示されている。](./images/per-feature-single-step-form-dialog_step2.png)
   </ImgWithDesc>
   <ImgWithDesc description="ステップ3の例。カスタム操作権限と独自設定を利用しない場合はシステム標準操作権限のみ表示する。">
-  ![スクリーンショット:ステップ3/3「操作権限の選択」。業務担当者と機能管理者の操作権限がRadioButtonPanelで表示されている。右側の確認エリアに選択したアカウント、ロール、操作権限が表示され、フッターには［戻る］、［キャンセル］、［追加］ボタンが並んでいる。](./images/rbac-standalone-single-step-form-dialog_step3a.png)
+  ![スクリーンショット:ステップ3/3「操作権限の選択」。業務担当者と機能管理者の操作権限がRadioButtonPanelで表示されている。右側の確認エリアに選択したアカウント、ロール、操作権限が表示され、フッターには［戻る］、［キャンセル］、［追加］ボタンが並んでいる。](./images/per-feature-single-step-form-dialog_step3a.png)
   </ImgWithDesc>
   <ImgWithDesc description="ステップ3の別例。カスタム操作権限を利用する場合はSingleComboboxを使用する。独自設定を利用する場合は項目の性質に適したコンポーネントを使用する。">
-  ![スクリーンショット:ステップ3/3の別例。操作権限をComboboxで選択し、その下に3つの独自設定をRadioButton、Checkbox、Comboboxで入力している。右側の確認エリアに選択したアカウント、ロール、操作権限、各独自設定の値が表示されている。](./images/rbac-standalone-single-step-form-dialog_step3b.png)
+  ![スクリーンショット:ステップ3/3の別例。操作権限をComboboxで選択し、その下に3つの独自設定をRadioButton、Checkbox、Comboboxで入力している。右側の確認エリアに選択したアカウント、ロール、操作権限、各独自設定の値が表示されている。](./images/per-feature-single-step-form-dialog_step3b.png)
   </ImgWithDesc>
 </Grid>
 
@@ -170,10 +170,10 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="キャリア台帳のステップ2。ロールに強く関連する「従業員情報の表示設定」を同じステップ2にまとめ、ダイアログタイトルと確認エリアの意匠も調整されている。">
-  ![スクリーンショット:キャリア台帳のステップ2/3「ロールの選択」。ロール名と閲覧できる従業員の範囲の下に、ロールに強く関連する「従業員情報の表示設定」の項目が同じステップにまとめられている。](./images/rbac-standalone-single-step-form-dialog_career-extra1.png)
+  ![スクリーンショット:キャリア台帳のステップ2/3「ロールの選択」。ロール名と閲覧できる従業員の範囲の下に、ロールに強く関連する「従業員情報の表示設定」の項目が同じステップにまとめられている。](./images/per-feature-single-step-form-dialog_career-extra1.png)
   </ImgWithDesc>
   <ImgWithDesc description="キャリア台帳のステップ3。他の独自設定は、ステップ3の操作権限の後に表示している。">
-  ![スクリーンショット:キャリア台帳のステップ3/3「操作権限の選択」。操作権限の下に、タレントタグ表示の有無とメモ表示の有無が、それぞれ補足のヘルプメッセージつきで並んでいる。](./images/rbac-standalone-single-step-form-dialog_career-extra2.png)
+  ![スクリーンショット:キャリア台帳のステップ3/3「操作権限の選択」。操作権限の下に、タレントタグ表示の有無とメモ表示の有無が、それぞれ補足のヘルプメッセージつきで並んでいる。](./images/per-feature-single-step-form-dialog_career-extra2.png)
   </ImgWithDesc>
 </Grid>
 
@@ -186,7 +186,7 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 アカウントの表示は数が膨大になることがあるため、6件以上のアカウントを選択した場合はトグルボタンで表示を切り替えられるようにします。このときデフォルトは省略表示です。選択したアカウントが5件以内の場合はトグルボタンは表示しません。
 
 <ImgWithDesc description="確認エリアの「アカウント」が6件以上ある場合は、トグルボタンを提供する">
-![スクリーンショット:確認エリアのアカウント表示切り替えの様子。省略表示と全件表示のサンプルが表示されている。](./images/rbac-standalone-single-step-form-dialog_preview-account.png)
+![スクリーンショット:確認エリアのアカウント表示切り替えの様子。省略表示と全件表示のサンプルが表示されている。](./images/per-feature-single-step-form-dialog_preview-account.png)
 </ImgWithDesc>
 
 **省略時**: アカウントの先頭の5件を表示し、[`FaAngleDownIcon`](/products/components/icon/)を`prefix`に設定した[Tertiaryボタン](/products/components/button/#h3-3)でラベルは`全{n}件を表示`とします。`n`は選択したアカウントの合計件数です。
@@ -199,16 +199,16 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 ## アカウントの編集
 
-アカウントの[一覧](/products/design-patterns/permissions-settings/rbac-standalone/collection/)の［編集］ボタンから呼び出します。ここでは対象のアカウントは一意に定まっているので、[FormDialog](/products/components/dialog/form-dialog/)コンポーネントを採用して1画面にまとめます。
+アカウントの[一覧](/products/design-patterns/permissions-settings/per-feature/collection/)の［編集］ボタンから呼び出します。ここでは対象のアカウントは一意に定まっているので、[FormDialog](/products/components/dialog/form-dialog/)コンポーネントを採用して1画面にまとめます。
 
 ### 画面レイアウト
 
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="もっとも基本的な画面レイアウトのアカウント編集ダイアログの例。">
-  ![スクリーンショット:ダイアログタイトルが1、アカウントが2、操作権限が4、フッターが6で強調されている。](./images/rbac-standalone-single-edit_annotation1.png)
+  ![スクリーンショット:ダイアログタイトルが1、アカウントが2、操作権限が4、フッターが6で強調されている。](./images/per-feature-single-edit_annotation1.png)
   </ImgWithDesc>
   <ImgWithDesc description="ロールと独自設定を利用する場合の例。">
-  ![スクリーンショット:ダイアログタイトルが1、アカウントが2、ロールが3、操作権限が4、独自設定が5、フッターが6で強調されている。](./images/rbac-standalone-single-edit_annotation2.png)
+  ![スクリーンショット:ダイアログタイトルが1、アカウントが2、ロールが3、操作権限が4、独自設定が5、フッターが6で強調されている。](./images/per-feature-single-edit_annotation2.png)
   </ImgWithDesc>
 </Grid>
 
@@ -230,7 +230,7 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 ### 画面レイアウト
 
 <ImgWithDesc description="アカウントの削除ダイアログの例。">
-![スクリーンショット:アカウントの削除ダイアログの例。ダイアログタイトルが1、リード文が2、削除するアカウントが3、フッターが4で強調されている。](./images/rbac-standalone-single-delete.png)
+![スクリーンショット:アカウントの削除ダイアログの例。ダイアログタイトルが1、リード文が2、削除するアカウントが3、フッターが4で強調されている。](./images/per-feature-single-delete.png)
 </ImgWithDesc>
 
 |要素|説明|
@@ -242,5 +242,5 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 ## 関連リンク
 
-- [機能ごとに権限を設定するパターン](/products/design-patterns/permissions-settings/rbac-standalone/)
-- [一覧画面](/products/design-patterns/permissions-settings/rbac-standalone/collection/)
+- [機能ごとに権限を設定するパターン](/products/design-patterns/permissions-settings/per-feature/)
+- [一覧画面](/products/design-patterns/permissions-settings/per-feature/collection/)
