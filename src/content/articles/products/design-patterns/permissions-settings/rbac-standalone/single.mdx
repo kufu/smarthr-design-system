@@ -54,7 +54,7 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 権限を付与するSmartHRのアカウントを選択します。単一選択の場合は[SingleCombobox](/products/components/combobox/single-combobox/)を使用します。複数まとめて追加する場合は[MultiCombobox](/products/components/combobox/multi-combobox/)を使用してください。
 
-アカウントの検索対象は、プロダクトの仕様に応じて、Comboboxのパネル内に`{検索対象名1}、{検索対象名2}で検索できます。`のように明記してください。
+アカウントの検索対象は、プロダクトの仕様に応じて、[Combobox](/products/components/combobox/)のパネル内に`{検索対象名1}、{検索対象名2}で検索できます。`のように明記してください。
 
 <ImgWithDesc description="アカウントのComboboxのパネル内に、検索できる項目を明記する">
 ![スクリーンショット:アカウントのComboboxを開いたときのパネル内に「メールアドレス、氏名、社員番号で検索できます。」と表示する例。赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_account.png)
@@ -109,7 +109,7 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 ##### 6. フッター
 
-Primaryボタンのラベルは`追加`とします。
+[Primaryボタン](/products/components/button/#h3-1)のラベルは`追加`とします。
 
 ### StepFormDialogパターン
 
@@ -189,7 +189,7 @@ Primaryボタンのラベルは`追加`とします。
 ![スクリーンショット:確認エリアのアカウント表示切り替えの様子。省略表示と全件表示のサンプルが表示されている。](./images/rbac-standalone-single-step-form-dialog_preview-account.png)
 </ImgWithDesc>
 
-**省略時**: アカウントの先頭の5件を表示し、`FaAngleDownIcon`を`prefix`に設定した[Tertiaryボタン](/products/components/button/#h3-3)でラベルは`全{n}件を表示`とします。`n`は選択したアカウントの合計件数です。
+**省略時**: アカウントの先頭の5件を表示し、[`FaAngleDownIcon`](/products/components/icon/)を`prefix`に設定した[Tertiaryボタン](/products/components/button/#h3-3)でラベルは`全{n}件を表示`とします。`n`は選択したアカウントの合計件数です。
 
 **全件表示時**: すべてのアカウントを表示し、`FaAngleUpIcon`を`prefix`に設定したTertiaryボタンでラベルは`少なく表示`とします。
 
@@ -209,7 +209,7 @@ Primaryボタンのラベルは`追加`とします。
 
 ## アカウントの編集
 
-アカウントの[一覧](/products/design-patterns/permissions-settings/rbac-standalone/collection/)の［編集］ボタンから呼び出します。ここでは対象のアカウントは一意に定まっているので、ActionDialogコンポーネントを採用して1画面にまとめます。
+アカウントの[一覧](/products/design-patterns/permissions-settings/rbac-standalone/collection/)の［編集］ボタンから呼び出します。ここでは対象のアカウントは一意に定まっているので、[ActionDialog](/products/components/dialog/action-dialog/)コンポーネントを採用して1画面にまとめます。
 
 ### 画面構成
 
@@ -226,14 +226,14 @@ Primaryボタンのラベルは`追加`とします。
 |:---|:---|
 |1. ダイアログタイトル|ダイアログタイトルは`アカウントの編集`とします。|
 |<span style={{ whiteSpace: 'nowrap' }}>2. アカウント</span>|一意に定まり、かつ変更できないため[DefinitionList](/products/components/definition-list/)を使ってアカウントを表示します。|
-|3. ロール|SingleComboboxを使用して選択しているロールを表示します。ロールを変更すると、そのロールで閲覧できる従業員の範囲の概要が展開されます。表示される内容はロールの設定に合わせて変更してください。ロールを利用しない場合は表示しません。|
-|4. 操作権限|RadioButtonPanelを使用して選択している操作権限を表示します。カスタム操作権限を利用する場合は、SingleComboboxを使用してください。|
+|3. ロール|[SingleCombobox](/products/components/combobox/single-combobox/)を使用して選択しているロールを表示します。ロールを変更すると、そのロールで閲覧できる従業員の範囲の概要が展開されます。表示される内容はロールの設定に合わせて変更してください。ロールを利用しない場合は表示しません。|
+|4. 操作権限|[RadioButtonPanel](/products/components/radio-button-panel/)を使用して選択している操作権限を表示します。カスタム操作権限を利用する場合は、SingleComboboxを使用してください。|
 |5. 独自設定|オブジェクトの性質に適したコンポーネントを使用して選択している独自設定を表示します。独自設定を利用しない場合は表示しません。|
 |6. フッター|Primaryボタンのラベルは`更新`とします。|
 
 ## アカウントの削除
 
-アカウント一覧の［削除］ボタンから呼び出します。アカウントの編集と同様に対象のアカウントは一意に定まっているので、ActionDialogコンポーネントを使用してください。
+アカウント一覧の［削除］ボタンから呼び出します。アカウントの編集と同様に対象のアカウントは一意に定まっているので、[ActionDialog](/products/components/dialog/action-dialog/)コンポーネントを使用してください。
 
 基本的な考え方は[削除ダイアログ](/products/design-patterns/delete-dialog/)を参照してください。
 
@@ -247,7 +247,7 @@ Primaryボタンのラベルは`追加`とします。
 |:---|:---|
 |1. ダイアログタイトル|ダイアログタイトルは`アカウントの削除`とします。|
 |<span style={{ whiteSpace: 'nowrap' }}>2. リード文</span>|取り消せない操作であることを説明します。|
-|3. 削除するアカウント|DefinitionListを使用して、削除するアカウントを表示します。|
+|3. 削除するアカウント|[DefinitionList](/products/components/definition-list/)を使用して、削除するアカウントを表示します。|
 |4. フッター|Submitには[Dangerボタン](/products/components/button/#h3-4)を使用し、ラベルは`削除`とします。|
 
 ## 関連リンク
