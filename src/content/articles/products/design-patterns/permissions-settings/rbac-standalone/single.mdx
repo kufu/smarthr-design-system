@@ -32,10 +32,10 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="もっとも基本的な構成の例（ロールなし・カスタム操作権限なし・独自設定なし）">
-  ![スクリーンショット:もっとも基本的な構成の例（ロールなし・カスタム操作権限なし・独自設定なし）。ダイアログタイトルが1、アカウントの選択が2、操作権限の選択が4、フッターが6で強調されている。](./images/rbac-standalone-single-action-dialog_annotation1.png)
+  ![スクリーンショット:もっとも基本的な構成の例（ロールなし・カスタム操作権限なし・独自設定なし）。ダイアログタイトルが1、アカウントの選択が2、操作権限の選択が4、フッターが6で強調されている。](./images/rbac-standalone-single-form-dialog_annotation1.png)
   </ImgWithDesc>
   <ImgWithDesc description="ロールあり・カスタム操作権限あり・独自設定ありの例">
-  ![スクリーンショット:ロールあり・カスタム操作権限あり・独自設定ありの例。ダイアログタイトルが1、ロールの選択が3、操作権限の選択が4、独自設定が5、フッターが6で強調されている。](./images/rbac-standalone-single-action-dialog_annotation2.png)
+  ![スクリーンショット:ロールあり・カスタム操作権限あり・独自設定ありの例。ダイアログタイトルが1、ロールの選択が3、操作権限の選択が4、独自設定が5、フッターが6で強調されている。](./images/rbac-standalone-single-form-dialog_annotation2.png)
   </ImgWithDesc>
 </Grid>
 
@@ -57,7 +57,7 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 アカウントの検索対象は、プロダクトの仕様に応じて、[Combobox](/products/components/combobox/)のパネル内に`{検索対象名1}、{検索対象名2}で検索できます。`のように明記してください。
 
 <ImgWithDesc description="アカウントのComboboxのパネル内に、検索できる項目を明記する">
-![スクリーンショット:アカウントのComboboxを開いたときのパネル内に「メールアドレス、氏名、社員番号で検索できます。」と表示する例。赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_account.png)
+![スクリーンショット:アカウントのComboboxを開いたときのパネル内に「メールアドレス、氏名、社員番号で検索できます。」と表示する例。赤枠で強調されている。](./images/rbac-standalone-single-form-dialog_account.png)
 </ImgWithDesc>
 
 ##### 3. ロールの選択
@@ -68,10 +68,10 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="ロールが未選択のとき、閲覧できる従業員の範囲は何も表示しない。">
-  ![スクリーンショット:ロールが未選択のときの例。閲覧できる従業員の範囲に何も表示されていない様子が、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_role1.png)
+  ![スクリーンショット:ロールが未選択のときの例。閲覧できる従業員の範囲に何も表示されていない様子が、赤枠で強調されている。](./images/rbac-standalone-single-form-dialog_role1.png)
   </ImgWithDesc>
   <ImgWithDesc description="ロールを選択すると、そのロールで閲覧できる従業員の範囲の概要が展開される。">
-  ![スクリーンショット:ロールを選択して閲覧できる従業員の範囲の概要が展開された様子が、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_role2.png)
+  ![スクリーンショット:ロールを選択して閲覧できる従業員の範囲の概要が展開された様子が、赤枠で強調されている。](./images/rbac-standalone-single-form-dialog_role2.png)
   </ImgWithDesc>
 </Grid>
 
@@ -86,10 +86,10 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 
 <Grid size="calc((100% - 24px * 1) / 2)">
   <ImgWithDesc description="カスタム操作権限を利用しない場合はRadioButtonPanelを使用する">
-  ![スクリーンショット:業務担当者と機能管理者の操作権限がRadioButtonPanelで表示され、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_authority1.png)
+  ![スクリーンショット:業務担当者と機能管理者の操作権限がRadioButtonPanelで表示され、赤枠で強調されている。](./images/rbac-standalone-single-form-dialog_authority1.png)
   </ImgWithDesc>
   <ImgWithDesc description="カスタム操作権限を利用する場合はSingleComboboxを使用する">
-  ![スクリーンショット:操作権限がComboboxで表示され、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_authority2.png)
+  ![スクリーンショット:操作権限がComboboxで表示され、赤枠で強調されている。](./images/rbac-standalone-single-form-dialog_authority2.png)
   </ImgWithDesc>
 </Grid>
 
@@ -102,7 +102,7 @@ import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 項目の性質や項目数に応じて、[Combobox](/products/components/combobox/)、[RadioButton](/products/components/radio-button/)、RadioButtonPanel、[Checkbox](/products/components/checkbox/)などのコンポーネントを使い分けてください。
 
 <ImgWithDesc description="独自設定は項目の性質に適したコンポーネントを使用する">
-![スクリーンショット:独自設定の選択にRadioButtonを使用した様子が、赤枠で強調されている。](./images/rbac-standalone-single-action-dialog_extra.png)
+![スクリーンショット:独自設定の選択にRadioButtonを使用した様子が、赤枠で強調されている。](./images/rbac-standalone-single-form-dialog_extra.png)
 </ImgWithDesc>
 
 独自設定を利用するかどうかは、機能ごとに権限を設定するパターンの[独自設定](/products/design-patterns/permissions-settings/rbac-standalone/#h3-3)を参照してください。
