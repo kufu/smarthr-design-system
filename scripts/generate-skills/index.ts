@@ -23,9 +23,15 @@ import { collectPatternChecklists, renderPatternChecklist } from './lib/pattern-
 import { articlePathToUrl, collectPatternDocUrls, renderDocUrls, type DocUrlEntry } from './lib/render-doc-urls.js';
 import { validateCoverage, printCoverageReport, loadCoverageBaseline, applyCoverageBaseline } from './lib/validate-coverage.js';
 import { generateTokenGuides } from './lib/token-guides.js';
+import { collectTokenPages } from './lib/token-docs.js';
+import { extractTokenNames } from './lib/token-references.js';
+import { buildTailwindSections, extractTokenValues, loadPresetTheme, renderTailwindClasses } from './lib/token-tailwind.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../..');
+
+const TAILWIND_GENERATED_NOTICE =
+  '<!-- このファイルは scripts/generate-skills が smarthr-ui の Tailwind CSS の preset と src/content/articles/products/design-tokens/ のトークンページから生成しています。直接編集しないでください。 -->';
 
 const SMARTHR_UI_VERSION: string = JSON.parse(
   fs.readFileSync(createRequire(import.meta.url).resolve('smarthr-ui/package.json'), 'utf-8'),
@@ -210,6 +216,23 @@ async function main() {
     console.log(`   ${page}${references ? ` ＋ ${references}（ほかのページから集めた基準: ${referencedPages} ページ）` : ''}`);
   }
   console.log(`   → ${path.relative(REPO_ROOT, tokensOutputDir)}、${path.relative(REPO_ROOT, tokenReferencesOutputDir)}`);
+
+  console.log('🎨 Tailwind CSS のクラス名とトークンの対応表を生成中…');
+  const tailwindPath = path.join(OUTPUT_DIR, 'design-token-guidelines/tailwind-classes.md');
+  const tailwindSections = buildTailwindSections(
+    loadPresetTheme(),
+    collectTokenPages(ARTICLES_DIR).map((p) => ({
+      slug: p.slug,
+      names: extractTokenNames(p.source),
+      values: extractTokenValues(p.source),
+    })),
+  );
+  fs.writeFileSync(
+    tailwindPath,
+    `${TAILWIND_GENERATED_NOTICE}\n\n${renderTailwindClasses(tailwindSections, SMARTHR_UI_VERSION).trimEnd()}\n`,
+    'utf-8',
+  );
+  console.log(`   → ${path.relative(REPO_ROOT, tailwindPath)}`);
 
   console.log('🎉 完了');
 }

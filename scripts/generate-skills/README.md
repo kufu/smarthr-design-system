@@ -4,7 +4,7 @@
 
 あわせて、デザインパターンの `src/content/articles/products/design-patterns/<slug>/checklist.yaml` から、`plugins/smarthr-design-system/skills/design-pattern-guidelines/checklists/<slug>.md` を生成します（Layer 3 のみ）。
 
-さらに、デザイントークンのガイド（`plugins/smarthr-design-system/skills/design-token-guidelines/` の `tokens/` と `references/`）も生成します。詳しくは「[デザイントークンのガイド](#デザイントークンのガイド)」を参照してください。
+さらに、デザイントークンのガイド（`plugins/smarthr-design-system/skills/design-token-guidelines/` の `tokens/`・`references/`・`tailwind-classes.md`）も生成します。詳しくは「[デザイントークンのガイド](#デザイントークンのガイド)」を参照してください。
 
 ## セットアップ
 
@@ -29,6 +29,7 @@ pnpm --filter ./scripts/generate-skills generate
 - `plugins/smarthr-design-system/skills/design-review/references/doc-urls.md`（ガイド → 公式ドキュメントの URL の対応表。design-review が指摘の根拠に URL を付けるために使う）
 - `plugins/smarthr-design-system/skills/design-token-guidelines/tokens/<slug>.mdx`（各デザイントークンのページへのシンボリックリンク）
 - `plugins/smarthr-design-system/skills/design-token-guidelines/references/<slug>.md`（各デザイントークンについて、ほかのページから集めた基準）
+- `plugins/smarthr-design-system/skills/design-token-guidelines/tailwind-classes.md`（smarthr-ui の Tailwind CSS のクラス名とトークンの対応表）
 
 エントリポイントの `plugins/smarthr-design-system/skills/component-guidelines/SKILL.md` は手動管理であり、`pnpm generate` では上書きしません。`design-token-guidelines` の `SKILL.md` と `token-selector.md` も手動管理です。
 
@@ -48,7 +49,7 @@ pnpm --filter ./scripts/generate-skills generate
 | --- | --- |
 | `src/content/articles/products/design-tokens/<slug>/index.mdx` | `tokens/<slug>.mdx` からシンボリックリンクで参照する。トークン名を読み取る |
 | `src/content/articles/products/{components,design-patterns}/**/index.mdx`・`_components/*.mdx` | 値を書いた表を集める（`lib/token-references.ts`） |
-| `src/content/articles/products/{components,design-patterns}/**/checklist.yaml` | トークン名を含む項目を集める（`lib/token-references.ts`） |
+| `smarthr-ui/lib/smarthr-ui-preset`（smarthr-ui の Tailwind CSS の preset） | クラス名と値を読み、トークンページの値と突き合わせる（`lib/token-tailwind.ts`） |
 
 Layer 2 のルール README はリポジトリにコミット済みのスナップショット `eslint-rules-snapshot.json` から読み込みます。**通常の `pnpm generate` はこのスナップショットを使うため、ネットワークも `GITHUB_TOKEN` も不要**です。
 
@@ -154,7 +155,7 @@ baseline 適用後の結果のみが表示されます。baseline で隠れて�
 
 ## デザイントークンのガイド
 
-`design-tokens/<slug>/index.mdx` ごとに、次の 2 つを作ります（トップの `design-tokens/index.mdx` は対象外）。LLM は使いません。
+`design-tokens/<slug>/index.mdx` ごとに、次の 2 つを作ります。あわせて、全体で 1 つの `tailwind-classes.md` を作ります（トップの `design-tokens/index.mdx` は対象外）。LLM は使いません。
 
 - `tokens/<slug>.mdx`：トークンページの mdx へのシンボリックリンク。デザインパターンの `patterns/` と同じく、本文は変換せずにそのまま読ませます。色の値も、`<ColorToken name="MAIN" value="#0077c7">`・`<ColorPalette colorName="GREY_5" colorValue="#f8f7f6" />` のように mdx に直接書いてあるので、そのまま読めます。トークンページの書き方を変えても、生成側の変更はいりません。
 - `references/<slug>.md`：コンポーネントやデザインパターンのページから集めた、そのトークンにかかわる基準。集めるものがなければ作りません（今は角丸がそう）。
@@ -162,6 +163,14 @@ baseline 適用後の結果のみが表示されます。baseline で隠れて�
 トークンページを新しく足したときは、ローカルで `pnpm --filter ./scripts/generate-skills generate` を実行し、できたシンボリックリンクを同じ PR にコミットしてください。マージ後に CI で再生成する workflow は、安全のためシンボリックリンクを変更する差分を push しません。
 
 トークンページには、コンポーネントやデザインパターンのページに書いてある基準（場所ごとの余白、Container の `size` の使い分けなど）を載せない方針です。そこで、ガイドの側で、それらのページから「そのトークンにかかわる基準」を集めて `references/<slug>.md` に載せます。何を集めるかは、トークンページとほかのページの書き方だけで決まり、手で管理する一覧は持ちません。ガイドラインを更新する人が、生成のために特別なことをする必要はありません。
+
+### Tailwind CSS のクラス名との対応表（`lib/token-tailwind.ts`）
+
+プロダクトのコードでは、`shr-bg-column`・`shr-z-fixed-menu` のように smarthr-ui の Tailwind CSS の preset のクラス名でトークンを使うことがあります。クラス名とトークン名は一致しないことがあるので、preset の theme（色・余白・影・角丸・z-index・文字の大きさ・行送り・幅）を読み、トークンページの値と突き合わせた表を `tailwind-classes.md` に書き出します。
+
+- クラス名から決まるトークン名（`bg-column` → `COLUMN`、`text-grey` → `TEXT_GREY`、`shadow-layer-3` → `LAYER3`、`text-sm` → `S` など）がトークンページにあれば、それを対応するトークンにする。値が食い違えば、備考に「トークンページの値は …」と書く。
+- トークンページにない名前は、値が同じトークンを備考に挙げる。`-darken` の色は、マウスオーバー時などに使う濃い色として、元の色のトークンを備考に書く。
+- トークンページの値は、表（px の列を優先）と `<ColorToken>`・`<ColorPalette>` から読む。
 
 ### ほかのページから集める基準（`lib/token-references.ts`）
 

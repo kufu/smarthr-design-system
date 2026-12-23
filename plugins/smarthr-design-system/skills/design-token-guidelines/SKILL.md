@@ -45,6 +45,10 @@ SmartHRプロダクトで使うデザイントークンの値を選ぶための�
 | レイヤー順序 | `tokens/z-index.mdx` | `references/z-index.md` | `z-index` |
 | メディアクエリ | `tokens/media-query.mdx` | `references/media-query.md` | ビューポート幅などに応じたスタイルの切り替え |
 
+## コードの Tailwind CSS のクラス名からトークンを調べるとき
+
+`shr-bg-column`・`shr-text-grey`・`shr-z-fixed-menu` などのクラス名がどのトークンにあたるかは、**[tailwind-classes.md](tailwind-classes.md)** で調べること。smarthr-ui の Tailwind CSS の preset から自動で作った対応表で、`shr-bg-column-darken` のようにトークンページにないクラス（マウスオーバー時の色など）も載っている。これらは preset に定義された値なので、トークンページにないことだけを理由に指摘しない。
+
 ## ドキュメントの読み方
 
 1. **`tokens/*.mdx`（トークンページ）**：SmartHR Design System のトークンページの MDX そのもの。トークン一覧の表（名前と値）と、トークンごとの「利用用途」「使用上の注意」などがある。
