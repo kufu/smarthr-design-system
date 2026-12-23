@@ -57,22 +57,6 @@
 
 AccordionPanelItemに触れている状態（hover状態）のスタイルです。アイコンや見出しを含む行全体が操作対象です。マウスオーバーを認知できるように、標準時の背景色に[`OVERLAY`](https://smarthr.design/products/design-tokens/color/#h3-3)を重ねて表現しています。
 
-## Base
-
-出典：https://smarthr.design/products/components/base/
-
-### 使用上の注意 > レイヤー順序に注意する
-
-レイアウト上Baseを重ねる必要がある場合は、背景色が同色（`WHITE`）にならないように[`OVER_BACKGROUND`](https://smarthr.design/products/design-tokens/color/#h3-3)などに変更してレイヤー順序を表現してください。（例：[複数のセクションを内包するグループ](https://smarthr.design/products/design-patterns/visual-grouping/#h3-7)）
-
-## BaseColumn
-
-出典：https://smarthr.design/products/components/base/base-column/
-
-### デザインパターン > メッセージを表示するパターン
-
-注意事項や補足事項などを見出しと内容のセットで伝えるパターンです。Baseや各種Dialog（`contentBgColor`が`WHITE`の場合）の内側など、[InformationPanel](https://smarthr.design/products/components/information-panel/)が配置できない場合に主に使います。
-
 ## Button
 
 出典：https://smarthr.design/products/components/button/

@@ -168,7 +168,7 @@ export function inlineMdxImports(source: string, file: string, depth = 0): strin
   return source.replace(/^[ \t]*<([A-Z][A-Za-z0-9]*)\s*\/>[ \t]*$/gm, (line, name: string) => partials.get(name) ?? line);
 }
 
-/** コンポーネントとデザインパターンのページを読み込む（トークンページは含めない） */
+/** コンポーネントとデザインパターンのページを読み込む（トークンページと、非推奨のページは含めない） */
 export function loadArticlePages(articlesDir: string): ArticlePage[] {
   const pages = new Map<string, ArticlePage>();
   for (const root of ['products/components', 'products/design-patterns']) {
@@ -178,9 +178,12 @@ export function loadArticlePages(articlesDir: string): ArticlePage[] {
       if (!file.endsWith('index.mdx')) continue;
       const dir = path.relative(articlesDir, path.dirname(file)).split(path.sep).join('/');
       const source = fs.readFileSync(file, 'utf-8');
+      const { data } = matter(source);
+      // 非推奨のページ（Base など）は、新しく使うものではないので集めない
+      if (data.deprecated) continue;
       pages.set(dir, {
         dir,
-        title: String(matter(source).data.title ?? dir),
+        title: String(data.title ?? dir),
         url: articlePathToUrl(dir),
         mdxFiles: [{ file, source: inlineMdxImports(source, file) }],
       });

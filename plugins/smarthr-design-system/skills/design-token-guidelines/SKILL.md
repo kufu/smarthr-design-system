@@ -40,8 +40,8 @@ SmartHRプロダクトで使うデザイントークンの値を選ぶための�
 | タイポグラフィ | `tokens/typography.mdx` | `references/typography.md` | フォントサイズ、テキストスタイル |
 | 行送り | `tokens/leading.mdx` | `references/leading.md` | `Text` の `leading`、`line-height` |
 | 幅 | `tokens/width.mdx` | `references/width.md` | `Container` の `size`、`Dialog` の `size` |
-| 影 | `tokens/shadow.mdx` | `references/shadow.md` | `Panel`（`Base`）の `layer`、`shr-shadow-layer-1` などの Tailwind CSS のクラス名 |
-| 角丸 | `tokens/radius.mdx` | なし | `Panel`（`Base`）の `radius`、`shr-rounded-m` などの Tailwind CSS のクラス名 |
+| 影 | `tokens/shadow.mdx` | `references/shadow.md` | `Panel` の `layer`、`shr-shadow-layer-1` などの Tailwind CSS のクラス名 |
+| 角丸 | `tokens/radius.mdx` | なし | `Panel` の `radius`、`shr-rounded-m` などの Tailwind CSS のクラス名 |
 | レイヤー順序 | `tokens/z-index.mdx` | `references/z-index.md` | `z-index` |
 | メディアクエリ | `tokens/media-query.mdx` | `references/media-query.md` | ビューポート幅などに応じたスタイルの切り替え |
 

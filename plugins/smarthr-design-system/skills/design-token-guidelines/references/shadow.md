@@ -12,14 +12,6 @@
 
 関連する複数の要素を長方形の領域に収めることで要素のまとまりを示します。階層を示すため、[影](https://smarthr.design/products/design-tokens/shadow/)を併用することがあります。
 
-## Base
-
-出典：https://smarthr.design/products/components/base/
-
-### 使用上の注意 > レイヤー順序に注意する
-
-Baseの[レイヤー順序](https://smarthr.design/products/design-tokens/shadow/#h2-1)は`1`です。レイヤー順序が`2`以上の要素（[InformationPanel](https://smarthr.design/products/components/information-panel/)など）をBaseの上に配置しないでください、
-
 ## NotificationBar
 
 出典：https://smarthr.design/products/components/notification-bar/

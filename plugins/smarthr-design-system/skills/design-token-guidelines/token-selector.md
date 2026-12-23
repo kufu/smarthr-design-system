@@ -12,8 +12,8 @@
 | フォントサイズ（`Text` の `size`）、テキストスタイル（見出し・段落・ラベル）の選択 | `tokens/typography.mdx` |
 | `Text` の `leading`、`line-height`（行送り）の指定 | `tokens/leading.mdx` |
 | `Container` の `size`、Dialog の `size` の選択 | `tokens/width.mdx` |
-| `Panel`（`Base`）の `layer`、`shr-shadow-layer-1` などの Tailwind CSS のクラス名 | `tokens/shadow.mdx` |
-| `Panel`（`Base`）の `radius`、`shr-rounded-m` などの Tailwind CSS のクラス名 | `tokens/radius.mdx` |
+| `Panel` の `layer`、`shr-shadow-layer-1` などの Tailwind CSS のクラス名 | `tokens/shadow.mdx` |
+| `Panel` の `radius`、`shr-rounded-m` などの Tailwind CSS のクラス名 | `tokens/radius.mdx` |
 | 固定表示の要素やポータル・外部サービスとの前後関係を決める `z-index` の指定（親の中で隣り合う要素の前後を入れ替えるだけの `shr-z-1` などは対象外。SKILL.md 参照） | `tokens/z-index.mdx` |
 | `@media` などで環境に応じてスタイルを切り替える | `tokens/media-query.mdx` |
 

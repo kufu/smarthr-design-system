@@ -13,6 +13,7 @@ import {
   extractLinkedPages,
   extractTokenNames,
   inlineMdxImports,
+  loadArticlePages,
   matchesRules,
   parseMarkdownTables,
   renderTokenReferences,
@@ -275,6 +276,23 @@ describe('inlineMdxImports', () => {
     const out = inlineMdxImports(src, file);
     assert.match(out, /## 余白\n\n左右のパディングは`0（0px）`とします。\n/);
     assert.doesNotMatch(out, /<Padding \/>|import Foo/);
+  });
+});
+
+describe('loadArticlePages', () => {
+  it('非推奨のページは読み込まない', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'load-pages-'));
+    for (const [name, front] of [
+      ['base', "title: 'Base'\ndeprecated: true"],
+      ['panel', "title: 'Panel'"],
+    ]) {
+      fs.mkdirSync(path.join(dir, 'products/components', name), { recursive: true });
+      fs.writeFileSync(path.join(dir, 'products/components', name, 'index.mdx'), `---\n${front}\n---\n本文\n`);
+    }
+    assert.deepEqual(
+      loadArticlePages(dir).map((p) => p.title),
+      ['Panel'],
+    );
   });
 });
 
