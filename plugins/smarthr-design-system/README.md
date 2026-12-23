@@ -111,7 +111,7 @@ skills/design-review/
 FigJam（または画像）で描かれた概念モデルとオブジェクトモデルを、デザインシステムの記事（[情報設計のアウトプット](https://smarthr.design/products/information-architecture/ia-outputs/)）に照らして読み、作者に振り返ってもらうための問いを返す。合否や正解は付けず、図をそう描いた理由を尋ねる。
 
 - 問いには、記事の「妥当性を判断する観点」の引用、図の位置、前提（ユーザーの業務の説明やPRD）のどこに照らしたかを付ける。前提が理由を答えていることは問わない
-- FigJamはリモートのFigma MCPの`use_figma`で読む（必須）。問いを作る前に、図をMermaidに書き写し、推測しないと書き写せないところ（凡例に無い色、つながっていない矢印、読み取れない要素など）をユーザーに確かめる。問いは、確かめた書き写しと、記事から抜き出した文だけを根拠に作る
+- FigJamはリモートのFigma MCPの`use_figma`で読む（必須）。問いを作る前に、図をMermaidに書き写し、推測しないと書き写せないところ（凡例に無い色、つながっていない矢印、読み取れない要素など）をユーザーに確かめる。同じ名前、複数の親、2つの図の差など、機械的に分かることはスクリプトが「事実の一覧」にし、AIはその中から問いにするものを選ぶことと、意味の判断が要る観点、前提との食い違いに集中する。事実ごとの判断と問いは、作業中のディレクトリの`./tmp/ia-output-review/`に書き出し（gitの対象外にする）、出す前に別のサブエージェント1つがそのファイルを確かめる
 - 問いはまずチャットに出す。ユーザーが了承したものだけを、FigJamにコメントとして付ける（付けたコメントはスキルからは消せない）
 - 画像を渡したときは、記事や前提を知らないサブエージェント2つが別々に書き写し、食い違うところを確認の項目にする。ユーザーに画像と見比べて確かめてもらってから問いを作る。色や線の種類を確かに読めないので、構造と名前についてだけ問う。コメントは付けない
 
@@ -121,11 +121,11 @@ skills/ia-output-review/
 ├── references/
 │   ├── conceptual-model.mdx       概念モデルの記事（src/content へのシンボリックリンク）
 │   ├── object-model.mdx           オブジェクトモデルの記事（src/content へのシンボリックリンク）
-│   ├── mermaid-format.md          図を Mermaid に書き写す決まり（手動管理）
+│   ├── mermaid-format.md          書き写しの決まりとスクリプトの結果の読み方（手動管理）
 │   └── question-format.md         問いの書式と決まり（手動管理）
 └── scripts/                       use_figma に渡すスクリプト（手動管理）
     ├── list-sections.js           ページやセクションの中のセクションの一覧（読み取りのみ）
-    ├── extract-diagram.js         図の Mermaid への書き写しと確認の項目（読み取りのみ）
+    ├── extract-diagram.js         図の書き写し、確認の項目、事実の一覧、前提（読み取りのみ）
     └── post-comments.js           問いをコメントとして付ける
 ```
 
@@ -153,9 +153,11 @@ skills/ia-output-review/
 
 ### ia-output-review
 
-`references/*.mdx`はデザインシステムサイトの記事（`src/content/articles/products/information-architecture/ia-outputs/`）へのシンボリックリンクで、記事の更新にそのまま追従する。`SKILL.md`、`references/question-format.md`、`scripts/*.js`は手動管理。
+`references/*.mdx`はデザインシステムサイトの記事（`src/content/articles/products/information-architecture/ia-outputs/`）へのシンボリックリンクで、記事の更新にそのまま追従する。`SKILL.md`、`references/question-format.md`、`references/mermaid-format.md`、`scripts/*.js`は手動管理。
 
-`scripts/*.js`は`use_figma`の`code`にそのまま渡すスクリプトで、先頭の定数（`TARGET_ID`や`COMMENTS`）だけを置き換えて使う。`post-comments.js`は、FigJamのPlugin APIの`figma.comments.create`（型定義に載っていない）を使う。動作確認でコメントを付けるときは、自分で用意したテスト用のファイルを使うこと。公開リポジトリなので、プロダクトのFigJamやPRDの内容をリポジトリに置かない。
+`extract-diagram.js`の事実の一覧と`question-format.md`は、記事の観点を番号で指している。記事の観点の番号や意味を変えたときは、この2つも合わせて直すこと。
+
+`scripts/*.js`は`use_figma`の`code`にそのまま渡すスクリプトで、先頭の定数（`TARGET_IDS`や`COMMENTS`など）だけを置き換えて使う。`post-comments.js`は、FigJamのPlugin APIの`figma.comments.create`（型定義に載っていない）を使う。動作確認でコメントを付けるときは、自分で用意したテスト用のファイルを使うこと。公開リポジトリなので、プロダクトのFigJamやPRDの内容をリポジトリに置かない。
 
 ### ローカル動作確認
 

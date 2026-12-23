@@ -39,5 +39,5 @@ for (const c of node.children) {
     if (d.type === 'SECTION') sections.push({ id: d.id, name: d.name, depth: 1, parent: c.id, ...count(d) });
   }
 }
-// page: 対象のあるページ。前提のセクション（業務の説明など）は、このページの ID で実行し直して探す
+// page: 対象のあるページ
 return { target: [node.id, node.type, node.name], page: page ? [page.id, page.name] : null, sections };
