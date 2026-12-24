@@ -10,13 +10,14 @@ import { Panel } from 'smarthr-ui'
 
 ## Props
 
-> ℹ️ この Props 情報は **smarthr-ui v99.9.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
+> ℹ️ この Props 情報は **smarthr-ui v105.1.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
 
 | Props 名 | 型 | デフォルト値 | 必須 | 説明 |
 |---|---|---|---|---|
-| overflow | "hidden" \| "auto" \| "clip" \| "visible" \| "scroll" \| { x: "hidden" \| "auto" \| "clip" \| "visible" \| "scroll"; y: "hidden" \| "auto" \| "clip" \| "visible" \| "scroll"; } | - | - | コンテンツが要素内に収まらない場合の処理方法 |
+| padding | Gap \| { block?: Gap; inline?: Gap; } | - | - | 境界とコンテンツの間の余白 |
+| overflow | "auto" \| "hidden" \| "visible" \| "clip" \| "scroll" \| { x: "auto" \| "hidden" \| "visible" \| "clip" \| "scroll"; y: "auto" \| "hidden" \| "visible" \| "clip" \| "scroll"; } | - | - | コンテンツが要素内に収まらない場合の処理方法 |
 | radius | "s" \| "m" | - | - | 角丸の大きさ |
-| padding | Gap \| { block?: Gap; inline?: Gap; narrowModeBlock?: Gap; narrowModeInline?: Gap; } | - | - | 境界とコンテンツの間の余白 |
+| bgColor | "WHITE" \| "OVER_BACKGROUND" | - | - | 背景色 |
 | layer | 0 \| 1 \| 2 \| 3 \| 4 | - | - | 影のレイヤー |
 
 ## 実装ルール
@@ -27,6 +28,8 @@ InformationPanelを白背景に配置することを禁止します。
 詳細は eslint-plugin-smarthr の各ルール README を参照してください。
 
 ## 使い方チェックリスト
+
+> ℹ️ 各項目は SmartHR Design System の基準であり、守らなければならない規則ではありません。`[must]` は基本的に合わせる基準、`[should]` は状況に応じて判断する推奨、`[avoid]` は避けることを推奨する使い方です。`[must]` に合わせない場合や `[avoid]` の使い方を採用する場合は、理由を明示してください。
 
 ### 使用上の注意 > レイヤー順序に注意する
 - [avoid] レイヤー順序が 2 以上の要素（InformationPanel など）を Panel の上に配置しない

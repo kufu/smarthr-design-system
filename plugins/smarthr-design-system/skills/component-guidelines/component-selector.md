@@ -2,7 +2,7 @@
 
 UI 要件から該当するコンポーネントを特定するためのインデックスです。コンポーネントの詳細な使い方は、対応するガイドファイルを参照してください。
 
-> ℹ️ 各ガイドの Props・型情報は **smarthr-ui v99.9.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合は、実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
+> ℹ️ 各ガイドの Props・型情報は **smarthr-ui v105.1.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合は、実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
 
 ## コンポーネント一覧
 
@@ -17,15 +17,14 @@ UI 要件から該当するコンポーネントを特定するためのイン�
 | Badge | 件数などの数値を視覚的に表すためのコンポーネントです。Iconなどの視覚情報が少ない要素に変化が発生していることを通知バッジとして知らせるときにも使います。 | [components/Badge.md](components/Badge.md) |
 | ⚠️ Base（非推奨） | 【非推奨】矩形で視覚的に要素をグルーピングするコンポーネントです。ページ背景上でコンテンツを囲んで「セクション」領域として示すときに使います。 | [components/Base.md](components/Base.md) |
 | ⚠️ BaseColumn（非推奨） | 【非推奨】BaseやDialogの内部で視覚的に要素をグルーピングするコンポーネントです。Base内やダイアログコンテンツ内でコンテンツを囲んで「ブロック」領域として示すときに使います。 | [components/BaseColumn.md](components/BaseColumn.md) |
-| ⚠️ BottomFixedArea（非推奨） | 【非推奨】画面下部に固定表示する領域のためのコンポーネントです。 | [components/BottomFixedArea.md](components/BottomFixedArea.md) |
 | Browser | 階層構造を持つデータを選択するためのコンポーネントです。カテゴリや組織、フォルダなどのツリー状のデータをドリルダウンで選択するときに使います。 | [components/Browser.md](components/Browser.md) |
 | BulkActionRow | テーブル内に一括操作UIを配置する行コンポーネントです。「テーブル内の一括操作」パターンにおいて、複数行を選択した状態でまとめて操作するときに使います。 | [components/BulkActionRow.md](components/BulkActionRow.md) |
 | Button | button要素の代替として操作や処理を実行するコンポーネントです。ユーザーに操作を促すとき、フォームを送信するとき、アクションを選択するときに使います。 | [components/Button.md](components/Button.md) |
-| Calendar | カレンダーを表示し日付を選択するためのコンポーネントです。基本的にWarekiPickerやDatePicker（非推奨）の内部部品として使われるため、単独では使用しません。 | [components/Calendar.md](components/Calendar.md) |
+| Calendar | カレンダーを表示し日付を選択するためのコンポーネントです。基本的にWarekiPickerの内部部品として使われるため、単独では使用しません。 | [components/Calendar.md](components/Calendar.md) |
 | Center | 要素を上下左右中央に配置するためのレイアウトコンポーネントです。コンテンツを画面中央に置くとき、ボックス内に中央寄せをするときに使います。 | [components/Center.md](components/Center.md) |
 | Checkbox | input[type='checkbox']要素の代替としてオン/オフや真偽の状態を入力させるコンポーネントです。5個以下の選択肢から複数の値を選択させるとき、即時反映ではなく送信ボタンで確定させるときに使います。 | [components/Checkbox.md](components/Checkbox.md) |
 | Chip | テキストをタグのように装飾して表示するためのコンポーネントです。 | [components/Chip.md](components/Chip.md) |
-| Cluster | 要素を水平方向に並べるためのレイアウトコンポーネントです。幅に収まり切らない場合は折り返します。ボタンやテキストなどあらゆる要素を横並びで配置するときに使います。 | [components/Cluster.md](components/Cluster.md) |
+| Cluster | 要素を余白を空けて水平方向に並べるためのレイアウトコンポーネントです。幅に収まり切らない場合は折り返します。ボタンやテキストなどあらゆる要素を余白を空けて横並びで配置するときに使います。 | [components/Cluster.md](components/Cluster.md) |
 | Container | ページの主要コンテンツの横幅と外側のパディングを制御するレイアウトコンポーネントです。すべてのページで本文領域の最大幅と上下左右の余白を設定するときに使います。 | [components/Container.md](components/Container.md) |
 | ControlledActionDialog | ActionDialogの開閉状態を外部stateで制御する派生コンポーネントです。開閉状態をアプリケーション側で管理するときに使います。 | [components/ControlledActionDialog.md](components/ControlledActionDialog.md) |
 | ControlledFormDialog | FormDialogの開閉状態を外部stateで制御する派生コンポーネントです。開閉状態をアプリケーション側で管理するときに使います。 | [components/ControlledFormDialog.md](components/ControlledFormDialog.md) |
@@ -33,7 +32,6 @@ UI 要件から該当するコンポーネントを特定するためのイン�
 | ControlledStepFormDialog | StepFormDialogの開閉状態を外部stateで制御する派生コンポーネントです。開閉状態をアプリケーション側で管理するときに使います。 | [components/ControlledStepFormDialog.md](components/ControlledStepFormDialog.md) |
 | CurrencyInput | 金額を入力させるためのコンポーネントです。給与・税額など金額値を入力させるときに使います。 | [components/CurrencyInput.md](components/CurrencyInput.md) |
 | DateFormatter | 日付データを任意の形式にフォーマットして表示するコンポーネントです。日付をユーザーの言語や地域設定に適した形式で表示するときに使います。 | [components/DateFormatter.md](components/DateFormatter.md) |
-| ⚠️ DatePicker（非推奨） | 【非推奨】ユーザーに日付を指定させる際に使用するコンポーネントです。フォーカスするとCalendarが開き、視覚的に日付を選択できます。 | [components/DatePicker.md](components/DatePicker.md) |
 | ⚠️ DatetimeLocalPicker（非推奨） | 【非推奨】ユーザーに日付と時刻を指定させる際に使用するコンポーネントです。 | [components/DatetimeLocalPicker.md](components/DatetimeLocalPicker.md) |
 | DefinitionList | 見出しと説明をペアで並べる定義リストコンポーネントです。フォーム入力内容の確認画面や編集不要のデータ表示など、ラベルと値のペアを参照用に並べるときに使います。 | [components/DefinitionList.md](components/DefinitionList.md) |
 | Dialog | ページ前面に表示されるダイアログ領域のプリミティブコンポーネントです。ActionDialog/MessageDialog/ModelessDialog/FormDialog/StepFormDialogで実現できない独自のダイアログを提供するときに使います。 | [components/Dialog.md](components/Dialog.md) |
@@ -58,7 +56,7 @@ UI 要件から該当するコンポーネントを特定するためのイン�
 | Input | input[type='text']やinput[type='number']などの代替としてテキストや数値を1行で入力させるコンポーネントです。テキスト・数値を1行で入力させるとき、フォームに入力欄を追加するときに使います。 | [components/Input.md](components/Input.md) |
 | InputFile | input[type='file']要素の代替としてファイルを選択させるコンポーネントです。ファイルをアップロードさせるときに使います。 | [components/InputFile.md](components/InputFile.md) |
 | LanguageSwitcher | 表示言語を切り替えるためのコンポーネントです。多言語対応したアプリケーションで利用者に言語選択UIを提供するときに使います。 | [components/LanguageSwitcher.md](components/LanguageSwitcher.md) |
-| ⚠️ LineClamp（非推奨） | 【非推奨】テキストが指定幅・高さを超えるときに省略表示しTooltipで全文を見せるためのコンポーネントです。長い文字列を行数制限で省略させるときに使います。 | [components/LineClamp.md](components/LineClamp.md) |
+| List | List コンポーネント | [components/List.md](components/List.md) |
 | Loader | 読み込み中や処理中であることを伝えるためのコンポーネントです。 | [components/Loader.md](components/Loader.md) |
 | MessageDialog | ユーザーに情報を提示するためのダイアログコンポーネントです。入力などの操作を伴わずにメッセージや情報をダイアログで提示するときに使います。 | [components/MessageDialog.md](components/MessageDialog.md) |
 | ModelessDialog | 背面の画面操作を妨げないモードレスダイアログコンポーネントです。ダイアログと背面の画面を同時並行で閲覧・操作するときに使います。 | [components/ModelessDialog.md](components/ModelessDialog.md) |
@@ -76,12 +74,12 @@ UI 要件から該当するコンポーネントを特定するためのイン�
 | RemoteDialogTrigger | 別コンポーネント階層から離れた位置のダイアログを開くためのトリガーコンポーネントです。ボタン配置とダイアログ定義を分離して管理するときに使います。 | [components/RemoteDialogTrigger.md](components/RemoteDialogTrigger.md) |
 | RequiredLabel | FormControlやFieldsetで入力必須を表すためのラベルコンポーネントです。フォーム項目に必須アイコンをつけるときに使います。 | [components/RequiredLabel.md](components/RequiredLabel.md) |
 | ResponseMessage | システムからの通知を表示するためのアイコン付きテキストコンポーネントです。要素の状態や操作結果のフィードバックを要素の近くに表示するときに使います。 | [components/ResponseMessage.md](components/ResponseMessage.md) |
+| SafeBrowserTranslation | SafeBrowserTranslation コンポーネント | [components/SafeBrowserTranslation.md](components/SafeBrowserTranslation.md) |
 | Scroller | コンテンツをスクロール可能な領域に収めるためのコンポーネントです。広いテーブルや要素群を限られた領域に収めて任意方向にスクロール表示するときに使います。 | [components/Scroller.md](components/Scroller.md) |
 | SearchInput | 検索キーワードを入力させるためのコンポーネントです。検索フォームで検索語句を入力させるときに使います。 | [components/SearchInput.md](components/SearchInput.md) |
 | SectioningContent | header、footer、section、articleなどのセクショニング要素を表現するためのコンポーネントです。Headingと組み合わせて見出しレベルを自動計算するときに使います。 | [components/SectioningContent.md](components/SectioningContent.md) |
 | SegmentedControl | 同一オブジェクトの異なる状態や視点を切り替えるためのコンポーネントです。リスト表示とカード表示の切替など、選択と同時に即座に表示を変えるときに使います。 | [components/SegmentedControl.md](components/SegmentedControl.md) |
 | Select | select要素の代替として選択肢から1つの値を選ばせるドロップダウンコンポーネントです。6個以上の選択肢から1つを選択するときに使います。 | [components/Select.md](components/Select.md) |
-| Sidebar | メインコンテンツとサイドコンテンツの2カラムを配置するためのレイアウトコンポーネントです。「コレクションとシングルの2カラム」ページレイアウトなど、メインとサブの関係がある要素を左右に並べるときに使います。 | [components/Sidebar.md](components/Sidebar.md) |
 | SideMenu | 複数のページを切り替えるためのサイドナビゲーションコンポーネントです。「サイドナビゲーションとコンテンツの2カラム」ページレイアウトで、AppNaviの下層に多数のページ項目を配置するときに使います。 | [components/SideMenu.md](components/SideMenu.md) |
 | SideNav | 同一画面内のビューを縦方向に並べて切り替えるためのナビゲーションコンポーネントです。「コレクションとシングルの2カラム」ページレイアウトのコレクション領域で一覧から選んだオブジェクトの詳細を切り替えるとき、設定画面などで1つの画面内に並ぶビューを切り替えるときに使います。 | [components/SideNav.md](components/SideNav.md) |
 | SingleCombobox | 選択肢から1つの値を選択しつつテキスト入力での絞り込みや値追加もできる選択コンポーネントです。6個以上の選択肢から検索しながら1つを選択するときに使います。 | [components/SingleCombobox.md](components/SingleCombobox.md) |
@@ -89,7 +87,7 @@ UI 要件から該当するコンポーネントを特定するためのイン�
 | SmartHRLogo | SmartHRのロゴを表示するためのコンポーネントです。 | [components/SmartHRLogo.md](components/SmartHRLogo.md) |
 | SortDropdown | コレクションの並べ替えを提供するためのドロップダウンコンポーネントです。主にテーブル以外のリストやカード一覧の並べ替え項目と並び順を設定するときに使います。 | [components/SortDropdown.md](components/SortDropdown.md) |
 | SpreadsheetTable | 表データを表計算ソフト風に表示するためのコンポーネントです。CSVインポート画面などで利用者にスプレッドシートを想像させるときに使います。 | [components/SpreadsheetTable.md](components/SpreadsheetTable.md) |
-| Stack | 要素を垂直方向に並べるためのレイアウトコンポーネントです。ページの「セクション」や「ブロック」、段落、フォーム項目などあらゆる要素を垂直に積み重ねて配置するときに使います。 | [components/Stack.md](components/Stack.md) |
+| Stack | 要素を余白を空けて垂直方向に並べるためのレイアウトコンポーネントです。ページの「セクション」や「ブロック」、段落、フォーム項目などあらゆる要素を余白を空けて垂直に積み重ねて配置するときに使います。 | [components/Stack.md](components/Stack.md) |
 | StatusLabel | オブジェクトの状態を短いラベルで伝えるためのコンポーネントです。Table内のステータス欄や、オブジェクト詳細の画面タイトルで状態を提示するときに使います。 | [components/StatusLabel.md](components/StatusLabel.md) |
 | StepFormDialog | 複数ステップに分けたフォームを内包するダイアログコンポーネントです。ウィザード形式で複数の操作を順に進めるタスクをダイアログで提供するときに使います。 | [components/StepFormDialog.md](components/StepFormDialog.md) |
 | Stepper | 複数ステップに分かれた操作の進行状況を示すコンポーネントです。手続きの現在位置や全体ステップ数を可視化するときに使います。 | [components/Stepper.md](components/Stepper.md) |
@@ -119,4 +117,4 @@ UI 要件から該当するコンポーネントを特定するためのイン�
 
 1. 実装したい UI 要件を整理する（例: 「フォームを作る」「テーブルを表示する」）
 2. 上記の表から該当しそうなコンポーネントを特定する
-3. そのコンポーネントのガイドファイルを読み、Props・実装ルール・使い方チェックリストに従って実装する
+3. そのコンポーネントのガイドファイルを読み、Props・実装ルール・使い方チェックリストを確認して実装する

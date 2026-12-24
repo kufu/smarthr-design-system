@@ -10,7 +10,7 @@ import { DropdownMenuGroup, DropdownMenuButton } from 'smarthr-ui'
 
 ## Props
 
-> ℹ️ この Props 情報は **smarthr-ui v99.9.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
+> ℹ️ この Props 情報は **smarthr-ui v105.1.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
 
 ### DropdownMenuGroup
 | Props 名 | 型 | デフォルト値 | 必須 | 説明 |
@@ -20,17 +20,18 @@ import { DropdownMenuGroup, DropdownMenuButton } from 'smarthr-ui'
 ### DropdownMenuButton
 | Props 名 | 型 | デフォルト値 | 必須 | 説明 |
 |---|---|---|---|---|
-| trigger | ReactNode \| { children: ReactNode; size?: any; onlyIcon?: boolean \| { component?: ComponentType<any>; }; } | - | ✓ | 引き金となるボタン |
 | children | ReactNode \| ReactElement<any, string \| JSXElementConstructor<any>> \| ReactElement<any, string \| JSXElementConstructor<any>> \| ReactElement<...> \| ReactNode \| ReactElement<any, string \| JSXElementConstructor<any>> \| ReactElement<any, string \| JSXElementConstructor<any>> \| ReactElement<...>[] | - | ✓ | 操作群 |
-| onOpen | () => void | - | - | ドロップダウンメニューが開かれた際のイベント |
 | onClose | () => void | - | - | ドロップダウンメニューが閉じられた際のイベント |
-| ref | Ref<HTMLButtonElement> | - | - | - |
+| trigger | ReactNode \| { text: ReactNode; size?: any; onlyIcon?: boolean \| { component?: ComponentType<any>; }; } | - | ✓ | 引き金となるボタン |
+| onOpen | () => void | - | - | ドロップダウンメニューが開かれた際のイベント |
 
 ## 実装ルール
 
 DropdownMenuButton に直接関連する eslint-plugin-smarthr のルールは現時点ではありません。
 
 ## 使い方チェックリスト
+
+> ℹ️ 各項目は SmartHR Design System の基準であり、守らなければならない規則ではありません。`[must]` は基本的に合わせる基準、`[should]` は状況に応じて判断する推奨、`[avoid]` は避けることを推奨する使い方です。`[must]` に合わせない場合や `[avoid]` の使い方を採用する場合は、理由を明示してください。
 
 ### 使用上の注意 > 操作の個数
 - [should] DropdownMenuButton の操作はひと目で把握できるようできるだけ少ない個数にする
@@ -66,7 +67,7 @@ DropdownMenuButton に直接関連する eslint-plugin-smarthr のルールは�
 - [avoid] デスクトップでは利用を避ける
 - [avoid] モバイルでも可能な限り利用を避ける
 - [avoid] 標準アイコン（`FaEllipsisIcon`）の変更は避ける
-- [must] 何のボタンか識別できるよう必ず `trigger.children` を設定する
+- [must] 何のボタンか識別できるよう必ず `trigger.text` を設定する
 
 ### 状態 > 無効(disabled) > ドロップダウンパネルの操作の無効
 - [must] ドロップダウンパネル内の操作を無効にする場合、Button の `disabledReason` を使って無効状態の理由を表示する

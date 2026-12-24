@@ -237,11 +237,22 @@ SmartHR UIでは、`アイコン付き（左）`はプレフィックス（`pref
 <>
   <Button variant="primary" prefix={<FaCirclePlusIcon />} disabled>ボタン</Button>
   <Button prefix={<FaCirclePlusIcon />} disabled>ボタン</Button>
-  <Button prefix={<FaCirclePlusIcon />} disabled disabledReason={{ message: '無効状態の理由（理由を配置するスペースがない場合）' }}>ボタン</Button>
+  <Button prefix={<FaCirclePlusIcon />} disabled disabledReason="無効状態の理由（理由を配置するスペースがない場合）">ボタン</Button>
 </>
 ```
 
 ## ライティング
+ボタンラベルは、ユーザーの操作を表す動詞の終止形で表記してください。  
+ただし、名詞に「する」をつけたサ行変格活用動詞の場合の「する」は省略します。
+
+- OK例：「追加」「削除」
+- NG例：「追加する」「削除する」
+
+動詞の終止形の前にオブジェクトを明記する場合、助詞は「を」を使います。
+
+- OK例：権限を追加
+- NG例：権限の追加
+
 関連するライティングガイドラインを参照してください。
 - [ボタンラベルには動詞の終止形を使用する](/products/contents/ui-text/app-writing/#use-finite-verbs-in-button-labels)
 - [実行されるアクションをボタンラベルで示す](/products/contents/ui-text/app-writing/#show-executed-action-in-button-label)

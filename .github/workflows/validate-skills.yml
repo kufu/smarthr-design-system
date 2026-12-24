@@ -24,7 +24,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NPM_CONFIG_IGNORE_SCRIPTS: 'true'
+  NPM_CONFIG_IGNORE_SCRIPTS: 'true' # npx（netlify-cli など）向け。pnpm 12 は NPM_CONFIG_* を読まない
+  PNPM_CONFIG_IGNORE_SCRIPTS: 'true'
   NPM_CONFIG_BEFORE: ''
   PNPM_CONFIG_MINIMUM_RELEASE_AGE: '1440' # minutes (1 day)
 
@@ -37,21 +38,21 @@ jobs:
           echo "NPM_CONFIG_BEFORE=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
 
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           # PR base との diff を取るため履歴を遡れるようにする
           fetch-depth: 0
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        uses: pnpm/action-setup@v6.1.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: '.node-version'
           cache: 'pnpm'
 
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --ignore-scripts
 
       # 差分のみ検証する。検証ロジック自体が変更された場合 (scripts/generate-skills/**) は
       # 全件評価に切り替え、潜在的なリグレッションを拾えるようにする。
@@ -68,9 +69,9 @@ jobs:
             echo "scripts/generate-skills/** が変更されているため全件評価します。"
             exit 0
           fi
-          # 変更された checklist.yaml のみ収集 (削除ファイルは除外)
+          # 変更された checklist.yaml (コンポーネント / デザインパターン) のみ収集 (削除ファイルは除外)
           mapfile -t files < <(git diff --name-only --diff-filter=d "$BASE"...HEAD \
-            | grep -E '^src/content/articles/products/components/.*/checklist\.yaml$' || true)
+            | grep -E '^src/content/articles/products/(components|design-patterns)/.*/checklist\.yaml$' || true)
           if [ "${#files[@]}" -eq 0 ]; then
             echo "mode=none" >> "$GITHUB_OUTPUT"
             echo "変更された checklist.yaml はありません。validate をスキップします。"
@@ -99,18 +100,18 @@ jobs:
           echo "NPM_CONFIG_BEFORE=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
 
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        uses: pnpm/action-setup@v6.1.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: '.node-version'
           cache: 'pnpm'
 
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Run coverage check
         env:
@@ -119,6 +120,7 @@ jobs:
 
   # index.mdx を変更したのに同一コンポーネントの checklist.yaml が未更新の
   # PR を検知し、ラベル運用で例外を許す。設計詳細は CONTRIBUTING.md 参照。
+  # デザインパターン (design-patterns/) の checklist.yaml は段階導入中のため、現状は同期チェックの対象外。
   checklist-sync:
     runs-on: ubuntu-latest
     steps:
@@ -127,7 +129,7 @@ jobs:
           echo "NPM_CONFIG_BEFORE=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
 
       - name: Check index.mdx ↔ checklist.yaml sync
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9.0.0
         env:
           SKIP_LABEL: skip-checklist-update
         with:

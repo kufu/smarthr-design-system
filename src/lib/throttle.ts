@@ -1,8 +1,8 @@
-export const throttle = <T extends unknown[]>(func: (...args: T) => void, wait: number) => {
+export const throttle = <T extends unknown[]>(func: (...rest: T) => void, wait: number) => {
   let timeout: number | null = null;
   let previous = 0;
 
-  return (...args: T) => {
+  return (...rest: T) => {
     const now = Date.now();
     const remaining = wait - (now - previous);
 
@@ -13,7 +13,7 @@ export const throttle = <T extends unknown[]>(func: (...args: T) => void, wait: 
       }
 
       previous = now;
-      func(...args);
+      func(...rest);
     } else if (!timeout) {
       timeout = window.setTimeout(() => {
         previous = Date.now();
@@ -21,7 +21,7 @@ export const throttle = <T extends unknown[]>(func: (...args: T) => void, wait: 
           window.clearTimeout(timeout);
           timeout = null;
         }
-        func(...args);
+        func(...rest);
       }, remaining);
     }
   };

@@ -52,8 +52,10 @@ const getComponentPath = (importPath: string, displayName: string) => {
     : `${componentDirPath}/${componentPathName}`;
 };
 
-const doesFileExist = async (...filePaths: string[]) => {
+const doesFileExist = async (...rest: string[]) => {
   const componentBasePath = path.resolve(cwd(), 'src', 'content', 'articles', 'products', 'components');
+
+  const filePaths = rest;
 
   for (const filePath of filePaths) {
     try {

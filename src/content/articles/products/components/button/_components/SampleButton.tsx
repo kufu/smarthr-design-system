@@ -9,6 +9,6 @@ type Props = {
   Suffix?: () => ReactNode;
 } & Omit<React.ComponentProps<typeof Button>, 'prefix' | 'suffix'>;
 
-export default function SampleButton({ Prefix, Suffix, ...props }: Props) {
-  return <Button {...props} prefix={Prefix ? <Prefix /> : undefined} suffix={Suffix ? <Suffix /> : undefined} />;
+export default function SampleButton({ Prefix, Suffix, ...rest }: Props) {
+  return <Button {...rest} prefix={Prefix ? <Prefix /> : undefined} suffix={Suffix ? <Suffix /> : undefined} />;
 }

@@ -12,7 +12,7 @@ import { AccordionPanelTrigger, AccordionPanelItem, AccordionPanelContent, Accor
 
 ## Props
 
-> ℹ️ この Props 情報は **smarthr-ui v99.9.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
+> ℹ️ この Props 情報は **smarthr-ui v105.1.0** を基準に生成しています。利用中の smarthr-ui のバージョンが異なる場合、props がずれていることがあります。その場合は実際の型定義（エディタの型補完、`node_modules/smarthr-ui` の `.d.ts` / `metadata.json`）を正としてください。
 
 ### AccordionPanelTrigger
 | Props 名 | 型 | デフォルト値 | 必須 | 説明 |
@@ -31,17 +31,19 @@ import { AccordionPanelTrigger, AccordionPanelItem, AccordionPanelContent, Accor
 ### AccordionPanel
 | Props 名 | 型 | デフォルト値 | 必須 | 説明 |
 |---|---|---|---|---|
+| onClick | (expandedItems: string[]) => void | - | - | トリガのクリックイベントを処理するハンドラ |
+| rounded | boolean \| "right" \| "left" \| "top" \| "bottom" \| "all" | - | - | 角丸を適用する範囲 |
 | iconPosition | "right" \| "left" | left | - | アイコンの左右位置 |
 | expandableMultiply | boolean | true | - | 複数のパネルを同時に開くことを許容するかどうか |
 | defaultExpanded | string[] | [] | - | デフォルトで開いた状態にするアイテムの `name` の配列 |
-| onClick | (expandedItems: string[]) => void | - | - | トリガのクリックイベントを処理するハンドラ |
-| rounded | boolean \| "right" \| "left" \| "top" \| "bottom" \| "all" | - | - | 角丸を適用する範囲 |
 
 ## 実装ルール
 
 AccordionPanel に直接関連する eslint-plugin-smarthr のルールは現時点ではありません。
 
 ## 使い方チェックリスト
+
+> ℹ️ 各項目は SmartHR Design System の基準であり、守らなければならない規則ではありません。`[must]` は基本的に合わせる基準、`[should]` は状況に応じて判断する推奨、`[avoid]` は避けることを推奨する使い方です。`[must]` に合わせない場合や `[avoid]` の使い方を採用する場合は、理由を明示してください。
 
 ### 使用上の注意 > AccordionPanelを乱用しない
 - [should] 画面内の情報量や粒度、構造が適切かどうかを精査して AccordionPanel を使用する
