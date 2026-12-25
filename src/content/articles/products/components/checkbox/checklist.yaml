@@ -54,6 +54,11 @@ items:
     text: '複数の Checkbox をグループとして提示する場合は Fieldset コンポーネントを使用してグループ化し、`legend` props でグループの目的を説明する'
     source_section: 'アクセシビリティ > 開発時の考慮点 > Fieldsetでグループ化する'
 
+  # アクセシビリティ > 開発時の考慮点 > エラーメッセージはFieldsetで表示する
+  - severity: must
+    text: 'Checkbox のエラーメッセージを表示する場合は、1 つだけでも Fieldset で囲み、`errorMessages` を使用する'
+    source_section: 'アクセシビリティ > 開発時の考慮点 > エラーメッセージはFieldsetで表示する'
+
   # モバイル
   - severity: must
     text: 'モバイル表示時は画面の幅が狭いため基本的に縦並びにする'
