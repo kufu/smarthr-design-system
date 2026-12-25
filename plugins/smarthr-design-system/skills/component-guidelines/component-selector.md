@@ -24,7 +24,7 @@ UI 要件から該当するコンポーネントを特定するためのイン�
 | Center | 要素を上下左右中央に配置するためのレイアウトコンポーネントです。コンテンツを画面中央に置くとき、ボックス内に中央寄せをするときに使います。 | [components/Center.md](components/Center.md) |
 | Checkbox | input[type='checkbox']要素の代替としてオン/オフや真偽の状態を入力させるコンポーネントです。5個以下の選択肢から複数の値を選択させるとき、即時反映ではなく送信ボタンで確定させるときに使います。 | [components/Checkbox.md](components/Checkbox.md) |
 | Chip | テキストをタグのように装飾して表示するためのコンポーネントです。 | [components/Chip.md](components/Chip.md) |
-| Cluster | 要素を水平方向に並べるためのレイアウトコンポーネントです。幅に収まり切らない場合は折り返します。ボタンやテキストなどあらゆる要素を横並びで配置するときに使います。 | [components/Cluster.md](components/Cluster.md) |
+| Cluster | 要素を余白を空けて水平方向に並べるためのレイアウトコンポーネントです。幅に収まり切らない場合は折り返します。ボタンやテキストなどあらゆる要素を余白を空けて横並びで配置するときに使います。 | [components/Cluster.md](components/Cluster.md) |
 | Container | ページの主要コンテンツの横幅と外側のパディングを制御するレイアウトコンポーネントです。すべてのページで本文領域の最大幅と上下左右の余白を設定するときに使います。 | [components/Container.md](components/Container.md) |
 | ControlledActionDialog | ActionDialogの開閉状態を外部stateで制御する派生コンポーネントです。開閉状態をアプリケーション側で管理するときに使います。 | [components/ControlledActionDialog.md](components/ControlledActionDialog.md) |
 | ControlledFormDialog | FormDialogの開閉状態を外部stateで制御する派生コンポーネントです。開閉状態をアプリケーション側で管理するときに使います。 | [components/ControlledFormDialog.md](components/ControlledFormDialog.md) |
@@ -87,7 +87,7 @@ UI 要件から該当するコンポーネントを特定するためのイン�
 | SmartHRLogo | SmartHRのロゴを表示するためのコンポーネントです。 | [components/SmartHRLogo.md](components/SmartHRLogo.md) |
 | SortDropdown | コレクションの並べ替えを提供するためのドロップダウンコンポーネントです。主にテーブル以外のリストやカード一覧の並べ替え項目と並び順を設定するときに使います。 | [components/SortDropdown.md](components/SortDropdown.md) |
 | SpreadsheetTable | 表データを表計算ソフト風に表示するためのコンポーネントです。CSVインポート画面などで利用者にスプレッドシートを想像させるときに使います。 | [components/SpreadsheetTable.md](components/SpreadsheetTable.md) |
-| Stack | 要素を垂直方向に並べるためのレイアウトコンポーネントです。ページの「セクション」や「ブロック」、段落、フォーム項目などあらゆる要素を垂直に積み重ねて配置するときに使います。 | [components/Stack.md](components/Stack.md) |
+| Stack | 要素を余白を空けて垂直方向に並べるためのレイアウトコンポーネントです。ページの「セクション」や「ブロック」、段落、フォーム項目などあらゆる要素を余白を空けて垂直に積み重ねて配置するときに使います。 | [components/Stack.md](components/Stack.md) |
 | StatusLabel | オブジェクトの状態を短いラベルで伝えるためのコンポーネントです。Table内のステータス欄や、オブジェクト詳細の画面タイトルで状態を提示するときに使います。 | [components/StatusLabel.md](components/StatusLabel.md) |
 | StepFormDialog | 複数ステップに分けたフォームを内包するダイアログコンポーネントです。ウィザード形式で複数の操作を順に進めるタスクをダイアログで提供するときに使います。 | [components/StepFormDialog.md](components/StepFormDialog.md) |
 | Stepper | 複数ステップに分かれた操作の進行状況を示すコンポーネントです。手続きの現在位置や全体ステップ数を可視化するときに使います。 | [components/Stepper.md](components/Stepper.md) |
