@@ -54,10 +54,10 @@ items:
     text: '複数の Checkbox をグループとして提示する場合は Fieldset コンポーネントを使用してグループ化し、`legend` props でグループの目的を説明する'
     source_section: 'アクセシビリティ > 開発時の考慮点 > Fieldsetでグループ化する'
 
-  # アクセシビリティ > 開発時の考慮点 > 単体で利用する場合はエラーメッセージの表示を自分で実装する
+  # アクセシビリティ > 開発時の考慮点 > エラーメッセージはFieldsetで表示する
   - severity: must
-    text: 'FormControl に配置しない単体の Checkbox は、エラー状態になっても枠線の色が変わるだけでエラーを伝える手段がないため、エラーメッセージを表示する'
-    source_section: 'アクセシビリティ > 開発時の考慮点 > 単体で利用する場合はエラーメッセージの表示を自分で実装する'
+    text: 'Checkbox のエラーメッセージを表示する場合は、1 つだけでも Fieldset で囲み、`errorMessages` を使用する'
+    source_section: 'アクセシビリティ > 開発時の考慮点 > エラーメッセージはFieldsetで表示する'
 
   # モバイル
   - severity: must
