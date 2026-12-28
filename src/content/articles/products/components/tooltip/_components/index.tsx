@@ -9,6 +9,8 @@ export {
   LabeledButton,
   DisabledReasonTooltip,
   DisabledReasonVisible,
+  SearchHintTooltip,
+  SearchHintVisible,
 } from './MobileExamples';
 
 export { default as Warning } from './Warning';

@@ -116,8 +116,16 @@ items:
     source_section: 'モバイル > 内容に応じた表示方法 > アイコンボタンのラベル'
 
   - severity: should
-    text: 'モバイルでは、ボタンが無効になっている理由や操作する権限がない理由を、テキストで常に表示する'
+    text: 'モバイルでは、ボタンやタブ（TabItem）が無効になっている理由や操作する権限がない理由を、テキストで常に表示する'
     source_section: 'モバイル > 内容に応じた表示方法 > 操作できない理由'
+
+  - severity: should
+    text: 'モバイルでは、SearchInput の `tooltipMessage` で伝えているヒントを、入力欄の近くにテキストでも表示することを検討する（`tooltipMessage` は引き続き指定する）'
+    source_section: 'モバイル > 内容に応じた表示方法 > 入力の補足'
+
+  - severity: should
+    text: '入力欄のラベルや入力例は Tooltip で表示せず、FormControl のラベルや `exampleMessage` で常に表示する'
+    source_section: 'モバイル > 内容に応じた表示方法 > 入力の補足'
 
   # モバイル > やむを得ずモバイルでTooltipを表示する例 > disabledReason
   - severity: should

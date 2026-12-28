@@ -1,4 +1,15 @@
-import { Button, Cluster, FaCircleInfoIcon, FaCirclePlusIcon, FaCloudArrowDownIcon, Stack, Text, Tooltip } from 'smarthr-ui';
+import {
+  Button,
+  Cluster,
+  FaCircleInfoIcon,
+  FaCirclePlusIcon,
+  FaCloudArrowDownIcon,
+  IntlProvider,
+  SearchInput,
+  Stack,
+  Text,
+  Tooltip,
+} from 'smarthr-ui';
 
 // 補足説明：Tooltip（Don't）
 export const SupplementTooltip = () => (
@@ -85,4 +96,23 @@ export const DisabledReasonVisible = () => (
       承認者が設定されていないため申請できません。
     </Text>
   </Stack>
+);
+
+// 入力の補足：tooltipMessageだけ（Don't）
+export const SearchHintTooltip = () => (
+  <IntlProvider locale="ja">
+    <SearchInput name="search_dont" tooltipMessage="氏名、社員番号で検索できます。" width="100%" />
+  </IntlProvider>
+);
+
+// 入力の補足：テキストでも表示（Do）
+export const SearchHintVisible = () => (
+  <IntlProvider locale="ja">
+    <Stack gap={0.25}>
+      <SearchInput name="search_do" tooltipMessage="氏名、社員番号で検索できます。" width="100%" />
+      <Text size="S" color="TEXT_GREY">
+        氏名、社員番号で検索できます。
+      </Text>
+    </Stack>
+  </IntlProvider>
 );

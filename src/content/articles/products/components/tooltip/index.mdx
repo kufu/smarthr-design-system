@@ -29,6 +29,8 @@ import {
   LabeledButton,
   DisabledReasonTooltip,
   DisabledReasonVisible,
+  SearchHintTooltip,
+  SearchHintVisible,
 } from './_components'
 
 <Warning />
@@ -232,10 +234,11 @@ Tooltipはマウスオーバーやフォーカスで表示することを前提�
 | [補足説明](#h4-7)（テキスト＋アイコン、アイコンのみ） | テキストを常に表示する。長い説明や、同じ種類の説明が繰り返し並ぶ場合は、ボタンをタップして[MessageDialog](/products/components/dialog/message-dialog/)で表示する |
 | [省略されたテキスト](#h4-8) | 省略せずに折り返して全文を表示する |
 | [アイコンボタンのラベル](#h4-9) | テキストラベルを併記したボタンにする |
-| [操作できない理由](#h4-10)（`disabledReason`など） | 理由をテキストで常に表示する |
+| [操作できない理由](#h4-10)（Button・TabItemの`disabledReason`など） | 理由をテキストで常に表示する |
+| [入力の補足](#h4-11)（SearchInputの`tooltipMessage`など） | 入力欄の近くにテキストでも表示する |
 
 #### 補足説明
-補足説明は、対象のテキストの近くに常に表示します。
+補足説明は、対象のテキストの近くに常に表示します。[ステータスの補足](#h5-1)のように、アイコンだけで状態を伝えている場合も、状態を表すテキストを表示します。
 
 <Cluster gap={1}>
   <DoAndDont type="dont" width={320}>
@@ -312,7 +315,7 @@ Tooltipはマウスオーバーやフォーカスで表示することを前提�
 </Cluster>
 
 #### 操作できない理由
-ボタンが無効になっている理由や、操作する権限がない理由などは、テキストで常に表示します。理由の表示方法は[権限による表示制御](/products/design-patterns/access-control-pattern/)も参照してください。
+ボタンやタブ（TabItem）が無効になっている理由や、操作する権限がない理由などは、テキストで常に表示します。理由の表示方法は[権限による表示制御](/products/design-patterns/access-control-pattern/)も参照してください。
 
 モバイルではリストや一覧を1列に並べることが多く、パソコンよりも理由をテキストで表示する場所を確保しやすくなります。それでもスペースを確保できない場合は、[やむを得ずモバイルでTooltipを表示する例](#h3-7)を参照してください。
 
@@ -331,6 +334,30 @@ Tooltipはマウスオーバーやフォーカスで表示することを前提�
     </Groupbox>
     <figcaption slot="label" id="mobile-caption-9">
       <Caption>操作できない理由をボタンの近くにテキストで表示する。</Caption>
+    </figcaption>
+  </DoAndDont>
+</Cluster>
+
+#### 入力の補足
+[SearchInput](/products/components/input/search-input/)の`tooltipMessage`は、入力欄にマウスオーバーしているか、フォーカスしている間だけ表示されます。モバイルでは、検索できる項目などのヒントを入力欄の近くにテキストでも表示することを検討してください。`tooltipMessage`は入力欄の説明としてスクリーンリーダーでも読み上げられるため、テキストを表示する場合も指定します。
+
+入力欄の項目名（ラベル）や入力例をTooltipで表示している場合は、[FormControl](/products/components/form-control/)のラベルや入力例（`exampleMessage`）で常に表示します。
+
+<Cluster gap={1}>
+  <DoAndDont type="dont" width={320}>
+    <Groupbox slot="img" as="figure" aria-labelledby="mobile-caption-10" style={{ margin: 'unset' }}>
+      <SearchHintTooltip client:only="react" />
+    </Groupbox>
+    <figcaption slot="label" id="mobile-caption-10">
+      <Caption>検索できる項目をTooltipでだけ表示する。</Caption>
+    </figcaption>
+  </DoAndDont>
+  <DoAndDont type="do" width={320}>
+    <Groupbox slot="img" as="figure" aria-labelledby="mobile-caption-11" style={{ margin: 'unset' }}>
+      <SearchHintVisible client:only="react" />
+    </Groupbox>
+    <figcaption slot="label" id="mobile-caption-11">
+      <Caption>検索できる項目を入力欄の下にテキストでも表示する。</Caption>
     </figcaption>
   </DoAndDont>
 </Cluster>
