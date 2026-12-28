@@ -225,14 +225,14 @@ Tooltipはマウスオーバーやフォーカスで表示することを前提�
 - マウスオーバーできないため、Tooltipがあることに気づきにくい
 - SmartHR UIのTooltipは、トリガーに指が触れている間か、トリガーにフォーカスしている間だけ表示される。指を離すと閉じる場合と、表示されたままになりほかの場所をタップするまで閉じない場合があり、トリガーの種類や端末によって異なるため、いつ閉じるのかがわかりにくい
 - 表示している間も、トリガーや吹き出しが指で隠れやすい
-- 画面の幅が狭いため、吹き出しが画面からはみ出したり、他のUIの操作を妨げたりすることがある
+- 画面の幅が狭いため、吹き出しが画面からはみ出したり、ほかのUIの操作を妨げたりすることがある
 
 ### 内容に応じた表示方法
 パソコンでTooltipを使って表示している内容ごとに、モバイルでの表示方法の例を示します。
 
 | Tooltipで表示している内容 | モバイルでの表示方法 |
 | --- | --- |
-| [補足説明](#h4-7)（テキスト＋アイコン、アイコンのみ。エラーや状態の説明を含む） | テキストを常に表示する。長い説明や、同じ種類の説明が繰り返し並ぶ場合は、ボタンをタップして[MessageDialog](/products/components/dialog/message-dialog/)で表示する |
+| [補足説明](#h4-7)（テキスト＋アイコン、アイコンのみ。エラーや状態の説明を含む） | テキストを常に表示する。長い説明や、同じ種類の説明が繰り返し並ぶ場合は、ボタンを押して[MessageDialog](/products/components/dialog/message-dialog/)で表示する |
 | [省略されたテキスト](#h4-8) | 省略せずに折り返して全文を表示する |
 | [アイコンボタンのラベル](#h4-9) | 余裕があれば、ラベルテキストを併記したボタンにする |
 | [操作できない理由](#h4-10)（Button・TabItemの`disabledReason`など） | 理由をテキストで常に表示する |
@@ -260,14 +260,14 @@ Tooltipはマウスオーバーやフォーカスで表示することを前提�
   </DoAndDont>
 </Cluster>
 
-説明が長い場合や、同じ種類の説明が一覧の各項目に繰り返し並ぶ場合など、常に表示すると画面が煩雑になるときは、説明を表示するためのボタンを置き、タップすると[MessageDialog](/products/components/dialog/message-dialog/)で全文を表示する方法もあります。ボタンには、何の説明が表示されるかがわかるラベルを付けます。
+説明が長い場合や、同じ種類の説明が一覧の各項目に繰り返し並ぶ場合など、常に表示すると画面が煩雑になるときは、説明を表示するためのボタンを置き、押すと[MessageDialog](/products/components/dialog/message-dialog/)で全文を表示する方法もあります。ボタンには、何の説明が表示されるかがわかるラベルをつけます。
 
 <DoAndDont type="do" width={320}>
   <Groupbox slot="img" as="figure" aria-labelledby="mobile-caption-3" style={{ margin: 'unset' }}>
     <SupplementDialogTrigger />
   </Groupbox>
   <figcaption slot="label" id="mobile-caption-3">
-    <Caption>説明を表示するボタンを置き、タップするとMessageDialogで全文を表示する。</Caption>
+    <Caption>説明を表示するボタンを置き、押すとMessageDialogで全文を表示する。</Caption>
   </figcaption>
 </DoAndDont>
 
@@ -296,7 +296,7 @@ Tooltipはマウスオーバーやフォーカスで表示することを前提�
 #### アイコンボタンのラベル
 アイコンだけのボタンにTooltipでラベルを表示している場合、モバイルではレイアウトに余裕があれば、ラベルテキストを併記したボタンにします。モバイルでのボタンの大きさや幅は、[Buttonのモバイルの基準](/products/components/button/#h2-6)を参照してください。
 
-並べるボタンが多いなど、ラベルテキストを表示する余裕がない場合は、[アイコンボタン](/products/components/button/#h4-1)のままでもかまいません。その場合も、アイコンには代替テキストを付けます。
+並べるボタンが多いなど、ラベルテキストを表示する余裕がない場合は、[アイコンボタン](/products/components/button/#h4-1)のままでもかまいません。その場合も、アイコンには代替テキストをつけます。
 
 <Cluster gap={1}>
   <DoAndDont type="dont" width={320}>
@@ -304,7 +304,7 @@ Tooltipはマウスオーバーやフォーカスで表示することを前提�
       <IconOnlyButton client:load />
     </Groupbox>
     <figcaption slot="label" id="mobile-caption-6">
-      <Caption>余裕があるのに、ボタンのラベルをTooltipでだけ表示する。</Caption>
+      <Caption>余裕があるのに、ボタンのラベルをTooltipだけで表示する。</Caption>
     </figcaption>
   </DoAndDont>
   <DoAndDont type="do" width={320}>
@@ -320,7 +320,7 @@ Tooltipはマウスオーバーやフォーカスで表示することを前提�
 #### 操作できない理由
 ボタンやタブ（TabItem）が無効になっている理由や、操作する権限がない理由などは、テキストで常に表示します。理由の表示方法は[権限による表示制御](/products/design-patterns/access-control-pattern/)も参照してください。
 
-モバイルではリストや一覧を1列に並べることが多く、パソコンよりも理由をテキストで表示する場所を確保しやすくなります。それでもスペースを確保できない場合は、[やむを得ずモバイルでTooltipを表示する例](#h3-7)を参照してください。
+モバイルではリストや一覧を1列に並べることが多く、パソコンよりも理由をテキストで表示する場所を確保しやすくなります。それでも場所を確保できない場合は、[やむを得ずモバイルでTooltipを表示する例](#h3-7)を参照してください。
 
 <Cluster gap={1}>
   <DoAndDont type="dont" width={320}>
@@ -328,7 +328,7 @@ Tooltipはマウスオーバーやフォーカスで表示することを前提�
       <DisabledReasonTooltip client:load />
     </Groupbox>
     <figcaption slot="label" id="mobile-caption-8">
-      <Caption>操作できない理由をdisabledReasonのTooltipでだけ表示する。</Caption>
+      <Caption>操作できない理由をdisabledReasonのTooltipだけで表示する。</Caption>
     </figcaption>
   </DoAndDont>
   <DoAndDont type="do" width={320}>
@@ -352,7 +352,7 @@ Tooltipはマウスオーバーやフォーカスで表示することを前提�
       <SearchHintTooltip client:only="react" />
     </Groupbox>
     <figcaption slot="label" id="mobile-caption-10">
-      <Caption>検索できる項目をTooltipでだけ表示する。</Caption>
+      <Caption>検索できる項目をTooltipだけで表示する。</Caption>
     </figcaption>
   </DoAndDont>
   <DoAndDont type="do" width={320}>

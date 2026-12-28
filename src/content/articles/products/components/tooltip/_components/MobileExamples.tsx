@@ -101,7 +101,7 @@ export const DisabledReasonVisible = () => (
 // 入力の補足：tooltipMessageだけ（Don't）
 export const SearchHintTooltip = () => (
   <IntlProvider locale="ja">
-    <SearchInput name="search_dont" tooltipMessage="氏名、社員番号で検索できます。" width="100%" />
+    <SearchInput name="search_dont" tooltipMessage="氏名・社員番号で検索できます。" width="100%" />
   </IntlProvider>
 );
 
@@ -109,9 +109,9 @@ export const SearchHintTooltip = () => (
 export const SearchHintVisible = () => (
   <IntlProvider locale="ja">
     <Stack gap={0.25}>
-      <SearchInput name="search_do" tooltipMessage="氏名、社員番号で検索できます。" width="100%" />
+      <SearchInput name="search_do" tooltipMessage="氏名・社員番号で検索できます。" width="100%" />
       <Text size="S" color="TEXT_GREY">
-        氏名、社員番号で検索できます。
+        氏名・社員番号で検索できます。
       </Text>
     </Stack>
   </IntlProvider>
