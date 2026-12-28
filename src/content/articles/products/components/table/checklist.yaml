@@ -1,4 +1,13 @@
 items:
+  # 列の幅を指定する
+  - severity: should
+    text: '中身が短い列（ステータス列・操作列など）の幅を中身に合わせて縮めるときは、列見出しの Th に `contentWidth="1px"` を指定する'
+    source_section: '列の幅を指定する'
+
+  - severity: should
+    text: 'Table に `layout="fixed"` を指定する場合は、列の幅を tbody の Td ではなく Th の `contentWidth` で指定し、`"1px"` ではなく `contentWidth={8}` のように中身が収まる幅を指定する'
+    source_section: '列の幅を指定する'
+
   # アクセシビリティ > 開発時の考慮点 > セル内にチェックボックスやラジオボタンをそのまま配置しない
   - severity: avoid
     text: 'セルの内部に Checkbox や RadioButton をそのまま配置せず、TdCheckbox / ThCheckbox / TdRadioButton を利用する'
