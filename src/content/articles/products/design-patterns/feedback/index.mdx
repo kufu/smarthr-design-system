@@ -4,6 +4,8 @@ description: 'ユーザーに操作の結果を伝えるUIの基準を定義し�
 order: 6
 ---
 
+import Checklist from '@/components/article/Checklist/Checklist.astro'
+
 ユーザーに操作の結果を伝えるUIの基準を定義します。
 
 ユーザーが行った操作へのシステムからの応答をフィードバックと呼びます。メッセージを画面上に表示したり、コンポーネントの意匠を変更するなどの方法が取られます。
@@ -108,7 +110,7 @@ render(<ValidateOnBlurForm />)
 
 #### フォームの送信時に値が不正であることを判定する場合
 
-送信ボタンの押下後に、入力要素と送信ボタンに対してエラーメッセージを表示します。エラーの原因が解消された場合はエラーメッセージの表示を止めます。
+送信ボタンを押した後に、入力要素と送信ボタンに対してエラーメッセージを表示します。エラーの原因が解消された場合はエラーメッセージの表示を止めます。
 
 入力要素に対するエラーメッセージは、[FormControl](/products/components/form-control/)か[Fieldset](/products/components/fieldset/)の`errorMessages`で表示します。入力要素にも`error`状態を付加して意匠を変化させます。
 
@@ -167,7 +169,7 @@ render(<ValidateOnSubmitForm />)
 
 実行した[Button](/products/components/button/)を`loading`状態に変化させます（[ActionDialog](/products/components/dialog/action-dialog/)の場合は`responseStatus`を利用）。
 
-処理が完了したら表示を切り替え、[同期的な処理が完了したとき](#h3-5)のフィードバックを表示します。
+処理が完了したら表示を切り替え、[同期的な処理が完了したとき](#h3-6)のフィードバックを表示します。
 
 ```tsx editable hideCode
 <Stack as="form" align="flex-start" onSubmit={(e) => e.preventDefault()}>
@@ -181,12 +183,12 @@ render(<ValidateOnSubmitForm />)
 
 #### Buttonの状態変化で伝えることが難しい場合
 
-操作後に画面全体の切り替えが発生する場合など、処理を実行したButtonの状態変化で伝えることが難しい場合は、`sync`状態の[NotificationBar](/products/components/notification-bar/)を表示します。
+操作後に画面全体の切り替えが発生する場合など、処理を実行したButtonの状態変化で伝えることが難しい場合は、`sync`状態の[NotificationBar](/products/components/notification-bar/)を表示します。どちらで伝えるかは、操作後の画面の変化や、操作した要素とメッセージの位置関係に応じて判断してください。
 
-処理が完了したら表示を切り替え、[同期的な処理が完了したとき](#h3-5)のフィードバックを表示します。
+処理が完了したら表示を切り替え、[同期的な処理が完了したとき](#h3-6)のフィードバックを表示します。
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ width: '100%' }}>
+<div className="shr-bg-background shr-w-full">
   <div className="shr-z-1 shr-relative">
     <AppHeader
       appName="機能名"
@@ -203,7 +205,7 @@ render(<ValidateOnSubmitForm />)
       releaseNote={{ indexUrl: '#', links: [{ title: 'リリースノート', url: '#' }] }}
     />
   </div>
-  <NotificationBar type="sync" onClose={() => {}} className="shr-sticky shr-top-0 shr-z-1">
+  <NotificationBar type="sync" className="shr-sticky shr-top-0 shr-z-1">
     処理を実行中です。
   </NotificationBar>
   <Container>
@@ -235,10 +237,10 @@ render(<ValidateOnSubmitForm />)
 
 #### Buttonの近くに表示するのが難しい場合
 
-操作後に画面全体の切り替えが発生する場合など、ユーザーが直前に操作していたButtonの近くに表示することが難しい場合は、成功時には`success`状態、失敗時には`error`状態で[NotificationBar[bold]](/products/components/notification-bar/)を表示します。
+操作後に画面全体の切り替えが発生する場合など、ユーザーが直前に操作していたButtonの近くに表示することが難しい場合は、成功時には`success`状態、失敗時には`error`状態で[NotificationBar[bold]](/products/components/notification-bar/)を表示します。どちらで伝えるかは、操作後の画面の変化や、操作した要素とメッセージの位置関係に応じて判断してください。
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ width: '100%' }}>
+<div className="shr-bg-background shr-w-full">
   <div className="shr-z-1 shr-relative">
     <AppHeader
       appName="機能名"
@@ -269,7 +271,7 @@ render(<ValidateOnSubmitForm />)
 ```
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ width: '100%' }}>
+<div className="shr-bg-background shr-w-full">
   <div className="shr-z-1 shr-relative">
     <AppHeader
       appName="機能名"
@@ -304,7 +306,7 @@ render(<ValidateOnSubmitForm />)
 補足情報としてTextLinkやButtonを表示する場合は、成功時には`success`状態、失敗時には`error`状態で[NotificationBar[bold]](/products/components/notification-bar/)を表示します。
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ width: '100%' }}>
+<div className="shr-bg-background shr-w-full">
   <div className="shr-z-1 shr-relative">
     <AppHeader
       appName="機能名"
@@ -346,7 +348,7 @@ render(<ValidateOnSubmitForm />)
 </div>
 ```
 
-複数行のテキストなど多くの情報を表示する場合は、成功時には`success`状態、失敗時には`error`状態で[InformationPanel](/products/components/information-panel/)を表示します。
+複数行のテキストなど多くの情報を表示する場合は、成功時には`success`状態、失敗時には`error`状態で[InformationPanel](/products/components/information-panel/)を表示します。InformationPanelで入力内容の不備を一覧で表示する場合は、各項目に、該当する入力要素へ移動できるリンクを置きます。この場合も、入力要素と送信ボタンにエラーメッセージを表示します。
 
 ```tsx editable hideCode background=DOT canvas=1400 withStyled
 type ApprovalStep = {
@@ -400,14 +402,21 @@ const errorSummaries = [
 ]
 
 const InformationPanelErrorLayout = () => (
-  <div className="shr-bg-background" style={{ width: '100%' }}>
+  <div className="shr-bg-background shr-w-full">
     <div className="shr-z-1 shr-relative">
       <AppHeader
+        appName="機能名"
         tenants={[{ id: 'smarthr', name: '株式会社SmartHR' }]}
         currentTenantId="smarthr"
         helpPageUrl="#"
+        locale={{ onSelectLocale: () => null }}
         features={[{ id: 'app', name: 'アプリ', url: '#', favorite: true }]}
         userInfo={{ empCode: '001', email: 'info@example.com', firstName: '須磨', lastName: '栄子' }}
+        navigations={[
+          { children: 'ナビゲーション', href: '#', current: true },
+          { children: 'ナビゲーション', href: '#' },
+        ]}
+        releaseNote={{ indexUrl: '#', links: [{ title: 'リリースノート', url: '#' }] }}
       />
     </div>
     <Container>
@@ -416,7 +425,7 @@ const InformationPanelErrorLayout = () => (
           { /* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */ }
           <PageHeading autoPageTitle={false}>上長承認経路の追加</PageHeading>
           <InformationPanel type="error" heading="入力内容に不備があります。以下の内容を確認してください。">
-            <ul className="shr-ps-1.5" style={{ listStyleType: 'disc' }}>
+            <ul className="shr-list-disc shr-ps-1.5">
               {errorSummaries.map(({ text, targetId }) => (
                 <li key={targetId}>
                   {text}
@@ -509,10 +518,10 @@ render(<InformationPanelErrorLayout />)
 
 読み込みの対象となっている領域に[Loader](/products/components/loader/)を表示します。
 
-処理が完了したら表示を切り替え、[ページ・要素の読み込みが完了したとき](#h3-7)のフィードバックを表示します。
+処理が完了したら表示を切り替え、[ページ・要素の読み込みが完了したとき](#h3-8)のフィードバックを表示します。
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ width: '100%' }}>
+<div className="shr-bg-background shr-w-full">
   <div className="shr-z-1 shr-relative">
     <AppHeader
       appName="機能名"
@@ -564,7 +573,7 @@ render(<InformationPanelErrorLayout />)
 要素が本来表示される場所に、`error`状態の[NotificationBar[bold]](/products/components/notification-bar/)を表示します。
 
 ```tsx editable hideCode background=DOT canvas=1400
-<div className="shr-bg-background" style={{ width: '100%' }}>
+<div className="shr-bg-background shr-w-full">
   <div className="shr-z-1 shr-relative">
     <AppHeader
       appName="機能名"
@@ -604,3 +613,7 @@ render(<InformationPanelErrorLayout />)
   </Container>
 </div>
 ```
+
+## 使い方チェックリスト
+
+<Checklist name="Feedback" title="フィードバック" />
