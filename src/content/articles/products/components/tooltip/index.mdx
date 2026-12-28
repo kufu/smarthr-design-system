@@ -2,13 +2,15 @@
 title: 'Tooltip'
 description: '補足説明テキストをホバーやフォーカスで一時的に表示するためのツールチップコンポーネントです。アイコンのみボタンへのラベル付け、TextのmaxLinesで省略したテキストの全文表示など、限られたスペースで補足情報を添えるときに使います。'
 ---
-import { FaCircleInfoIcon } from 'smarthr-ui'
+import { Cluster, FaCircleInfoIcon } from 'smarthr-ui'
 import { Image } from 'astro:assets'
 import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 import ComponentPreview from '@/components/ComponentPreview/ComponentPreview'
 import ComponentStory from '@/components/article/ComponentStory.astro'
 import ComponentPropsTable from '@/components/article/ComponentPropsTable.astro'
 import Checklist from '@/components/article/Checklist/Checklist.astro'
+import DoAndDont from '@/components/article/DoAndDont.astro'
+import Caption from './_components/Caption.astro'
 
 import {
   EllipsisText,
@@ -19,6 +21,17 @@ import {
   TextWithIcon,
   Warning,
 } from './_components'
+import tooltipMobileSupplementDont from './images/tooltip-mobile-supplement-dont.png'
+import tooltipMobileSupplementDo from './images/tooltip-mobile-supplement-do.png'
+import tooltipMobileSupplementDialogDo from './images/tooltip-mobile-supplement-dialog-do.png'
+import tooltipMobileEllipsisDont from './images/tooltip-mobile-ellipsis-dont.png'
+import tooltipMobileEllipsisDo from './images/tooltip-mobile-ellipsis-do.png'
+import tooltipMobileIconDont from './images/tooltip-mobile-icon-dont.png'
+import tooltipMobileIconDo from './images/tooltip-mobile-icon-do.png'
+import tooltipMobileDisabledDont from './images/tooltip-mobile-disabled-dont.png'
+import tooltipMobileDisabledDo from './images/tooltip-mobile-disabled-do.png'
+import tooltipMobileSearchDont from './images/tooltip-mobile-search-dont.png'
+import tooltipMobileSearchDo from './images/tooltip-mobile-search-do.png'
 
 <Warning />
 
@@ -132,7 +145,7 @@ Tooltipが表示されるきっかけとなる要素を「トリガー」と呼�
 
 [Buttonのアイコンボタン](/products/components/button/#h4-1)のように、ラベルテキストを表示できないボタンに、（ラベルテキスト相当の）機能を表す補足をTooltipで表示するパターンです。
 
-[Textボタン](/products/components/button/#h3-3)のアイコンボタンには使用しません。
+[Textボタン](/products/components/button/#h3-5)のアイコンボタンには使用しません。
 
 ボタンは明確なアクションを促す役割を持つため、ラベルテキスト以上の説明を表示したい場合は、ラベルテキストがあるボタンの採用や、説明テキストが入るようなレイアウトを検討しましょう。
 
@@ -205,7 +218,112 @@ Tooltipの内容をラベルとして利用しているが、`type="label"`を�
 - [hoverで表示されるコンテンツはポインタを乗せても表示を維持できる | 弱視・ロービジョンのユーザビリティチェックリスト](/accessibility/insight/low-vision/hover/)
 
 ## モバイル
-モバイルではTooltipを使わないでください。画面内の領域が小さいため、Tooltipの表示が他のUIの利用を妨げることがあります。
+モバイルでは、Tooltipで表示していた内容をTooltip以外の方法で表示することを検討してください。
+
+Tooltipはマウスオーバーやフォーカスで表示することを前提にしたコンポーネントです。タッチ操作が中心のモバイルでは、次のような課題があります。
+
+- マウスオーバーできないため、Tooltipがあることに気づきにくくなります。
+- SmartHR UIのTooltipは、トリガーに指が触れている間か、トリガーにフォーカスしている間だけ表示されます。トリガーの種類や端末によって、指を離すとすぐに閉じる場合と、ほかの場所をタップするまで閉じない場合があり、いつ閉じるのかがわかりにくくなります。
+- 表示している間も、トリガーや吹き出しが指で隠れやすくなります。
+- 画面の幅が狭いため、吹き出しが画面からはみ出したり、ほかのUIの操作を妨げたりすることがあります。
+
+### 内容に応じた表示方法
+パソコンでTooltipを使って表示している内容ごとに、モバイルでの表示方法の例を示します。
+
+| Tooltipで表示している内容 | モバイルでの表示方法 |
+| --- | --- |
+| [補足説明](#h4-7)（テキスト＋アイコン、アイコンのみ。エラーや状態の説明を含む） | テキストを常に表示する。長い説明や、同じ種類の説明が繰り返し並ぶ場合は、ボタンを押して[MessageDialog](/products/components/dialog/message-dialog/)で表示する |
+| [省略されたテキスト](#h4-8) | 省略せずに折り返して全文を表示する |
+| [アイコンボタンのラベル](#h4-9) | 余裕があれば、ラベルテキストを併記したボタンにする |
+| [操作できない理由](#h4-10)（Button・TabItemの`disabledReason`など） | 理由をテキストで常に表示する |
+| [入力の補足](#h4-11)（SearchInputの`tooltipMessage`など） | 入力欄の近くにテキストでも表示する |
+
+#### 補足説明
+補足説明は、対象のテキストの近くに常に表示してください。[ステータスの補足](#h5-1)のようにアイコンだけで状態を伝えている場合も、状態を表すテキストを表示します。
+
+入力内容の不備などのエラーをTooltipで伝えている場合は、エラーの対象の近くにエラーメッセージを表示してください。エラーの伝え方は[フィードバック](/products/design-patterns/feedback/)を参照してください。
+
+<Cluster gap={1}>
+  <DoAndDont type="dont" width={320}>
+    <Image slot="img" src={tooltipMobileSupplementDont} alt="モバイル画面。休暇の残日数の一覧で、有給休暇の横の情報アイコンから「前年度からの繰越分を含みます。」というTooltipが開き、一覧の上に重なっている" />
+    <Caption slot="label">補足説明をTooltipに隠す。</Caption>
+  </DoAndDont>
+  <DoAndDont type="do" width={320}>
+    <Image slot="img" src={tooltipMobileSupplementDo} alt="モバイル画面。休暇の残日数の一覧で、有給休暇の下に「前年度からの繰越分を含みます。」という補足説明がテキストで表示されている" />
+    <Caption slot="label">補足説明をテキストで常に表示する。</Caption>
+  </DoAndDont>
+</Cluster>
+
+説明が長い場合や、一覧の各項目に同じ種類の説明が並ぶ場合など、常に表示すると画面が煩雑になるときは、説明を表示するボタンを置き、[MessageDialog](/products/components/dialog/message-dialog/)で全文を表示する方法もあります。ボタンのラベルは、何の説明が表示されるかがわかるようにしてください。
+
+<DoAndDont type="do" width={320}>
+  <Image slot="img" src={tooltipMobileSupplementDialogDo} alt="モバイル画面。評価レポートの設問ごとに「選択肢の説明」ボタンが置かれている" />
+  <Caption slot="label">説明を表示するボタンを置き、押すとMessageDialogで全文を表示する。</Caption>
+</DoAndDont>
+
+#### 省略されたテキスト
+モバイルでは、テキストを省略せずに折り返して全文を表示してください。どうしても折り返せない場合は、[Text](/products/components/text/#h2-2)の基準のとおり、[Disclosure](/products/components/disclosure/)で全文を表示します。
+
+<Cluster gap={1}>
+  <DoAndDont type="dont" width={320}>
+    <Image slot="img" src={tooltipMobileEllipsisDont} alt="モバイル画面。評価一覧の各項目名が1行で省略され、2つ目の項目の全文がTooltipで開いて、1つ目の項目に重なっている" />
+    <Caption slot="label">テキストを省略し、全文をTooltipで表示する。</Caption>
+  </DoAndDont>
+  <DoAndDont type="do" width={320}>
+    <Image slot="img" src={tooltipMobileEllipsisDo} alt="モバイル画面。評価一覧の各項目名が省略されずに折り返され、全文が表示されている" />
+    <Caption slot="label">テキストを折り返して全文を表示する。</Caption>
+  </DoAndDont>
+</Cluster>
+
+#### アイコンボタンのラベル
+アイコンだけのボタンにTooltipでラベルを表示している場合、モバイルでは、レイアウトに余裕があればラベルテキストを併記したボタンにしてください。ボタンの大きさや幅は、[Buttonのモバイルの基準](/products/components/button/#h2-6)を参照してください。
+
+並べるボタンが多いなど、ラベルテキストを表示する余裕がない場合は、[アイコンボタン](/products/components/button/#h4-1)を使うこともできます。その場合も、アイコンに必ず代替テキストを設定します。
+
+<Cluster gap={1}>
+  <DoAndDont type="dont" width={320}>
+    <Image slot="img" src={tooltipMobileIconDont} alt="モバイル画面。評価シートの目標の右にアイコンだけのボタンが2つ並び、片方の上に「ダウンロード」というTooltipが開いている" />
+    <Caption slot="label">余裕があるのに、ボタンのラベルをTooltipだけで表示する。</Caption>
+  </DoAndDont>
+  <DoAndDont type="do" width={320}>
+    <Image slot="img" src={tooltipMobileIconDo} alt="モバイル画面。評価シートの目標の下に、アイコンとラベルテキストを併記した「追加」「ダウンロード」ボタンが幅いっぱいに並んでいる" />
+    <Caption slot="label">アイコンとラベルテキストを併記する。</Caption>
+  </DoAndDont>
+</Cluster>
+
+#### 操作できない理由
+ボタンやタブ（TabItem）が無効になっている理由や、操作する権限がない理由は、テキストで常に表示してください。理由の表示方法は[権限による表示制御](/products/design-patterns/access-control-pattern/)も参照してください。
+
+モバイルではリストや一覧を1列に並べることが多いため、パソコンよりも理由を表示する場所を確保しやすくなります。それでも場所を確保できない場合は、[やむを得ずモバイルでTooltipを表示する例](#h3-7)を参照してください。
+
+<Cluster gap={1}>
+  <DoAndDont type="dont" width={320}>
+    <Image slot="img" src={tooltipMobileDisabledDont} alt="モバイル画面。経費の申請で無効になっている申請ボタンの上に「承認者が設定されていないため申請できません。」というTooltipが開き、金額の行に重なっている" />
+    <Caption slot="label">操作できない理由をdisabledReasonのTooltipだけで表示する。</Caption>
+  </DoAndDont>
+  <DoAndDont type="do" width={320}>
+    <Image slot="img" src={tooltipMobileDisabledDo} alt="モバイル画面。経費の申請で無効になっている申請ボタンの下に「承認者が設定されていないため申請できません。」というテキストが表示されている" />
+    <Caption slot="label">操作できない理由をボタンの近くにテキストで表示する。</Caption>
+  </DoAndDont>
+</Cluster>
+
+#### 入力の補足
+[SearchInput](/products/components/input/search-input/)の`tooltipMessage`は、入力欄にマウスオーバーしている間か、フォーカスしている間だけ表示されます。モバイルでも入力欄をタップすると表示されますが、タップするまでは見えず、入力中にもう一度タップすると閉じます。
+
+そのため、モバイルでは検索できる項目などのヒントを、入力欄の近くにテキストでも表示することを検討してください。`tooltipMessage`は必須のpropsのため、テキストを表示する場合も指定します（パソコンでは、引き続きTooltipでも表示されます）。
+
+入力欄の項目名（ラベル）や入力例をTooltipで表示している場合は、[FormControl](/products/components/form-control/)のラベルや入力例（`exampleMessage`）を使って常に表示してください。
+
+<Cluster gap={1}>
+  <DoAndDont type="dont" width={320}>
+    <Image slot="img" src={tooltipMobileSearchDont} alt="モバイル画面。従業員一覧の検索欄の下に「氏名・社員番号で検索できます。」というTooltipが開き、検索結果の一覧に重なっている" />
+    <Caption slot="label">検索できる項目をTooltipだけで表示する。</Caption>
+  </DoAndDont>
+  <DoAndDont type="do" width={320}>
+    <Image slot="img" src={tooltipMobileSearchDo} alt="モバイル画面。従業員一覧の検索欄の下に「氏名・社員番号で検索できます。」というテキストが表示されている" />
+    <Caption slot="label">検索できる項目を入力欄の下にテキストでも表示する。</Caption>
+  </DoAndDont>
+</Cluster>
 
 ### やむを得ずモバイルでTooltipを表示する例
 表示領域が限られていて、補足情報の提示が必要な場合にはやむを得ずTooltipを使用することがあります。

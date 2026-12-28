@@ -29,7 +29,11 @@ items:
 
   # モバイル
   - severity: must
-    text: 'タッチデバイスでは hover 表示を前提とした Tooltip は使用せず、Disclosure を使用する'
+    text: 'モバイルで折り返して表示できない場合は、マウスオーバーで表示することを前提とした Tooltip ではなく、Disclosure で全文を表示する'
+    source_section: 'モバイル'
+
+  - severity: should
+    text: 'モバイルでは、まず省略せずに折り返して全文を表示することを検討する'
     source_section: 'モバイル'
 
   # 種類 > 見出しスタイル

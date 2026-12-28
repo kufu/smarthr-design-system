@@ -204,6 +204,7 @@ SmartHR UIでは、`アイコン付き（左）`はプレフィックス（`pref
 #### アイコンボタン
 アイコンのみのボタンです。モバイルでの表示など、ラベルテキストを表示するレイアウト上の余裕がない場合に使います。
 ラベルテキストがないため、[アイコンには必ず代替テキストを含めてください。](/products/components/icon/#h3-0)
+Tooltipでラベルを表示しているアイコンボタンのモバイルでの扱いは、[Tooltipのモバイルの基準](/products/components/tooltip/#h4-9)を参照してください。
 
 ```tsx editable
 <>
@@ -231,7 +232,7 @@ SmartHR UIでは、`アイコン付き（左）`はプレフィックス（`pref
 
 ユーザーはなぜ無効になっているのかわからないことがあります。[権限による表示制御](/products/design-patterns/access-control-pattern/)のデザインパターンを参考にして、そもそも無効ではなくボタン自体を非表示にしたり、無効状態の理由を付近に表示することを検討してください。
 
-無効状態の理由を配置するスペースがどうしてもない場合、`disabledReason`propsで理由を表示することを検討します。
+無効状態の理由を配置するスペースがどうしてもない場合、`disabledReason`propsで理由を表示することを検討します。モバイルでの理由の表示方法は[Tooltipのモバイルの基準](/products/components/tooltip/#h2-6)を参照してください。
 
 ```tsx editable noIframe
 <>
