@@ -6,6 +6,7 @@ order: 7
 
 import { Image } from 'astro:assets'
 import { Text } from 'smarthr-ui'
+import Checklist from '@/components/article/Checklist/Checklist.astro'
 import DoAndDont from '@/components/article/DoAndDont.astro'
 
 import imageUrlUpwardDont from './images/modal-ui_upward-navigation.png'
@@ -213,54 +214,60 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
           </SideMenuGroup>
         </SideMenu>
       </div>
-      <Stack gap={2}>
-        <Stack>
-          {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
-          <PageHeading autoPageTitle={false}>ページタイトル</PageHeading>
-          <p>ページの説明。</p>
+      <form onSubmit={(e) => e.preventDefault()}>
+        <Stack gap={2}>
+          <Stack>
+            {/* デザインシステムではサイト側のタイトルを書き換えないようにするため、autoPageTitleをfalseにしている。 */}
+            <PageHeading autoPageTitle={false}>ページタイトル</PageHeading>
+            <p>ページの説明。</p>
+          </Stack>
+          {/* モードの対象になるフォーム。ページのレイアウトはモードに入る前と同じまま */}
+          <Fieldset legend={{ text: 'セクション', styleType: 'sectionTitle' }} innerMargin={1}>
+            <Panel padding={1.5}>
+              <Stack gap={1.5}>
+                <FormControl label="項目1" statusLabels={<RequiredLabel />}>
+                  <Input name="item1" defaultValue="内容" />
+                </FormControl>
+                <FormControl label="項目2">
+                  <Input name="item2" defaultValue="内容" />
+                </FormControl>
+                <FormControl label="項目3">
+                  <Input name="item3" defaultValue="内容" />
+                </FormControl>
+                <FormControl label="項目4">
+                  <Input name="item4" defaultValue="内容" />
+                </FormControl>
+                <FormControl label="項目5">
+                  <Input name="item5" defaultValue="内容" />
+                </FormControl>
+                <FormControl label="項目6">
+                  <Input name="item6" defaultValue="内容" />
+                </FormControl>
+                <FormControl label="項目7">
+                  <Input name="item7" defaultValue="内容" />
+                </FormControl>
+                <FormControl label="項目8">
+                  <Input name="item8" defaultValue="内容" />
+                </FormControl>
+                <FormControl label="項目9">
+                  <Input name="item9" defaultValue="内容" />
+                </FormControl>
+                <FormControl label="項目10">
+                  <Input name="item10" defaultValue="内容" />
+                </FormControl>
+              </Stack>
+            </Panel>
+          </Fieldset>
+          <FloatArea
+            secondaryButton={<Button>キャンセル</Button>}
+            primaryButton={
+              <Button type="submit" variant="primary">
+                保存
+              </Button>
+            }
+          />
         </Stack>
-        {/* モードの対象になるフォーム。ページのレイアウトはモードに入る前と同じまま */}
-        <Fieldset legend={{ text: 'セクション', styleType: 'sectionTitle' }} innerMargin={1}>
-          <Panel padding={1.5}>
-            <Stack gap={1.5}>
-              <FormControl label="項目1" statusLabels={<RequiredLabel />}>
-                <Input name="item1" defaultValue="内容" />
-              </FormControl>
-              <FormControl label="項目2">
-                <Input name="item2" defaultValue="内容" />
-              </FormControl>
-              <FormControl label="項目3">
-                <Input name="item3" defaultValue="内容" />
-              </FormControl>
-              <FormControl label="項目4">
-                <Input name="item4" defaultValue="内容" />
-              </FormControl>
-              <FormControl label="項目5">
-                <Input name="item5" defaultValue="内容" />
-              </FormControl>
-              <FormControl label="項目6">
-                <Input name="item6" defaultValue="内容" />
-              </FormControl>
-              <FormControl label="項目7">
-                <Input name="item7" defaultValue="内容" />
-              </FormControl>
-              <FormControl label="項目8">
-                <Input name="item8" defaultValue="内容" />
-              </FormControl>
-              <FormControl label="項目9">
-                <Input name="item9" defaultValue="内容" />
-              </FormControl>
-              <FormControl label="項目10">
-                <Input name="item10" defaultValue="内容" />
-              </FormControl>
-            </Stack>
-          </Panel>
-        </Fieldset>
-        <FloatArea
-          secondaryButton={<Button>キャンセル</Button>}
-          primaryButton={<Button variant="primary">保存</Button>}
-        />
-      </Stack>
+      </form>
     </Cluster>
   </Container>
 </div>
@@ -330,7 +337,7 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
 
 [モーダルダイアログ（ActionDialog）](#h3-1)と[ページ全体を使ったモード](#h3-2)を例に、モーダルなUIの構成を示します。
 
-モーダルなUIの多くは、次の要素で構成されます。
+モーダルなUIの多くは、次の要素で構成します。
 
 1. 現在のモードのタイトル
 2. 説明
@@ -355,7 +362,7 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
 
 タイトルだけで説明として十分である場合は、別途の説明を省略できます。
 
-### 3.  入力要素
+### 3. 入力要素
 
 タスクを実行するためにユーザーが操作する必要のある要素です。[FormControl](/products/components/form-control/)や[Fieldset](/products/components/fieldset/)を使用します。
 
@@ -534,6 +541,10 @@ SmartHR UIでは、以下の3種類のコンポーネントを用意していま
   </div>
   <Text slot="label">必須条件を満たさない限り完了ボタンが無効化され押せない。</Text>
 </DoAndDont>
+
+## 使い方チェックリスト
+
+<Checklist name="ModalUi" title="モーダルなUI" />
 
 ## 参考文献
 
