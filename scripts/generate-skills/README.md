@@ -4,6 +4,8 @@
 
 あわせて、デザインパターンの `src/content/articles/products/design-patterns/<slug>/checklist.yaml` から、`plugins/smarthr-design-system/skills/design-pattern-guidelines/checklists/<slug>.md` を生成します（Layer 3 のみ）。
 
+さらに、デザイントークンのガイド（`plugins/smarthr-design-system/skills/design-token-guidelines/` の `tokens/`・`references/`・`tailwind-classes.md`）も生成します。詳しくは「[デザイントークンのガイド](#デザイントークンのガイド)」を参照してください。
+
 ## セットアップ
 
 リポジトリルートで依存をインストールします。
@@ -25,8 +27,11 @@ pnpm --filter ./scripts/generate-skills generate
 - `plugins/smarthr-design-system/skills/component-guidelines/component-selector.md`（コンポーネント選定ガイド）
 - `plugins/smarthr-design-system/skills/design-pattern-guidelines/checklists/<slug>.md`（デザインパターンのチェックリスト）
 - `plugins/smarthr-design-system/skills/design-review/references/doc-urls.md`（ガイド → 公式ドキュメントの URL の対応表。design-review が指摘の根拠に URL を付けるために使う）
+- `plugins/smarthr-design-system/skills/design-token-guidelines/tokens/<slug>.mdx`（各デザイントークンのページへのシンボリックリンク）
+- `plugins/smarthr-design-system/skills/design-token-guidelines/references/<slug>.md`（各デザイントークンについて、ほかのページから集めた基準）
+- `plugins/smarthr-design-system/skills/design-token-guidelines/tailwind-classes.md`（smarthr-ui の Tailwind CSS のクラス名とトークンの対応表）
 
-エントリポイントの `plugins/smarthr-design-system/skills/component-guidelines/SKILL.md` は手動管理であり、`pnpm generate` では上書きしません。
+エントリポイントの `plugins/smarthr-design-system/skills/component-guidelines/SKILL.md` は手動管理であり、`pnpm generate` では上書きしません。`design-token-guidelines` の `SKILL.md` と `token-selector.md` も手動管理です。
 
 ## 入力ソース
 
@@ -37,6 +42,14 @@ pnpm --filter ./scripts/generate-skills generate
 | 2 (eslint) | `kufu/tamatebako` の `packages/eslint-plugin-smarthr/rules/*/README.md` | コミット済みスナップショット `eslint-rules-snapshot.json` を読み込み（無い場合のみ GitHub API から取得） |
 | 3 (checklist) | `src/content/articles/products/components/**/checklist.yaml` | 同リポジトリ内、直接読み込み |
 | 3 (パターンの checklist) | `src/content/articles/products/design-patterns/<slug>/checklist.yaml` と同じディレクトリの `index.mdx` の frontmatter（title / description） | 同リポジトリ内、直接読み込み |
+
+デザイントークンのガイドの入力は次のとおりです。
+
+| ソース | 使い方 |
+| --- | --- |
+| `src/content/articles/products/design-tokens/<slug>/index.mdx` | `tokens/<slug>.mdx` からシンボリックリンクで参照する。トークン名を読み取る |
+| `src/content/articles/products/{components,design-patterns}/**/index.mdx`・`_components/*.mdx` | 値を書いた表を集める（`lib/token-references.ts`） |
+| `smarthr-ui/lib/smarthr-ui-preset`（smarthr-ui の Tailwind CSS の preset） | クラス名と値を読み、トークンページの値と突き合わせる（`lib/token-tailwind.ts`） |
 
 Layer 2 のルール README はリポジトリにコミット済みのスナップショット `eslint-rules-snapshot.json` から読み込みます。**通常の `pnpm generate` はこのスナップショットを使うため、ネットワークも `GITHUB_TOKEN` も不要**です。
 
@@ -139,6 +152,46 @@ baseline 適用後の結果のみが表示されます。baseline で隠れて�
   - その他の相対パス → ラベル + 絶対 URL（例: `[よくあるテーブル](/products/design-patterns/smarthr-table/)` → `よくあるテーブル（https://smarthr.design/...）`）
   - 絶対 URL → ラベル + URL（括弧付き）
 - **インラインコード**: バッククォートを除去（例: `` `table` `` → `table`）。`input[type="text"]` や JSX 属性の引用符は保持する（引用符除去は重複比較用の `stripMarkdownInline` のみ）
+
+## デザイントークンのガイド
+
+`design-tokens/<slug>/index.mdx` ごとに、次の 2 つを作ります。あわせて、全体で 1 つの `tailwind-classes.md` を作ります（トップの `design-tokens/index.mdx` は対象外）。LLM は使いません。
+
+- `tokens/<slug>.mdx`：トークンページの mdx へのシンボリックリンク。デザインパターンの `patterns/` と同じく、本文は変換せずにそのまま読ませます。色の値も、`<ColorToken name="MAIN" value="#0077c7">`・`<ColorPalette colorName="GREY_5" colorValue="#f8f7f6" />` のように mdx に直接書いてあるので、そのまま読めます。トークンページの書き方を変えても、生成側の変更はいりません。
+- `references/<slug>.md`：コンポーネントやデザインパターンのページから集めた、そのトークンにかかわる基準。集めるものがなければ作りません（今は角丸がそう）。
+
+トークンページを新しく足したときは、ローカルで `pnpm --filter ./scripts/generate-skills generate` を実行し、できたシンボリックリンクを同じ PR にコミットしてください。マージ後に CI で再生成する workflow は、安全のためシンボリックリンクを変更する差分を push しません。
+
+トークンページには、コンポーネントやデザインパターンのページに書いてある基準（場所ごとの余白、Container の `size` の使い分けなど）を載せない方針です。そこで、ガイドの側で、それらのページから「そのトークンにかかわる基準」を集めて `references/<slug>.md` に載せます。何を集めるかは、トークンページとほかのページの書き方だけで決まり、手で管理する一覧は持ちません。ガイドラインを更新する人が、生成のために特別なことをする必要はありません。
+
+### Tailwind CSS のクラス名との対応表（`lib/token-tailwind.ts`）
+
+プロダクトのコードでは、`shr-bg-column`・`shr-z-fixed-menu` のように smarthr-ui の Tailwind CSS の preset のクラス名でトークンを使うことがあります。クラス名とトークン名は一致しないことがあるので、preset の theme（色・余白・影・角丸・z-index・文字の大きさ・行送り・幅）を読み、トークンページの値と突き合わせた表を `tailwind-classes.md` に書き出します。
+
+- クラス名から決まるトークン名（`bg-column` → `COLUMN`、`text-grey` → `TEXT_GREY`、`shadow-layer-3` → `LAYER3`、`text-sm` → `S` など）がトークンページにあれば、それを対応するトークンにする。値が食い違えば、備考に「トークンページの値は …」と書く。
+- トークンページにない名前は、値が同じトークンを備考に挙げる。`-darken` の色は、マウスオーバー時などに使う濃い色として、元の色のトークンを備考に書く。
+- トークンページの値は、表（px の列を優先）と `<ColorToken>`・`<ColorPalette>` から読む。
+
+### ほかのページから集める基準（`lib/token-references.ts`）
+
+トークン名は、トークンページの表の 1 列目（バッククォートで囲んだもの）と、`<ColorToken>` の `name`・`<ColorPalette>` の `colorName`（トークン名の形のものだけ）から集めます。トークン名ごとに、ほかのページでの探し方を決めます。
+
+| トークン名の形 | 例 | 探し方 |
+| --- | --- | --- |
+| 数字 | 余白の `1.5` | `1.5（24px）` のように px を添えた書き方だけ。どのページでも探す |
+| 4 文字以上で大文字か数字を含み、ほかのトークンページと名前がかぶらない | `TEXT_GREY`・`LAYER2`・`col6`・`NARROW` | どのページでも、識別子の区切りで探す |
+| それ以外 | `S`・`M`・`full`・かぶっている `DEFAULT` | トークンページからリンクしているページだけで、バッククォートで囲んだものを探す |
+
+集めるものは次の 4 つです。どれも mdx の本文から集めます。checklist.yaml は本文の言い換えなので読みません。
+
+1. **値の表**：数字のトークン（余白）について、値を書いている Markdown の表を、その節と祖先の節の説明文ごと集めます（「余白の取り方」「よくあるテーブル」の余白の表など）。
+2. **用語の節**：1 の表の 1 列目に、同じページの見出し（番号を除いて 5 文字以上）が出てくるときは、その節の説明と表も集めます（例：「Panel外の下部の一時操作エリア」の「一時操作エリア」の節。そこに Pagination を置くことが書かれている）。同じ見出しが複数あるときは最初の節だけです。
+3. **トークン名の節**：トークンページからリンクしているページで、見出しがトークン名そのものの節を、祖先の節の説明文ごと集めます（例：Container の「`WIDE`」の節。対象のページレイアウトが書かれている）。
+4. **本文の段落**：本文の段落とリストの項目のうち、そのトークンページへのリンクか、上の表の探し方に当たるトークン名を含むものを、見出しの並びと一緒に集めます（例：Tooltip の「アイコンの色には `TEXT_GREY` を使います」、よくあるリストの「フォントサイズ`S`、行送り`TIGHT`」）。リストは、前置きの行が当たればまとめて、当たらなければ当たった項目だけを前置きの行と一緒に集めます。リンクだけのリスト（「関連するページ」など）と、1〜3 で集めた行と重なる段落は除きます。文中のアイコンなどの JSX は、属性が読めるようにコードとして残します。
+
+ページの並びは、値の表が多いページを先にし、次にデザインパターン、コンポーネントの順（それぞれパスの順）です。ページの中は、値の表・トークン名の節、本文の段落の順です。
+
+ほかの mdx を取り込んでいるページ（Dialog の `_components/ExpandedDialogPadding.mdx` など）は、`<ExpandedDialogPadding />` を置いている場所に中身を展開してから読みます。節の見出しも取り込んだ側のものになります。同じ段落が複数のページに出てくるときは最初のページにだけ載せ、「（MessageDialog・StepFormDialog にも同じ記述）」のようにほかのページ名を添えます。
 
 ## Progressive Disclosure アーキテクチャ
 

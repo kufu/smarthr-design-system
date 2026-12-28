@@ -1,14 +1,16 @@
 import { Cluster, FaLinkIcon } from 'smarthr-ui';
 
-import { SEMANTIC_COLORS, type SemanticColorName, hexToRgb } from '@/constants/colorTokens';
+import { hexToRgb } from '@/lib/hexToRgb';
 
 import styles from './ColorToken.module.scss';
 
 import type { ReactNode } from 'react';
 
 type Props = {
-  /** セマンティックトークン名。色の値は `@/constants/colorTokens` から引く */
-  name: SemanticColorName;
+  /** セマンティックトークン名 */
+  name: string;
+  /** 色の値（例：`#0077c7`、`rgba(3,3,2,0.15)`） */
+  value: string;
   /** トークンの説明（MDX の本文） */
   children?: ReactNode;
 };
@@ -19,8 +21,7 @@ type Props = {
  * Cluster の grow は直下の最後の子要素を伸ばすため、
  * Astro コンポーネントのスロット経由ではなく React から2つの子要素を直接渡している
  */
-export default function ColorToken({ name, children }: Props) {
-  const value = SEMANTIC_COLORS[name];
+export default function ColorToken({ name, value, children }: Props) {
   const rgb = hexToRgb(value);
 
   return (
