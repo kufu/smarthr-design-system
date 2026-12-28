@@ -26,6 +26,9 @@ workflows:
         - 'actions/setup-node@v7.2.0'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/netlify-clear-cache-deploy.yml': []
+    '.github/workflows/pr-digest.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/storybook-check.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
