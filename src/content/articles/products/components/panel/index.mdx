@@ -19,7 +19,7 @@ import DoAndDont from '@/components/article/DoAndDont.astro'
 
 ### レイヤー順序に注意する
 
-Panelの[レイヤー順序](/products/design-tokens/shadow/#h2-1)は`1`です。レイヤー順序が`2`以上の要素（[InformationPanel](/products/components/information-panel/)など）をPanelの上に配置しないでください、
+Panelの[レイヤー順序](/products/design-tokens/shadow/#h2-1)は`1`です。レイヤー順序が`2`以上の要素（[InformationPanel](/products/components/information-panel/)など）をPanelの上に配置しないでください。ただし、Panelの中を[`OVER_BACKGROUND`](/products/design-tokens/color/#h3-3)などの背景色で区切った領域では、[`LAYER2`](/products/design-tokens/shadow/#h3-2)の影で情報の上位・下位を表現することがあります。（例：[コレクションとシングルの2カラム](/products/design-patterns/page-layout/#h3-13)のコレクション領域）
 
 Panelの上にPanelを重ねることもレイヤー順序を把握しづらくさせます。Panelの上で矩形によるグルーピングをする場合は基本的に[Groupbox](/products/components/groupbox/)を使ってください。
 

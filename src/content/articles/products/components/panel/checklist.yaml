@@ -1,7 +1,7 @@
 items:
   # 使用上の注意 > レイヤー順序に注意する
   - severity: avoid
-    text: 'レイヤー順序が 2 以上の要素（InformationPanel など）を Panel の上に配置しない'
+    text: 'レイヤー順序が 2 以上の要素（InformationPanel など）を Panel の上に配置しない。ただし、Panel の中を OVER_BACKGROUND などの背景色で区切った領域では、LAYER2 の影で情報の上位・下位を表現することがある（例：コレクションとシングルの2カラムのコレクション領域）'
     source_section: '使用上の注意 > レイヤー順序に注意する'
 
   - severity: should
