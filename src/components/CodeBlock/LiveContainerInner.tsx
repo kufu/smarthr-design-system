@@ -1,8 +1,8 @@
 import { themes } from 'prism-react-renderer';
 // eslint-disable-next-line no-restricted-imports
-import React, { useEffect, useId, useRef } from 'react';
+import React, { useContext, useEffect, useId, useLayoutEffect, useRef } from 'react';
 import Frame, { FrameContextConsumer } from 'react-frame-component';
-import { LiveEditor, LiveError, LivePreview, LiveProvider } from 'react-live';
+import { LiveContext, LiveEditor, LiveError, LivePreview, LiveProvider } from 'react-live';
 import { CssBaseLine } from 'smarthr-normalize-css';
 import styled, { StyleSheetManager, ThemeProvider, css } from 'styled-components';
 import * as ui from 'virtual:smarthr-ui-scope';
@@ -25,6 +25,65 @@ const smarthrTheme = ui.createTheme();
 const transformCode = (snippet: string) =>
   // Storybookでも利用するため、コード内に`import`・`export`が記述されているが、ここではエラーになるので削除する。
   snippet.replace(/^import\s.*\sfrom\s.*$/gm, '').replace(/^export\s/gm, '');
+
+// smarthr-ui の AppHeader は、画面幅に関係なくモバイル用のメニューを描画しており、そのメニューはマウント時に
+// `setTimeout(() => window.scrollTo(0, scrollPosition), 0)` を実行する（scrollPosition の初期値は 0）。
+// コード例は iframe 内に描画しているが、スクリプトは親ページで実行されるため、この `window` は親ページを指す。
+// そのままだと、見出しへのリンク（`#h3-6` など）で開いたページが、コード例の描画時に先頭までスクロールしてしまう。
+// そこで、プレビューを描画してから、描画時に予約された処理が実行されるまでの間だけ、親ページの window.scrollTo を無効にする。
+let scrollSuppressionCount = 0;
+let originalScrollTo: typeof window.scrollTo | null = null;
+
+const suppressParentScroll = () => {
+  if (scrollSuppressionCount === 0) {
+    originalScrollTo = window.scrollTo;
+    window.scrollTo = () => {};
+  }
+  scrollSuppressionCount += 1;
+
+  let released = false;
+  return () => {
+    if (released) {
+      return;
+    }
+    released = true;
+    scrollSuppressionCount -= 1;
+    if (scrollSuppressionCount === 0 && originalScrollTo) {
+      window.scrollTo = originalScrollTo;
+      originalScrollTo = null;
+    }
+  };
+};
+
+/**
+ * プレビューの描画に伴って親ページがスクロールしないようにする。
+ * LivePreview の後に置くことで、プレビュー内のコンポーネントの effect（setTimeout の予約）が先に実行され、
+ * ここで予約する解除処理はその後に実行される。
+ */
+const PreserveParentScroll = () => {
+  const { element } = useContext(LiveContext);
+  const releaseRef = useRef<(() => void) | null>(null);
+
+  // コンポーネントの effect より前に無効にするため、layout effect で差し替える
+  useLayoutEffect(() => {
+    const release = suppressParentScroll();
+    releaseRef.current = release;
+    return () => {
+      setTimeout(release, 0);
+    };
+  }, [element]);
+
+  // コンポーネントの effect で予約された setTimeout の後に元に戻す
+  useEffect(() => {
+    const release = releaseRef.current;
+    if (release) {
+      setTimeout(release, 0);
+    }
+  }, [element]);
+
+  return null;
+};
+
 export default function LiveContainer({ code, language, scope, noIframe, withStyled, background, canvas, hideCode }: Props) {
   const id = useId();
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -134,6 +193,7 @@ export default function LiveContainer({ code, language, scope, noIframe, withSty
                       <ComponentPreview background={background} canvas={canvas}>
                         <CssBaseLine />
                         <LivePreview Component={React.Fragment} />
+                        <PreserveParentScroll />
                       </ComponentPreview>
                     </StyleSheetManager>
                   )}
