@@ -7,6 +7,7 @@ import { Image } from 'astro:assets'
 import { ResponseMessage } from '@/components/ResponseMessage'
 import { Text, Groupbox } from 'smarthr-ui'
 import DoAndDont from '@/components/article/DoAndDont.astro'
+import Checklist from '@/components/article/Checklist/Checklist.astro'
 
 import imageUrlAccessibilityDont from './images/danger-buttons-in-smarthr-table.png'
 
@@ -387,3 +388,7 @@ CSVダウンロード実行の確認ダイアログでは、操作の実行に�
     </div>
     <Text slot="label">一覧の操作列などのファーストビューですぐに触れる領域への「ワンクションはさめない操作」の設置や、Dangerボタンを連続して設置することは通常**推奨しません。**</Text>
 </DoAndDont>
+
+## 使い方チェックリスト
+
+<Checklist name="ConfirmationStep" title="ワンクッション必要な操作" />
