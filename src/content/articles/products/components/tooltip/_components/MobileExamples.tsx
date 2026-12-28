@@ -67,7 +67,7 @@ export const IconOnlyButton = () => (
   </Cluster>
 );
 
-// アイコンボタン：テキストラベルを併記（Do）
+// アイコンボタン：ラベルテキストを併記（Do）
 export const LabeledButton = () => (
   <Stack gap={0.5}>
     <Button wide prefix={<FaCirclePlusIcon />}>

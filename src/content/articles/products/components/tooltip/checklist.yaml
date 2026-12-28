@@ -97,15 +97,15 @@ items:
     source_section: 'アクセシビリティ > 開発時の考慮点 > Tooltipの内容に応じてtypeを使い分ける'
 
   # モバイル
-  - severity: avoid
-    text: 'モバイルでは Tooltip を使わず、Tooltip で表示していた内容を別の方法で表示する'
+  - severity: should
+    text: 'モバイルでは、Tooltip で表示していた内容を、Tooltip 以外の方法で表示することを検討する'
     source_section: 'モバイル'
 
   # モバイル > 内容に応じた表示方法
   - severity: should
     text: 'モバイルでは、補足説明を対象のテキストの近くに常に表示する'
     source_section: 'モバイル > 内容に応じた表示方法 > 補足説明'
-    note: '説明が長い場合や、同じ種類の説明が繰り返し並ぶ場合は、何の説明かわかるラベルのボタンを置き、タップすると MessageDialog で全文を表示する方法もある'
+    note: 'アイコンだけで状態を伝えている場合も、状態を表すテキストを表示する。説明が長い場合や、同じ種類の説明が繰り返し並ぶ場合は、何の説明かわかるラベルのボタンを置き、タップすると MessageDialog で全文を表示する方法もある'
 
   - severity: should
     text: 'モバイルでは、Tooltip で伝えていたエラーを、エラーの対象の近くにエラーメッセージのテキストで表示する'
@@ -116,7 +116,7 @@ items:
     source_section: 'モバイル > 内容に応じた表示方法 > 省略されたテキスト'
 
   - severity: should
-    text: 'モバイルでは、レイアウトに余裕があれば、アイコンだけのボタンに Tooltip でラベルを表示せず、テキストラベルを併記したボタンにする（余裕がない場合はアイコンボタンのままでよく、アイコンに代替テキストを付ける）'
+    text: 'モバイルでは、レイアウトに余裕があれば、アイコンだけのボタンに Tooltip でラベルを表示せず、ラベルテキストを併記したボタンにする（余裕がない場合はアイコンボタンのままでよく、アイコンに代替テキストを付ける）'
     source_section: 'モバイル > 内容に応じた表示方法 > アイコンボタンのラベル'
 
   - severity: should
@@ -124,11 +124,11 @@ items:
     source_section: 'モバイル > 内容に応じた表示方法 > 操作できない理由'
 
   - severity: should
-    text: 'モバイルでは、SearchInput の `tooltipMessage` で伝えているヒントを、入力欄の近くにテキストでも表示することを検討する（`tooltipMessage` は引き続き指定する）'
+    text: 'モバイルでは、SearchInput の `tooltipMessage` で伝えているヒントを、入力欄の近くにテキストでも表示することを検討する（`tooltipMessage` は必須の props のため引き続き指定する）'
     source_section: 'モバイル > 内容に応じた表示方法 > 入力の補足'
 
   - severity: should
-    text: '入力欄のラベルや入力例は Tooltip で表示せず、FormControl のラベルや `exampleMessage` で常に表示する'
+    text: 'モバイルでは、入力欄のラベルや入力例を Tooltip で表示せず、FormControl のラベルや `exampleMessage` で常に表示する'
     source_section: 'モバイル > 内容に応じた表示方法 > 入力の補足'
 
   # モバイル > やむを得ずモバイルでTooltipを表示する例 > disabledReason
