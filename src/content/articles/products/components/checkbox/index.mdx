@@ -223,7 +223,9 @@ import { Cluster, Text } from 'smarthr-ui'
           </Stack>
         </Groupbox>
         <Groupbox>
-          <Checkbox name="confirm" required>注意事項を確認しました。</Checkbox>
+          <Fieldset legend="削除の確認" innerMargin={0.5}>
+            <Checkbox name="confirm" required>注意事項を確認しました。</Checkbox>
+          </Fieldset>
         </Groupbox>
       </Stack>
     </Stack>
@@ -384,6 +386,10 @@ import { Cluster, Text } from 'smarthr-ui'
 
 ラベルが関連付けられていない場合、スクリーンリーダーでは「チェックボックス」とだけ読み上げられ、何を選択するためのチェックボックスかわかりません。
 また、グループ化されていない場合、複数のチェックボックスが何についての選択肢なのか伝わりにくくなります。
+
+#### エラーメッセージはFieldsetで表示する
+
+`Checkbox`は、エラー（error）状態になると枠線の色が変わるだけで、エラーの内容は伝えられません。エラーメッセージを表示する場合は、1つだけでも[Fieldset](/products/components/fieldset/)で囲み、`errorMessages`を使用してください。
 
 ### 関連ページ
 

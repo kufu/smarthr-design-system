@@ -1,12 +1,12 @@
 items:
-  # 使用上の注意 > 入力要素が2つ以上の場合にのみ使用する
+  # 使用上の注意 > 入力要素が2つ以上の場合に使用する
   - severity: must
     text: 'Fieldset は 2 つ以上の入力要素を持つフォームをグループ化する場合に使用する'
-    source_section: '使用上の注意 > 入力要素が2つ以上の場合にのみ使用する'
+    source_section: '使用上の注意 > 入力要素が2つ以上の場合に使用する'
 
   - severity: must
-    text: '入力要素が 1 つだけの場合は FormControl を使用する'
-    source_section: '使用上の注意 > 入力要素が2つ以上の場合にのみ使用する'
+    text: '入力要素が 1 つだけの場合は基本的に FormControl を使用する。ただし Checkbox は 1 つだけでも Fieldset を使用する'
+    source_section: '使用上の注意 > 入力要素が2つ以上の場合に使用する'
 
   # レイアウト
   - severity: must

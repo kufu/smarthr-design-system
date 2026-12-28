@@ -8,6 +8,10 @@ items:
     text: '値を分割して入力する場合や Checkbox / RadioButton など複数の入力要素を持つフォームに対してラベルやメッセージテキストを表示したい場合は Fieldset を使用する'
     source_section: '使用上の注意 > 入力要素が1つの場合にのみ使用する'
 
+  - severity: must
+    text: 'Checkbox は 1 つだけの場合でも FormControl ではなく Fieldset を使用する'
+    source_section: '使用上の注意 > 入力要素が1つの場合にのみ使用する'
+
   # 使用上の注意 > 入力要素が1つの場合にのみ使用する > 複数のフォームを横に並べる場合
   - severity: should
     text: '入力要素をグルーピングできる場合は基本的に Fieldset を使用する'
