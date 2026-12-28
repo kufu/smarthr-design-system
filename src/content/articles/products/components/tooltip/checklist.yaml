@@ -98,8 +98,26 @@ items:
 
   # モバイル
   - severity: avoid
-    text: 'モバイルでは Tooltip を使わない'
+    text: 'モバイルでは Tooltip を使わず、Tooltip で表示していた内容を別の方法で表示する'
     source_section: 'モバイル'
+
+  # モバイル > 内容に応じた表示方法
+  - severity: should
+    text: 'モバイルでは、補足説明を対象のテキストの近くに常に表示する'
+    source_section: 'モバイル > 内容に応じた表示方法 > 補足説明'
+    note: '説明が長い場合や、同じ種類の説明が繰り返し並ぶ場合は、何の説明かわかるラベルのボタンを置き、タップすると MessageDialog で全文を表示する方法もある'
+
+  - severity: should
+    text: 'モバイルでは、テキストを省略せずに折り返して全文を表示する（どうしても折り返せない場合は Disclosure で全文を表示する）'
+    source_section: 'モバイル > 内容に応じた表示方法 > 省略されたテキスト'
+
+  - severity: should
+    text: 'モバイルでは、アイコンだけのボタンに Tooltip でラベルを表示せず、テキストラベルを併記したボタンにする'
+    source_section: 'モバイル > 内容に応じた表示方法 > アイコンボタンのラベル'
+
+  - severity: should
+    text: 'モバイルでは、ボタンが無効になっている理由や操作する権限がない理由を、テキストで常に表示する'
+    source_section: 'モバイル > 内容に応じた表示方法 > 操作できない理由'
 
   # モバイル > やむを得ずモバイルでTooltipを表示する例 > disabledReason
   - severity: should

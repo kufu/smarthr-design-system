@@ -2,13 +2,15 @@
 title: 'Tooltip'
 description: '補足説明テキストをホバーやフォーカスで一時的に表示するためのツールチップコンポーネントです。アイコンのみボタンへのラベル付け、TextのmaxLinesで省略したテキストの全文表示など、限られたスペースで補足情報を添えるときに使います。'
 ---
-import { FaCircleInfoIcon } from 'smarthr-ui'
+import { Cluster, FaCircleInfoIcon, Groupbox } from 'smarthr-ui'
 import { Image } from 'astro:assets'
 import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 import ComponentPreview from '@/components/ComponentPreview/ComponentPreview'
 import ComponentStory from '@/components/article/ComponentStory.astro'
 import ComponentPropsTable from '@/components/article/ComponentPropsTable.astro'
 import Checklist from '@/components/article/Checklist/Checklist.astro'
+import DoAndDont from '@/components/article/DoAndDont.astro'
+import Caption from './_components/Caption.astro'
 
 import {
   EllipsisText,
@@ -18,6 +20,15 @@ import {
   TextAndIcon,
   TextWithIcon,
   Warning,
+  SupplementTooltip,
+  SupplementVisible,
+  SupplementDialogTrigger,
+  EllipsisTooltip,
+  EllipsisWrapped,
+  IconOnlyButton,
+  LabeledButton,
+  DisabledReasonTooltip,
+  DisabledReasonVisible,
 } from './_components'
 
 <Warning />
@@ -205,7 +216,124 @@ Tooltipの内容をラベルとして利用しているが、`type="label"`を�
 - [hoverで表示されるコンテンツはポインタを乗せても表示を維持できる | 弱視・ロービジョンのユーザビリティチェックリスト](/accessibility/insight/low-vision/hover/)
 
 ## モバイル
-モバイルではTooltipを使わないでください。画面内の領域が小さいため、Tooltipの表示が他のUIの利用を妨げることがあります。
+モバイルではTooltipを使わず、Tooltipで表示していた内容を別の方法で表示してください。
+
+Tooltipはマウスオーバーやフォーカスで表示することを前提にしたコンポーネントです。タッチ操作が中心のモバイルでは、次のような課題があります。
+
+- マウスオーバーできないため、Tooltipがあることに気づきにくい
+- SmartHR UIのTooltipは、トリガーに指が触れている間だけ表示され、指を離すと閉じる。表示している間も、トリガーや吹き出しが指で隠れやすい
+- 画面の幅が狭いため、吹き出しが画面からはみ出したり、他のUIの操作を妨げたりすることがある
+
+### 内容に応じた表示方法
+パソコンでTooltipを使って表示している内容ごとに、モバイルでの表示方法の例を示します。
+
+| Tooltipで表示している内容 | モバイルでの表示方法 |
+| --- | --- |
+| [補足説明](#h4-7)（テキスト＋アイコン、アイコンのみ） | テキストを常に表示する。長い説明や、同じ種類の説明が繰り返し並ぶ場合は、ボタンをタップして[MessageDialog](/products/components/dialog/message-dialog/)で表示する |
+| [省略されたテキスト](#h4-8) | 省略せずに折り返して全文を表示する |
+| [アイコンボタンのラベル](#h4-9) | テキストラベルを併記したボタンにする |
+| [操作できない理由](#h4-10)（`disabledReason`など） | 理由をテキストで常に表示する |
+
+#### 補足説明
+補足説明は、対象のテキストの近くに常に表示します。
+
+<Cluster gap={1}>
+  <DoAndDont type="dont" width={320}>
+    <Groupbox slot="img" as="figure" aria-labelledby="mobile-caption-1" style={{ margin: 'unset' }}>
+      <SupplementTooltip client:load />
+    </Groupbox>
+    <figcaption slot="label" id="mobile-caption-1">
+      <Caption>補足説明をTooltipに隠す。</Caption>
+    </figcaption>
+  </DoAndDont>
+  <DoAndDont type="do" width={320}>
+    <Groupbox slot="img" as="figure" aria-labelledby="mobile-caption-2" style={{ margin: 'unset' }}>
+      <SupplementVisible />
+    </Groupbox>
+    <figcaption slot="label" id="mobile-caption-2">
+      <Caption>補足説明をテキストで常に表示する。</Caption>
+    </figcaption>
+  </DoAndDont>
+</Cluster>
+
+説明が長い場合や、同じ種類の説明が一覧の各項目に繰り返し並ぶ場合など、常に表示すると画面が煩雑になるときは、説明を表示するためのボタンを置き、タップすると[MessageDialog](/products/components/dialog/message-dialog/)で全文を表示する方法もあります。ボタンには、何の説明が表示されるかがわかるラベルを付けます。
+
+<DoAndDont type="do" width={320}>
+  <Groupbox slot="img" as="figure" aria-labelledby="mobile-caption-3" style={{ margin: 'unset' }}>
+    <SupplementDialogTrigger />
+  </Groupbox>
+  <figcaption slot="label" id="mobile-caption-3">
+    <Caption>説明を表示するボタンを置き、タップするとMessageDialogで全文を表示する。</Caption>
+  </figcaption>
+</DoAndDont>
+
+#### 省略されたテキスト
+モバイルでは、テキストを省略せずに折り返して全文を表示します。どうしても折り返して表示できない場合は、[Text](/products/components/text/#h2-2)の基準にしたがって、Disclosureで全文を表示します。
+
+<Cluster gap={1}>
+  <DoAndDont type="dont" width={320}>
+    <Groupbox slot="img" as="figure" aria-labelledby="mobile-caption-4" style={{ margin: 'unset' }}>
+      <EllipsisTooltip client:load />
+    </Groupbox>
+    <figcaption slot="label" id="mobile-caption-4">
+      <Caption>テキストを省略し、全文をTooltipで表示する。</Caption>
+    </figcaption>
+  </DoAndDont>
+  <DoAndDont type="do" width={320}>
+    <Groupbox slot="img" as="figure" aria-labelledby="mobile-caption-5" style={{ margin: 'unset' }}>
+      <EllipsisWrapped />
+    </Groupbox>
+    <figcaption slot="label" id="mobile-caption-5">
+      <Caption>テキストを折り返して全文を表示する。</Caption>
+    </figcaption>
+  </DoAndDont>
+</Cluster>
+
+#### アイコンボタンのラベル
+アイコンだけのボタンにTooltipでラベルを表示している場合、モバイルではテキストラベルを併記したボタンにします。モバイルでのボタンの大きさや幅は、[Buttonのモバイルの基準](/products/components/button/#h2-6)を参照してください。
+
+<Cluster gap={1}>
+  <DoAndDont type="dont" width={320}>
+    <Groupbox slot="img" as="figure" aria-labelledby="mobile-caption-6" style={{ margin: 'unset' }}>
+      <IconOnlyButton client:load />
+    </Groupbox>
+    <figcaption slot="label" id="mobile-caption-6">
+      <Caption>ボタンのラベルをTooltipでだけ表示する。</Caption>
+    </figcaption>
+  </DoAndDont>
+  <DoAndDont type="do" width={320}>
+    <Groupbox slot="img" as="figure" aria-labelledby="mobile-caption-7" style={{ margin: 'unset' }}>
+      <LabeledButton />
+    </Groupbox>
+    <figcaption slot="label" id="mobile-caption-7">
+      <Caption>アイコンとテキストラベルを併記する。</Caption>
+    </figcaption>
+  </DoAndDont>
+</Cluster>
+
+#### 操作できない理由
+ボタンが無効になっている理由や、操作する権限がない理由などは、テキストで常に表示します。理由の表示方法は[権限による表示制御](/products/design-patterns/access-control-pattern/)も参照してください。
+
+モバイルではリストや一覧を1列に並べることが多く、パソコンよりも理由をテキストで表示する場所を確保しやすくなります。それでもスペースを確保できない場合は、[やむを得ずモバイルでTooltipを表示する例](#h3-7)を参照してください。
+
+<Cluster gap={1}>
+  <DoAndDont type="dont" width={320}>
+    <Groupbox slot="img" as="figure" aria-labelledby="mobile-caption-8" style={{ margin: 'unset' }}>
+      <DisabledReasonTooltip client:load />
+    </Groupbox>
+    <figcaption slot="label" id="mobile-caption-8">
+      <Caption>操作できない理由をdisabledReasonのTooltipでだけ表示する。</Caption>
+    </figcaption>
+  </DoAndDont>
+  <DoAndDont type="do" width={320}>
+    <Groupbox slot="img" as="figure" aria-labelledby="mobile-caption-9" style={{ margin: 'unset' }}>
+      <DisabledReasonVisible />
+    </Groupbox>
+    <figcaption slot="label" id="mobile-caption-9">
+      <Caption>操作できない理由をボタンの近くにテキストで表示する。</Caption>
+    </figcaption>
+  </DoAndDont>
+</Cluster>
 
 ### やむを得ずモバイルでTooltipを表示する例
 表示領域が限られていて、補足情報の提示が必要な場合にはやむを得ずTooltipを使用することがあります。
