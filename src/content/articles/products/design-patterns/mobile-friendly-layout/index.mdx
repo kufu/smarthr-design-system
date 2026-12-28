@@ -6,6 +6,8 @@ order: 5
 import { ResponseMessage } from '@/components/ResponseMessage'
 import { Groupbox } from 'smarthr-ui'
 
+import Checklist from '@/components/article/Checklist/Checklist.astro'
+
 モバイル対応をする基準と、その対応方法を定義します。
 
 SmartHRにおいて、従業員のモバイルからの利用は全体の7割以上を占めます。業種や業態によっても異なりますが、業務中にデスクトップを使わない利用者も多いためモバイルの考慮は必須です。
@@ -32,15 +34,15 @@ SmartHRにおいて、従業員のモバイルからの利用は全体の7割以
 
 ### 複雑な操作を避ける
 
-モバイルはデスクトップと比べて、移動中や空き時間のような短い時間で利用される傾向があります。デスクトップ向けに設計されたUIをレスポンシブに再レイアウトするだけでなく、情報の取捨選択や簡潔な表現の徹底が求められます。
+モバイルはデスクトップと比べて、移動中や空き時間のような短い時間で利用される傾向があります。デスクトップ向けに設計されたUIをレスポンシブに再レイアウトするだけでなく、情報の取捨選択や簡潔な表現を徹底します。
 
 モバイルにおける従業員向け機能では、基本的に1画面で複数の操作をさせるべきではありません。デスクトップ向けに最適化されたUIをレスポンシブデザインで対応するには限界があるため、アダプティブに設計する必要があります。
 
 ## 設計基準
 
 ### 余白の取り方
-モバイルでは画面の幅が小さいことから、[パディング](/products/design-patterns/spacing-layout-pattern/#h2-4)の一部を小さく設定することで、より多くのコンテンツを表示できるようにします。
-[余白の取り方](/products/design-patterns/spacing-layout-pattern/)を参照してください。
+モバイルでは画面の幅が小さいことから、パディングの一部をデスクトップよりも小さく設定し、より多くのコンテンツを表示できるようにします。
+どの場所をどの値にするかは、[余白の取り方のパディング](/products/design-patterns/spacing-layout-pattern/#h2-4)の表を参照してください。
 
 ## コンポーネントごとの使い方
 
@@ -77,7 +79,10 @@ export const YourComponent = () => {
 
 モバイルからの利用を推奨しない管理者向けの画面には、デスクトップでの利用を促す[NotificationBar](/products/components/notification-bar/)を表示します。モバイルレイアウトが十分に適用されていないことで、ユーザーのページの理解や操作が妨げられる可能性があるためです。
 
+どの画面をモバイルからの利用を推奨しない画面とするかは、プロダクトで想定する利用者と利用場面に応じて判断してください。
+
 [NotificationBar](/products/components/notification-bar/)（`info`タイプ）で`管理者・担当者向け画面はスマートフォンで正しく表示されない場合があります。`と表示します。
+NotificationBarはヘッダー（[AppHeader](/products/components/app-header/)）の直下に置き、ユーザーが閉じられるようにします。
 
 <div style="max-width: 448px">
 ```tsx editable background=DOT hideCode withStyled
@@ -97,8 +102,6 @@ const MobileUnsupportedPage = () => {
   }))
 
   const { totalPages, currentPage, totalCount, limitValue } = pagination
-  const isInitialState = totalCount === 0
-  const hasNoSearchResult = totalCount === 0
 
   return (
     <EnvironmentProvider environment={{ mobile: true }}>
@@ -143,9 +146,9 @@ const MobileUnsupportedPage = () => {
             </Stack>
             <Section>
               <Stack>
-                <Cluster inline align="center" justify="space-between">
+                <Cluster grow="start" gap={1} align="center">
                   <Heading>セクションタイトル</Heading>
-                  <Button prefix={<FaCirclePlusIcon />}>オブジェクトを追加</Button>
+                  <Button prefix={<FaCirclePlusIcon />} className="shr-grow">追加</Button>
                 </Cluster>
 
                 <Stack gap={1.5}>
@@ -198,7 +201,7 @@ const MobileUnsupportedPage = () => {
                                   <Button size="S" prefix={<FaCopyIcon />}>
                                     操作2
                                   </Button>
-                                  <Button size="S" prefix={<FaTrashCanIcon/>}>
+                                  <Button size="S" prefix={<FaTrashCanIcon />}>
                                     操作3
                                   </Button>
                                 </Cluster>
@@ -230,3 +233,7 @@ render(<MobileUnsupportedPage />)
 - [達成基準 1.4.10: リフローを理解する](https://waic.jp/translations/WCAG21/Understanding/reflow)
 - [ボタン | Apple Developer Documentation](https://developer.apple.com/jp/design/human-interface-guidelines/buttons#Best-practices)
 - [商品一覧ページにおけるページネーションの代替案 – U-Site](https://u-site.jp/alertbox/alternatives-pagination-listing-pages)
+
+## 使い方チェックリスト
+
+<Checklist name="MobileFriendlyLayout" title="モバイルレイアウト" />
