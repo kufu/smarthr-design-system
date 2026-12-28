@@ -1,0 +1,105 @@
+---
+title: 'List'
+description: '見出しと説明を持つアイテムを縦に並べて表示するためのコンポーネントです。お知らせや申請などの一覧を、1件ずつ見出しと説明でまとめて見せるときに使います。'
+relatedComponents:
+  - name: ListItem
+    description: 'Listに並べる1件分のアイテムです。見出し・説明に加えて、ステータスと操作を配置できます。'
+  - name: ListItemAnchor
+    description: 'アイテム全体をリンクにしたListのアイテムです。詳細画面などへ移動させるときに使います。'
+---
+import ComponentPropsTable from '@/components/article/ComponentPropsTable.astro'
+import Checklist from '@/components/article/Checklist/Checklist.astro'
+import ComponentStory from '@/components/article/ComponentStory.astro'
+
+見出しと説明を持つアイテムを縦に並べて表示するためのコンポーネントです。お知らせや申請などの一覧を、1件ずつ見出しと説明でまとめて見せるときに使います。
+
+見出しや操作エリアと組み合わせた画面での使い方は、[よくあるリスト](/products/design-patterns/smarthr-list/)を参照してください。
+
+<ComponentStory name="List" />
+
+## 使用上の注意
+
+### オブジェクト同士を比較したい場合はTableを使う
+
+一覧でオブジェクトの情報をもとにオブジェクト同士を比較したい場合、Listは適していません。[Table](/products/components/table/)を使ってください。画面での使い方は[よくあるテーブル](/products/design-patterns/smarthr-table/)を参照してください。
+
+### 1つのオブジェクトの情報をラベルと値で見せる場合はDefinitionListを使う
+
+1つのオブジェクトの情報を、ラベルと値のペアで並べて見せたい場合は、[DefinitionList](/products/components/definition-list/)を使ってください。
+
+## 構成
+
+Listの中に、アイテムとしてListItemまたはListItemAnchorを並べます。1つのListのなかでは、ListItemとListItemAnchorのどちらかに統一してください。
+
+### ListItem
+
+各アイテムには、見出しと説明を表示します。見出しの上にはStatusLabelなどのステータスを、アイテムの右端にはButtonなどの操作を配置できます。
+
+```tsx editable
+<List>
+  <ListItem
+    heading="住所変更の申請"
+    status={<StatusLabel type="green">完了</StatusLabel>}
+    action={
+      <Button>
+        <FaPencilIcon alt="編集" />
+      </Button>
+    }
+  >
+    2024/04/01に申請しました。
+  </ListItem>
+  <ListItem heading="口座情報の変更の申請" status={<StatusLabel>未完了</StatusLabel>}>
+    2024/04/03に申請しました。
+  </ListItem>
+</List>
+```
+
+### ListItemAnchor
+
+詳細画面などへ移動させるために、アイテム全体をリンクにしたいときはListItemAnchorを使います。
+
+アイテム全体がリンクになるため、ListItemAnchorには操作を配置できません。リンク以外の操作は、移動先の詳細画面に表示してください。
+
+```tsx editable
+<List>
+  <ListItemAnchor href="#" heading="住所変更の申請" status={<StatusLabel type="green">完了</StatusLabel>}>
+    2024/04/01に申請しました。
+  </ListItemAnchor>
+  <ListItemAnchor href="#" heading="口座情報の変更の申請" status={<StatusLabel>未完了</StatusLabel>}>
+    2024/04/03に申請しました。
+  </ListItemAnchor>
+</List>
+```
+
+## レイアウト
+
+### 区切り線
+
+各アイテムの下には区切り線が引かれます。最後のアイテムの下には引かれません。
+
+スクロール領域に配置する場合など、リストの終わりを示したいときは、`divider` propsで最後のアイテムの下にも区切り線を引いてください。
+
+```tsx editable
+<List divider={{ width: 'full', last: true }}>
+  <ListItem heading="住所変更の申請">2024/04/01に申請しました。</ListItem>
+  <ListItem heading="口座情報の変更の申請">2024/04/03に申請しました。</ListItem>
+</List>
+```
+
+## 使い方チェックリスト
+
+<Checklist name="List" />
+
+## Props
+
+### List
+
+<ComponentPropsTable name="List" />
+
+### ListItem
+
+<ComponentPropsTable name="ListItem" />
+
+### ListItemAnchor
+
+<ComponentPropsTable name="ListItemAnchor" />

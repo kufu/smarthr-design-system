@@ -7,15 +7,10 @@ import { Image } from 'astro:assets'
 import DoAndDont from '@/components/article/DoAndDont.astro'
 import ImgWithDesc from '@/components/article/ImgWithDesc.astro'
 import Grid from '@/components/article/Grid.astro'
-import { ResponseMessage } from '@/components/ResponseMessage'
-import { Groupbox, Cluster, Text } from 'smarthr-ui'
+import { Cluster, Text } from 'smarthr-ui'
 
 import doOmitHeading from './images/smarthr-list-do-omit-heading.png'
 import dontOmitHeading from './images/smarthr-list-dont-omit-heading.png'
-
-<Groupbox>
-  <ResponseMessage status="info">よくあるリストを実現しやすくするための、Listコンポーネントをsmarthr-uiで実装予定です。</ResponseMessage>
-</Groupbox>
 
 リスト形式でオブジェクトを一覧表示するUIのパターンをまとめています。
 
@@ -94,11 +89,7 @@ SmartHRでは、リスト形式でオブジェクトを一覧表示するUIを�
 
 ### 4. リスト
 
-<Groupbox>
-  <ResponseMessage status="info">Listコンポーネントをsmarthr-uiで実装予定です。</ResponseMessage>
-</Groupbox>
-
-オブジェクトをリスト形式で垂直方向に積み重ねて表示します。
+オブジェクトをリスト形式で垂直方向に積み重ねて表示します。[List](/products/components/list/)を使います。
 
 ページ内で`よくあるリスト`のあとに表示されるコンテンツがある場合は、**5件程度**の項目を表示します。ページ内で`よくあるリスト`のあとに表示されるコンテンツがない場合は、**20件程度**の項目を表示します。
 
@@ -125,7 +116,7 @@ SmartHRでは、リスト形式でオブジェクトを一覧表示するUIを�
 
 ##### オブジェクトが詳細ビューを持つ場合
 
-リストの各項目に詳細ビューへ移動するリンクを設定します。
+リストの各項目に詳細ビューへ移動するリンクを設定します。各項目には`ListItemAnchor`を使います。
 
 オブジェクト名やオブジェクトの情報を含む各項目の領域すべてがリンクであるため、リンク以外の操作は表示できません。詳細ビューに操作を表示してください。
 
@@ -133,7 +124,7 @@ SmartHRでは、リスト形式でオブジェクトを一覧表示するUIを�
 
 ##### オブジェクトが詳細ビューを持たない場合
 
-リストの各項目に対する操作がある場合は、各項目の操作として[Button](/products/components/button/)や、[DropdownMenuButton](/products/components/dropdown/dropdown-menu-button/)を表示します。
+リストの各項目には`ListItem`を使います。各項目に対する操作がある場合は、`ListItem`の`action`に[Button](/products/components/button/)や、[DropdownMenuButton](/products/components/dropdown/dropdown-menu-button/)を配置します。
 
 `よくあるリスト`が主に想定しているモバイル環境では画面の幅が狭いことから、 表示できるボタンは**defaultサイズのアイコンボタン1つです**。アイコンだけでは意味が伝わりづらい操作や、複数の操作を表示したい場合は、[DropdownMenuButton](/products/components/dropdown/dropdown-menu-button/)を使います。
 
@@ -163,10 +154,6 @@ SmartHRでは、リスト形式でオブジェクトを一覧表示するUIを�
 [WIP]
 
 ### モバイル
-
-<Groupbox>
-  <ResponseMessage status="info">Listコンポーネントをsmarthr-uiで実装予定です。</ResponseMessage>
-</Groupbox>
 
 #### 要素間の余白
 
