@@ -233,7 +233,7 @@ Tooltipはマウスオーバーやフォーカスで表示することを前提�
 | --- | --- |
 | [補足説明](#h4-7)（テキスト＋アイコン、アイコンのみ） | テキストを常に表示する。長い説明や、同じ種類の説明が繰り返し並ぶ場合は、ボタンをタップして[MessageDialog](/products/components/dialog/message-dialog/)で表示する |
 | [省略されたテキスト](#h4-8) | 省略せずに折り返して全文を表示する |
-| [アイコンボタンのラベル](#h4-9) | テキストラベルを併記したボタンにする |
+| [アイコンボタンのラベル](#h4-9) | 余裕があれば、テキストラベルを併記したボタンにする |
 | [操作できない理由](#h4-10)（Button・TabItemの`disabledReason`など） | 理由をテキストで常に表示する |
 | [入力の補足](#h4-11)（SearchInputの`tooltipMessage`など） | 入力欄の近くにテキストでも表示する |
 
@@ -293,7 +293,9 @@ Tooltipはマウスオーバーやフォーカスで表示することを前提�
 </Cluster>
 
 #### アイコンボタンのラベル
-アイコンだけのボタンにTooltipでラベルを表示している場合、モバイルではテキストラベルを併記したボタンにします。モバイルでのボタンの大きさや幅は、[Buttonのモバイルの基準](/products/components/button/#h2-6)を参照してください。
+アイコンだけのボタンにTooltipでラベルを表示している場合、モバイルではレイアウトに余裕があれば、テキストラベルを併記したボタンにします。モバイルでのボタンの大きさや幅は、[Buttonのモバイルの基準](/products/components/button/#h2-6)を参照してください。
+
+並べるボタンが多いなど、ラベルテキストを表示する余裕がない場合は、[アイコンボタン](/products/components/button/#h4-1)のままでもかまいません。その場合も、アイコンには代替テキストを付けます。
 
 <Cluster gap={1}>
   <DoAndDont type="dont" width={320}>
@@ -301,7 +303,7 @@ Tooltipはマウスオーバーやフォーカスで表示することを前提�
       <IconOnlyButton client:load />
     </Groupbox>
     <figcaption slot="label" id="mobile-caption-6">
-      <Caption>ボタンのラベルをTooltipでだけ表示する。</Caption>
+      <Caption>余裕があるのに、ボタンのラベルをTooltipでだけ表示する。</Caption>
     </figcaption>
   </DoAndDont>
   <DoAndDont type="do" width={320}>
