@@ -239,10 +239,6 @@ a {
   inset: 0;
 }
 
-.shr-inset-\[unset\] {
-  inset: unset;
-}
-
 .shr-inset-x-0 {
   left: 0;
   right: 0;
@@ -3275,7 +3271,7 @@ a {
   outline-offset: 2px;
 }
 
-:where(.has-\[\.smarthr-ui-ModelessDialog-handle\:focus-visible\]\:shr-focus-indicator:has(.smarthr-ui-ModelessDialog-handle:focus-visible)) {
+:where(.has-\[\.smarthr-ui-DraggableArea-handle\:focus-visible\]\:shr-focus-indicator:has(.smarthr-ui-DraggableArea-handle:focus-visible)) {
   isolation: isolate;
   box-shadow: inset 0 0 0 4px #fff;
   outline: 2px solid #0077c7;
@@ -3296,7 +3292,7 @@ a {
   outline-offset: -2px;
 }
 
-:where(.has-\[\.smarthr-ui-ModelessDialog-handle\:focus-visible\]\:shr-focus-indicator:has(.smarthr-ui-ModelessDialog-handle:focus-visible)).shr-border-shorthand:not(.shr-border-none) {
+:where(.has-\[\.smarthr-ui-DraggableArea-handle\:focus-visible\]\:shr-focus-indicator:has(.smarthr-ui-DraggableArea-handle:focus-visible)).shr-border-shorthand:not(.shr-border-none) {
   box-shadow: inset 0 0 0 calc(4px - 1px) #fff;
 }
 
@@ -3940,12 +3936,6 @@ a {
 .after\:shr-relative::after {
   content: var(--tw-content);
   position: relative;
-}
-
-.after\:shr-inset-x-0\.5::after {
-  content: var(--tw-content);
-  left: 8px;
-  right: 8px;
 }
 
 .after\:-shr-bottom-0\.25::after {
@@ -4788,7 +4778,7 @@ a {
   border-color: rgb(224 30 90 / var(--tw-border-opacity, 1));
 }
 
-.has-\[\.smarthr-ui-ModelessDialog-handle\:focus-visible\]\:shr-bg-white-darken:has(.smarthr-ui-ModelessDialog-handle:focus-visible) {
+.has-\[\.smarthr-ui-DraggableArea-handle\:focus-visible\]\:shr-bg-white-darken:has(.smarthr-ui-DraggableArea-handle:focus-visible) {
   --tw-bg-opacity: 1;
   background-color: rgb(242 242 242 / var(--tw-bg-opacity, 1));
 }
@@ -4848,17 +4838,17 @@ a {
   opacity: 0;
 }
 
-.has-\[\.smarthr-ui-ModelessDialog-handle\:focus-visible\]\:shr-transition-colors:has(.smarthr-ui-ModelessDialog-handle:focus-visible) {
+.has-\[\.smarthr-ui-DraggableArea-handle\:focus-visible\]\:shr-transition-colors:has(.smarthr-ui-DraggableArea-handle:focus-visible) {
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }
 
-.has-\[\.smarthr-ui-ModelessDialog-handle\:focus-visible\]\:shr-duration-100:has(.smarthr-ui-ModelessDialog-handle:focus-visible) {
+.has-\[\.smarthr-ui-DraggableArea-handle\:focus-visible\]\:shr-duration-100:has(.smarthr-ui-DraggableArea-handle:focus-visible) {
   transition-duration: 100ms;
 }
 
-.has-\[\.smarthr-ui-ModelessDialog-handle\:focus-visible\]\:shr-ease-in-out:has(.smarthr-ui-ModelessDialog-handle:focus-visible) {
+.has-\[\.smarthr-ui-DraggableArea-handle\:focus-visible\]\:shr-ease-in-out:has(.smarthr-ui-DraggableArea-handle:focus-visible) {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -5606,6 +5596,14 @@ a {
   opacity: 0;
 }
 
+.\[\&\&\.shr-draggable-area-transition-enter-active\]\:shr-opacity-100.\[\&\&\.shr-draggable-area-transition-enter-active\]\:shr-opacity-100.shr-draggable-area-transition-enter-active {
+  opacity: 1;
+}
+
+.\[\&\&\.shr-draggable-area-transition-exit-active\]\:shr-opacity-0.\[\&\&\.shr-draggable-area-transition-exit-active\]\:shr-opacity-0.shr-draggable-area-transition-exit-active {
+  opacity: 0;
+}
+
 .\[\&\&\.shr-sp-menu-enter-active\]\:shr-opacity-100.\[\&\&\.shr-sp-menu-enter-active\]\:shr-opacity-100.shr-sp-menu-enter-active {
   opacity: 1;
 }
@@ -5896,6 +5894,42 @@ a {
 }
 
 .\[\&\.shr-dialog-transition-exit\]\:shr-opacity-100.shr-dialog-transition-exit {
+  opacity: 1;
+}
+
+.\[\&\.shr-draggable-area-transition-enter-active\]\:shr-transition-opacity.shr-draggable-area-transition-enter-active {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.\[\&\.shr-draggable-area-transition-enter-active\]\:shr-duration-300.shr-draggable-area-transition-enter-active {
+  transition-duration: 300ms;
+}
+
+.\[\&\.shr-draggable-area-transition-enter-active\]\:shr-ease-in-out.shr-draggable-area-transition-enter-active {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.\[\&\.shr-draggable-area-transition-enter\]\:shr-opacity-0.shr-draggable-area-transition-enter {
+  opacity: 0;
+}
+
+.\[\&\.shr-draggable-area-transition-exit-active\]\:shr-transition-opacity.shr-draggable-area-transition-exit-active {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.\[\&\.shr-draggable-area-transition-exit-active\]\:shr-duration-300.shr-draggable-area-transition-exit-active {
+  transition-duration: 300ms;
+}
+
+.\[\&\.shr-draggable-area-transition-exit-active\]\:shr-ease-in-out.shr-draggable-area-transition-exit-active {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.\[\&\.shr-draggable-area-transition-exit\]\:shr-opacity-100.shr-draggable-area-transition-exit {
   opacity: 1;
 }
 
